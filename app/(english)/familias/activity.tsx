@@ -11,10 +11,10 @@ export function Activity() {
     const lang = requestedLocale('en')
     setLocale(lang)
     document.documentElement.lang = lang
-    document.title = 'Lubbli · ' + copies[lang].activity.head
   }, [])
   return (
     <div className="activity">
+      <title>{'Lubbli · ' + t.head}</title>
       <header>
         <a className="brand" id="logo" href={home(locale)}>
           <Logo />

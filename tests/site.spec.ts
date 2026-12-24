@@ -32,12 +32,13 @@ test('the three languages survive navigation to the printable family activity an
   await page.goto('./')
   await expect(page).toHaveTitle('English with Lubbli')
 
-  for (const [lang, file, title] of [
-    ['pt-BR', 'pt-br.html', 'Uma brincadeira em família'],
-    ['es', 'es.html', 'Un juego en familia'],
-    ['en', '', 'A game for your family'],
+  for (const [lang, file, title, homeTitle] of [
+    ['pt-BR', 'pt-br.html', 'Uma brincadeira em família', 'Inglês com Lubbli'],
+    ['es', 'es.html', 'Un juego en familia', 'Inglés con Lubbli'],
+    ['en', '', 'A game for your family', 'English with Lubbli'],
   ]) {
     await page.locator('#lang').selectOption(lang)
+    await expect(page).toHaveTitle(homeTitle)
     await expect(page.locator('html')).toHaveAttribute('lang', lang)
     if (file) await expect(page).toHaveURL((url) => url.pathname === '/lubbli-site/' + file)
     await expectPageFits(page)
@@ -49,6 +50,7 @@ test('the three languages survive navigation to the printable family activity an
     await expect(page).toHaveURL('familias.html?lang=' + lang)
     await expect(page.locator('html')).toHaveAttribute('lang', lang)
     await expect(page.locator('h1')).toHaveText(title)
+    await expect(page).toHaveTitle('Lubbli · ' + title)
     await expect(page.locator('.family .wordmark')).toHaveAttribute('alt', 'Lubbli')
     await expect(page.locator('#contact')).toHaveAttribute(
       'href',
