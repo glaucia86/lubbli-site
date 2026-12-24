@@ -1,0 +1,133 @@
+.activity {
+  font-size: 17px;
+  font-weight: 650;
+}
+.activity header,
+.activity main {
+  max-width: 730px;
+  margin: auto;
+  padding: 0 24px;
+}
+.activity header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-block: 21px;
+}
+.activity .brand {
+  width: 105px;
+}
+.activity .back,
+.activity .link {
+  font-weight: 850;
+  color: #5124b7;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  padding-block: 10px;
+}
+.activity main {
+  padding-bottom: 56px;
+}
+.activity h1 {
+  font-size: clamp(34px, 4.4vw, 48px);
+  line-height: 1.05;
+}
+.activity h2 {
+  font-size: clamp(27px, 3.5vw, 35px);
+  margin-bottom: 10px;
+}
+.game {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 36%;
+  background: #d8f6ef;
+  border-radius: 30px;
+  overflow: hidden;
+  align-items: stretch;
+  margin: 8px 0 24px;
+}
+.game div {
+  padding: 26px 18px 23px 26px;
+  align-self: center;
+}
+.game p {
+  line-height: 1.42;
+  margin-top: 12px;
+}
+.game img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  object-position: 50% center;
+  max-height: 270px;
+  align-self: center;
+}
+.activity .family {
+  padding-top: 24px;
+  border-top: 2px solid #24245623;
+  margin: 18px auto 10px;
+}
+.activity .family p {
+  margin: 10px auto 16px;
+}
+.activity small {
+  display: block;
+  font-size: 15px;
+  line-height: 1.35;
+  margin-top: 5px;
+}
+.activity .btn {
+  margin: 7px 0 12px;
+}
+.activity .print {
+  display: block;
+  font-size: 16px;
+  margin: 6px auto 0;
+}
+@media (max-width: 570px) {
+  .activity {
+    font-size: 16px;
+  }
+  .activity header,
+  .activity main {
+    padding-inline: 18px;
+  }
+  .activity header {
+    padding-block: 14px;
+  }
+  .activity .brand {
+    width: 87px;
+  }
+  .activity .back {
+    font-size: 15px;
+  }
+  .game {
+    grid-template-columns: 1fr;
+    margin-bottom: 18px;
+    border-radius: 23px;
+  }
+  .game div {
+    padding: 18px 19px;
+  }
+  .game img {
+    height: 153px;
+    grid-row: 1;
+  }
+  .game p {
+    margin-top: 9px;
+  }
+  .activity .btn {
+    width: 100%;
+    font-size: 18px;
+    padding: 14px;
+  }
+}
+@media print {
+  .activity .back,
+  .activity .print,
+  .activity .family {
+    display: none;
+  }
+  .game {
+    break-inside: avoid;
+  }
+}

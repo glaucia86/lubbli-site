@@ -1,0 +1,12 @@
+@font-face {
+  font-family: Fredoka;
+  src: url('./fredoka.woff2') format('woff2');
+  font-weight: 300 700;
+  font-display: block;
+}
+@font-face {
+  font-family: Nunito;
+  src: url('./nunito.woff2') format('woff2');
+  font-weight: 200 1000;
+  font-display: block;
+}
