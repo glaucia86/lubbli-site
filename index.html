@@ -1,0 +1,727 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#8ae1ff"><title>English with Lubbli</title>
+<meta name="description" content="English for kids ages 3–10. Try the Lubbli 3D demo and preview the augmented reality app in development.">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Lubbli">
+<meta property="og:title" content="English with Lubbli"><meta property="og:description" content="English for kids ages 3–10. Try the Lubbli 3D demo and preview the augmented reality app in development.">
+<meta property="og:locale" content="en_US"><meta property="og:image" content="assets/lumi-en.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="en" href="index.html"><link rel="alternate" hreflang="pt-BR" href="pt-br.html"><link rel="alternate" hreflang="es" href="es.html"><link rel="alternate" hreflang="x-default" href="index.html">
+<link rel="stylesheet" href="assets/fonts.css">
+<script>if(document.fonts){for(const font of ["Fredoka","Nunito"])document.fonts.load("600 18px "+font).catch(()=>{})}</script>
+<link rel="stylesheet" href="assets/site.css">
+</head><body><header class="nav"><a href="#top" class="brand"><svg viewBox="0 0 165 58" role="img" aria-label="Lubbli"><g fill="none" stroke-width="18.5" stroke-linecap="round" stroke-linejoin="round" stroke="white"><path id="letters" d="M10 10v35 M27 23v13Q27 45 36 45Q46 45 46 34V23V44 M63 10V44V34C63 19 85 18 85 34C85 49 63 49 63 34 M100 10V44V34C100 19 122 18 122 34C122 49 100 49 100 34 M136 10V44 M152 28V44"/><use href="#letters" stroke="#592cce" stroke-width="11.6"/></g><path d="M112 1q2-3 4 1l2.4 4.9 5.7 1q4 .6 1 3.4l-4 4 .9 5q.5 3.6-2.9 2l-5.6-2.8-5.1 2.6q-3 1.5-2.5-2l.7-5.4-3.7-4q-2.3-2.5 1-3.2l5.6-.7z" fill="#ffbf20" stroke="white" stroke-width="3.5" transform="translate(35,-1) rotate(9 115 13)"/></svg></a><nav id="nav"><a href="#how"><span data-t="how">How it works</span></a><a href="#family"><span data-t="family">For families</span></a><a href="#faq"><span data-t="faq">FAQ</span></a><a href="#about"><span data-t="about">About</span></a></nav>
+<div class="actions"><button id="sound" aria-pressed="false" data-a="sound" aria-label="Music and effects" title="Music and effects"><span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m11 4-5.2 5H2v6h3.8l5.2 5zM16 9l6 6m0-6-6 6"/></svg></span><span hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4 5.8 9H2v6h3.8L11 20z" fill="currentColor"/><path d="M15.7 8.3a5.3 5.3 0 0 1 0 7.4M18.9 5a9.7 9.7 0 0 1 0 14"/></svg></span><span data-t="music">Music</span></button>
+<div class="tracks"><button id="song-list" aria-controls="tracks" aria-expanded="false" data-a="track" aria-label="Choose a song"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div id="tracks" hidden><button data-track="grove" aria-pressed="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17V6l12-3v11M9 10l12-3"/><ellipse cx="5.8" cy="17.5" rx="3.2" ry="2.8" fill="currentColor"/><ellipse cx="17.8" cy="14.7" rx="3.2" ry="2.8" fill="currentColor"/></svg>A Little Hello</button><button data-track="song2" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17V6l12-3v11M9 10l12-3"/><ellipse cx="5.8" cy="17.5" rx="3.2" ry="2.8" fill="currentColor"/><ellipse cx="17.8" cy="14.7" rx="3.2" ry="2.8" fill="currentColor"/></svg>Hello Grove</button></div></div><label class="lang"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.6"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M3 12h18"/></svg> <b id="code">EN</b> <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><select id="lang" data-a="lang" aria-label="Language"><option value="en" selected>English</option><option value="pt-BR">Português</option><option value="es">Español</option></select></label>
+<button class="hamb" aria-expanded="false" aria-controls="nav" data-a="menu" aria-label="Menu"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></header>
+<main><section id="top" class="hero center">
+<div class="land"><img id="valley" width="1586" height="992" src="assets/set.png" alt="" fetchpriority="high"><img hidden id="art" width="1585" height="992" src="assets/pair.png" alt=""></div><div class="action-frame"><canvas id="cinema" role="img" data-a="scene" aria-label="Lubbli waves and a little triceratops pops up in its egg to wave back."></canvas>
+<button id="hi" data-a="say" aria-label="Hear Lubbli say Hello" class="bubble toy" lang="en"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4 5.8 9H2v6h3.8L11 20z" fill="currentColor"/><path d="M15.7 8.3a5.3 5.3 0 0 1 0 7.4M18.9 5a9.7 9.7 0 0 1 0 14"/></svg> Hello!</button>
+<div class="motion-controls"><button id="replay" data-a="replay" aria-label="Replay the greeting"><svg class="icon" viewBox="0 0 24 24"><path d="M3.7 4v6h6M4 10C5 3 16 1 20 9a8.5 8.5 0 1 1-16 6"/></svg></button><button id="motion" data-a="pauseScene" aria-label="Pause the scene"><span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6v12m8-12v12" stroke-width="5"/></svg></span><span hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5Q5 1.7 7.7 3L21 10.5Q23.2 12 21 13.5L7.7 21Q5 22.3 5 19.6Z" stroke-width=".8" fill="currentColor"/></svg></span></button></div>
+</div>
+<div class="headline"><h1><span data-t="h1">English with</span> <span class="last"><span data-t="end">Lubbli</span><svg viewBox="0 0 213 23" preserveAspectRatio="none" aria-hidden="true"><path d="M4 20Q-7 16 10 11C47 1 134 -6 203 12Q217 16 209 21C143 13 94 11 4 20" fill="#ffbd18"/></svg></span></h1>
+<p><span data-t="subtitle">Kids ages 3–10 care for a baby dinosaur in augmented reality.</span></p><button class="btn open"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5Q5 1.7 7.7 3L21 10.5Q23.2 12 21 13.5L7.7 21Q5 22.3 5 19.6Z" stroke-width=".8" fill="currentColor"/></svg><span data-t="cta">Try the 3D demo</span></button><a class="release-jump" href="#launch"><span data-t="availability">For parents</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a></div>
+<svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path fill="var(--cream)" d="M0 35Q160 3 310 26T650 47T1040 26T1440 36V80H0Z"/></svg>
+<a class="more" href="#how" data-a="how" aria-label="How it works"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a></section>
+<section id="how" class="section center">
+<h2><span data-t="friend">The first lesson</span></h2>
+<div class="steps">
+<figure><img src="assets/egg.png" alt="" loading="lazy" width="941" height="1672"><figcaption><h3 lang="en"><span data-t="step1">Tap!</span></h3><span data-t="cap1">Your child taps the egg. It wiggles.</span></figcaption></figure>
+<figure><img src="assets/pair.png" alt="" loading="lazy" width="1585" height="992"><figcaption><h3 lang="en"><span data-t="step2">Hello!</span></h3><span data-t="cap2">The baby hatches. Your child picks a name and waves hello.</span></figcaption></figure>
+<figure><img src="assets/jump.png" alt="" loading="lazy" width="941" height="1672"><figcaption><h3 lang="en"><span data-t="step3">Jump!</span></h3><span data-t="cap3">Your child says “Jump!” or taps the button. The dinosaur jumps.</span></figcaption></figure>
+</div></section>
+<section id="demo" class="center">
+<div class="switcher" role="group" data-a="demoModes" aria-label="App concepts">
+<button type="button" data-view="table" aria-pressed="true" aria-controls="ar-view"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5M7 9l5-3 5 3v6l-5 3-5-3Z M7 9l5 3 5-3m-5 3v6"/></svg><span data-t="arMode">On the table</span></button>
+<button type="button" data-view="star" aria-pressed="false" aria-controls="ar-view"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3.1 6.2 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21 7 14.1 2 9.2l6.9-1Z" fill="#ffce49" stroke="#b27a1c" stroke-width="1"/></svg><span data-t="starMode">Lubbli Star</span></button>
+</div>
+<div id="ar-view" aria-live="polite"><h2><span data-t="arHeading">Augmented reality</span></h2><p class="sub"><span data-t="arStory">In the planned app, saying “Apple!” makes an apple appear on the table. A tap feeds the dinosaur.</span></p>
+<figure><div class="preview-art"><img id="arshot" width="1774" height="887" alt="Concept of the app showing Lubbli and a baby triceratops on a tabletop through a phone." loading="lazy" src="assets/ar.png"><img id="starshot" width="1585" height="992" alt="Lubbli and the dinosaur on a table alongside four 3D buttons to pause, turn down the sound, ask for help or rest." loading="lazy" hidden src="assets/lumi-star.png"></div><figcaption><span data-t="frame">App concept</span></figcaption></figure></div>
+<p class="safety"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v5q0 8 9 11 9-3 9-11V6Z M8 12l3 3 5-6"/></svg><span data-t="safe">For AR play, stay with your child and check the area around the table for obstacles.</span></p></section>
+<section id="journey" class="center"><h2><span data-t="mapTitle">The adventure map</span></h2><p class="sub"><span data-t="mapSub">Each stop adds a word and a sticker to your child’s adventure book.</span></p>
+<div class="trail"><div class="places">
+<svg class="path" aria-hidden="true" viewBox="0 0 1000 180" preserveAspectRatio="none"><path d="M112 73C251 -64 240 222 418 102S590 29 690 75S819 198 888 124" fill="none" stroke="#fff9eb" stroke-width="13" stroke-dasharray="5 25" stroke-linecap="round"/></svg>
+<button type="button" class="place" data-index="0" aria-controls="moment" aria-pressed="true"><svg viewBox="0 0 100 100" stroke-linecap="round" aria-hidden="true"><ellipse cx="50" cy="79" rx="39" ry="9" fill="#35224e24"/><path fill="#ffebb6" d="M50 10C22 10 2 81 50 81s28-71 0-71"/><g fill="#2fc0b5"><circle cx="49" cy="26" r="7"/><circle cx="32" cy="54" r="8"/><ellipse cx="64" cy="61" rx="10" ry="8"/></g><path d="M38 30q-6 5-8 12" stroke="#fff" stroke-width="6"/></svg><span data-t="stop1">Nest</span></button><button type="button" class="place" data-index="1" aria-controls="moment" aria-pressed="false"><svg viewBox="0 0 100 100" stroke-linecap="round" aria-hidden="true"><ellipse cx="50" cy="79" rx="39" ry="9" fill="#35224e24"/><path stroke="#78422a" d="M53 41 48 16" stroke-width="6"/><path fill="#469d47" d="M51 29Q54 4 79 12 73 30 51 29"/><path fill="#f64c45" d="M50 34C15 14 6 56 33 80Q40 85 50 80C80 94 98 17 58 31Z"/><path stroke="#ffbb9f" d="M31 43q-5 5-4 13" stroke-width="6"/></svg><span data-t="stop2">Orchard</span></button><button type="button" class="place" data-index="2" aria-controls="moment" aria-pressed="false"><svg viewBox="0 0 100 100" stroke-linecap="round" aria-hidden="true"><ellipse cx="50" cy="79" rx="39" ry="9" fill="#35224e24"/><path fill="#45a0c7" d="M10 75q12-6 26 0t27 0q13-5 27 0v8H10Z"/><path fill="none" d="M12 63Q50 9 88 63" stroke="#a25535" stroke-width="13"/><path fill="none" d="M12 57Q50 3 88 57" stroke="#ffcd73" stroke-width="9"/><path stroke="#a25535" d="M15 36v33m70-33v33" stroke-width="9"/><path fill="none" d="M16 34Q50 2 84 34" stroke="#b56744" stroke-width="5"/></svg><span data-t="stop3">Bridge</span></button><button type="button" class="place" data-index="3" aria-controls="moment" aria-pressed="false"><svg viewBox="0 0 100 100" stroke-linecap="round" aria-hidden="true"><ellipse cx="50" cy="79" rx="39" ry="9" fill="#35224e24"/><path fill="#fff3bd" d="M23 38h54v42H23Z"/><path fill="#f3755e" d="M12 40 50 9l38 31q3 6-5 6H17q-8 0-5-6"/><path fill="#5b3b98" d="M40 80V64c0-14 20-14 20 0v16"/><circle cx="50" cy="33" r="7" fill="#fff"/><circle cx="55" cy="68" r="2" fill="#ffcf30"/></svg><span data-t="stop4">Home</span></button></div><div id="moment" aria-live="polite"><strong lang="en" class="toy">Open!</strong><p><span data-t="story1">The egg cracks. Your dinosaur peeks out.</span></p></div></div></section>
+<section id="family" class="section center"><h2><span data-t="home">English at home</span></h2><p class="sub"><span data-t="care">The weekly summary will show which words your child practiced and suggest a game to play together.</span></p>
+<aside><h3><span data-t="prompt">A game for tomorrow</span></h3><p><span data-t="tomorrow">Put the phone away. Make a toy jump and give your child a chance to say “Jump!”</span></p><strong><span data-t="tip">If they need a hint, say it as the toy jumps.</span></strong></aside></section>
+<section id="launch" class="center" aria-labelledby="releaseTitle">
+<div class="announcement">
+
+<h2 id="releaseTitle"><span data-t="releaseTitle">Lubbli on Android</span></h2>
+<p class="sub"><span data-t="releaseInfo">The app will launch in Brazil first. While we build it, try a game at home or get in touch with Glaucia.</span></p>
+<a class="btn" id="join" href="familias.html?lang=en"><span data-t="parentCta">Family activity and contact</span></a><a class="privacy-btn" href="#site-privacy"><span data-t="privacyLink">Privacy on this site</span></a></div></section>
+<section class="section" id="faq"><h2 class="center"><span data-t="questions">Frequently asked questions</span></h2><details><summary><span data-t="q8">Which language will my child learn?</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p><span data-t="a8">English. Family instructions are planned in English, Portuguese and Spanish.</span></p></details>
+<details><summary><span data-t="q2">Do children need to read or speak English?</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p><span data-t="a2">No. Kids can start by copying a movement. Lubbli introduces one word at a time, then short phrases. You choose the language for hints.</span></p></details>
+<details><summary><span data-t="q3">Does this page use a camera or microphone?</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p><span data-t="a3">No. The demo uses taps and recorded words. In the app, a grown-up will control camera and microphone access. Kids can also play by touch.</span></p></details>
+<details><summary><span data-t="q4">Who can join the game?</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p><span data-t="a4">Children in the same room will share one device. There are no public rooms, messages or remote players.</span></p></details>
+<details><summary><span data-t="q5">What happens when we come back?</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p><span data-t="a5">The app will remember the dinosaur and the last activity on the device. The website is a short preview and doesn’t save progress.</span></p></details>
+<details><summary><span data-t="q6">Can I follow along on my phone?</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p><span data-t="a6">With your permission, we plan to send weekly words and activity counts to a linked phone when the tablet reconnects. No audio or images.</span></p></details>
+<details><summary><span data-t="q7">How can we play together safely?</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p><span data-t="a7">Play with a grown-up. Use a clear, stable table and check the space around it. Pause whenever you like.</span></p></details>
+<details id="site-privacy"><summary><span data-t="privacyLink">Privacy on this site</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p><span data-t="pSite">The demo uses taps and recorded English words. It doesn’t ask for a name, account, camera or microphone. This page has no ad trackers. Choices last only while the page stays open. External links go to sites with their own privacy policies.</span></p></details></section>
+<section id="about" class="center"><div class="portrait"><img loading="lazy" src="assets/glaucia.png" width="460" height="460" alt="Glaucia Lemos"></div><h2><span data-t="by">Glaucia Lemos, creator of Lubbli</span></h2><p class="sub"><span data-t="authorText">Games got me into technology. I’m a Brazilian software engineer with over 13 years of experience. At Microsoft, I taught developers in Portuguese, English and Spanish.</span></p><p class="sub"><span data-t="authorMore">I want kids to use English when the phone is put away. Imagine hearing “Jump!” at breakfast the morning after you played together.</span></p><a class="story-link" target="_blank" rel="noopener noreferrer" href="https://glaucialemos.dev/en/sobre"><span data-t="details">Read my story</span> ↗</a></section></main>
+<footer class="center"><div class="bottom"><a class="brand" href="#top" data-a="again" aria-label="Back to the top"><svg viewBox="0 0 165 58" role="img" aria-label="Lubbli"><g fill="none" stroke-width="18.5" stroke-linecap="round" stroke-linejoin="round" stroke="white"><path id="logo2" d="M10 10v35 M27 23v13Q27 45 36 45Q46 45 46 34V23V44 M63 10V44V34C63 19 85 18 85 34C85 49 63 49 63 34 M100 10V44V34C100 19 122 18 122 34C122 49 100 49 100 34 M136 10V44 M152 28V44"/><use href="#logo2" stroke="#592cce" stroke-width="11.6"/></g><path d="M112 1q2-3 4 1l2.4 4.9 5.7 1q4 .6 1 3.4l-4 4 .9 5q.5 3.6-2.9 2l-5.6-2.8-5.1 2.6q-3 1.5-2.5-2l.7-5.4-3.7-4q-2.3-2.5 1-3.2l5.6-.7z" fill="#ffbf20" stroke="white" stroke-width="3.5" transform="translate(35,-1) rotate(9 115 13)"/></svg></a><nav><a href="#demo"><span data-t="ar">Augmented reality</span></a><a href="#family"><span data-t="family">For families</span></a><a href="#faq"><span data-t="faq">FAQ</span></a><a href="#about"><span data-t="about">About</span></a></nav></div><div class="legal"><p>Lubbli &nbsp;·&nbsp; <span data-t="namecredit">Created by</span> Glaucia Lemos</p><p><a href="#launch"><span data-t="concept">Lubbli app in development</span></a> · <a href="#site-privacy"><span data-t="privacyLink">Privacy on this site</span></a></p><details><summary><span data-t="credits">Credits</span></summary><div class="credits"><a href="https://commons.wikimedia.org/wiki/File:En-us-jump.ogg">Jump</a> · TreeMama &nbsp; / &nbsp; <a href="https://commons.wikimedia.org/wiki/File:En-us-dance.ogg">Dance</a> + <a href="https://commons.wikimedia.org/wiki/File:En-us-spin.ogg">Spin</a> · Dvortygirl · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a><br><a href="https://commons.wikimedia.org/wiki/File:En-uk-hello.ogg">Hello</a> · Association Shtooka, Judith Franck · <a href="https://creativecommons.org/licenses/by/3.0/us/">CC BY 3.0 US</a><br>WAV · mono 24 kHz · <span data-t="credits">Credits</span> · <a href="https://github.com/glaucia86/lumi/tree/9b2818045c719827beb9345bfa2669cf8b8c36f7">Lumi</a><br>♫ <span data-t="made">Original music</span> · A Little Hello + Hello Grove (OpenAI Sound) &nbsp; / &nbsp; <span data-t="fx">Sound effect</span> · Sprout (OpenAI Sound)<br><span data-t="portrait">Creator portrait</span> · <a href="https://github.com/glaucia86">Glaucia Lemos</a> &nbsp; / &nbsp; 3D · Three.js &nbsp; / &nbsp; Fredoka + Nunito</div></details></div></footer>
+<dialog id="stage" class="center" aria-labelledby="instruction"><button id="close" data-a="close" aria-label="Close"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button><h2 id="instruction"><span data-t="try">Move Lubbli</span></h2><p><span data-t="howplay">Choose a word to hear it and see Lubbli move.</span></p>
+<div class="stage"><canvas role="img" aria-label="Lubbli"></canvas><div id="static" hidden></div><output lang="en" aria-live="polite">Hello!</output></div>
+<div id="choices" lang="en"><button data-cmd="jump" class="btn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20q9 2.4 18 0M12 15V3M5 10l7-7 7 7"/><path d="M4 15v2m16-2v2" stroke-width="1.7"/></svg>Jump!<small lang="en"><span data-t="jump">Jump!</span></small></button><button data-cmd="spin" class="btn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m10 3 4 4-4 4m4-4C7 6 2 9 2 12c0 3 5 5 10 5s10-2 10-5c0-1.3-1-2.5-2.5-3.4M12 21v-7"/></svg>Spin!<small lang="en"><span data-t="spin">Spin!</span></small></button><button data-cmd="dance" class="btn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17V6l12-3v11M9 10l12-3"/><ellipse cx="5.8" cy="17.5" rx="3.2" ry="2.8" fill="currentColor"/><ellipse cx="17.8" cy="14.7" rx="3.2" ry="2.8" fill="currentColor"/></svg>Dance!<small lang="en"><span data-t="dance">Dance!</span></small></button></div><small id="note"><span data-t="got">No camera or microphone</span></small></dialog>
+<audio id="song2" preload="none" loop src="assets/hello-grove.mp3"></audio><audio id="grove" src="assets/loop.wav" loop preload="none"></audio>
+<audio id="ahello" preload="none" src="assets/hello.wav"></audio><audio id="ajump" preload="none" src="assets/jump.wav"></audio><audio id="aspin" preload="none" src="assets/spin.wav"></audio><audio id="adance" preload="none" src="assets/dance.wav"></audio><audio id="asprout" preload="none" src="assets/sprout.mp3"></audio><script src="assets/lumi-3d.js"></script><script>
+const $=q=>document.querySelector(q), all=q=>[...document.querySelectorAll(q)]
+
+const dictionary={
+ "how": [
+  "How it works",
+  "Como funciona",
+  "Cómo funciona"
+ ],
+ "family": [
+  "For families",
+  "Para famílias",
+  "Para familias"
+ ],
+ "faq": [
+  "FAQ",
+  "Dúvidas",
+  "Preguntas"
+ ],
+ "lang": [
+  "Language",
+  "Idioma",
+  "Idioma"
+ ],
+ "music": [
+  "Music",
+  "Música",
+  "Música"
+ ],
+ "sound": [
+  "Music and effects",
+  "Música e efeitos",
+  "Música y efectos"
+ ],
+ "menu": [
+  "Menu",
+  "Menu",
+  "Menú"
+ ],
+ "h1": [
+  "English with",
+  "Inglês com",
+  "Inglés con"
+ ],
+ "end": [
+  "Lubbli",
+  "Lubbli",
+  "Lubbli"
+ ],
+ "subtitle": [
+  "Kids ages 3–10 care for a baby dinosaur in augmented reality.",
+  "Crianças de 3 a 10 anos cuidam de um dinossaurinho em realidade aumentada.",
+  "Niños de 3 a 10 años cuidan a un dinosaurio bebé en realidad aumentada."
+ ],
+ "cta": [
+  "Try the 3D demo",
+  "Testar a demo 3D",
+  "Probar la demo 3D"
+ ],
+ "say": [
+  "Hear Lubbli say Hello",
+  "Ouvir o Lubbli dizer Hello",
+  "Escuchar a Lubbli decir Hello"
+ ],
+ "scene": [
+  "Lubbli waves and a little triceratops pops up in its egg to wave back.",
+  "Lubbli acena e um pequeno tricerátops se ergue no ovo para acenar de volta.",
+  "Lubbli saluda y un pequeño triceratops se asoma del huevo para devolverle el saludo."
+ ],
+ "friend": [
+  "The first lesson",
+  "A primeira lição",
+  "La primera lección"
+ ],
+ "step1": [
+  "Tap!",
+  "Tap!",
+  "Tap!"
+ ],
+ "step2": [
+  "Hello!",
+  "Hello!",
+  "Hello!"
+ ],
+ "step3": [
+  "Jump!",
+  "Jump!",
+  "Jump!"
+ ],
+ "cap1": [
+  "Your child taps the egg. It wiggles.",
+  "A criança toca no ovo e ele se mexe.",
+  "Al tocar el huevo, se mueve."
+ ],
+ "cap2": [
+  "The baby hatches. Your child picks a name and waves hello.",
+  "O filhote nasce. A criança escolhe um nome e dá um oi com a mão.",
+  "Nace el bebé. Tu peque le pone un nombre y lo saluda con la mano."
+ ],
+ "cap3": [
+  "Your child says “Jump!” or taps the button. The dinosaur jumps.",
+  "A criança diz “Jump!” ou toca no botão. O dinossaurinho pula.",
+  "Tu peque dice «Jump!» o toca el botón. El dinosaurio salta."
+ ],
+ "concept": [
+  "Lubbli app in development",
+  "Aplicativo Lubbli em desenvolvimento",
+  "Aplicación Lubbli en desarrollo"
+ ],
+ "home": [
+  "English at home",
+  "Inglês em casa",
+  "Inglés en casa"
+ ],
+ "care": [
+  "The weekly summary will show which words your child practiced and suggest a game to play together.",
+  "O resumo semanal vai mostrar as palavras praticadas e sugerir uma brincadeira em família.",
+  "El resumen semanal mostrará las palabras que practicó tu peque y propondrá un juego en familia."
+ ],
+ "prompt": [
+  "A game for tomorrow",
+  "Uma brincadeira para amanhã",
+  "Un juego para mañana"
+ ],
+ "tomorrow": [
+  "Put the phone away. Make a toy jump and give your child a chance to say “Jump!”",
+  "Guarde o celular. Faça um brinquedo pular e dê tempo para a criança dizer “Jump!”.",
+  "Guarda el móvil. Haz saltar un juguete y dale tiempo a tu peque para decir «Jump!»."
+ ],
+ "tip": [
+  "If they need a hint, say it as the toy jumps.",
+  "Se precisar de uma pista, diga a palavra na hora do pulo.",
+  "Si necesita una pista, di la palabra cuando salte el juguete."
+ ],
+ "questions": [
+  "Frequently asked questions",
+  "Dúvidas frequentes",
+  "Preguntas frecuentes"
+ ],
+ "q2": [
+  "Do children need to read or speak English?",
+  "A criança precisa ler ou falar inglês?",
+  "¿Hace falta leer o hablar inglés?"
+ ],
+ "a2": [
+  "No. Kids can start by copying a movement. Lubbli introduces one word at a time, then short phrases. You choose the language for hints.",
+  "Não. A criança pode começar imitando um gesto. O Lubbli apresenta uma palavra por vez e depois frases curtas. Você escolhe o idioma das dicas.",
+  "No. Pueden empezar imitando un gesto. Lubbli presenta una palabra a la vez y después frases cortas. Tú eliges el idioma de las pistas."
+ ],
+ "q3": [
+  "Does this page use a camera or microphone?",
+  "Esta página usa câmera ou microfone?",
+  "¿Esta página usa cámara o micrófono?"
+ ],
+ "a3": [
+  "No. The demo uses taps and recorded words. In the app, a grown-up will control camera and microphone access. Kids can also play by touch.",
+  "Não. A demo usa toques e palavras gravadas. No app, um adulto vai controlar o acesso à câmera e ao microfone. Também será possível brincar por toque.",
+  "No. La demo funciona con toques y palabras grabadas. En la app, un adulto controlará el acceso a la cámara y al micrófono. También se podrá jugar con toques."
+ ],
+ "q4": [
+  "Who can join the game?",
+  "Quem pode participar?",
+  "¿Quién puede jugar?"
+ ],
+ "a4": [
+  "Children in the same room will share one device. There are no public rooms, messages or remote players.",
+  "As crianças vão brincar juntas no mesmo ambiente e no mesmo aparelho. Sem salas públicas, mensagens ou jogadores remotos.",
+  "Los niños jugarán juntos en el mismo espacio y dispositivo. Sin salas públicas, mensajes ni jugadores a distancia."
+ ],
+ "q5": [
+  "What happens when we come back?",
+  "Como a brincadeira continua no dia seguinte?",
+  "¿Qué pasa al volver?"
+ ],
+ "a5": [
+  "The app will remember the dinosaur and the last activity on the device. The website is a short preview and doesn’t save progress.",
+  "O plano é que o app guarde o filhote e a última atividade no aparelho. Esta prévia do site é curta e não salva o progresso.",
+  "La app guardará el dinosaurio y la última actividad en el dispositivo. Esta prueba web es breve y no guarda el progreso."
+ ],
+ "credits": [
+  "Credits",
+  "Créditos",
+  "Créditos"
+ ],
+ "close": [
+  "Close",
+  "Fechar",
+  "Cerrar"
+ ],
+ "try": [
+  "Move Lubbli",
+  "Movimentos do Lubbli",
+  "Movimientos de Lubbli"
+ ],
+ "howplay": [
+  "Choose a word to hear it and see Lubbli move.",
+  "Escolha uma palavra para ouvi-la e ver o Lubbli se mexer.",
+  "Elige una palabra para oírla y ver a Lubbli moverse."
+ ],
+ "got": [
+  "No camera or microphone",
+  "Sem câmera nem microfone",
+  "Sin cámara ni micrófono"
+ ],
+ "still": [
+  "Audio mode on this device",
+  "Modo de áudio neste aparelho",
+  "Modo de audio en este dispositivo"
+ ],
+ "jump": [
+  "Jump!",
+  "Pular",
+  "Saltar"
+ ],
+ "dance": [
+  "Dance!",
+  "Dançar",
+  "Bailar"
+ ],
+ "spin": [
+  "Spin!",
+  "Girar",
+  "Girar"
+ ],
+ "about": [
+  "About",
+  "Sobre",
+  "Quiénes somos"
+ ],
+ "authorText": [
+  "Games got me into technology. I’m a Brazilian software engineer with over 13 years of experience. At Microsoft, I taught developers in Portuguese, English and Spanish.",
+  "Os jogos me trouxeram para a tecnologia. Sou engenheira de software brasileira, com mais de 13 anos de experiência. Na Microsoft, ensinei desenvolvedores em português, inglês e espanhol.",
+  "Los juegos me llevaron a la tecnología. Soy ingeniera de software brasileña y tengo más de 13 años de experiencia. En Microsoft enseñé a desarrolladores en portugués, inglés y español."
+ ],
+ "authorMore": [
+  "I want kids to use English when the phone is put away. Imagine hearing “Jump!” at breakfast the morning after you played together.",
+  "Quero que as crianças usem o inglês quando o celular já estiver guardado. Imagine ouvir “Jump!” no café da manhã depois de brincarem juntos.",
+  "Quiero que los niños usen el inglés incluso después de guardar el móvil. Imagina oír «Jump!» durante el desayuno al día siguiente de jugar juntos."
+ ],
+ "ar": [
+  "Augmented reality",
+  "Realidade aumentada",
+  "Realidad aumentada"
+ ],
+ "arHeading": [
+  "Augmented reality",
+  "Realidade aumentada",
+  "Realidad aumentada"
+ ],
+ "frame": [
+  "App concept",
+  "Ilustração do app em desenvolvimento",
+  "Ilustración de la app en desarrollo"
+ ],
+ "arStory": [
+  "In the planned app, saying “Apple!” makes an apple appear on the table. A tap feeds the dinosaur.",
+  "No app em desenvolvimento, dizer “Apple!” faz uma maçã aparecer na mesa. Um toque alimenta o filhote.",
+  "En la app en desarrollo, al decir «Apple!» aparece una manzana en la mesa. Un toque alimenta al dinosaurio."
+ ],
+ "arAlt": [
+  "Concept of the app showing Lubbli and a baby triceratops on a tabletop through a phone.",
+  "Conceito do app com o Lubbli e um filhote de tricerátops sobre a mesa, vistos pelo celular.",
+  "Concepto de la app con Lubbli y un pequeño triceratops en la mesa, vistos a través del móvil."
+ ],
+ "pauseScene": [
+  "Pause the scene",
+  "Pausar a cena",
+  "Pausar la escena"
+ ],
+ "resumeScene": [
+  "Play the scene",
+  "Reproduzir a cena",
+  "Reproducir la escena"
+ ],
+ "replay": [
+  "Replay the greeting",
+  "Rever o encontro",
+  "Repetir el encuentro"
+ ],
+ "namecredit": [
+  "Created by",
+  "Criado por",
+  "Creado por"
+ ],
+ "again": [
+  "Back to the top",
+  "Voltar ao início",
+  "Volver al inicio"
+ ],
+ "made": [
+  "Original music",
+  "Música original",
+  "Música original"
+ ],
+ "portrait": [
+  "Creator portrait",
+  "Foto da criadora",
+  "Foto de la creadora"
+ ],
+ "fx": [
+  "Sound effect",
+  "Efeito sonoro",
+  "Efecto sonoro"
+ ],
+ "by": [
+  "Glaucia Lemos, creator of Lubbli",
+  "Glaucia Lemos, criadora do Lubbli",
+  "Glaucia Lemos, creadora de Lubbli"
+ ],
+ "track": [
+  "Choose a song",
+  "Escolher música",
+  "Elegir música"
+ ],
+ "details": [
+  "Read my story",
+  "Conheça minha trajetória",
+  "Conoce mi historia"
+ ],
+ "mapTitle": [
+  "The adventure map",
+  "Mapa de aventuras",
+  "Mapa de aventuras"
+ ],
+ "mapSub": [
+  "Each stop adds a word and a sticker to your child’s adventure book.",
+  "Cada parada acrescenta uma palavra e um adesivo ao caderno da criança.",
+  "Cada parada añade una palabra y una pegatina al cuaderno de aventuras."
+ ],
+ "stop1": [
+  "Nest",
+  "Ninho",
+  "Nido"
+ ],
+ "stop2": [
+  "Orchard",
+  "Pomar",
+  "Huerto"
+ ],
+ "stop3": [
+  "Bridge",
+  "Ponte",
+  "Puente"
+ ],
+ "stop4": [
+  "Home",
+  "Casa",
+  "Casa"
+ ],
+ "story1": [
+  "The egg cracks. Your dinosaur peeks out.",
+  "A casca se abre e o filhote põe a cabeça para fora.",
+  "Se abre el huevo y asoma la cabeza del dinosaurio."
+ ],
+ "story2": [
+  "An apple falls. Your dinosaur takes a bite.",
+  "Uma maçã cai. O filhote dá uma mordida.",
+  "Cae una manzana. El dinosaurio le da un mordisco."
+ ],
+ "story3": [
+  "Your dinosaur jumps over a puddle. Your turn!",
+  "O filhote pula uma poça. Agora é a sua vez!",
+  "El dinosaurio salta un charco. ¡Te toca!"
+ ],
+ "story4": [
+  "A house appears. Lubbli says “A house for you!”",
+  "Uma casa aparece. Lubbli diz “A house for you!”",
+  "Aparece una casa. Lubbli dice «A house for you!»."
+ ],
+ "q6": [
+  "Can I follow along on my phone?",
+  "Vou poder acompanhar pelo celular?",
+  "¿Podré ver el progreso en mi móvil?"
+ ],
+ "a6": [
+  "With your permission, we plan to send weekly words and activity counts to a linked phone when the tablet reconnects. No audio or images.",
+  "Com sua autorização, o plano é enviar palavras e totais de atividades ao celular vinculado quando o tablet se reconectar. Sem áudio nem imagens.",
+  "Con tu permiso, el plan es enviar palabras y recuentos de actividades al teléfono vinculado cuando la tableta vuelva a conectarse. Sin audio ni imágenes."
+ ],
+ "q7": [
+  "How can we play together safely?",
+  "Como brincar em família com segurança?",
+  "¿Cómo podemos jugar en familia con seguridad?"
+ ],
+ "a7": [
+  "Play with a grown-up. Use a clear, stable table and check the space around it. Pause whenever you like.",
+  "Brinquem com um adulto, em uma mesa livre e estável. Verifiquem o espaço ao redor e façam pausas quando quiserem.",
+  "Jueguen con un adulto en una mesa estable y despejada. Revisen el espacio alrededor y descansen cuando quieran."
+ ],
+ "meta": [
+  "English for kids ages 3–10. Try the Lubbli 3D demo and preview the augmented reality app in development.",
+  "Inglês para crianças de 3 a 10 anos. Experimente a demo 3D do Lubbli e conheça o app de realidade aumentada em desenvolvimento.",
+  "Inglés para niños de 3 a 10 años. Prueba la demo 3D de Lubbli y conoce la aplicación de realidad aumentada en desarrollo."
+ ],
+ "availability": [
+ "For parents",
+ "Para responsáveis",
+ "Para familias"
+],
+ "parentCta": [
+ "Family activity and contact",
+ "Brincadeira e contato",
+ "Juego y contacto"
+],
+ "releaseTitle": [
+ "Lubbli on Android",
+ "Lubbli no Android",
+ "Lubbli en Android"
+],
+ "releaseInfo": [
+ "The app will launch in Brazil first. While we build it, try a game at home or get in touch with Glaucia.",
+ "O app estreia no Brasil, ainda sem data definida. Enquanto isso, experimente uma brincadeira em casa ou fale com a Glaucia.",
+ "La app llegará primero a Brasil. Mientras tanto, prueba un juego en casa o ponte en contacto con Glaucia."
+],
+ "privacyLink": [
+  "Privacy on this site",
+  "Privacidade neste site",
+  "Privacidad en este sitio"
+ ],
+ "pSite": [
+  "The demo uses taps and recorded English words. It doesn’t ask for a name, account, camera or microphone. This page has no ad trackers. Choices last only while the page stays open. External links go to sites with their own privacy policies.",
+  "A prévia funciona por toque e usa palavras gravadas em inglês. Ela dispensa nome, conta, câmera e microfone. Esta página não usa rastreadores de publicidade. As escolhas da brincadeira duram até sair da página. Links externos levam a sites com políticas próprias.",
+  "La demo usa toques y palabras grabadas en inglés. No pide nombre, cuenta, cámara ni micrófono. Esta página no usa rastreadores publicitarios. Las elecciones del juego se mantienen hasta salir de la página. Los sitios enlazados tienen sus propias políticas."
+ ],
+ "arMode": [
+  "On the table",
+  "Na mesa",
+  "En la mesa"
+ ],
+ "starMode": [
+  "Lubbli Star",
+  "Estrela do Lubbli",
+  "Estrella de Lubbli"
+ ],
+ "demoModes": [
+  "App concepts",
+  "Conceitos do app",
+  "Conceptos de la app"
+ ],
+ "starAlt": [
+  "Lubbli and the dinosaur on a table alongside four 3D buttons to pause, turn down the sound, ask for help or rest.",
+  "Lubbli e o dinossaurinho na mesa com quatro botões 3D para pausar, baixar o som, pedir ajuda ou descansar.",
+  "Lubbli y el dinosaurio en la mesa con cuatro botones 3D para pausar, bajar el volumen, pedir ayuda o descansar."
+ ],
+ "starHeading": [
+  "Pause and sound controls",
+  "Uma pausa a um toque.",
+  "Pausa y sonido"
+ ],
+ "starStory": [
+  "The star lets kids pause, lower the volume, ask for help or rest with their dinosaur.",
+  "Pela estrela, a criança pode pausar, baixar o som, pedir ajuda ou descansar com o filhote.",
+  "La estrella permite pausar, bajar el volumen, pedir ayuda o descansar con el dinosaurio."
+ ],
+ "safe": [
+  "For AR play, stay with your child and check the area around the table for obstacles.",
+  "Na realidade aumentada, acompanhe a criança e confira se há obstáculos ao redor da mesa.",
+  "Al jugar con realidad aumentada, acompaña a tu peque y comprueba que no haya obstáculos alrededor de la mesa."
+ ],
+ "q8": [
+  "Which language will my child learn?",
+  "Que idioma meu filho vai aprender?",
+  "¿Qué idioma aprenderá mi peque?"
+ ],
+ "a8": [
+  "English. Family instructions are planned in English, Portuguese and Spanish.",
+  "Inglês. As instruções para a família estão previstas em inglês, português e espanhol.",
+  "Inglés. Las instrucciones para las familias están previstas en inglés, portugués y español."
+ ]
+}
+const stage=$('#stage'), canvas=$('#stage canvas'), reduce=matchMedia('(prefers-reduced-motion: reduce)'), sound=$('#sound'), fx=$('#asprout')
+const cycles={jump:0,spin:0,dance:0,hello:0}
+let music=$('#grove');let active=false, view, timer, cheer, duck, word, popup, pending=null, busy=false
+const translate=()=>{
+ const k=$('#lang').selectedIndex
+ document.documentElement.lang=$('#lang').value
+ $('#join').href='familias.html?lang='+document.documentElement.lang
+ $('#code').textContent=$('#lang').value.slice(0,2).toUpperCase()
+ all('[data-t]').forEach(el=>el.textContent=dictionary[el.dataset.t][k])
+ all('[data-a]').forEach(el=>el.setAttribute('aria-label',dictionary[el.dataset.a][k]))
+ $('#art').alt=dictionary.scene[k];$('#arshot').alt=dictionary.arAlt[k];all('.motion-controls button').forEach(e=>e.title=dictionary[e.dataset.a][k]);$('#sound').title=dictionary.sound[k]
+ document.title=''+dictionary.h1[k]+' '+dictionary.end[k]
+}
+const localeFiles=['index.html','pt-br.html','es.html']
+const locales=['en','pt-BR','es']
+function setLang(){
+ const k=$('#lang').selectedIndex
+ translate()
+ $('meta[name="description"]').content=dictionary.meta[k]
+ $('meta[property="og:description"]').content=dictionary.meta[k]
+ $('meta[property="og:title"]').content=document.title
+ $('meta[property="og:locale"]').content=['en_US','pt_BR','es_ES'][k]
+ $('meta[property="og:image"]').content='assets/lumi-'+locales[k].toLowerCase()+'.jpg'
+ $('#sound').title=dictionary.sound[k]
+ $('#starshot').alt=dictionary.starAlt[k]
+ all("#choices small").forEach(el=>el.lang=locales[k]); reserveCopy(k)
+}
+function reserveCopy(k){
+ for(const [selector,options] of [
+  ['#ar-view h2',['arHeading','starHeading']],
+  ['#ar-view p',['arStory','starStory']],
+  ['#moment p',['story1','story2','story3','story4']]
+ ]){
+  const box=$(selector)
+  if(box.dataset.reserved===locales[k])continue
+  box.dataset.reserved=locales[k]
+  box.querySelectorAll('.measure').forEach(el=>el.remove())
+  for(const key of options){
+   const span=document.createElement('span')
+   span.className='measure';span.setAttribute('aria-hidden','true')
+   span.dataset.copy=dictionary[key][k]
+   box.appendChild(span)
+  }
+ }
+}
+$('#lang').onchange=()=>{
+ setLang()
+ const k=$('#lang').selectedIndex
+ try{
+  const dest=new URL(localeFiles[k],location.href)
+  dest.hash=location.hash
+  if(location.protocol==='file:'){
+   const local=new URL(location.href)
+   local.searchParams.set('lang',locales[k]);history.replaceState(null,'',local)
+  }else history.replaceState(null,'',dest.href)
+ }catch{}
+}
+const requestedLocale=new URLSearchParams(location.search).get('lang')
+if(locales.includes(requestedLocale))$('#lang').value=requestedLocale
+setLang()
+all('[data-view]').forEach(b=>b.addEventListener('click',()=>{
+ const star=b.dataset.view==='star'
+ all('[data-view]').forEach(el=>el.setAttribute('aria-pressed',String(el===b)))
+ $('#arshot').hidden=star;$('#starshot').hidden=!star
+ $('#ar-view h2 span').dataset.t=star?'starHeading':'arHeading'
+ $('#ar-view p span').dataset.t=star?'starStory':'arStory'
+ setLang()
+}))
+function showPrivacy(){
+ if(location.hash==='#site-privacy')$('#site-privacy').open=true
+}
+all('a[href="#site-privacy"]').forEach(el=>el.addEventListener('click',()=>{$('#site-privacy').open=true}))
+window.addEventListener('hashchange',showPrivacy)
+showPrivacy()
+function menu(open,refocus=false){
+ const trigger=$('.hamb'),nav=$('#nav')
+ trigger.setAttribute('aria-expanded',String(open))
+ nav.classList.toggle('show',open)
+ if(open)nav.querySelector('a').focus({preventScroll:true})
+ else if(refocus)trigger.focus({preventScroll:true})
+}
+$('.hamb').onclick=()=>menu(!$('#nav').classList.contains('show'))
+document.addEventListener('click',e=>{if(!e.target.closest('.hamb'))menu(false)})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#nav').classList.contains('show'))menu(false,true)})
+document.addEventListener('focusin',e=>{if(!e.target.closest('.hamb,#nav'))menu(false)})
+
+function play(el,vol=1){el.currentTime=0;el.volume=vol;el.play().catch(()=>{})}
+function ping(){if(active)play(fx,.32)}
+function toggle(on){
+ active=on;sound.setAttribute('aria-pressed',active)
+ sound.children[0].hidden=active;sound.children[1].hidden=!active
+ if(active){music.volume=.20;music.play().catch(e=>{if(e.name!=='AbortError')toggle(false)});ping()}
+ else{music.pause();fx.pause()}
+}
+sound.onclick=()=>toggle(!active)
+function say(key){
+ if(word)word.pause()
+ clearTimeout(duck);music.volume=.04
+ word=$('#a'+key);play(word)
+ duck=setTimeout(()=>music.volume=.2,1150)
+}
+$('#hi').onclick=()=>{opening?.wave();say('hello');clearTimeout(popup);$('#hi').classList.add('pop');popup=setTimeout(()=>$('#hi').classList.remove('pop'),750)}
+const change=(pose,duration,talking=false,variant=0)=>{
+ const state={variant,pose,duration,start:performance.now(),talking,reduced:reduce.matches}
+ view?.motion(state);return state
+}
+function act(key){
+ if(busy){pending=key;return}
+ const btn=$('[data-cmd="'+key+'"]')
+ all('#choices button').forEach(b=>b.classList.toggle('active',b===btn))
+ $('output').textContent=btn?btn.childNodes[1].textContent:'Hello!'
+ say(key)
+ const variant=cycles[key]++ % 3
+ const d=(key==='dance'?1780:key==='jump'?1120:key==='spin'?1390:880)*(1+[0,.1,-.08][variant])
+ const state=change(key,d,true,variant);busy=true
+ clearTimeout(cheer)
+ cheer=setTimeout(()=>{state.talking=false;if(key!=='hello')ping()},680)
+ timer=setTimeout(()=>{
+   busy=false;change('wait',1000)
+   all('#choices button').forEach(b=>b.classList.remove('active'))
+   if(pending){const p=pending;pending=null;timer=setTimeout(()=>{if(!busy&&stage.open)act(p)},130)}
+ },d)
+}
+all('.open').forEach(el=>el.onclick=()=>{
+ stage.showModal();syncOpening()
+ if(view){view.resize();view.resume()}
+ else if(!canvas.hidden)try{view=window.createLumiView(canvas)}
+ catch(e){canvas.hidden=true;let art=new Image();art.src=$('#art').src;art.alt='Lubbli';art.width=1585;art.height=992;$('#static').append(art);$('#static').hidden=false;$('#note span').dataset.t='still';translate()}
+ act('hello')
+})
+all('[data-cmd]').forEach(el=>el.onclick=()=>act(el.dataset.cmd))
+stage.onpointermove=e=>{if(view&&!reduce.matches){let r=stage.getBoundingClientRect();view.orient(1,((e.clientX-r.left)/r.width-.5)*.57)}}
+$('#close').onclick=()=>stage.close()
+stage.onclick=e=>{if(e.target===stage&&!stage.matches(':hover'))stage.close()}
+function halt(){clearTimeout(timer);clearTimeout(cheer);word?.pause();fx.pause();view?.pause();pending=null;busy=false}
+stage.onclose=()=>{halt();syncOpening()}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){toggle(false);if(stage.open)stage.close();halt()}})
+
+let opening=null, inFrame=true, paused=reduce.matches
+function syncOpening(){
+ if(!opening)return
+ opening.show(inFrame&&!document.hidden&&!stage.open&&!paused,paused&&reduce.matches)
+ const b=$('#motion');b.dataset.a=paused?'resumeScene':'pauseScene'
+ b.children[0].hidden=paused;b.children[1].hidden=!paused
+ b.title=dictionary[b.dataset.a][$('#lang').selectedIndex];b.setAttribute('aria-label',b.title)
+}
+function offline(){
+ $('#cinema').hidden=true;$('#valley').hidden=true;$('.land').classList.add('offline')
+ $('#art').hidden=false;$('.motion-controls').hidden=true
+ opening?.show(false,true);opening=null
+}
+function startOpening(){
+ try{
+  opening=window.makeOpening($('#cinema'),ping)
+  syncOpening()
+ }catch(e){console.warn('Static scene',String(e));offline();return}
+ const io=new IntersectionObserver(([item])=>{inFrame=item.isIntersecting;syncOpening()})
+ io.observe($('#top'))
+ document.addEventListener('visibilitychange',syncOpening)
+ window.addEventListener('resize',()=>opening?.resize(),{passive:true})
+ $('#top').onpointermove=e=>opening?.point((e.clientX/innerWidth-.5)*2)
+ $('#motion').onclick=()=>{paused=!paused;syncOpening()}
+ $('#replay').onclick=()=>{paused=false;opening?.rewind();syncOpening();ping()}
+ reduce.addEventListener('change',()=>{paused=reduce.matches;syncOpening()})
+ $('#cinema').addEventListener('webglcontextlost',offline)
+}
+startOpening()
+
+const trackMenu=$('#tracks')
+function openTracks(on){
+ trackMenu.hidden=!on;$('#song-list').setAttribute('aria-expanded',on)
+}
+$('#song-list').onclick=()=>openTracks(trackMenu.hidden)
+all('[data-track]').forEach(b=>b.onclick=()=>{
+ music.pause()
+ music=$('#'+b.dataset.track)
+ all('[data-track]').forEach(el=>el.setAttribute('aria-pressed',el===b))
+ toggle(true);openTracks(false);$('#song-list').focus({preventScroll:true})
+})
+document.addEventListener('click',e=>{if(!e.target.closest('.tracks'))openTracks(false)})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!trackMenu.hidden){openTracks(false);$('#song-list').focus()}})
+document.addEventListener('focusin',e=>{if(!e.target.closest('.tracks'))openTracks(false)})
+all('.place').forEach(el=>el.onclick=()=>{
+ const i=Number(el.dataset.index)
+ all('.place').forEach(b=>b.setAttribute('aria-pressed',el===b))
+ $('#moment strong').textContent=['Open!','Apple!','Jump!','House!'][i]
+ $('#moment p span').dataset.t='story'+(i+1)
+ $('#moment p span').textContent=dictionary['story'+(i+1)][$('#lang').selectedIndex]
+ if(i===2)say('jump');else ping()
+})
+</script></body></html>
