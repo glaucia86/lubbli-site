@@ -253,6 +253,10 @@ export function Activity() {
             </span>
             <h1 id="family-heading">{t.head}</h1>
             <WordGame locale={locale} />
+            <a className="family-lessons" href={home(locale) + '#lessons'}>
+              <Icon name="book" />
+              {copies[locale].lessons} <Icon name="next" />
+            </a>
           </div>
         </section>
         <section className="family-play" aria-labelledby="actions">

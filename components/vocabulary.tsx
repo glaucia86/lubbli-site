@@ -26,9 +26,9 @@ const choices: Topic[] = ['animals', 'family', 'food', 'colors', 'home', 'action
 const language = { en: 0, 'pt-BR': 1, es: 2 } as const
 const copy = {
   en: {
-    title: 'What will my child learn?',
+    title: 'Extra word games for families',
     intro:
-      'Explore a few of the topics planned for the app. Pick a word to see how your child could use it.',
+      'These six topics are for playing together on this website. Pick a word and try the sentence with your child.',
     topics: 'Topics',
     words: 'Example words',
     together: 'Try it together',
@@ -40,9 +40,9 @@ const copy = {
     sounds: 'Play with sound',
   },
   'pt-BR': {
-    title: 'O que a criança vai aprender?',
+    title: 'Mais palavras para brincar em família',
     intro:
-      'Explore alguns dos temas previstos para o app. Escolha uma palavra para ver como a criança pode usá-la.',
+      'Estes seis temas são atividades extras do site. Escolha uma palavra e experimente a frase com a criança.',
     topics: 'Temas',
     words: 'Exemplos de palavras',
     together: 'Para brincar juntos',
@@ -55,8 +55,9 @@ const copy = {
     sounds: 'Brincar com som',
   },
   es: {
-    title: '¿Qué aprenderá mi peque?',
-    intro: 'Explora algunos de los temas previstos para la app. Elige una palabra para ver cómo usarla.',
+    title: 'Más palabras para jugar en familia',
+    intro:
+      'Estos seis temas son juegos extra de la web. Elige una palabra y prueba la frase con tu peque.',
     topics: 'Temas',
     words: 'Palabras de ejemplo',
     together: 'Para jugar juntos',

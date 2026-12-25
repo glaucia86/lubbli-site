@@ -24,9 +24,11 @@
 
 # English with Lubbli
 
-**From a first word to a conversation.** The [vocabulary preview](https://glaucia86.github.io/lubbli-site/#words) includes 36 examples across family, animals, food, colors, home and actions. Pick a topic and turn a word like *apple* into a request like *Can I have an apple?*
+**From a first word to a conversation.** The [first cycle](https://glaucia86.github.io/lubbli-site/#lessons) proposes 12 adventures in four parts. In *Two cups*, a child can point to a drink, say *Water!*, ask for *Water, please.* or use a longer request. The examples adapt to the situation and the child’s English. The first family pilot is planned around adventures 01, 02, 03 and 07 with a short visit inspired by 12.
 
-**In the first adventure, a baby dinosaur needs help crossing a puddle.** Watch Lubbli jump on the bridge. When it’s your turn, tap the arrow to send the dinosaur over the water. On a phone or tablet, take turns choosing a word and acting it out with a favorite toy.
+The [extra word games](https://glaucia86.github.io/lubbli-site/#words) offer 36 examples about family, animals, food, colors, home and actions. These are supplementary activities on the website. See the [app syllabus](https://github.com/glaucia86/lubbli/blob/main/docs/pt-BR/Ementa.md) and [product plan](https://github.com/glaucia86/lubbli/blob/main/docs/pt-BR/PRD.md) for the proposed lesson sequence.
+
+**In the playable preview of adventure 07, a baby dinosaur needs help crossing a puddle.** Watch Lubbli jump on the bridge. When it’s your turn, tap the arrow to send the dinosaur over the water. On a phone or tablet, take turns choosing a word and acting it out with a favorite toy.
 
 This is the website and playable preview for **Lubbli**, an English app in development for children ages 3–10. The adventure works with sound off, without a camera, microphone or account. Family instructions are available in three languages. The words children practice stay in English.
 

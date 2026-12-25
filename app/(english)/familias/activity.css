@@ -73,6 +73,19 @@
 .family-lead {
   padding: 10px 0 26px;
 }
+.family-lessons {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 8px;
+  color: var(--purple);
+  font:
+    595 19px/1.2 Fredoka,
+    sans-serif;
+}
+.family-lessons:hover {
+  text-decoration: underline;
+}
 .family-lead > span {
   display: inline-flex;
   align-items: center;

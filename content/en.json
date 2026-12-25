@@ -8,7 +8,7 @@
   "menu": "Menu",
   "h1": "English with",
   "end": "Lubbli",
-  "subtitle": "English for ages 3–10. Explore animals, food, colors and more through play.",
+  "subtitle": "English for ages 3–10. Care for a baby dinosaur, build a nest and share a picnic.",
   "cta": "Try the adventure",
   "say": "Hear Lubbli say Hello",
   "scene": "Lubbli waves and a little triceratops pops up in its egg to wave back.",
@@ -20,8 +20,8 @@
   "cap2": "Your child taps the arrow. The little dinosaur jumps across the puddle.",
   "cap3": "At home, a gesture or a “Jump!” from your child makes a favorite toy hop.",
   "home": "English at home",
-  "care": "Turn snack time into a game. Choose a fruit on the screen, then ask your child to find it in your kitchen or draw it for the picnic.",
-  "prompt": "What’s in our picnic basket?",
+  "care": "In the Two cups adventure, your child helps the dinosaur choose a drink. Try it with two cups at home, then let your child place the order.",
+  "prompt": "Water or juice?",
   "tip": "Look for little signs over time. One tap can’t tell you what a child understands.",
   "questions": "Frequently asked questions",
   "q2": "Do children need to read or speak English?",
@@ -52,18 +52,18 @@
   "track": "Choose a song",
   "details": "Read my story",
   "mapTitle": "Adventure map",
-  "mapSub": "Pick a stop to see a mission and collect its sticker.",
+  "mapSub": "Explore two moves from adventure 07 and a peek at drinks in adventure 03. Each stop has a sticker.",
   "stop1": "Puddle crossing",
-  "stop2": "The spring",
+  "stop2": "Two cups",
   "stop3": "Dance clearing",
   "story1": "Help the dinosaur cross. Connect the word to a jump.",
-  "story2": "The dinosaur is thirsty. Point to water, then try asking for it with “Water, please!”",
+  "story2": "Water or juice? The dinosaur will ask for a drink. Your child can serve it and then make a request.",
   "story3": "Get the pair moving! Listen for the difference between “Jump!” and “Dance!”",
   "q6": "What will the family subscription include?",
   "a6": "The first adventures will be free with no time limit. An optional family subscription is planned with more adventures, up to three profiles and Together mode for playing on one device.",
   "q7": "How can we play together safely?",
   "a7": "Play with a grown-up. Use a clear, stable table and check the space around it. Pause whenever you like.",
-  "meta": "Explore an English app for kids ages 3–10. Meet a little dinosaur, discover words about animals, family and food, and try an augmented reality adventure.",
+  "meta": "Explore the first 12 adventures planned for Lubbli, an English app for ages 3–10. Build a nest, share a picnic and give the dinosaur directions.",
   "availability": "App launch",
   "parentCta": "Play at home",
   "privacyLink": "Privacy on this site",
@@ -72,8 +72,8 @@
   "starHeading": "Play at your own pace",
   "starStory": "In the adventure, tap the star to take a break or see the example again. Explore the controls here.",
   "safe": "For AR play, stay with your child and check the area around the table for obstacles.",
-  "q8": "What will my child learn in English?",
-  "a8": "The app will explore everyday topics like family, animals, food, colors, objects at home and actions. A child might start with “dog”, notice “a little dog” and then ask “Where’s the dog?”",
+  "q8": "How will my child use English?",
+  "a8": "Children can greet the dinosaur, ask for a drink, give directions and take turns. They can point or tap while they’re getting comfortable with a word. The first cycle ends with an island party.",
   "arStart": "Open AR camera",
   "arApple": "Open in Apple Quick Look",
   "arFallback": "For AR, open this page on a compatible phone or tablet. You can play in 3D here without a camera.",
@@ -102,20 +102,20 @@
   "stamps": "Stickers found",
   "available": "Playable preview",
   "planned": "Future mission",
-  "signals": ["A word", "A description", "A request"],
+  "signals": ["Listening", "Choosing", "Asking"],
   "observations": [
-    "Show an apple and say “apple” together.",
-    "Add a color. Is it a red apple or a green apple?",
-    "Take turns packing the basket. Try “An apple, please.”"
+    "Show both drinks and say “Water, please.” Give your child time to point.",
+    "Swap the cups and try “Juice, please.” Does the choice change with the word?",
+    "Switch roles. Your child can gesture, say “Water!” or make a longer request."
   ],
-  "nextTime": "Ready to ask for more?",
+  "nextTime": "One way to ask",
   "origin": "Why I created Lubbli",
   "quote": "I want kids to use English to tell us what they love, what they need and what they wonder about.",
   "story": {
     "meta": "Glaucia Lemos shares how a childhood love of games inspired Lubbli and how one little dinosaur can bring English into family play.",
     "hello": "Hi, I’m Glaucia!",
     "read": "Open the storybook",
-    "chapter": "Our first adventure",
+    "chapter": "Behind the movement preview",
     "title": "What if one word could help a friend?",
     "pages": [
       [
@@ -129,8 +129,8 @@
         "The robot and the little dinosaur jump together."
       ],
       [
-        "The adventure comes home",
-        "On a phone or tablet, augmented reality brings our little friend to your table. What will you teach him next? Imagine a picnic where he asks for water and you offer a red apple.",
+        "A picnic on your table",
+        "Imagine two cups appearing on your table through a phone or tablet. The dinosaur asks for water. Your child picks a cup, watches him drink and then gets to order.",
         "A phone shows the robot and little dinosaur on a table in augmented reality."
       ]
     ],
@@ -155,5 +155,6 @@
   "discover": "Explore",
   "contact": "Contact",
   "creditsLine": "An English app for ages 3–10",
-  "words": "Words by topic"
+  "words": "Words by topic",
+  "lessons": "12 island adventures"
 }

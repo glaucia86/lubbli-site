@@ -1,0 +1,247 @@
+.learning-path {
+  max-width: 1070px;
+  text-align: center;
+  padding-bottom: var(--air);
+}
+.learning-path h2 + p {
+  margin: 15px auto 28px;
+  max-width: 67ch;
+  text-wrap: balance;
+}
+.learning-path .tag {
+  background: #fff0aa;
+  color: #633793;
+}
+.chapter-picker,
+.lesson-picker {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.chapter-picker button,
+.lesson-picker button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-width: 0;
+  border-radius: 20px;
+  padding: 12px 10px;
+  background: white;
+  box-shadow: 0 4px 0 #e6d7bd;
+}
+.chapter-picker button {
+  font-size: clamp(18px, 1.55vw, 23px);
+  line-height: 1.13;
+  text-align: left;
+}
+.chapter-picker img,
+.chapter-picker .topic-art {
+  width: clamp(50px, 5vw, 72px);
+  height: auto;
+  flex-shrink: 0;
+}
+.chapter-picker button:hover,
+.lesson-picker button:hover {
+  outline: 2px solid var(--purple);
+}
+.chapter-picker [aria-pressed='true'] {
+  background: var(--purple);
+  color: white;
+  box-shadow: 0 5px #331683;
+}
+#island-book {
+  margin-top: 24px;
+  padding: clamp(16px, 3vw, 34px);
+  border-radius: 32px;
+  background: #e5dcff;
+  box-shadow: 0 6px 0 #c4b1fa;
+}
+.lesson-picker {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.lesson-picker button {
+  font-size: clamp(16px, 1.35vw, 20px);
+  font-weight: 900;
+  line-height: 1.22;
+  border-radius: 14px;
+  background: #f6f3ff;
+  box-shadow: 0 3px #cbb8ff;
+}
+.lesson-picker strong {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex: none;
+  background: #e7dbff;
+  border-radius: 50%;
+  color: #5327be;
+  font-size: 20px;
+}
+.lesson-picker [aria-pressed='true'] {
+  background: #ffdf78;
+  box-shadow: 0 4px #e69e25;
+}
+.lesson-picker [aria-pressed='true'] strong {
+  background: #fff9df;
+  color: #563983;
+}
+#island-lesson {
+  display: grid;
+  grid-template-columns: 46% 50%;
+  align-items: center;
+  gap: 4%;
+  margin: 24px auto 14px;
+  padding: clamp(24px, 3.6vw, 48px);
+  border-radius: 24px;
+  text-align: left;
+  background: #fff;
+}
+.lesson-number {
+  color: #5629bb;
+  font-size: 16px;
+  font-weight: 900;
+}
+#island-lesson h3 {
+  margin: 10px 0 16px;
+  font-size: clamp(32px, 3.5vw, 48px);
+  line-height: 1.12;
+  text-wrap: pretty;
+}
+#island-lesson dl {
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+#island-lesson dl div {
+  padding: 12px 18px;
+  border-radius: 19px 19px 19px 4px;
+  background: #ddf6ff;
+}
+#island-lesson dl div:nth-child(2) {
+  background: #d4f9e9;
+}
+#island-lesson dl div:last-child {
+  background: #fff1bf;
+}
+#island-lesson dt {
+  font-weight: 900;
+  font-size: 15px;
+  color: #404672;
+}
+#island-lesson dd {
+  margin: 2px 0 0;
+  font-size: clamp(21px, 1.8vw, 26px);
+  line-height: 1.17;
+}
+.island-note {
+  font-size: 16px;
+  max-width: 70ch;
+  text-wrap: balance;
+  margin-inline: auto;
+}
+.learning-path details {
+  margin: 25px auto 0;
+  max-width: 660px;
+  font-size: 17px;
+}
+.learning-path summary {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  font-weight: 900;
+  min-height: 44px;
+  color: var(--purple);
+}
+.learning-path details[open] .icon {
+  transform: rotate(180deg);
+}
+@media (max-width: 920px) {
+  .chapter-picker {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .chapter-picker button {
+    padding: 5px 8px;
+  }
+}
+@media (max-width: 780px) {
+  .learning-path h2 + p {
+    margin-bottom: 18px;
+  }
+  .chapter-picker,
+  .lesson-picker {
+    gap: 9px;
+  }
+  .chapter-picker button {
+    font-size: 17px;
+    gap: 5px;
+    min-height: 68px;
+    border-radius: 16px;
+    justify-content: start;
+  }
+  .chapter-picker img,
+  .chapter-picker .topic-art {
+    width: clamp(39px, 11vw, 56px);
+  }
+  #island-book {
+    margin-inline: -3%;
+    padding: 14px 10px 18px;
+    border-radius: 24px;
+  }
+  .lesson-picker {
+    gap: 6px;
+  }
+  .lesson-picker button {
+    flex-direction: column;
+    justify-content: start;
+    gap: 4px;
+    font-size: 15px;
+    padding: 8px 4px;
+    overflow-wrap: anywhere;
+  }
+  .lesson-picker strong {
+    width: 30px;
+    height: 30px;
+    font-size: 17px;
+  }
+  #island-lesson {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding: 17px;
+    margin-top: 16px;
+    border-radius: 18px;
+  }
+  #island-lesson h3 {
+    font-size: 29px;
+    margin: 3px 0 9px;
+  }
+  #island-lesson p,
+  .island-note {
+    font-size: 16px;
+    line-height: 1.42;
+  }
+  #island-lesson dl {
+    gap: 7px;
+  }
+  #island-lesson dl div {
+    padding: 8px 12px;
+  }
+  #island-lesson dt {
+    font-size: 14px;
+  }
+  #island-lesson dd {
+    font-size: 20px;
+  }
+}
+@media (max-width: 360px) {
+  .chapter-picker button {
+    font-size: 16px;
+    padding-inline: 4px;
+  }
+  .chapter-picker img,
+  .chapter-picker .topic-art {
+    width: 34px;
+  }
+}

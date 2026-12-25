@@ -8,7 +8,7 @@
   "menu": "Menu",
   "h1": "Inglês com",
   "end": "Lubbli",
-  "subtitle": "Inglês dos 3 aos 10 anos. Descubra bichos, comidas, cores e muito mais brincando.",
+  "subtitle": "Inglês dos 3 aos 10 anos. Cuide de um filhote, monte o ninho e faça um piquenique.",
   "cta": "Testar a aventura",
   "say": "Ouvir o Lubbli dizer Hello",
   "scene": "Lubbli acena e um pequeno tricerátops se ergue no ovo para acenar de volta.",
@@ -20,8 +20,8 @@
   "cap2": "A criança toca na seta. O dinossaurinho salta e chega do outro lado da poça.",
   "cap3": "Em casa, um gesto ou um “Jump!” da criança faz o brinquedo favorito pular.",
   "home": "Inglês em casa",
-  "care": "Transforme o lanche em uma brincadeira. Escolham uma fruta na tela e convide a criança a procurá-la na cozinha ou desenhá-la para o piquenique.",
-  "prompt": "O que vai na cesta de piquenique?",
+  "care": "Na aventura Dois copos, a criança ajuda o filhote a escolher uma bebida. Experimentem com dois copos em casa e depois deixem a criança fazer o pedido.",
+  "prompt": "Água ou suco?",
   "tip": "Observe essas pistas ao longo do tempo. Um toque sozinho não diz o que a criança entendeu.",
   "questions": "Dúvidas frequentes",
   "q2": "A criança precisa ler ou falar inglês?",
@@ -52,18 +52,18 @@
   "track": "Escolher música",
   "details": "Conheça minha trajetória",
   "mapTitle": "Mapa de aventuras",
-  "mapSub": "Escolha uma parada para descobrir a missão e colecionar um adesivo.",
+  "mapSub": "Explore dois movimentos da aventura 07 e conheça as bebidas da aventura 03. Cada parada tem um adesivo.",
   "stop1": "Travessia da poça",
-  "stop2": "Nascente",
+  "stop2": "Dois copos",
   "stop3": "Clareira da dança",
   "story1": "Ajude o filhote a atravessar. Associe a palavra ao salto.",
-  "story2": "O filhote está com sede. Aponte para a água e experimentem pedir “Water, please!”",
+  "story2": "Água ou suco? O filhote vai pedir uma bebida. A criança pode servir e depois fazer o próprio pedido.",
   "story3": "Faça a dupla dançar! Escute a diferença entre “Jump!” e “Dance!”",
   "q6": "O que a assinatura familiar vai incluir?",
   "a6": "As primeiras aventuras serão gratuitas, sem prazo. A assinatura familiar opcional prevê mais aventuras, até três perfis e o modo Together para brincar no mesmo aparelho.",
   "q7": "Como brincar em família com segurança?",
   "a7": "Brinquem com um adulto, em uma mesa livre e estável. Verifiquem o espaço ao redor e façam pausas quando quiserem.",
-  "meta": "Conheça o app de inglês para crianças de 3 a 10 anos. Explore palavras sobre bichos, família e comida e brinque com um dinossaurinho em realidade aumentada.",
+  "meta": "Conheça as 12 aventuras propostas para o Lubbli, app de inglês dos 3 aos 10 anos. Monte o ninho, faça um piquenique e guie o dinossaurinho.",
   "availability": "Lançamento",
   "parentCta": "Brincar em casa",
   "privacyLink": "Privacidade neste site",
@@ -72,8 +72,8 @@
   "starHeading": "Cada criança no seu ritmo",
   "starStory": "Na aventura, toque na estrela para fazer uma pausa ou rever o exemplo. Explore os controles aqui.",
   "safe": "Na realidade aumentada, acompanhe a criança e confira se há obstáculos ao redor da mesa.",
-  "q8": "O que a criança vai aprender em inglês?",
-  "a8": "O app vai explorar temas do dia a dia como família, bichos, comida, cores, objetos da casa e ações. A criança pode começar com “dog”, descrever “a little dog” e depois perguntar “Where’s the dog?”",
+  "q8": "Como a criança vai usar o inglês?",
+  "a8": "A criança vai cumprimentar o filhote, pedir uma bebida, dar instruções e passar a vez. Pode apontar ou tocar enquanto se familiariza com uma palavra. O primeiro ciclo termina na festa da ilha.",
   "arStart": "Abrir câmera para RA",
   "arApple": "Abrir no Quick Look da Apple",
   "arFallback": "Para usar a realidade aumentada, abra esta página em um celular ou tablet compatível. Aqui você pode brincar em 3D sem câmera.",
@@ -102,20 +102,20 @@
   "stamps": "Adesivos encontrados",
   "available": "Prévia jogável",
   "planned": "Missão futura",
-  "signals": ["Uma palavra", "Uma descrição", "Um pedido"],
+  "signals": ["Escutar", "Escolher", "Pedir"],
   "observations": [
-    "Mostre uma maçã e digam “apple” juntos.",
-    "Que cor ela tem? Pode ser uma “red apple” ou uma “green apple”.",
-    "Revezem-se para montar a cesta. Tentem pedir “An apple, please.”"
+    "Mostre as duas bebidas e diga “Water, please.” Dê tempo para a criança apontar.",
+    "Troque os copos de lugar e peça “Juice, please.” A escolha muda com a palavra?",
+    "Troquem de papel. A criança pode fazer um gesto, dizer “Water!” ou pedir com uma frase."
   ],
-  "nextTime": "Vamos fazer o pedido completo?",
+  "nextTime": "Um jeito de fazer o pedido",
   "origin": "Por que criei o Lubbli",
   "quote": "Quero que as crianças usem o inglês para contar do que gostam, pedir o que precisam e fazer perguntas sobre o mundo.",
   "story": {
     "meta": "Glaucia Lemos conta como os jogos inspiraram a criação do Lubbli e como um dinossaurinho pode levar o inglês para as brincadeiras em família.",
     "hello": "Oi, eu sou a Glaucia!",
     "read": "Abrir o livro da história",
-    "chapter": "Nossa primeira aventura",
+    "chapter": "Como surgiu a demonstração",
     "title": "E se uma palavra ajudasse um amigo?",
     "pages": [
       [
@@ -129,8 +129,8 @@
         "O robô e o dinossaurinho pulam juntos."
       ],
       [
-        "A aventura chega à mesa",
-        "Com a realidade aumentada, o dinossaurinho aparece na mesa pela tela do celular ou tablet. O que vocês vão ensinar a ele agora? Imaginem um piquenique em que ele pede água e vocês oferecem uma maçã vermelha.",
+        "Um piquenique na sua mesa",
+        "Imagine dois copos aparecendo na mesa pela tela do celular ou tablet. O filhote pede água. A criança escolhe o copo, vê o filhote beber e depois faz o próprio pedido.",
         "Um celular mostra o robô e o dinossaurinho sobre uma mesa em realidade aumentada."
       ]
     ],
@@ -155,5 +155,6 @@
   "discover": "Explorar",
   "contact": "Contato",
   "creditsLine": "Um app de inglês dos 3 aos 10 anos",
-  "words": "Palavras por tema"
+  "words": "Palavras por tema",
+  "lessons": "12 aventuras na ilha"
 }

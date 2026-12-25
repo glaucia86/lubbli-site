@@ -8,7 +8,7 @@
   "menu": "Menú",
   "h1": "Inglés con",
   "end": "Lubbli",
-  "subtitle": "Inglés de 3 a 10 años. Descubre animales, comida, colores y mucho más jugando.",
+  "subtitle": "Inglés de 3 a 10 años. Cuida a un dinosaurio, prepara su nido y organiza un picnic.",
   "cta": "Probar la aventura",
   "say": "Escuchar a Lubbli decir Hello",
   "scene": "Lubbli saluda y un pequeño triceratops se asoma del huevo para devolverle el saludo.",
@@ -20,8 +20,8 @@
   "cap2": "Al tocar la flecha, el dinosaurio salta y cruza el charco.",
   "cap3": "En casa, un gesto o un “Jump!” de tu peque hace saltar a su juguete favorito.",
   "home": "Inglés en casa",
-  "care": "Conviertan la merienda en un juego. Elijan una fruta en la pantalla y pídele a tu peque que la busque en la cocina o la dibuje para el picnic.",
-  "prompt": "¿Qué llevamos de picnic?",
+  "care": "En la aventura Dos vasos, tu peque ayuda al dinosaurio a elegir una bebida. Prueben con dos vasos en casa y dejen que tu peque haga su propio pedido.",
+  "prompt": "¿Agua o zumo?",
   "tip": "Observa estas pistas con el tiempo. Un toque por sí solo no indica lo que ha entendido.",
   "questions": "Preguntas frecuentes",
   "q2": "¿Hace falta leer o hablar inglés?",
@@ -52,18 +52,18 @@
   "track": "Elegir música",
   "details": "Conoce mi historia",
   "mapTitle": "Mapa de aventuras",
-  "mapSub": "Elige una parada para descubrir la misión y coleccionar una pegatina.",
+  "mapSub": "Explora dos movimientos de la aventura 07 y descubre las bebidas de la aventura 03. Cada parada tiene una pegatina.",
   "stop1": "El charco",
-  "stop2": "El manantial",
+  "stop2": "Dos vasos",
   "stop3": "El claro del baile",
   "story1": "Ayuda al dinosaurio a cruzar. Relaciona la palabra con el salto.",
-  "story2": "El dinosaurio tiene sed. Señala el agua y prueben a pedirla con “Water, please!”",
+  "story2": "¿Agua o zumo? El dinosaurio pedirá una bebida. Tu peque podrá servirla y luego hacer su propio pedido.",
   "story3": "¡Que bailen los dos! Escucha la diferencia entre “Jump!” y “Dance!”",
   "q6": "¿Qué incluirá la suscripción familiar?",
   "a6": "Las primeras aventuras serán gratuitas sin límite de tiempo. La suscripción familiar opcional incluirá más aventuras, hasta tres perfiles y el modo Together para jugar en un mismo dispositivo.",
   "q7": "¿Cómo podemos jugar en familia con seguridad?",
   "a7": "Jueguen con un adulto en una mesa estable y despejada. Revisen el espacio alrededor y descansen cuando quieran.",
-  "meta": "Descubre la app de inglés para niños de 3 a 10 años. Explora temas como animales, familia y comida y juega con un dinosaurio en realidad aumentada.",
+  "meta": "Conoce las 12 aventuras propuestas para Lubbli, una app de inglés de 3 a 10 años. Prepara el nido, organiza un picnic y guía al dinosaurio.",
   "availability": "Lanzamiento",
   "parentCta": "Jugar en casa",
   "privacyLink": "Privacidad en este sitio",
@@ -72,8 +72,8 @@
   "starHeading": "Cada peque a su ritmo",
   "starStory": "En la aventura, toca la estrella para hacer una pausa o volver a ver el ejemplo. Explora los controles aquí.",
   "safe": "Al jugar con realidad aumentada, acompaña a tu peque y comprueba que no haya obstáculos alrededor de la mesa.",
-  "q8": "¿Qué aprenderá mi peque en inglés?",
-  "a8": "La app explorará temas cotidianos como la familia, los animales, la comida, los colores, los objetos de la casa y las acciones. Tu peque puede pasar de “dog” a “a little dog” y luego preguntar “Where’s the dog?”",
+  "q8": "¿Cómo usará el inglés mi peque?",
+  "a8": "Podrá saludar al dinosaurio, pedir una bebida, dar indicaciones y ceder el turno. Puede señalar o tocar mientras se familiariza con una palabra. El primer ciclo termina con la fiesta de la isla.",
   "arStart": "Abrir cámara para RA",
   "arApple": "Abrir en Quick Look de Apple",
   "arFallback": "Para usar la realidad aumentada, abre esta página en un móvil o tableta compatible. Aquí puedes jugar en 3D sin cámara.",
@@ -102,20 +102,20 @@
   "stamps": "Pegatinas encontradas",
   "available": "Vista previa jugable",
   "planned": "Misión futura",
-  "signals": ["Una palabra", "Una descripción", "Una petición"],
+  "signals": ["Escuchar", "Elegir", "Pedir"],
   "observations": [
-    "Muestra una manzana y digan “apple” juntos.",
-    "¿De qué color es? Puede ser una “red apple” o una “green apple”.",
-    "Túrnense para llenar la cesta. Prueben a pedir “An apple, please.”"
+    "Muestra las dos bebidas y di “Water, please.” Dale tiempo para señalar.",
+    "Cambia los vasos de lugar y pide “Juice, please.” ¿Cambia la elección con la palabra?",
+    "Cambien de papel. Tu peque puede hacer un gesto, decir “Water!” o pedir con una frase."
   ],
-  "nextTime": "¿Hacemos el pedido completo?",
+  "nextTime": "Una forma de pedir",
   "origin": "Por qué creé Lubbli",
   "quote": "Quiero que los niños usen el inglés para contar lo que les gusta, pedir lo que necesitan y hacer preguntas sobre el mundo.",
   "story": {
     "meta": "Glaucia Lemos cuenta cómo los juegos inspiraron la creación de Lubbli y cómo un pequeño dinosaurio puede llevar el inglés a los juegos en familia.",
     "hello": "¡Hola, soy Glaucia!",
     "read": "Abrir el cuento",
-    "chapter": "Nuestra primera aventura",
+    "chapter": "La historia de la demostración",
     "title": "¿Y si una palabra pudiera ayudar a un amigo?",
     "pages": [
       [
@@ -129,8 +129,8 @@
         "El robot y el dinosaurio saltan juntos."
       ],
       [
-        "La aventura llega a la mesa",
-        "Con la realidad aumentada, el dinosaurio aparece sobre la mesa en la pantalla del móvil o la tableta. ¿Qué le enseñarán ahora? Imaginen un picnic en el que pide agua y ustedes le ofrecen una manzana roja.",
+        "Un picnic en tu mesa",
+        "Imagina dos vasos sobre la mesa en la pantalla del móvil o la tableta. El dinosaurio pide agua. Tu peque elige un vaso, lo ve beber y luego hace su propio pedido.",
         "Un móvil muestra al robot y al pequeño dinosaurio sobre una mesa en realidad aumentada."
       ]
     ],
@@ -155,5 +155,6 @@
   "discover": "Explorar",
   "contact": "Contacto",
   "creditsLine": "Una app de inglés de 3 a 10 años",
-  "words": "Palabras por tema"
+  "words": "Palabras por tema",
+  "lessons": "12 aventuras en la isla"
 }

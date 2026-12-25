@@ -15,6 +15,7 @@ import { useSound } from './sound'
 
 import { Tour, Benefits } from './tour'
 import { Vocabulary } from './vocabulary'
+import { LearningPath } from './learning-path'
 
 function Controls({ t }: { t: Copy }) {
   const [current, setCurrent] = useState(0)
@@ -82,7 +83,7 @@ function Family({ t, locale }: { t: Copy; locale: Locale }) {
           <Icon name="heart" />
           <span>{t.nextTime}</span>
           <strong className="toy" lang="en">
-            Can I have a red apple, please?
+            Can I have some water, please?
           </strong>
         </div>
       </div>
@@ -151,7 +152,7 @@ export function Home({ initialLocale }: { initialLocale: Locale }) {
       <main>
         <Hero locale={locale} t={t} sound={sound} openDemo={play} blocked={demo !== null || ar} />
         <Tour locale={locale} sound={sound} blocked={demo !== null || ar} />
-        <Vocabulary locale={locale} />
+        <LearningPath locale={locale} />
         <Journey t={t} locale={locale} play={play} sound={sound} />
         <section id="demo">
           <div className="wrap theater">
@@ -183,6 +184,7 @@ export function Home({ initialLocale }: { initialLocale: Locale }) {
         </section>
         <Controls t={t} />
         <Benefits locale={locale} />
+        <Vocabulary locale={locale} />
         <Family t={t} locale={locale} />
         <Launch locale={locale} />
         <Questions t={t} />

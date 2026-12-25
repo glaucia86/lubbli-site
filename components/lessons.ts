@@ -1,0 +1,146 @@
+export const chapters = [
+  {
+    title: ['The first nest', 'O primeiro ninho', 'El primer nido'],
+    lessons: [
+      {
+        title: ['The egg moved', 'O ovo se mexeu', 'El huevo se movió'],
+        terms: 'hello · come here',
+        scene: [
+          'Three eggs appear on the table. Your child picks one, greets the baby dinosaur and calls it closer in English.',
+          'Três ovos aparecem na mesa. A criança escolhe um, dá oi ao filhote e pode chamá-lo para perto em inglês.',
+          'Tres huevos aparecen en la mesa. Tu peque elige uno, saluda al dinosaurio y puede llamarlo en inglés para que se acerque.',
+        ],
+        examples: ['Hello!', 'Come here!', 'Come here and meet my friend!'],
+      },
+      {
+        title: ['The first nest', 'O primeiro ninho', 'El primer nido'],
+        terms: 'leaf · flower',
+        scene: [
+          'As a nest takes shape on the table, your child can ask for a leaf for the bed or a flower for the entrance.',
+          'O ninho ganha forma na mesa. A criança pode pedir uma folha para a cama ou uma flor para enfeitar a entrada.',
+          'El nido toma forma en la mesa. Tu peque puede pedir una hoja para la cama o una flor para decorar la entrada.',
+        ],
+        examples: ['Leaf!', 'A flower, please.', 'Can you find a leaf for the nest?'],
+      },
+      {
+        title: ['Two cups', 'Dois copos', 'Dos vasos'],
+        terms: 'water · juice',
+        scene: [
+          'Two cups sit on the table. Your child listens for water or juice, serves the dinosaur and gets a turn to order.',
+          'Dois copos surgem na mesa. A criança ouve se o filhote quer água ou suco, serve a bebida e depois faz seu pedido.',
+          'Hay dos vasos en la mesa. Tu peque escucha si el dinosaurio pide agua o jugo, le sirve y luego hace su propio pedido.',
+        ],
+        examples: ['Water!', 'Water, please.', 'Can I have some water, please?'],
+      },
+    ],
+  },
+  {
+    title: ['The picnic', 'O piquenique', 'El pícnic'],
+    lessons: [
+      {
+        title: ['The fruit basket', 'A cesta de frutas', 'La cesta de frutas'],
+        terms: 'apple · banana',
+        scene: [
+          'Your child can name a fruit in English, then watch the dinosaur carry it across the table to the picnic basket.',
+          'A criança escolhe uma fruta, pode dizer o nome em inglês e vê o filhote levá-la pela mesa até a cesta do piquenique.',
+          'Tu peque elige una fruta, puede nombrarla en inglés y ve al dinosaurio llevarla por la mesa hasta la cesta del pícnic.',
+        ],
+        examples: ['Apple!', 'A banana, please.', "I'd like an apple and some water, please."],
+      },
+      {
+        title: ['A little more?', 'Mais um pouco?', '¿Un poco más?'],
+        terms: 'more · all done',
+        scene: [
+          'Your child can ask for more or say they’re done. The dinosaur fills the plate on the table or puts the basket away.',
+          'A criança pode pedir mais ou avisar que terminou. O filhote serve outra porção no prato da mesa ou guarda a cesta.',
+          'Tu peque puede pedir más o decir que ya terminó. El dinosaurio sirve otra porción en el plato de la mesa o guarda la cesta.',
+        ],
+        examples: ['More!', 'More juice, please.', "I'm all done, thank you."],
+      },
+      {
+        title: ['Special delivery', 'Entrega especial', 'Entrega especial'],
+        terms: 'give me · here you are',
+        scene: [
+          'Who asked for the apple? Your child listens to the order and guides the dinosaur to the right friend at the table.',
+          'Quem pediu a maçã? A criança ouve o pedido e mostra ao dinossaurinho para qual amigo na mesa levar a fruta.',
+          '¿Quién pidió la manzana? Tu peque escucha el pedido y le indica al dinosaurio a qué amigo de la mesa llevarle la fruta.',
+        ],
+        examples: ['Apple, please.', 'Here you are!', 'Can you give me the banana, please?'],
+      },
+    ],
+  },
+  {
+    title: ['Your child takes the lead', 'A criança lidera', 'Tu peque toma la iniciativa'],
+    lessons: [
+      {
+        title: ['Who’s in charge now?', 'Quem manda agora?', '¿Quién manda ahora?'],
+        terms: 'jump · dance',
+        scene: [
+          'A clearing opens up on the table. Your child takes the lead and tells the dinosaur when to jump or dance.',
+          'Uma clareira aparece na mesa. A criança assume o comando e indica quando o dinossaurinho deve pular ou dançar.',
+          'En la mesa aparece un claro del bosque. Tu peque dirige al dinosaurio y le indica cuándo saltar o bailar.',
+        ],
+        examples: ['Jump!', "Let's dance!", 'First jump, then dance!'],
+      },
+      {
+        title: ['The stepping stones', 'A trilha das pedras', 'El camino de piedras'],
+        terms: 'go · stop',
+        scene: [
+          'A stone path crosses the table. Your child uses “Go!” and “Stop!” to guide the dinosaur from the nest to the garden.',
+          'Um caminho de pedras cruza a mesa. Com “Go!” e “Stop!”, a criança guia o filhote do ninho até o jardim no próprio ritmo.',
+          'Un camino de piedras cruza la mesa. Con “Go!” y “Stop!”, tu peque guía al dinosaurio desde el nido hasta el jardín.',
+        ],
+        examples: ['Stop!', 'Go, please!', 'Go to the nest and stop there.'],
+      },
+      {
+        title: ['The traveling ball', 'A bola viajante', 'La pelota viajera'],
+        terms: 'my turn · your turn',
+        scene: [
+          'A ball rolls across the table. As your child plays with the robot, they can ask for a turn and pass it back.',
+          'Uma bola rola pela mesa. Na brincadeira com o robô, a criança pode pedir a vez e avisar quando é a vez do outro.',
+          'Una pelota rueda por la mesa. Al jugar con el robot, tu peque puede pedir su turno y avisar cuando le toca al otro.',
+        ],
+        examples: ['My turn!', "It's your turn.", 'Can I have a turn after you?'],
+      },
+    ],
+  },
+  {
+    title: ['The garden and the party', 'O jardim e a festa', 'El jardín y la fiesta'],
+    lessons: [
+      {
+        title: ['The colorful garden', 'O jardim colorido', 'El jardín de colores'],
+        terms: 'red · blue',
+        scene: [
+          'Two flowers on the table look alike except for their color. Your child listens for red or blue and picks one to plant.',
+          'Na mesa, duas flores têm a mesma forma. A criança ouve a cor pedida e escolhe a vermelha ou a azul para o filhote plantar.',
+          'Dos flores de la misma forma aparecen en la mesa. Tu peque escucha el color y elige la roja o la azul para plantar.',
+        ],
+        examples: [
+          'Blue!',
+          'A blue flower, please.',
+          'Can you put the red flower next to the blue one?',
+        ],
+      },
+      {
+        title: ['The hiding place', 'O esconderijo', 'El escondite'],
+        terms: 'in · on',
+        scene: [
+          'A box appears on the table. Your child tries “in” and “on” to hide a leaf inside the box or put it on the lid.',
+          'Uma caixa aparece na mesa. A criança experimenta “in” e “on” para esconder a folha dentro da caixa ou deixá-la na tampa.',
+          'Aparece una caja en la mesa. Tu peque prueba “in” y “on” para poner la hoja dentro de la caja o sobre la tapa.',
+        ],
+        examples: ['In!', 'On the box.', 'Put the leaf in the box and the flower on top.'],
+      },
+      {
+        title: ['The island party', 'A festa da ilha', 'La fiesta de la isla'],
+        terms: 'blue · on · dance',
+        scene: [
+          'The box on the table becomes a gift. Your child combines color, position and movement to decorate it and lead a dance.',
+          'A caixa na mesa vira presente. A criança combina cor, posição e movimento ao enfeitar a caixa e comandar a dança.',
+          'La caja de la mesa se convierte en regalo. Tu peque combina color, posición y movimiento al decorarla y dirigir el baile.',
+        ],
+        examples: ['Dance!', 'On the box.', 'Put the blue flower on the box, then dance!'],
+      },
+    ],
+  },
+] as const
