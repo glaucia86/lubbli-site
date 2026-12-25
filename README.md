@@ -69,7 +69,9 @@ The [creator’s story](https://glaucia86.github.io/lubbli-site/about.html) incl
 
 **Listen together.** *Hello Grove* is the first track on every page. The 1 minute 59 second instrumental loops, softens while Tess speaks and pauses in a hidden tab. Browsers that block autoplay wait for a tap, click or key press. Use the music button in any header to turn it off. When browser storage is available, the site remembers that choice on this device and keeps the track and playback position for the current tab session.
 
-On the home page, use the arrow keys to explore the language and music menus and Escape to close them. *Jump!* and *Dance!* use the Android app’s original recordings. The other English prompts use the same Tess voice from OpenAI Sound. The picnic pairs each short drink request with a longer question from the same recording session.
+On the home page, use the arrow keys to explore the language and music menus and Escape to close them.
+
+**Tess’s voice.** The [opening “Hello!”](public/assets/hello.wav) is the reference for every English cue. The picnic and *Spin!* come from that same OpenAI Sound recording. Each longer question reuses the short request, so children hear the same *Juice, please!* or *Water, please!* in both versions. The site uses edits of the Android recordings for *Jump!* and *Dance!* to match the opening more closely. Listen to all three commands alongside *Hello!* before replacing any of them.
 
 ## On screen and on the table
 
