@@ -1,7 +1,49 @@
 import { expect, test } from '@playwright/test'
-import en from '../content/en.json'
+import { copies } from '../content'
+
+const { en } = copies
 
 test.use({ reducedMotion: 'reduce' })
+
+for (const [lang, path, sizeGesture, moveGesture, speech] of [
+  ['en', './', 'two fingers', 'one finger', 'Speech recognition'],
+  ['pt-BR', 'pt-br.html', 'dois dedos', 'um dedo', 'reconhecimento de fala'],
+  ['es', 'es.html', 'dos dedos', 'un dedo', 'reconocimiento de voz'],
+] as const) {
+  test(`the Android test update is separate from the web controls in ${lang}`, async ({ page }) => {
+    const t = copies[lang]
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, 'xr', { value: undefined })
+    })
+    await page.goto(path + '#demo')
+    const demo = page.locator('#demo')
+    const web = demo.getByRole('group', { name: t.arWebTitle })
+    const update = demo.getByRole('complementary', { name: t.arAppTitle })
+    await expect(page.locator('html')).toHaveAttribute('lang', lang)
+    await expect(demo.getByRole('heading', { level: 2 })).toHaveText(t.arHeading)
+    await expect(demo.locator('figcaption')).toHaveText(t.arCaption)
+    await expect(web).toContainText('Jump!')
+    await expect(web).toContainText('Dance!')
+    await expect(web).not.toContainText(/Android|Spin!|fingers?|dedos?/i)
+    await expect(web.getByRole('button', { name: t.noCamera })).toBeVisible()
+    await expect(update).toContainText('Android')
+    await expect(update).toContainText(sizeGesture)
+    await expect(update).toContainText(moveGesture)
+    await expect(update.locator('button, a, input')).toHaveCount(0)
+    await expect(update.locator('img[alt="Lubbli"]')).toHaveAttribute('src', /lubbli\.svg$/)
+    const bottom = await web.evaluate((el) => el.getBoundingClientRect().bottom)
+    expect(await update.evaluate((el) => el.getBoundingClientRect().top)).toBeGreaterThan(bottom)
+
+    const faq = page.locator('#faq')
+    await faq.locator('summary').filter({ hasText: t.q2 }).press('Enter')
+    await expect(faq.getByText(t.a2)).toBeVisible()
+    await expect(faq.getByText(t.a2)).toContainText(speech)
+    await faq.locator('summary').filter({ hasText: t.q5 }).press('Enter')
+    await faq.getByRole('link', { name: t.playCups }).press('Enter')
+    await expect(page).toHaveURL(/#family$/)
+    await expect(page.locator('.picnic')).toBeVisible()
+  })
+}
 
 test('AR starts only on request and a denied session leaves the 3D demo available', async ({ page }) => {
   await page.addInitScript(() => {
@@ -52,11 +94,15 @@ test('AR starts only on request and a denied session leaves the 3D demo availabl
 
 test('a browser without AR can open the ordinary 3D demo', async ({ page }) => {
   await page.addInitScript(() => Object.defineProperty(navigator, 'xr', { value: undefined }))
-  await page.goto('./')
+  await page.goto('./#demo')
   await expect(page.locator('#webar')).toContainText(en.arFallback)
   await expect(page.locator('#start-ar')).toBeHidden()
-  await page.locator('#webar .open').click()
+  const play = page.locator('#webar .open')
+  await play.press('Enter')
   await expect(page.locator('#stage')).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(page.locator('#stage')).toBeHidden()
+  await expect(play).toBeFocused()
 })
 
 test('Quick Look links an image to a local USDZ served with its model type', async ({

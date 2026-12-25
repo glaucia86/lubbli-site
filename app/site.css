@@ -1111,8 +1111,16 @@ body {
   color: white;
 }
 .theater {
-  grid-template-columns: 52% 42%;
+  grid-template-columns: 49% 45%;
   gap: 6%;
+  padding-block: clamp(52px, 5vw, 80px);
+}
+.ar-illustration figcaption {
+  margin-top: clamp(32px, 3.2vw, 48px);
+  color: #eee6ff;
+  font-size: 16px;
+  text-align: center;
+  text-wrap: balance;
 }
 .projector {
   position: relative;
@@ -1157,14 +1165,52 @@ body {
   color: #ffdb67;
   background: #ffffff1c;
 }
+.ar-web {
+  margin-top: 22px;
+}
+.ar-web h3 {
+  color: #9bffe6;
+  font-size: clamp(22px, 1.85vw, 28px);
+}
+.ar-web > p,
+.ar-update p {
+  margin-top: 8px;
+  line-height: 1.42;
+  text-wrap: pretty;
+}
+.ar-update {
+  margin-top: 30px;
+  padding: 17px 21px 19px;
+  border-radius: 10px 26px 26px;
+  background: var(--cream);
+  color: var(--ink);
+  box-shadow:
+    0 5px #b79af0,
+    0 12px 24px #1d0b5933;
+  font-size: 16px;
+}
+.ar-update h3 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: clamp(20px, 1.6vw, 24px);
+  line-height: 1.12;
+  color: #4d249e;
+}
+.ar-update .icon {
+  fill: var(--yellow);
+  stroke: #a65308;
+  stroke-width: 1.6;
+  transform: rotate(-10deg);
+}
 #demo #webar {
   scroll-margin-top: min(40svh, 300px);
-  margin-top: 18px;
+  margin-top: 12px;
 }
 #demo #webar .table-tip {
   font-size: 16px;
   color: #e4dcff;
-  margin: 0 0 24px;
+  margin: 0 0 17px;
 }
 #demo #webar .table-actions {
   justify-content: flex-start;
@@ -1178,6 +1224,11 @@ body {
   box-shadow:
     0 5px #e28b2d,
     0 10px 22px #28124a36;
+}
+#demo .table-actions :focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 1px;
+  box-shadow: 0 0 0 7px white;
 }
 #demo #ar-overlay {
   color: var(--ink);
@@ -1347,6 +1398,10 @@ body {
 }
 #faq details p {
   margin: 0 4px 20px;
+}
+#faq details .forward {
+  min-height: 44px;
+  margin: -12px 4px 16px;
 }
 #about {
   background: #ffebad;
@@ -1523,7 +1578,7 @@ body {
   }
   .projector {
     width: 94%;
-    justify-self: center;
+    margin-inline: auto;
   }
   .projector img {
     aspect-ratio: 1.56;
@@ -1533,7 +1588,19 @@ body {
     font-size: 20px;
   }
   .theater {
-    gap: 50px;
+    gap: 24px;
+    padding-block: 42px;
+  }
+  .ar-illustration figcaption {
+    margin-top: 27px;
+    font-size: 14px;
+  }
+  .ar-web {
+    margin-top: 16px;
+  }
+  .ar-update {
+    margin-top: 24px;
+    padding: 16px;
   }
   #demo #webar .table-actions > .btn {
     font-size: 18px;

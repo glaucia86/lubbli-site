@@ -120,6 +120,12 @@ function Questions({ t }: { t: Copy }) {
             <Icon name="down" />
           </summary>
           <p>{branded(t[`a${i}`])}</p>
+          {i === 5 && (
+            <a className="forward" href="#family">
+              {t.playCups}
+              <Icon name="next" />
+            </a>
+          )}
         </details>
       ))}
       <details id="site-privacy" ref={privacy}>
@@ -157,29 +163,42 @@ export function Home({ initialLocale }: { initialLocale: Locale }) {
         <Journey t={t} locale={locale} play={play} sound={sound} />
         <section id="demo">
           <div className="wrap theater">
-            <div className="projector">
-              <img width="1774" height="887" loading="lazy" src={asset('ar.webp')} alt={t.arAlt} />
-              <span lang="en" className="toy">
-                <Icon name="jump" /> Jump!
-              </span>
-              <span lang="en" className="toy">
-                <Icon name="music" /> Dance!
-              </span>
-            </div>
+            <figure className="ar-illustration">
+              <div className="projector">
+                <img width="1774" height="887" loading="lazy" src={asset('ar.webp')} alt={t.arAlt} />
+                <span lang="en" className="toy">
+                  <Icon name="jump" /> Jump!
+                </span>
+                <span lang="en" className="toy">
+                  <Icon name="music" /> Dance!
+                </span>
+              </div>
+              <figcaption>{t.arCaption}</figcaption>
+            </figure>
             <div className="ar-info">
               <span className="tag">
                 <Icon name="table" />
                 {t.ar}
               </span>
               <h2>{t.arHeading}</h2>
-              <p>{t.arStory}</p>
-              <WebAR
-                t={t}
-                locale={locale}
-                sound={sound}
-                openDemo={() => setDemo('stage')}
-                onActive={setAR}
-              />
+              <div className="ar-web" role="group" aria-labelledby="ar-web-title">
+                <h3 id="ar-web-title">{t.arWebTitle}</h3>
+                <p>{t.arStory}</p>
+                <WebAR
+                  t={t}
+                  locale={locale}
+                  sound={sound}
+                  openDemo={() => setDemo('stage')}
+                  onActive={setAR}
+                />
+              </div>
+              <aside className="ar-update" aria-labelledby="ar-update-title">
+                <h3 id="ar-update-title">
+                  <Icon name="star" />
+                  {t.arAppTitle}
+                </h3>
+                <p>{branded(t.arAppStory)}</p>
+              </aside>
             </div>
           </div>
         </section>

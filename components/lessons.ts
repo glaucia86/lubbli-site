@@ -76,9 +76,9 @@ export const chapters = [
         title: ['Who’s in charge now?', 'Quem manda agora?', '¿Quién manda ahora?'],
         terms: 'jump · dance',
         scene: [
-          'A clearing opens up on the table. Your child takes the lead and tells the dinosaur when to jump or dance.',
-          'Uma clareira aparece na mesa. A criança assume o comando e indica quando o dinossaurinho deve pular ou dançar.',
-          'En la mesa aparece un claro del bosque. Tu peque dirige al dinosaurio y le indica cuándo saltar o bailar.',
+          'A grown-up places the clearing on the table. Your child taps to choose whether the little dinosaur jumps or dances.',
+          'Um adulto posiciona a clareira na mesa. Com um toque, a criança escolhe se o dinossaurinho pula ou dança.',
+          'Un adulto coloca el claro del bosque sobre la mesa. Con un toque, tu peque elige si el dinosaurio salta o baila.',
         ],
         examples: ['Jump!', "Let's dance!", 'First jump, then dance!'],
       },

@@ -89,7 +89,13 @@ function AdventureDialog({ t, locale, mode, sound, onClose }: DemoProps) {
       player.stop()
       player.detach()
       stage.close()
-      if (opener instanceof HTMLElement && opener.isConnected) opener.focus({ preventScroll: true })
+      // Returning to a URL with a fragment can clear focus just after popstate.
+      if (opener instanceof HTMLElement) {
+        requestAnimationFrame(() => {
+          if (opener.isConnected && document.activeElement === document.body)
+            opener.focus({ preventScroll: true })
+        })
+      }
     }
   }, [mode, player, setPanel])
 

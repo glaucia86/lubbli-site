@@ -26,7 +26,7 @@
 
 **From a first word to a conversation.** The [first cycle](https://glaucia86.github.io/lubbli-site/#lessons) proposes 12 adventures in four parts. In [Two cups](https://glaucia86.github.io/lubbli-site/#family), a child can point to a drink, say *Water!*, ask for *Water, please.* or use a longer request. Tap a speech bubble to hear the English, then take turns ordering and serving drinks. The first family pilot is planned around adventures 01, 02, 03 and 07 with a short visit inspired by 12.
 
-The [extra word games](https://glaucia86.github.io/lubbli-site/#words) offer 36 examples about family, animals, food, colors, home and actions. These are supplementary activities on the website. See the [app syllabus](https://github.com/glaucia86/lubbli/blob/main/docs/pt-BR/Ementa.md) and [product plan](https://github.com/glaucia86/lubbli/blob/main/docs/pt-BR/PRD.md) for the proposed lesson sequence.
+The [extra word games](https://glaucia86.github.io/lubbli-site/#words) offer 36 examples about family, animals, food, colors, home and actions. These are supplementary activities on the website. Explore the [12 proposed adventures](https://glaucia86.github.io/lubbli-site/#lessons) or try the [family activities](https://glaucia86.github.io/lubbli-site/#family) together.
 
 **In the playable preview of adventure 07, a baby dinosaur needs help crossing a puddle.** Watch Lubbli jump on the bridge. When it’s your turn, tap the arrow to send the dinosaur over the water. On a phone or tablet, take turns choosing a word and acting it out with a favorite toy.
 
@@ -67,13 +67,15 @@ The [creator’s story](https://glaucia86.github.io/lubbli-site/about.html) incl
 
 ## On screen and on the table
 
-Open [the clearing](https://glaucia86.github.io/lubbli-site/#demo). For camera play, have a grown-up choose a clear, stable table.
+The public preview is available [on the website](https://glaucia86.github.io/lubbli-site/#demo). For AR, a grown-up should choose a clear, stable table in good light and keep the camera unobstructed.
 
 | Mode | What to try | Limit |
 | --- | --- | --- |
 | **Play without camera** | Choose **Jump!** or **Dance!** for the dinosaur. | Works on screen even if AR permission is denied. |
-| **WebXR** | Select **Open AR camera**, allow access, move slowly until the ring appears and place the pair. Try both commands, move the scene and exit AR. | Requires a compatible browser and device with immersive AR, hit testing and a DOM overlay in a secure context. |
+| **WebXR** | A grown-up selects **Open AR camera**, grants permission and places the pair when the ring appears. Try both commands, choose **Move** to place the scene again, then exit AR. | Requires a compatible browser and device with immersive AR, hit testing and a DOM overlay in a secure context. |
 | **Apple Quick Look** | Select **Open in Apple Quick Look** on a supported Apple device. In the [animated model](https://glaucia86.github.io/lubbli-site/assets/lubbli.usdz), the robot jumps, the dinosaur follows and the pair dance together. | The system viewer plays a sequence. Return to the browser to choose each move. |
+
+**In the Android app we’re testing** · In adventure 07, *Who’s in charge now?*, a grown-up placed the robot and baby dinosaur together on a real table. Pinching resized the clearing. Dragging with one finger moved both characters and the clearing together at the chosen size. The adult can check the area, confirm placement or undo it. The child chooses the next move by tapping. The microphone stays off. These gestures belong to the Android test build.
 
 To update the Apple model after changing the characters, install the project dependencies and run `uv run scripts/export-usdz.py` with Node.js 24 and [uv](https://docs.astral.sh/uv/). The [exporter](scripts/export-usdz.mjs) samples the shared animation. The [packaging script](scripts/export-usdz.py) uses Python 3.11+ and OpenUSD 26.11 to validate both characters, the jump, landing and dance before replacing the checked-in USDZ. This runs separately from the website build.
 
@@ -150,7 +152,7 @@ The first badge shows the full workflow on `main`. The **Pages** badge reports t
 
 ## Privacy and launch alerts
 
-The preview keeps progress in memory. It never requests a microphone or records or uploads camera images. Speech recognition and saved progress belong to the planned app. [Site privacy](https://glaucia86.github.io/lubbli-site/#site-privacy) explains the optional services.
+The preview keeps progress in memory. It never requests a microphone or records or uploads camera images. Families can listen to the words and repeat them together. Touch controls trigger the actions. Speech recognition is planned for a future version of the app. [Site privacy](https://glaucia86.github.io/lubbli-site/#site-privacy) explains the optional services.
 
 **Launch alerts are for adults.** With no configuration, signup stays closed and the activity remains available. To enable alerts, follow the [Brevo setup and verification guide in Portuguese](docs/brevo.md).
 
