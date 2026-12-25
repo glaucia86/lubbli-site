@@ -11,11 +11,12 @@ import { Launch } from './launch'
 import { Footer, Author } from './story'
 import { Demo } from './demo'
 import { WebAR } from './web-ar'
-import { useSound } from './sound'
+import { useSound, type Sound } from './sound'
 
 import { Tour, Benefits } from './tour'
 import { Vocabulary } from './vocabulary'
 import { LearningPath } from './learning-path'
+import { TwoCups } from './two-cups'
 
 function Controls({ t }: { t: Copy }) {
   const [current, setCurrent] = useState(0)
@@ -54,38 +55,38 @@ function Controls({ t }: { t: Copy }) {
   )
 }
 
-function Family({ t, locale }: { t: Copy; locale: Locale }) {
+function Family({ t, locale, sound }: { t: Copy; locale: Locale; sound: Sound }) {
   return (
     <section id="family">
       <div className="wrap">
-        <div>
+        <div className="picnic-intro">
           <span className="tag">
             <Icon name="heart" />
-            {t.home}
+            {t.available} · 03
           </span>
-          <h2>{t.prompt}</h2>
+          <h2 id="picnic-title">{t.prompt}</h2>
           <p>{t.care}</p>
-          <a id="family-activity" className="btn" href={activityUrl(locale)}>
-            {t.parentCta}
-            <Icon name="next" />
-          </a>
         </div>
-        <div className="notebook">
-          {t.signals.map((heading, i) => (
-            <div key={heading}>
-              <h3>{heading}</h3>
-              <p>{t.observations[i]}</p>
-            </div>
-          ))}
-          <p>{t.tip}</p>
-        </div>
-        <div className="next-play">
-          <Icon name="heart" />
-          <span>{t.nextTime}</span>
-          <strong className="toy" lang="en">
-            Can I have some water, please?
-          </strong>
-        </div>
+        <TwoCups locale={locale} sound={sound} />
+        <a id="family-activity" className="forward" href={activityUrl(locale)}>
+          {t.parentCta}
+          <Icon name="next" />
+        </a>
+        <details className="picnic-tips">
+          <summary>
+            {t.home}
+            <Icon name="down" />
+          </summary>
+          <div className="notebook">
+            {t.signals.map((heading, i) => (
+              <div key={heading}>
+                <h3>{heading}</h3>
+                <p>{t.observations[i]}</p>
+              </div>
+            ))}
+            <p>{t.tip}</p>
+          </div>
+        </details>
       </div>
     </section>
   )
@@ -185,7 +186,7 @@ export function Home({ initialLocale }: { initialLocale: Locale }) {
         <Controls t={t} />
         <Benefits locale={locale} />
         <Vocabulary locale={locale} />
-        <Family t={t} locale={locale} />
+        <Family t={t} locale={locale} sound={sound} />
         <Launch locale={locale} />
         <Questions t={t} />
         <Author locale={locale} />

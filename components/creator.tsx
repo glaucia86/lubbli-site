@@ -209,6 +209,10 @@ export function Story({ locale }: { locale: Locale }) {
             <div className="note-letter">
               <h2>{t.story.heading}</h2>
               <p>{t.story.letter}</p>
+              <a className="forward" href={home(locale) + '#family'}>
+                <Icon name="play" />
+                {t.playCups}
+              </a>
               <div className="note-signed">
                 <strong className="toy">
                   Glaucia Lemos <Icon name="heart" />

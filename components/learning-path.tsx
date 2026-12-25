@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { asset, type Locale } from '../content'
+import { asset, copies, type Locale } from '../content'
 import { Icon } from './art'
 import { chapters } from './lessons'
 import { TopicArt } from './topic-art'
@@ -125,6 +125,12 @@ export function LearningPath({ locale }: { locale: Locale }) {
             </span>
             <h3 lang="en">{lesson.terms}</h3>
             <p>{lesson.scene[lang]}</p>
+            {number(selected) === '03' && (
+              <a href="#family" className="forward">
+                {copies[locale].playCups}
+                <Icon name="next" />
+              </a>
+            )}
             {number(selected) === '07' && (
               <a href="#demo" className="forward">
                 {t.demo}

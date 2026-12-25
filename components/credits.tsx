@@ -9,6 +9,8 @@ export function Credits({ t }: { t: Copy }) {
         <a href="https://commons.wikimedia.org/wiki/File:En-us-spin.ogg">Spin</a> · Dvortygirl ·{' '}
         <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>
         <br />
+        {t.stop2} · OpenAI Sound
+        <br />
         <a href="https://commons.wikimedia.org/wiki/File:En-uk-hello.ogg">Hello</a> · Association
         Shtooka, Judith Franck ·{' '}
         <a href="https://creativecommons.org/licenses/by/3.0/us/">CC BY 3.0 US</a>

@@ -4,7 +4,9 @@ import { asset } from '../content'
 
 export const tracks = { grove: 'A Little Hello', song2: 'Hello Grove' }
 type Track = keyof typeof tracks
-type Clip = Track | Word | 'sprout'
+type Drink = 'water' | 'juice'
+type Line = Word | `${Drink}-please` | `${Drink}-thanks` | `ask-${Drink}` | 'which-drink'
+type Clip = Track | Line | 'sprout'
 function clip(key: Clip) {
   const source =
     key === 'song2'
@@ -72,7 +74,7 @@ export function useSound() {
     if (music.current) music.current.volume = 0.2
   }, [])
   const say = useCallback(
-    (key: Word) => {
+    (key: Line) => {
       stopWord()
       const audio = get(key)
       word.current = audio
@@ -81,7 +83,7 @@ export function useSound() {
       audio.play().catch(() => {})
       duck.current = window.setTimeout(() => {
         if (music.current) music.current.volume = 0.2
-      }, 1150)
+      }, key.startsWith('ask-') ? 2800 : key.includes('-') ? 2000 : 1150)
     },
     [get, stopWord],
   )

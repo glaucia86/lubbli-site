@@ -632,6 +632,7 @@
   .family-landscape,
   .family-games,
   .family main > section:not(.family-play),
+  .family .family-lessons,
   .family #print,
   .family #listen,
   .family-scene p {

@@ -929,8 +929,7 @@ body {
   width: 20px;
 }
 .theater,
-#controls,
-#family .wrap {
+#controls {
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-items: center;
@@ -1267,16 +1266,12 @@ body {
   background: #d1f6e8;
   border-radius: 50% 50% 0 0/6% 6% 0 0;
 }
-#family .wrap {
-  row-gap: 44px;
-}
+
 #family .tag {
   background: #fff;
   color: #086457;
 }
-#family .btn {
-  margin-top: 28px;
-}
+
 .notebook {
   isolation: isolate;
   background: white;
@@ -1319,22 +1314,6 @@ body {
   border-top: 2px dashed #c3e6de;
   padding-top: 14px;
   margin: 0;
-}
-.next-play {
-  display: flex;
-  gap: 14px;
-  align-items: center;
-  justify-content: center;
-  grid-column: 1/-1;
-  text-align: center;
-  flex-wrap: wrap;
-}
-.next-play svg {
-  color: var(--purple);
-}
-.next-play strong {
-  font-size: clamp(24px, 2.25vw, 32px);
-  color: var(--purple);
 }
 #faq {
   max-width: 880px;
@@ -1481,8 +1460,7 @@ body {
     width: 91%;
   }
   .theater,
-  #controls,
-  #family .wrap {
+  #controls {
     gap: clamp(20px, 4vw, 48px);
   }
   .sea .wrap {
@@ -1503,7 +1481,6 @@ body {
   }
   .theater,
   #controls,
-  #family .wrap,
   .sea .wrap {
     grid-template-columns: 100%;
     gap: 32px;
@@ -1577,9 +1554,6 @@ body {
   .notebook {
     margin-block: 16px 8px;
     transform: none;
-  }
-  .next-play {
-    gap: 8px;
   }
   #about .wrap {
     flex-direction: column;

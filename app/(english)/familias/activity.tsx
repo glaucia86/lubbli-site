@@ -263,6 +263,11 @@ export function Activity() {
           <div className="family-lead">
             <ActionsHeading locale={locale} />
             <p>{family.lead}</p>
+            <a className="family-lessons" href={home(locale) + '#family'}>
+              <Icon name="water" />
+              {copies[locale].playCups}
+              <Icon name="next" />
+            </a>
           </div>
           <div className="family-games" role="group" aria-label={family.pick}>
             {games.map((option) => (

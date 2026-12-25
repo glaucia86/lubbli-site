@@ -17,7 +17,8 @@ const journeyCopy = {
     stage: 'The robot and little dinosaur on a miniature island in a playroom.',
     jump: 'Watch the dinosaur jump on the table. At home, say “Jump!” and make a toy hop, too.',
     dance: 'Try “Dance!” and “Jump!” in a different order. Can you and your child follow along?',
-    planned: 'The water mission is still in the works. Try “Jump!” or “Dance!” on the table instead.',
+    planned:
+      'AR for Two cups is in development. Play the illustrated version together here on the site.',
     try: 'Explore AR with a grown-up',
   },
   'pt-BR': {
@@ -28,7 +29,8 @@ const journeyCopy = {
     stage: 'O robô e o dinossaurinho numa ilha em miniatura sobre a mesa de uma brinquedoteca.',
     jump: 'Veja o dinossaurinho pular na mesa. Em casa, diga “Jump!” e faça um brinquedo pular também.',
     dance: 'Alterne entre “Dance!” e “Jump!”. Vocês conseguem acompanhar os movimentos juntos?',
-    planned: 'A missão da água ainda está em desenvolvimento. Experimente “Jump!” ou “Dance!” na mesa.',
+    planned:
+      'A versão de Dois copos em RA está em desenvolvimento. Já dá para brincar juntos na prévia ilustrada.',
     try: 'Explorar a RA com um adulto',
   },
   es: {
@@ -39,7 +41,8 @@ const journeyCopy = {
     stage: 'El robot y el dinosaurio en una isla en miniatura sobre una mesa en la sala de juegos.',
     jump: 'Mira cómo salta el dinosaurio en la mesa. En casa, di “Jump!” y haz saltar un juguete.',
     dance: 'Combina “Dance!” y “Jump!” en distinto orden. ¿Pueden seguir juntos los movimientos?',
-    planned: 'La misión del agua sigue en desarrollo. Prueba “Jump!” o “Dance!” en la mesa.',
+    planned:
+      'La versión de Dos vasos en RA está en desarrollo. Ya pueden jugar juntos en la vista ilustrada.',
     try: 'Explorar la RA con un adulto',
   },
 }
@@ -383,8 +386,8 @@ export function Journey({
           </div>
           <div className="mission">
             <span className="tag">
-              <Icon name={stop === 1 ? 'book' : preview ? 'table' : 'play'} />
-              {stop === 1 ? t.planned : preview ? copy.preview : t.available}
+              <Icon name={preview ? 'table' : 'play'} />
+              {preview ? (stop === 1 ? t.planned : copy.preview) : t.available}
             </span>
             <h3>{[t.stop1, t.stop2, t.stop3][stop]}</h3>
             <p>
@@ -392,7 +395,7 @@ export function Journey({
                 ? [copy.jump, copy.planned, copy.dance][stop]
                 : [t.story1, t.story2, t.story3][stop]}
             </p>
-            {preview ? (
+            {preview && stop !== 1 ? (
               <a className="forward" href="#demo">
                 {copy.try}
                 <Icon name="next" />
@@ -404,7 +407,7 @@ export function Journey({
               </button>
             ) : (
               <a className="forward" href={stop === 1 ? '#family' : '#demo'}>
-                {stop === 1 ? t.home : t.arHeading}
+                {stop === 1 ? t.playCups : t.arHeading}
                 <Icon name="next" />
               </a>
             )}

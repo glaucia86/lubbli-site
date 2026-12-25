@@ -24,7 +24,7 @@
 
 # English with Lubbli
 
-**From a first word to a conversation.** The [first cycle](https://glaucia86.github.io/lubbli-site/#lessons) proposes 12 adventures in four parts. In *Two cups*, a child can point to a drink, say *Water!*, ask for *Water, please.* or use a longer request. The examples adapt to the situation and the child’s English. The first family pilot is planned around adventures 01, 02, 03 and 07 with a short visit inspired by 12.
+**From a first word to a conversation.** The [first cycle](https://glaucia86.github.io/lubbli-site/#lessons) proposes 12 adventures in four parts. In [Two cups](https://glaucia86.github.io/lubbli-site/#family), a child can point to a drink, say *Water!*, ask for *Water, please.* or use a longer request. Tap a speech bubble to hear the English, then take turns ordering and serving drinks. The first family pilot is planned around adventures 01, 02, 03 and 07 with a short visit inspired by 12.
 
 The [extra word games](https://glaucia86.github.io/lubbli-site/#words) offer 36 examples about family, animals, food, colors, home and actions. These are supplementary activities on the website. See the [app syllabus](https://github.com/glaucia86/lubbli/blob/main/docs/pt-BR/Ementa.md) and [product plan](https://github.com/glaucia86/lubbli/blob/main/docs/pt-BR/PRD.md) for the proposed lesson sequence.
 
@@ -59,7 +59,7 @@ This is the website and playable preview for **Lubbli**, an English app in devel
   <a href="https://glaucia86.github.io/lubbli-site/#how"><img src="docs/preview-app.png" alt="Interactive phone preview of the Magic Nest and the four steps of the journey" width="85%"></a>
 </p>
 
-The [adventure map](https://glaucia86.github.io/lubbli-site/#journey) lets you switch between **Map** and **AR preview**. The preview shows the characters on an illustrated table without requesting camera access. Try **Jump!** and **Dance!**, then switch back to see the stickers you collected. The water mission is planned. Stickers are temporary.
+The [adventure map](https://glaucia86.github.io/lubbli-site/#journey) lets you switch between **Map** and **AR preview**. The preview shows the characters on an illustrated table without requesting camera access. Try **Jump!** and **Dance!**, then switch back to see the stickers you collected. [Two cups](https://glaucia86.github.io/lubbli-site/#family) is a playable, illustrated taste of adventure 03. Read a request together, serve the dinosaur and swap roles so your child can order a drink. AR for this scene is still in development. Stickers are temporary.
 
 The [family activities](https://glaucia86.github.io/lubbli-site/familias.html?lang=en) pair each word with examples of a child copying, recognizing a cue or leading the game. A single tap doesn’t tell you whether a child recognizes a word or can use it independently.
 
@@ -172,7 +172,7 @@ Set `NEXT_PUBLIC_GOOGLE_PLAY_URL` or `NEXT_PUBLIC_APP_STORE_URL` only after veri
   <p><strong>Microsoft MVP · Codex Ambassador · Devin Ambassador</strong></p>
   <p>I build and evaluate AI applications that use retrieval, agents and the Model Context Protocol. I teach developers how to design and test those systems through open-source projects and workshops.</p>
   <p>Co-author of <a href="https://www.packtpub.com/en-us/product/building-agentic-ai-apps-with-nextjs-and-typescript-9781806700936"><em>Building Agentic AI Apps with Next.js and TypeScript</em></a> with Salim Laimeche.</p>
-  <p>“I want kids to use English to tell us what they love, what they need and what they wonder about.”<br><a href="https://glaucia86.github.io/lubbli-site/about.html">Why I created Lubbli</a></p>
+  <p>“I want children to learn their first English words and phrases by playing with their parents. And I want it to be so much fun that they ask to play again!”<br><a href="https://glaucia86.github.io/lubbli-site/about.html">Why I created Lubbli</a></p>
   <p><a href="https://glaucialemos.dev">Website</a> · <a href="https://glaucialemos.hashnode.dev/">Blog</a> · <a href="https://dev.to/glaucia86">DEV Community</a></p>
   <p>
     <a href="https://github.com/glaucia86"><img alt="Glaucia Lemos on GitHub" src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&amp;logo=github&amp;logoColor=white"></a>
