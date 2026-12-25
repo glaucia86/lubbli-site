@@ -65,7 +65,7 @@ The [family activities](https://glaucia86.github.io/lubbli-site/familias.html?la
 
 The [creator’s story](https://glaucia86.github.io/lubbli-site/about.html) includes a three-page picture book and a look at the engineering behind the preview.
 
-**Listen together.** The language and music menus share the same controls. Use the arrow keys to explore and Escape to close. Choose *Hello Grove* for a 33-second instrumental loop. Music softens while Tess speaks. *Jump!* and *Dance!* use the Android app’s original recordings. The other English prompts use the same Tess voice from OpenAI Sound.
+**Listen together.** The language and music menus share the same controls. Use the arrow keys to explore and Escape to close. Choose *Hello Grove* for a 1 minute 59 second instrumental that loops automatically. Music softens while Tess speaks. *Jump!* and *Dance!* use the Android app’s original recordings. The other English prompts use the same Tess voice from OpenAI Sound.
 
 ## On screen and on the table
 

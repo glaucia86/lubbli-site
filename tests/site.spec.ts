@@ -126,7 +126,22 @@ test('Hello Grove loops after the extended section and softens until Tess finish
   const music = page.locator('#test-music')
   await expect(music).toHaveJSProperty('loop', true)
   await expect(music).toHaveJSProperty('paused', false)
-  await expect.poll(() => music.evaluate((el: HTMLAudioElement) => el.duration)).toBeGreaterThan(30)
+  await expect.poll(() => music.evaluate((el: HTMLAudioElement) => el.readyState)).toBeGreaterThan(2)
+  const duration = await music.evaluate((el: HTMLAudioElement) => el.duration)
+  expect(duration).toBeGreaterThan(110)
+  expect(duration).toBeLessThanOrEqual(120)
+  // Play the entire file. The static preview server doesn't support range requests.
+  await music.evaluate((el: HTMLAudioElement) => {
+    el.playbackRate = 10
+  })
+  const position = () => music.evaluate((el: HTMLAudioElement) => el.currentTime)
+  await expect.poll(position, { intervals: [200], timeout: 25_000 }).toBeGreaterThan(duration - 15)
+  await expect.poll(position, { intervals: [200] }).toBeLessThan(12)
+  await music.evaluate((el: HTMLAudioElement) => {
+    el.playbackRate = 1
+  })
+  const restarted = await position()
+  await expect.poll(position).toBeGreaterThan(restarted + 0.2)
   await page.locator('.picnic-speech').click()
   await expect(music).toHaveJSProperty('volume', 0.04)
   await expect(music).toHaveJSProperty('volume', 0.2)
