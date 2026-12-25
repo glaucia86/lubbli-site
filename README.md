@@ -63,7 +63,14 @@ The [adventure map](https://glaucia86.github.io/lubbli-site/#journey) lets you s
 
 The [family activities](https://glaucia86.github.io/lubbli-site/familias.html?lang=en) pair each word with examples of a child copying, recognizing a cue or leading the game. A single tap doesn’t tell you whether a child recognizes a word or can use it independently.
 
-**On phones** the first screen puts the playable adventure beside Google Play and App Store availability. Each store button leads to launch details until its verified listing URL is configured. Portrait shortcuts let families jump between Home, App, Map, AR and Family. The bar hides during the game and AR session.
+**On phones and tablets**, families can start the adventure and check Google Play and App Store availability on the first screen. Each store button leads to launch details until its verified listing URL is configured. The bottom bar offers shortcuts to Home, App, Map, AR and Family. It hides during the game and AR session.
+
+On tablets, turn the screen sideways to see the story and controls next to the characters. In portrait, the controls sit below the scene. These screenshots show the website in simulated Android tablet and iPad layouts.
+
+<p align="center">
+  <a href="docs/tablet-portrait.png"><img src="docs/tablet-portrait.png" alt="Portrait tablet with the adventure button and both stores below the characters" width="28%"></a>
+  <a href="docs/tablet-landscape.png"><img src="docs/tablet-landscape.png" alt="Landscape tablet with the controls and the animated scene side by side" width="65%"></a>
+</p>
 
 The [creator’s story](https://glaucia86.github.io/lubbli-site/about.html) includes a three-page picture book and a look at the engineering behind the preview.
 
@@ -114,7 +121,7 @@ The [phone preview](components/tour.tsx) loads the 3D crossing for the teaching 
 | [React](components/home.tsx) | 19.3.1 | Handles language selection, the adventure, sound and family activities. |
 | [TypeScript](tsconfig.json) | 5.9.3 | Checks props, translations and animation commands in strict mode. |
 | [Three.js](scene/) | 0.188.0 | Renders the characters, bridge and clearing in WebGL 2. |
-| [Playwright Test](playwright.config.ts) | 1.66.1 | Runs Chromium tests against the export and exercises the scene logic in Node.js. |
+| [Playwright Test](playwright.config.ts) | 1.66.1 | Tests the export in Chromium, checks phone and tablet layouts in Firefox and WebKit, and exercises the scene logic in Node.js. |
 
 See [package.json](package.json) for scripts and [package-lock.json](package-lock.json) for resolved versions. Update the [English](content/en.json), [Brazilian Portuguese](content/pt-BR.json) and [Spanish](content/es.json) copy together. The [game controls](components/play-copy.ts), [family activity](app/%28english%29/familias/family-copy.ts) and [launch messages](components/launch-copy.ts) have their own translations.
 
@@ -142,7 +149,7 @@ Open [localhost:3000/lubbli-site/](http://localhost:3000/lubbli-site/). The defa
 ```sh
 npm run typecheck
 npm run build
-npx playwright install chromium --no-shell
+npx playwright install chromium firefox webkit --no-shell
 npm test
 ```
 
@@ -150,11 +157,12 @@ Playwright starts the [preview server](scripts/preview.mjs) on port 4173. Rebuil
 
 | Check | What it covers |
 | --- | --- |
-| [Automated tests](tests/) | Chromium at 1440 × 900 and 390 × 844. Touch tests also check that the store buttons, shortcuts and stacked preview fit a tall 980 × 1768 layout viewport and that an 800 × 1280 tablet keeps its two columns. Other tests cover keyboard play, pausing, replay, language changes, printing, reduced motion and the picture fallback. |
+| [Automated tests](tests/) | Chromium at 1440 × 900 and 390 × 844. Tests cover keyboard play, pausing, replay, language changes, printing, reduced motion and the picture fallback. |
+| [Phone and tablet layouts](tests/mobile-layout.spec.ts) | Chromium, Firefox and WebKit check store buttons, shortcuts and the preview at different viewport sizes. The suite includes tall 980 px viewports, tablet rotation and a desktop profile without touch. |
 | [Simulated integrations](tests/placement.spec.ts) | Tests feed poses to the placement code, simulate camera denial and check the USDZ response. [Form tests](tests/family.spec.ts) intercept Brevo requests. |
-| Physical devices | Verify rotation, browser controls, focus and return from another app on a Samsung Galaxy S24+ with Edge. Check actual surface tracking, camera shutdown and Quick Look playback on supported hardware. Browser simulations leave these checks open. |
+| Physical devices | Check Chrome and Edge on a Samsung Galaxy S24+, Chrome on an Android tablet and Safari on an iPad. Verify rotation, browser controls, focus and returning from another app. Check actual surface tracking, camera shutdown and Quick Look playback on supported hardware. |
 
-The [Pages workflow](.github/workflows/pages.yml) checks pull requests and pushes to `main`. It also supports manual runs. On `ubuntu-latest`, `actions/checkout@v7` and `actions/setup-node@v7` prepare Node.js 24. The workflow runs `npm ci`, type checking, the static build, `npx playwright install --with-deps chromium` and `npm test`. Only a successful run on `main` can publish `out/` through `actions/upload-pages-artifact@v5` and `actions/deploy-pages@v5`. A failed check leaves the previous site online.
+The [Pages workflow](.github/workflows/pages.yml) checks pull requests and pushes to `main`. It also supports manual runs. On `ubuntu-latest`, `actions/checkout@v7` and `actions/setup-node@v7` prepare Node.js 24. The workflow runs `npm ci`, type checking, the static build, `npx playwright install --with-deps chromium firefox webkit --no-shell` and `npm test`. Only a successful run on `main` can publish `out/` through `actions/upload-pages-artifact@v5` and `actions/deploy-pages@v5`. A failed check leaves the previous site online.
 
 The first badge shows the full workflow on `main`. The **Pages** badge reports the deployment separately. Open [the workflow runs](https://github.com/glaucia86/lubbli-site/actions/workflows/pages.yml) to inspect individual test results.
 

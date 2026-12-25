@@ -93,6 +93,7 @@
   text-align: center;
 }
 .handset {
+  --phone-unit: 1cqw;
   position: relative;
   width: min(86%, 305px);
   aspect-ratio: 9/17;
@@ -189,7 +190,7 @@
 .adopt > .toy,
 .tutor > span.toy,
 .memory > .toy:first-child {
-  font-size: clamp(28px, 13cqw, 38px);
+  font-size: clamp(28px, 13 * var(--phone-unit), 38px);
   line-height: 1.2;
 }
 .nest strong,
@@ -203,7 +204,7 @@
   background: var(--purple);
   color: white;
   min-height: 48px;
-  font: 600 7cqw Fredoka;
+  font: 600 calc(7 * var(--phone-unit)) Fredoka;
   padding: 10px 18px;
   border-radius: 44px;
   box-shadow: 0 4px #3e1a8e;
@@ -240,7 +241,7 @@
   gap: 2%;
 }
 .glass > div p {
-  font: 600 7cqw/1.2 Fredoka;
+  font: 600 calc(7 * var(--phone-unit))/1.2 Fredoka;
 }
 .adopt {
   background: linear-gradient(transparent 45%, #d4f3a9 68%, #fff1c6 69%);
@@ -260,8 +261,8 @@
   border-radius: 16px;
   box-shadow: 0 4px #c9a469;
   height: 44px;
-  width: 26cqw;
-  font-size: 7cqw;
+  width: calc(26 * var(--phone-unit));
+  font-size: calc(7 * var(--phone-unit));
 }
 .adopt button:hover,
 .adopt button:focus-visible,
@@ -294,7 +295,7 @@
 }
 .tutor button {
   min-width: 65%;
-  font-size: 9cqw;
+  font-size: calc(9 * var(--phone-unit));
 }
 [data-auto='true'] .tutor button {
   animation: boost 1s ease-in-out 2.2s;
@@ -420,6 +421,20 @@
     padding-inline: 8px;
   }
 }
+@media screen and (any-pointer: coarse) {
+  @container page (min-width: 781px) and (max-width: 1440px) and (min-height: 551px) and (orientation: landscape) {
+    .showcase .wrap {
+      padding-block: clamp(24px, 4cqh, 48px);
+    }
+    .display-case {
+      align-self: start;
+      gap: 16px;
+    }
+    .handset {
+      width: min(86%, clamp(210px, (var(--page-height) - var(--mobile-dock) - 94px) * 9 / 17, 305px));
+    }
+  }
+}
 @container page (max-width: 780px) {
   .showcase .wrap {
     grid-template-columns: 100%;
@@ -430,10 +445,12 @@
   }
   .handset {
     /* Leave space for the introduction and the fixed navigation. */
-    width: min(85%, clamp(218px, (100cqh - 296px) * 9 / 17, 270px));
+    --phone-width: clamp(218px, (var(--page-height) - 296px) * 9 / 17, 270px);
+    --phone-unit: min(1cqw, (var(--phone-width) - 14px) / 100);
+    width: min(85%, var(--phone-width));
   }
   .tour-title h2 {
-    font-size: clamp(28px, 7.5cqw, 37px);
+    font-size: clamp(28px, 7.5 * var(--page-vw), 37px);
   }
   .display-case::before {
     width: 107%;

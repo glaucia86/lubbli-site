@@ -11,22 +11,33 @@
   box-sizing: border-box;
 }
 html {
+  --page-scale: 1;
+  --page-height: calc(100svh / var(--page-scale));
+  --page-vw: 1cqw;
   scroll-behavior: smooth;
 }
-/* Some touch browsers fit a wide layout viewport (often 980px) onto a phone.
-   Let the same components respond to their available space in either mode.
-   Keep 16:10 and wider tablets at their native scale. */
+/* A browser can fit a wide viewport onto a phone even when it reports a mouse.
+   Use the shape of the page up to 1024px. Above that, require touch to avoid
+   scaling portrait desktop monitors. Keep 16:10 tablets at their native size. */
 @media screen {
   html {
     container: page / size;
-    height: calc(100svh / var(--page-scale, 1));
+    height: var(--page-height);
   }
 }
-@media screen and (any-pointer: coarse) and (min-width: 768px) and (max-width: 1150px) and (max-aspect-ratio: 3/5) {
+@media screen and (min-width: 768px) and (max-width: 1280px) and (aspect-ratio < 5/8) and ((max-width: 1024px) or (any-pointer: coarse)) {
   html {
     --page-scale: 2;
+    /* WebKit can report container units before zoom. Use the same logical
+       dimensions for the header, scene, store links and navigation. */
+    --page-vw: calc(1vw / var(--page-scale));
     zoom: var(--page-scale);
     scroll-padding-bottom: var(--mobile-dock, 0px);
+  }
+  @media (min-width: 940px) {
+    html {
+      --page-scale: 2.4;
+    }
   }
   @supports (zoom: calc(100vw / 400px)) {
     html {
@@ -273,7 +284,7 @@ svg {
   right: 0;
   top: calc(100% + 10px);
   width: 224px;
-  max-height: calc(100cqh - 100px);
+  max-height: calc(var(--page-height) - 100px);
   overflow-y: auto;
   border-radius: 24px;
   box-shadow: 0 5px 0 #29315f17, 0 12px 34px #19245130;
@@ -449,7 +460,7 @@ svg {
   isolation: isolate;
   overflow: hidden;
   background: var(--sky);
-  height: 100cqh;
+  height: var(--page-height);
   min-height: 680px;
   max-height: 1230px;
   display: flex;
@@ -565,7 +576,7 @@ svg {
   height: 48px;
   color: var(--purple);
 }
-@media (max-width: 1280px) {
+@container page (max-width: 1280px) {
   .nav {
     width: 94%;
   }
@@ -578,7 +589,7 @@ svg {
     padding: 5px;
   }
 }
-@media (max-width: 1150px) {
+@container page (max-width: 1150px) {
   .nav {
     padding: 14px 0;
     width: 92%;
@@ -623,7 +634,7 @@ svg {
     padding: 12px 16px;
     box-shadow: 0 12px 40px #19245135;
     border-radius: 25px;
-    max-height: calc(100cqh - 80px);
+    max-height: calc(var(--page-height) - 80px);
     overflow: auto;
     font-size: 17px;
     transform-origin: top right;
@@ -643,6 +654,7 @@ svg {
 @container page (max-width: 767px) or (max-aspect-ratio: 4/5) {
   .hero {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto minmax(0, 1fr) auto;
     min-height: 555px;
     max-height: 1120px;
@@ -651,7 +663,7 @@ svg {
     margin-top: clamp(76px, 10cqh, 112px);
   }
   .headline h1 {
-    font-size: clamp(36px, 10.4cqw, 65px);
+    font-size: clamp(36px, 10.4 * var(--page-vw), 65px);
   }
   .headline h1 span {
     white-space: nowrap;
@@ -664,7 +676,7 @@ svg {
   .entry {
     grid-row: 3;
     background: var(--cream);
-    width: 100cqw;
+    width: 100%;
     position: relative;
     padding: 8px 12px max(2px, env(safe-area-inset-bottom));
     margin: 0;
@@ -681,7 +693,7 @@ svg {
   }
   .entry .btn {
     width: min(100%, 420px);
-    font-size: clamp(19px, 5.5cqw, 26px);
+    font-size: clamp(19px, 5.5 * var(--page-vw), 26px);
     min-height: 56px;
     position: relative;
   }
@@ -697,7 +709,7 @@ svg {
     bottom: 115px;
   }
   .hero .land.offline {
-    height: min(calc(100% - 295px), 115cqw);
+    height: min(calc(100% - 295px), 115 * var(--page-vw));
   }
   .land.offline img {
     object-fit: cover;
@@ -710,15 +722,15 @@ svg {
   .action-frame {
     position: relative;
     height: 100%;
-    width: 100cqw;
+    width: 100%;
     grid-row: 2;
     bottom: 0;
   }
   #hi {
-    top: max(8%, calc(55% - 45cqw));
+    top: max(8%, 55% - 45 * var(--page-vw));
     left: auto;
     right: 6%;
-    font-size: clamp(16px, 4cqw, 23px);
+    font-size: clamp(16px, 4 * var(--page-vw), 23px);
   }
   .more,
   .wave {
@@ -728,7 +740,7 @@ svg {
     bottom: auto;
     left: 5%;
     right: auto;
-    top: max(7%, calc(54% - 45cqw));
+    top: max(7%, 54% - 45 * var(--page-vw));
   }
   .motion-controls button {
     width: 44px;
@@ -741,13 +753,13 @@ svg {
     padding: 10px 0;
   }
   .nav .brand {
-    width: clamp(76px, 21cqw, 99px);
+    width: clamp(76px, 21 * var(--page-vw), 99px);
   }
   .actions {
     gap: 6px;
   }
   .actions .parents-shortcut {
-    font-size: clamp(13px, 3.5cqw, 16px);
+    font-size: clamp(13px, 3.5 * var(--page-vw), 16px);
     padding: 6px;
     gap: 4px;
   }
@@ -780,7 +792,7 @@ svg {
     margin-top: 64px;
   }
   .headline h1 {
-    font-size: clamp(28px, 8.7cqw, 40px);
+    font-size: clamp(28px, 8.7 * var(--page-vw), 40px);
   }
   .headline p {
     font-size: 15px;
@@ -1777,7 +1789,7 @@ body {
   border-radius: 30px;
   padding: 10px 15px;
 }
-@media (max-width: 1150px) {
+@container page (max-width: 1150px) {
   .nav .nav-launch {
     background: none;
     padding: 12px 0;

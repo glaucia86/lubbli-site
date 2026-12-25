@@ -227,7 +227,8 @@ test('a tall touch screen with a wide layout viewport keeps phone controls and a
   await dock.locator('[href="#top"]').tap()
   // A portrait 16:10 tablet has room for the side-by-side tour.
   await page.setViewportSize({ width: 800, height: 1280 })
-  await expect(dock).toBeHidden()
+  await expect(dock).toBeInViewport({ ratio: 1 })
+  await expect(badges.first()).toBeInViewport({ ratio: 1 })
   await expectPageFits(page)
   const tabletTitle = (await title.boundingBox())!
   expect((await preview.boundingBox())!.x).toBeGreaterThan(tabletTitle.x + tabletTitle.width)

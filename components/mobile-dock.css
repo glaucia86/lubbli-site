@@ -4,23 +4,32 @@
 html:has(.mobile-dock) {
   --mobile-dock: calc(74px + env(safe-area-inset-bottom, 0px));
 }
-@media screen and (max-width: 767px) and (min-height: 540px) {
+@media screen and (max-width: 767px) and (min-height: 540px),
+  screen and (any-pointer: coarse) and (max-width: 1440px) and (min-height: 551px) {
   html:has(.mobile-dock) {
     scroll-padding-bottom: var(--mobile-dock);
+    --dock-display: grid;
+    --dock-space: var(--mobile-dock);
   }
 }
 @container page (max-width: 767px) and (min-height: 540px) {
+  body:has(.mobile-dock) {
+    --dock-display: grid;
+    --dock-space: var(--mobile-dock);
+  }
+}
+@media screen {
   body:has(.mobile-dock) .horizon {
-    padding-bottom: var(--mobile-dock);
+    padding-bottom: var(--dock-space, 0px);
   }
   .mobile-dock {
     position: fixed;
     z-index: 3;
     inset: auto 0 0;
     height: var(--mobile-dock);
-    display: grid;
+    display: var(--dock-display, none);
     grid-template-columns: repeat(5, minmax(0, 1fr));
-    padding: 6px max(6px, (100cqw - 520px) / 2) calc(6px + env(safe-area-inset-bottom, 0px));
+    padding: 6px max(6px, (100% - 660px) / 2) calc(6px + env(safe-area-inset-bottom, 0px));
     background: white;
     border-radius: 22px 22px 0 0;
     box-shadow: 0 -3px 22px #1b11441a;
@@ -34,7 +43,7 @@ html:has(.mobile-dock) {
     align-items: center;
     gap: 4px;
     font:
-      570 clamp(13px, 3.4cqw, 15px)/1.1 Fredoka,
+      570 clamp(13px, 3.4 * var(--page-vw), 15px)/1.1 Fredoka,
       sans-serif;
     border-radius: 17px;
   }

@@ -1,6 +1,10 @@
 import { defineConfig } from '@playwright/test'
 
 const baseURL = `http://127.0.0.1:${process.env.PORT ?? 4173}/lubbli-site/`
+const chromium = {
+  channel: 'chromium',
+  launchOptions: { args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] },
+}
 
 export default defineConfig({
   testDir: './tests',
@@ -10,15 +14,23 @@ export default defineConfig({
   expect: { timeout: 10_000 },
   use: {
     baseURL,
-    channel: 'chromium',
-    launchOptions: { args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] },
     screenshot: 'only-on-failure',
   },
   projects: [
-    { name: 'desktop', use: { viewport: { width: 1440, height: 900 } } },
+    { name: 'desktop', use: { ...chromium, viewport: { width: 1440, height: 900 } } },
     {
       name: 'mobile',
-      use: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true },
+      use: { ...chromium, viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true },
+    },
+    {
+      name: 'webkit',
+      testMatch: '**/mobile-layout.spec.ts',
+      use: { browserName: 'webkit', isMobile: true, hasTouch: true },
+    },
+    {
+      name: 'firefox',
+      testMatch: '**/mobile-layout.spec.ts',
+      use: { browserName: 'firefox', hasTouch: true },
     },
   ],
   webServer: {

@@ -33,7 +33,7 @@ jobs:
           NEXT_PUBLIC_BREVO_FORM_ES: ${{ vars.NEXT_PUBLIC_BREVO_FORM_ES }}
           NEXT_PUBLIC_GOOGLE_PLAY_URL: ${{ vars.NEXT_PUBLIC_GOOGLE_PLAY_URL }}
           NEXT_PUBLIC_APP_STORE_URL: ${{ vars.NEXT_PUBLIC_APP_STORE_URL }}
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chromium firefox webkit --no-shell
       - run: npm test
       - uses: actions/upload-pages-artifact@v5
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
