@@ -28,6 +28,35 @@ async function checkOpening(page: Page, width: number, height: number) {
   ).toBeLessThanOrEqual(1)
 }
 
+test('the opening wave keeps a centered, usable link to the app preview', async ({ page }) => {
+  await page.goto('pt-br.html')
+  await page.evaluate(() => document.fonts.ready)
+  const arrow = page.locator('.hero .more')
+  await expect(arrow).toHaveAccessibleName('Como funciona')
+  for (const [width, height] of [
+    [320, 568],
+    [390, 844],
+    [844, 390],
+    [820, 1180],
+    [1180, 820],
+    [1440, 900],
+  ]) {
+    await page.setViewportSize({ width, height })
+    await expect(page.locator('.hero .wave')).toBeVisible()
+    await expect(arrow).toBeInViewport({ ratio: 0.99 })
+    const box = (await arrow.boundingBox())!
+    expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(44)
+    expect(Math.abs(box.x + box.width / 2 - width / 2)).toBeLessThanOrEqual(1)
+    const target = (await page.locator('#play-puddle').boundingBox())!
+    if (width < height) expect(box.y + box.height).toBeLessThan(target.y)
+    await arrow.click({ trial: true })
+  }
+  await page.setViewportSize({ width: 390, height: 844 })
+  await arrow.press('Enter')
+  await expect(page).toHaveURL(/#how$/)
+  await expect(page.locator('#how')).toBeInViewport()
+})
+
 test('curved section edges stay clear of content on phones, tablets and desktop', async ({ page }) => {
   await page.goto('pt-br.html')
   await page.evaluate(() => document.fonts.ready)
@@ -57,10 +86,7 @@ test('curved section edges stay clear of content on phones, tablets and desktop'
       return {
         curved: bands.filter((band) => {
           const style = getComputedStyle(band)
-          return (
-            parseFloat(style.borderTopLeftRadius) > 0 &&
-            style.borderTopLeftRadius === style.borderTopRightRadius
-          )
+          return parseFloat(style.borderTopLeftRadius) > 0 && parseFloat(style.borderTopRightRadius) > 0
         }).length,
         edges,
         gameBottom: document.querySelector('.picnic')!.getBoundingClientRect().bottom,
