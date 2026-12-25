@@ -158,7 +158,7 @@ Set `NEXT_PUBLIC_GOOGLE_PLAY_URL` or `NEXT_PUBLIC_APP_STORE_URL` only after veri
 ## About the creator
 
 <div align="center">
-  <a href="https://github.com/glaucia86"><img src="public/assets/glaucia.png" width="156" height="156" alt="Glaucia Lemos, creator of Lubbli"></a>
+  <a href="https://github.com/glaucia86"><img src="docs/images/glaucia-lemos.png" width="156" height="156" alt="Glaucia Lemos, creator of Lubbli"></a>
   <h3>Glaucia Lemos</h3>
   <p><strong>Principal Software Engineer · Applied AI &amp; Agentic Systems</strong></p>
   <p><strong>Microsoft MVP · Codex Ambassador · Devin Ambassador</strong></p>
