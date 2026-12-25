@@ -4,8 +4,8 @@
   align-items: center;
 }
 .story-head {
-  gap: clamp(14px, 3vw, 36px);
-  padding-block: clamp(14px, 1.8vw, 28px);
+  gap: clamp(14px, 3cqw, 36px);
+  padding-block: clamp(14px, 1.8cqw, 28px);
 }
 .story-home {
   margin-left: auto;
@@ -18,7 +18,7 @@
 .story-home .icon {
   transform: rotate(180deg);
 }
-@media (max-width: 780px) {
+@container page (max-width: 780px) {
   .story-head {
     width: 91%;
     max-width: 540px;
@@ -34,7 +34,7 @@
     width: 19px;
   }
 }
-@media (max-width: 390px) {
+@container page (max-width: 390px) {
   .story-head {
     gap: 7px;
     width: 94%;

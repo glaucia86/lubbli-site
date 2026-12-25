@@ -150,7 +150,7 @@ Playwright starts the [preview server](scripts/preview.mjs) on port 4173. Rebuil
 
 | Check | What it covers |
 | --- | --- |
-| [Automated tests](tests/) | Chromium at 1440 × 900 and 390 × 844 with touch emulation. Tests cover keyboard play, pausing, replay, language changes, printing, reduced motion and the picture fallback. |
+| [Automated tests](tests/) | Chromium at 1440 × 900 and 390 × 844. Touch tests also check that the store buttons, shortcuts and stacked preview fit a tall 980 × 1768 layout viewport and that an 800 × 1280 tablet keeps its two columns. Other tests cover keyboard play, pausing, replay, language changes, printing, reduced motion and the picture fallback. |
 | [Simulated integrations](tests/placement.spec.ts) | Tests feed poses to the placement code, simulate camera denial and check the USDZ response. [Form tests](tests/family.spec.ts) intercept Brevo requests. |
 | Physical devices | Verify rotation, browser controls, focus and return from another app on a Samsung Galaxy S24+ with Edge. Check actual surface tracking, camera shutdown and Quick Look playback on supported hardware. Browser simulations leave these checks open. |
 

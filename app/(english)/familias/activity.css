@@ -19,7 +19,7 @@
   gap: 14px;
 }
 .family-bar > div {
-  gap: clamp(12px, 3vw, 34px);
+  gap: clamp(12px, 3cqw, 34px);
   font-size: 16px;
   font-weight: 900;
 }
@@ -71,12 +71,12 @@
 }
 .family-lead h1 {
   margin: 12px auto;
-  font-size: clamp(42px, 5.4vw, 76px);
+  font-size: clamp(42px, 5.4cqw, 76px);
 }
 .family-lead p,
 .family-learning > p,
 .family-access > p {
-  font-size: clamp(17px, 1.45vw, 21px);
+  font-size: clamp(17px, 1.45cqw, 21px);
   line-height: 1.45;
   margin: 14px auto 0;
   max-width: 61ch;
@@ -101,9 +101,9 @@
   gap: 9px;
   border-radius: 99px;
   font:
-    600 clamp(18px, 1.65vw, 23px)/1.1 Fredoka,
+    600 clamp(18px, 1.65cqw, 23px)/1.1 Fredoka,
     sans-serif;
-  padding: 10px clamp(18px, 2.4vw, 36px);
+  padding: 10px clamp(18px, 2.4cqw, 36px);
 }
 .family-games button:hover,
 .family-picks button:hover {
@@ -126,8 +126,8 @@
   border: 3px solid white;
   position: relative;
   align-items: center;
-  padding: clamp(26px, 3vw, 46px);
-  gap: clamp(24px, 4vw, 60px);
+  padding: clamp(26px, 3cqw, 46px);
+  gap: clamp(24px, 4cqw, 60px);
   box-shadow:
     0 8px 0 #ffe3a5,
     0 18px 46px #1b346621;
@@ -190,7 +190,7 @@
 }
 .family-scene figcaption strong {
   font:
-    620 clamp(27px, 2.65vw, 36px)/1.15 Fredoka,
+    620 clamp(27px, 2.65cqw, 36px)/1.15 Fredoka,
     sans-serif;
   display: block;
 }
@@ -221,7 +221,7 @@
 }
 .family-instructions li {
   display: flex;
-  gap: clamp(12px, 1.2vw, 18px);
+  gap: clamp(12px, 1.2cqw, 18px);
   align-items: flex-start;
 }
 .family-instructions li + li {
@@ -247,13 +247,13 @@
   background: #ff9d88;
 }
 .family-instructions h2 {
-  font-size: clamp(23px, 2vw, 28px);
+  font-size: clamp(23px, 2cqw, 28px);
   margin: 0 0 6px;
   line-height: 1.12;
 }
 .family-instructions p,
 .family-access li {
-  font-size: clamp(16px, 1.25vw, 18px);
+  font-size: clamp(16px, 1.25cqw, 18px);
   line-height: 1.52;
 }
 .family-instructions #print,
@@ -273,12 +273,12 @@
 }
 .family-learning,
 .family-access {
-  margin-top: clamp(58px, 6vw, 88px);
+  margin-top: clamp(58px, 6cqw, 88px);
   max-width: 1050px;
 }
 .family-learning h2,
 .family-access h2 {
-  font-size: clamp(35px, 4.2vw, 56px);
+  font-size: clamp(35px, 4.2cqw, 56px);
   line-height: 1.09;
 }
 .family-picks {
@@ -294,7 +294,7 @@
   justify-content: center;
   gap: 8px;
   font:
-    580 clamp(17px, 1.57vw, 21px)/1.16 Fredoka,
+    580 clamp(17px, 1.57cqw, 21px)/1.16 Fredoka,
     sans-serif;
   padding: 10px 18px;
   background: #eee8ff;
@@ -310,12 +310,12 @@
   grid-template-columns: 39% minmax(0, 1fr);
   align-items: center;
   gap: 5%;
-  padding: clamp(25px, 3.2vw, 45px);
+  padding: clamp(25px, 3.2cqw, 45px);
   border-radius: 36px;
   text-align: left;
   background: #ece7ff;
   box-shadow: 0 6px 0 #dcd1fa;
-  font-size: clamp(16px, 1.25vw, 18px);
+  font-size: clamp(16px, 1.25cqw, 18px);
   line-height: 1.45;
 }
 .family-dialogue {
@@ -346,7 +346,7 @@
   color: #115c56;
 }
 .family-coach h3 {
-  font-size: clamp(26px, 2.25vw, 32px);
+  font-size: clamp(26px, 2.25cqw, 32px);
 }
 .family-coach p {
   margin-top: 12px;
@@ -367,7 +367,7 @@
   text-align: left;
 }
 .family-access article {
-  padding: clamp(22px, 3.2vw, 38px);
+  padding: clamp(22px, 3.2cqw, 38px);
   background: #c3f6e4;
   border-radius: 32px;
 }
@@ -377,7 +377,7 @@
 .family-access h3 {
   display: flex;
   align-items: center;
-  font-size: clamp(24px, 2.3vw, 30px);
+  font-size: clamp(24px, 2.3cqw, 30px);
   line-height: 1.1;
   gap: 12px;
 }
@@ -419,12 +419,12 @@
 }
 .family-contact {
   display: flex;
-  gap: clamp(20px, 3vw, 44px);
+  gap: clamp(20px, 3cqw, 44px);
   justify-content: center;
   align-items: center;
   width: 100%;
   background: #ffedb4;
-  padding: clamp(40px, 5vw, 72px) 5%;
+  padding: clamp(40px, 5cqw, 72px) 5%;
   border-radius: 50% 50% 0 0 / 12% 12% 0 0;
   text-align: left;
 }
@@ -432,17 +432,17 @@
   border-radius: 50%;
   border: 6px solid white;
   box-shadow: 0 5px #f4ab55;
-  width: clamp(112px, 13vw, 168px);
+  width: clamp(112px, 13cqw, 168px);
   height: auto;
 }
 .family-contact h2 {
-  font-size: clamp(26px, 2.7vw, 36px);
+  font-size: clamp(26px, 2.7cqw, 36px);
 }
 .family-contact a {
   margin: 6px 0;
 }
 
-@media (max-width: 760px) {
+@container page (max-width: 760px) {
   .family-bar {
     padding-block: 13px;
     gap: 6px;
@@ -461,7 +461,7 @@
   .family-games button {
     padding: 8px 4px;
     gap: 4px;
-    font-size: clamp(16px, 4.4vw, 19px);
+    font-size: clamp(16px, 4.4cqw, 19px);
     min-height: 46px;
     flex: 1;
   }
@@ -472,7 +472,7 @@
   .family-sheet {
     grid-template-columns: 1fr;
     gap: 34px;
-    padding: clamp(17px, 5vw, 34px);
+    padding: clamp(17px, 5cqw, 34px);
     border-radius: 30px;
   }
   .family-play,
@@ -545,7 +545,7 @@
     padding: 7px 2px 10px;
     text-align: center;
     border-radius: 17px;
-    font-size: clamp(15px, 3.8vw, 18px);
+    font-size: clamp(15px, 3.8cqw, 18px);
     overflow-wrap: anywhere;
   }
   .family-picks svg {
@@ -564,7 +564,7 @@
     font-size: 16px;
   }
 }
-@media (max-width: 460px) {
+@container page (max-width: 460px) {
   .family-bar {
     width: 94%;
   }
@@ -582,7 +582,7 @@
     display: none;
   }
 }
-@media (max-width: 370px) {
+@container page (max-width: 370px) {
   .family-bar .brand {
     width: 72px;
   }

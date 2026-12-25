@@ -1,7 +1,7 @@
 #family .wrap {
   display: grid;
   column-gap: 6%;
-  padding-block: clamp(52px, 5vw, 76px) clamp(42px, 3.5vw, 56px);
+  padding-block: clamp(52px, 5cqw, 76px) clamp(42px, 3.5cqw, 56px);
   grid-template-areas: 'intro game' 'more game' 'tips tips';
   grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
   row-gap: 20px;
@@ -42,19 +42,19 @@
 .picnic-tips .notebook {
   margin: 26px 0;
 }
-@media (min-width: 781px) {
+@container page (min-width: 781px) {
   .picnic-tips {
     margin-top: 14px;
   }
   .picnic-tips .notebook {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    column-gap: clamp(18px, 3vw, 40px);
+    column-gap: clamp(18px, 3cqw, 40px);
     padding-block: 32px 20px;
     transform: none;
   }
   .picnic-tips .notebook p {
-    font-size: clamp(16px, 1.2vw, 18px);
+    font-size: clamp(16px, 1.2cqw, 18px);
   }
   .picnic-tips .notebook > p {
     grid-column: 1 / -1;
@@ -75,7 +75,7 @@
     0 20px 34px #075d5022;
   container-type: inline-size;
 }
-@media (min-width: 781px) and (min-height: 700px) {
+@container page (min-width: 781px) and (min-height: 700px) {
   .picnic {
     position: sticky;
     top: 32px;
@@ -237,7 +237,7 @@
   text-wrap: balance;
   font: 600 21px/1.2 Fredoka;
 }
-@media (max-width: 780px) {
+@container page (max-width: 780px) {
   #family .wrap {
     grid-template-areas: 'intro' 'game' 'more' 'tips';
     grid-template-columns: 100%;

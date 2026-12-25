@@ -13,6 +13,27 @@
 html {
   scroll-behavior: smooth;
 }
+/* Some touch browsers fit a wide layout viewport (often 980px) onto a phone.
+   Let the same components respond to their available space in either mode.
+   Keep 16:10 and wider tablets at their native scale. */
+@media screen {
+  html {
+    container: page / size;
+    height: calc(100svh / var(--page-scale, 1));
+  }
+}
+@media screen and (any-pointer: coarse) and (min-width: 768px) and (max-width: 1150px) and (max-aspect-ratio: 3/5) {
+  html {
+    --page-scale: 2;
+    zoom: var(--page-scale);
+    scroll-padding-bottom: var(--mobile-dock, 0px);
+  }
+  @supports (zoom: calc(100vw / 400px)) {
+    html {
+      --page-scale: calc(100vw / 400px);
+    }
+  }
+}
 body {
   margin: 0;
   color: var(--ink);
@@ -67,10 +88,10 @@ h4,
   text-wrap: balance;
 }
 h2 {
-  font-size: clamp(42px, 5.2vw, 80px);
+  font-size: clamp(42px, 5.2cqw, 80px);
 }
 h3 {
-  font-size: clamp(24px, 2.5vw, 36px);
+  font-size: clamp(24px, 2.5cqw, 36px);
 }
 svg {
   display: inline-block;
@@ -125,20 +146,20 @@ svg {
   text-align: center;
 }
 .section {
-  padding: clamp(58px, 8vw, 122px) 6vw;
+  padding: clamp(58px, 8cqw, 122px) 6cqw;
 }
 .sub {
   max-width: 660px;
   margin: 20px auto;
   line-height: 1.5;
-  font-size: clamp(18px, 1.55vw, 22px);
+  font-size: clamp(18px, 1.55cqw, 22px);
   text-wrap: balance;
 }
 
 [hidden] {
   display: none !important;
 }
-@media (max-width: 680px) {
+@container page (max-width: 680px) {
   .brand {
     width: 88px;
   }
@@ -176,10 +197,10 @@ svg {
   padding: 18px 1%;
   justify-content: space-between;
   z-index: 4;
-  font: 610 clamp(15px, 1.12vw, 18px) Fredoka;
+  font: 610 clamp(15px, 1.12cqw, 18px) Fredoka;
 }
 .nav nav {
-  gap: clamp(15px, 1.45vw, 34px);
+  gap: clamp(15px, 1.45cqw, 34px);
   white-space: nowrap;
 }
 .nav nav a {
@@ -252,7 +273,7 @@ svg {
   right: 0;
   top: calc(100% + 10px);
   width: 224px;
-  max-height: calc(100svh - 100px);
+  max-height: calc(100cqh - 100px);
   overflow-y: auto;
   border-radius: 24px;
   box-shadow: 0 5px 0 #29315f17, 0 12px 34px #19245130;
@@ -369,7 +390,7 @@ svg {
   gap: 0.38em;
   align-items: center;
   color: var(--purple);
-  font-size: clamp(24px, 2.15vw, 46px);
+  font-size: clamp(24px, 2.15cqw, 46px);
   padding: 0.48em 0.72em;
   transition:
     rotate 0.35s,
@@ -428,7 +449,7 @@ svg {
   isolation: isolate;
   overflow: hidden;
   background: var(--sky);
-  height: 100svh;
+  height: 100cqh;
   min-height: 680px;
   max-height: 1230px;
   display: flex;
@@ -463,37 +484,37 @@ svg {
   z-index: -1;
 }
 #cinema {
-  width: min(100%, 112svh, 78vw);
+  width: min(100%, 112cqh, 78cqw);
   height: 100%;
   display: block;
   margin: auto;
 }
 #hi {
   top: 15%;
-  left: calc(50% + min(17vw, 24svh));
-  font-size: clamp(19px, 1.7vw, 32px);
+  left: calc(50% + min(17cqw, 24cqh));
+  font-size: clamp(19px, 1.7cqw, 32px);
   min-height: 44px;
 }
 .headline {
-  margin-top: clamp(94px, 11.5svh, 155px);
+  margin-top: clamp(94px, 11.5cqh, 155px);
   padding-inline: 14px;
 }
 .headline h1 {
-  font-size: clamp(50px, min(6vw, 8.25svh), 105px);
+  font-size: clamp(50px, min(6cqw, 8.25cqh), 105px);
 }
 .headline p {
-  font-size: clamp(18px, min(1.65vw, 2.45svh), 26px);
+  font-size: clamp(18px, min(1.65cqw, 2.45cqh), 26px);
   font-weight: 800;
   margin: 14px auto 0;
-  max-width: min(80vw, 1050px);
+  max-width: min(80cqw, 1050px);
   text-wrap: balance;
   line-height: 1.3;
 }
 .entry {
-  margin-top: clamp(15px, 2.4svh, 38px);
+  margin-top: clamp(15px, 2.4cqh, 38px);
 }
 .entry .btn {
-  font-size: clamp(21px, 1.7vw, 28px);
+  font-size: clamp(21px, 1.7cqw, 28px);
   padding: 13px 32px;
 }
 .hero-links,
@@ -602,7 +623,7 @@ svg {
     padding: 12px 16px;
     box-shadow: 0 12px 40px #19245135;
     border-radius: 25px;
-    max-height: calc(100svh - 80px);
+    max-height: calc(100cqh - 80px);
     overflow: auto;
     font-size: 17px;
     transform-origin: top right;
@@ -619,7 +640,7 @@ svg {
     box-shadow: none;
   }
 }
-@media (max-width: 767px), (max-aspect-ratio: 4/5) {
+@container page (max-width: 767px) or (max-aspect-ratio: 4/5) {
   .hero {
     display: grid;
     grid-template-rows: auto minmax(0, 1fr) auto;
@@ -627,23 +648,23 @@ svg {
     max-height: 1120px;
   }
   .headline {
-    margin-top: clamp(76px, 10svh, 112px);
+    margin-top: clamp(76px, 10cqh, 112px);
   }
   .headline h1 {
-    font-size: clamp(36px, 10.4vw, 65px);
+    font-size: clamp(36px, 10.4cqw, 65px);
   }
   .headline h1 span {
     white-space: nowrap;
   }
   .headline p {
-    font-size: clamp(16px, 4.7vw, 23px);
+    font-size: clamp(16px, 4.7cqw, 23px);
     margin-top: 12px;
     max-width: 23em;
   }
   .entry {
     grid-row: 3;
     background: var(--cream);
-    width: 100vw;
+    width: 100cqw;
     position: relative;
     padding: 8px 12px max(2px, env(safe-area-inset-bottom));
     margin: 0;
@@ -660,23 +681,23 @@ svg {
   }
   .entry .btn {
     width: min(100%, 420px);
-    font-size: clamp(19px, 5.5vw, 26px);
+    font-size: clamp(19px, 5.5cqw, 26px);
     min-height: 56px;
     position: relative;
   }
   .hero-links {
-    gap: clamp(14px, 4vw, 26px);
+    gap: clamp(14px, 4cqw, 26px);
     margin-top: 9px;
   }
   .hero-links a {
-    font-size: clamp(13px, 3.55vw, 18px);
+    font-size: clamp(13px, 3.55cqw, 18px);
     gap: 4px;
   }
   .hero .land {
     bottom: 115px;
   }
   .hero .land.offline {
-    height: min(calc(100% - 295px), 115vw);
+    height: min(calc(100% - 295px), 115cqw);
   }
   .land.offline img {
     object-fit: cover;
@@ -689,15 +710,15 @@ svg {
   .action-frame {
     position: relative;
     height: 100%;
-    width: 100vw;
+    width: 100cqw;
     grid-row: 2;
     bottom: 0;
   }
   #hi {
-    top: max(8%, calc(55% - 45vw));
+    top: max(8%, calc(55% - 45cqw));
     left: auto;
     right: 6%;
-    font-size: clamp(16px, 4vw, 23px);
+    font-size: clamp(16px, 4cqw, 23px);
   }
   .more,
   .wave {
@@ -707,26 +728,26 @@ svg {
     bottom: auto;
     left: 5%;
     right: auto;
-    top: max(7%, calc(54% - 45vw));
+    top: max(7%, calc(54% - 45cqw));
   }
   .motion-controls button {
     width: 44px;
     height: 44px;
   }
 }
-@media (max-width: 620px) {
+@container page (max-width: 620px) {
   .nav {
     width: 94%;
     padding: 10px 0;
   }
   .nav .brand {
-    width: clamp(76px, 21vw, 99px);
+    width: clamp(76px, 21cqw, 99px);
   }
   .actions {
     gap: 6px;
   }
   .actions .parents-shortcut {
-    font-size: clamp(13px, 3.5vw, 16px);
+    font-size: clamp(13px, 3.5cqw, 16px);
     padding: 6px;
     gap: 4px;
   }
@@ -743,7 +764,7 @@ svg {
     font-size: 14px;
   }
 }
-@media (max-width: 379px) {
+@container page (max-width: 379px) {
   .actions {
     gap: 4px;
   }
@@ -754,12 +775,12 @@ svg {
     font-size: 0;
   }
 }
-@media (max-width: 767px) and (max-height: 735px) {
+@container page (max-width: 767px) and (max-height: 735px) {
   .headline {
     margin-top: 64px;
   }
   .headline h1 {
-    font-size: clamp(28px, 8.7vw, 40px);
+    font-size: clamp(28px, 8.7cqw, 40px);
   }
   .headline p {
     font-size: 15px;
@@ -788,7 +809,7 @@ svg {
 }
 @media (min-aspect-ratio: 8/5) and (min-width: 768px) {
   .headline {
-    margin-top: max(77px, 10svh);
+    margin-top: max(77px, 10cqh);
   }
   .headline p {
     margin-top: 9px;
@@ -814,15 +835,15 @@ svg {
     width: 80px;
   }
   .headline {
-    margin: clamp(62px, 20svh, 95px) 0 0;
+    margin: clamp(62px, 20cqh, 95px) 0 0;
     width: 52%;
     padding-inline: 10px;
   }
   .headline h1 {
-    font-size: clamp(23px, 4vw, 42px);
+    font-size: clamp(23px, 4cqw, 42px);
   }
   .headline p {
-    font-size: clamp(14px, 2.1vw, 18px);
+    font-size: clamp(14px, 2.1cqw, 18px);
     max-width: 100%;
     margin-top: 8px;
   }
@@ -888,7 +909,7 @@ svg {
 .nav nav .menu-track {
   display: none;
 }
-@media (max-width: 620px) {
+@container page (max-width: 620px) {
   .nav nav .menu-track {
     display: flex;
     align-items: center;
@@ -928,9 +949,9 @@ svg {
     margin-top: 14px;
   }
 }
-@media (min-height: 780px) and (max-width: 550px) {
+@container page (min-height: 780px) and (max-width: 550px) {
   .headline {
-    margin-top: 12svh;
+    margin-top: 12cqh;
   }
   .headline p {
     max-width: 18em;
@@ -944,18 +965,18 @@ svg {
   margin-inline: auto;
 }
 :root {
-  --air: clamp(58px, 7vw, 110px);
+  --air: clamp(58px, 7cqw, 110px);
 }
 body {
-  font-size: clamp(17px, 1.3vw, 20px);
+  font-size: clamp(17px, 1.3cqw, 20px);
 }
 .wrap h2 {
-  font-size: clamp(37px, 4.15vw, 65px);
+  font-size: clamp(37px, 4.15cqw, 65px);
   line-height: 1.04;
   letter-spacing: -0.025em;
 }
 .wrap h3 {
-  font-size: clamp(23px, 1.9vw, 30px);
+  font-size: clamp(23px, 1.9cqw, 30px);
 }
 .wrap h2 + p {
   margin-top: 18px;
@@ -1038,7 +1059,7 @@ body {
   flex-direction: column;
   transform: translate(-50%, -50%);
   padding: 0;
-  font-size: clamp(18px, 1.7vw, 28px);
+  font-size: clamp(18px, 1.7cqw, 28px);
   border-radius: 30px;
   transition: translate 0.2s;
 }
@@ -1135,7 +1156,7 @@ body {
   filter: none;
 }
 .mission {
-  padding: clamp(22px, 2.2vw, 36px);
+  padding: clamp(22px, 2.2cqw, 36px);
   background: var(--cream);
   border-radius: 32px;
   box-shadow:
@@ -1151,7 +1172,7 @@ body {
   width: 16px;
 }
 .mission h3 {
-  font-size: clamp(27px, 2.3vw, 35px);
+  font-size: clamp(27px, 2.3cqw, 35px);
 }
 .mission p {
   margin: 10px 0;
@@ -1171,10 +1192,10 @@ body {
 .theater {
   grid-template-columns: 49% 45%;
   gap: 6%;
-  padding-block: clamp(52px, 5vw, 80px);
+  padding-block: clamp(52px, 5cqw, 80px);
 }
 .ar-illustration figcaption {
-  margin-top: clamp(32px, 3.2vw, 48px);
+  margin-top: clamp(32px, 3.2cqw, 48px);
   color: #eee6ff;
   font-size: 16px;
   text-align: center;
@@ -1200,7 +1221,7 @@ body {
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: clamp(23px, 2.4vw, 36px);
+  font-size: clamp(23px, 2.4cqw, 36px);
   top: 0;
   left: -4%;
   transform: rotate(-10deg);
@@ -1228,7 +1249,7 @@ body {
 }
 .ar-web h3 {
   color: #9bffe6;
-  font-size: clamp(22px, 1.85vw, 28px);
+  font-size: clamp(22px, 1.85cqw, 28px);
 }
 .ar-web > p,
 .ar-update p {
@@ -1251,7 +1272,7 @@ body {
   display: flex;
   align-items: center;
   gap: 9px;
-  font-size: clamp(20px, 1.6vw, 24px);
+  font-size: clamp(20px, 1.6cqw, 24px);
   line-height: 1.12;
   color: #4d249e;
 }
@@ -1262,7 +1283,7 @@ body {
   transform: rotate(-10deg);
 }
 #demo #webar {
-  scroll-margin-top: min(40svh, 300px);
+  scroll-margin-top: min(40cqh, 300px);
   margin-top: 12px;
 }
 #demo #webar .table-tip {
@@ -1297,7 +1318,7 @@ body {
 }
 .control-preview {
   background: linear-gradient(#ede6ff, #dfd2fc);
-  padding: clamp(21px, 3vw, 44px) 4% 22px;
+  padding: clamp(21px, 3cqw, 44px) 4% 22px;
   border-radius: 36px;
   box-shadow: 0 6px #c5adee;
 }
@@ -1307,7 +1328,7 @@ body {
   gap: 3px;
 }
 .control-preview button {
-  font-size: clamp(16px, 1.35vw, 20px);
+  font-size: clamp(16px, 1.35cqw, 20px);
   display: grid;
   justify-items: center;
   gap: 15px;
@@ -1317,7 +1338,7 @@ body {
   min-width: 0;
 }
 .control-preview i {
-  width: clamp(54px, 7vw, 91px);
+  width: clamp(54px, 7cqw, 91px);
   aspect-ratio: 1;
   display: grid;
   place-items: center;
@@ -1386,7 +1407,7 @@ body {
   background: white;
   position: relative;
   border-radius: 14px 36px 36px 14px;
-  padding: clamp(25px, 3.4vw, 50px) clamp(20px, 3vw, 45px) 28px clamp(38px, 4.5vw, 60px);
+  padding: clamp(25px, 3.4cqw, 50px) clamp(20px, 3cqw, 45px) 28px clamp(38px, 4.5cqw, 60px);
   box-shadow:
     0 6px 0 #fff6ce,
     0 12px #47b79a,
@@ -1430,7 +1451,7 @@ body {
 }
 #faq h2 {
   margin-bottom: 32px;
-  font-size: clamp(32px, 4vw, 54px);
+  font-size: clamp(32px, 4cqw, 54px);
 }
 #faq details {
   border-bottom: 2px solid #19245122;
@@ -1441,7 +1462,7 @@ body {
   justify-content: space-between;
   gap: 12px;
   list-style: none;
-  font: 560 clamp(19px, 1.7vw, 25px)/1.25 Fredoka;
+  font: 560 clamp(19px, 1.7cqw, 25px)/1.25 Fredoka;
   padding: 20px 4px;
 }
 #faq summary::-webkit-details-marker {
@@ -1470,7 +1491,7 @@ body {
   gap: 6%;
   align-items: center;
   max-width: 960px;
-  padding-block: clamp(45px, 5vw, 80px);
+  padding-block: clamp(45px, 5cqw, 80px);
 }
 .portrait {
   border-radius: 50%;
@@ -1481,7 +1502,7 @@ body {
   box-shadow: 0 6px #f4ab55;
 }
 #about h2 {
-  font-size: clamp(29px, 3.1vw, 42px);
+  font-size: clamp(29px, 3.1cqw, 42px);
   line-height: 1.18;
 }
 #about p {
@@ -1578,13 +1599,13 @@ body {
   width: 44px;
   border-radius: 50%;
 }
-@media (max-width: 960px) {
+@container page (max-width: 960px) {
   .wrap {
     width: 91%;
   }
   .theater,
   #controls {
-    gap: clamp(20px, 4vw, 48px);
+    gap: clamp(20px, 4cqw, 48px);
   }
   .sea .wrap {
     grid-template-columns: 48% 48%;
@@ -1598,7 +1619,7 @@ body {
     gap: 18px;
   }
 }
-@media (max-width: 780px) {
+@container page (max-width: 780px) {
   .wrap {
     width: min(89%, 540px);
   }
@@ -1628,7 +1649,7 @@ body {
     margin-inline: -3%;
   }
   .place {
-    font-size: clamp(16px, 4.3vw, 23px);
+    font-size: clamp(16px, 4.3cqw, 23px);
   }
   .place > .icon {
     border-width: 4px;
@@ -1675,10 +1696,10 @@ body {
     padding-inline: 18px;
   }
   .control-preview button {
-    font-size: clamp(13px, 3.8vw, 17px);
+    font-size: clamp(13px, 3.8cqw, 17px);
   }
   .control-preview i {
-    width: clamp(46px, 15vw, 74px);
+    width: clamp(46px, 15cqw, 74px);
   }
   #control-tip {
     font-size: 16px;
@@ -1730,7 +1751,7 @@ body {
     margin-left: auto;
   }
 }
-@media (max-width: 365px) {
+@container page (max-width: 365px) {
   .wrap h2 {
     font-size: 32px;
   }
@@ -1762,7 +1783,7 @@ body {
     padding: 12px 0;
   }
 }
-@media (max-width: 360px) {
+@container page (max-width: 360px) {
   .hero-links {
     gap: 10px;
   }

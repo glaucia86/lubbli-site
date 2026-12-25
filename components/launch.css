@@ -41,7 +41,7 @@
   color: #ffdd73;
 }
 #launch.release {
-  padding: clamp(38px, 5vw, 76px) clamp(14px, 5vw, 72px);
+  padding: clamp(38px, 5cqw, 76px) clamp(14px, 5cqw, 72px);
   color: white;
   text-align: left;
   scroll-margin-top: 8px;
@@ -49,8 +49,8 @@
 .release-sky {
   max-width: 1152px;
   margin-inline: auto;
-  padding: clamp(30px, 4vw, 60px);
-  border-radius: clamp(28px, 4.5vw, 52px);
+  padding: clamp(30px, 4cqw, 60px);
+  border-radius: clamp(28px, 4.5cqw, 52px);
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(350px, 41%);
   gap: 34px 4%;
@@ -67,20 +67,20 @@
   display: flex;
   flex-direction: row-reverse;
   align-items: center;
-  gap: clamp(10px, 2vw, 28px);
+  gap: clamp(10px, 2cqw, 28px);
 }
 #launch.release h2 {
-  font-size: clamp(34px, 4vw, 56px);
+  font-size: clamp(34px, 4cqw, 56px);
   line-height: 1.08;
 }
 .release-intro p {
-  font-size: clamp(16px, 1.35vw, 19px);
+  font-size: clamp(16px, 1.35cqw, 19px);
   line-height: 1.45;
   margin-top: 14px;
   color: #f6f4ff;
 }
 .release-art {
-  width: clamp(86px, 10vw, 154px);
+  width: clamp(86px, 10cqw, 154px);
   flex: none;
 }
 #launch.release .wordmark {
@@ -118,7 +118,7 @@
 }
 .release-store span strong {
   font:
-    580 clamp(20px, 1.7vw, 25px)/1.2 Fredoka,
+    580 clamp(20px, 1.7cqw, 25px)/1.2 Fredoka,
     system-ui;
 }
 .release-store small {
@@ -159,7 +159,7 @@ a.release-store:hover {
   flex-basis: 100%;
 }
 .release-email h3 {
-  font-size: clamp(25px, 2.45vw, 34px);
+  font-size: clamp(25px, 2.45cqw, 34px);
   line-height: 1.14;
   color: #fff;
 }
@@ -167,7 +167,7 @@ a.release-store:hover {
   margin: 10px auto 0;
   max-width: 63ch;
   color: #f6f4ff;
-  font-size: clamp(16px, 1.3vw, 18px);
+  font-size: clamp(16px, 1.3cqw, 18px);
   text-wrap: pretty;
 }
 #launch.release .privacy-btn {
@@ -199,7 +199,7 @@ a.release-store:hover {
     0 14px 30px #100b4e44;
   color: var(--ink);
   text-align: left;
-  padding: clamp(22px, 3vw, 38px) clamp(22px, 3.5vw, 44px) 12px;
+  padding: clamp(22px, 3cqw, 38px) clamp(22px, 3.5cqw, 44px) 12px;
 }
 .release-alerts::before {
   content: '';
@@ -225,7 +225,7 @@ a.release-store:hover {
   grid-column: 2;
   grid-row: 1 / 4;
   position: relative;
-  width: clamp(100px, 11vw, 140px);
+  width: clamp(100px, 11cqw, 140px);
   padding: 8px;
   background: white;
   box-shadow:
@@ -233,7 +233,7 @@ a.release-store:hover {
     0 6px 18px #45237621;
   border-radius: 6px;
   transform: rotate(6deg);
-  margin-right: 2vw;
+  margin-right: 2cqw;
 }
 .release-stamp img {
   display: block;
@@ -252,7 +252,7 @@ a.release-store:hover {
   transform: rotate(-17deg);
 }
 .release-letter h3 {
-  font-size: clamp(30px, 3vw, 40px);
+  font-size: clamp(30px, 3cqw, 40px);
   line-height: 1.1;
 }
 .release-letter .release-privacy {
@@ -265,7 +265,7 @@ a.release-store:hover {
 }
 .release-letter p {
   max-width: 59ch;
-  font-size: clamp(16px, 1.35vw, 19px);
+  font-size: clamp(16px, 1.35cqw, 19px);
   line-height: 1.42;
   text-wrap: pretty;
 }
@@ -317,7 +317,7 @@ a.release-store:hover {
 .release-alerts ol {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(16px, 2vw, 30px);
+  gap: clamp(16px, 2cqw, 30px);
   padding: 10px 0 18px;
   margin: 0;
   list-style: none;
@@ -352,7 +352,7 @@ a.release-store:hover {
 #release-notify {
   margin: 18px auto;
   background: white;
-  padding: clamp(14px, 3vw, 28px);
+  padding: clamp(14px, 3cqw, 28px);
   max-width: 740px;
   border-radius: 24px;
   color: var(--ink);
@@ -492,7 +492,7 @@ a.release-store:hover {
   font-size: 17px;
   padding: 10px 16px;
 }
-@media (max-width: 960px) {
+@container page (max-width: 960px) {
   .release-sky {
     grid-template-columns: minmax(0, 1fr);
     gap: 24px;
@@ -507,7 +507,7 @@ a.release-store:hover {
     margin-inline: auto;
   }
 }
-@media (max-width: 840px) {
+@container page (max-width: 840px) {
   .release-alerts ol {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -518,7 +518,7 @@ a.release-store:hover {
     padding-left: 45px;
   }
 }
-@media (max-width: 620px) {
+@container page (max-width: 620px) {
   .release-language span {
     width: 100%;
   }
@@ -539,11 +539,11 @@ a.release-store:hover {
     gap: 12px;
   }
   .release-letter h3 {
-    font-size: clamp(23px, 6vw, 30px);
+    font-size: clamp(23px, 6cqw, 30px);
   }
   .release-stamp {
     grid-row: 1;
-    width: clamp(55px, 16vw, 84px);
+    width: clamp(55px, 16cqw, 84px);
     padding: 4px;
     margin-right: 2px;
   }
@@ -572,7 +572,7 @@ a.release-store:hover {
     font-size: 19px;
   }
 }
-@media (max-width: 550px) {
+@container page (max-width: 550px) {
   .release-sky {
     padding: 32px 18px 26px;
     text-align: center;
@@ -605,7 +605,7 @@ a.release-store:hover {
     height: 28px;
   }
   .release-store span strong {
-    font-size: clamp(17px, 4.4vw, 21px);
+    font-size: clamp(17px, 4.4cqw, 21px);
   }
   .release-store small {
     font-size: 13px;
@@ -620,7 +620,7 @@ a.release-store:hover {
     border-radius: 16px;
   }
 }
-@media (max-width: 400px) {
+@container page (max-width: 400px) {
   .release-store {
     grid-template-columns: 1fr;
     justify-items: center;

@@ -192,6 +192,52 @@ test('mobile store badges and adventure fit above a touch navigation bar', async
   await expect(dock).toBeHidden()
 })
 
+test('a tall touch screen with a wide layout viewport keeps phone controls and a stacked preview', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(!isMobile)
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.setViewportSize({ width: 980, height: 1768 })
+  await page.goto('./')
+  const dock = page.locator('.mobile-dock')
+  const preview = page.locator('.handset')
+  const title = page.locator('.tour-title')
+  const play = page.locator('#play-puddle')
+  const badges = page.locator('.hero-stores a')
+  await expect(dock).toBeInViewport({ ratio: 1 })
+  await expectPageFits(page)
+  const bar = (await dock.boundingBox())!
+  expect(bar.height).toBeGreaterThan(0.15 * bar.width)
+  expect((await play.boundingBox())!.width).toBeGreaterThan(0.8 * bar.width)
+  expect((await page.locator('.hamb').boundingBox())!.width).toBeGreaterThan(0.1 * bar.width)
+  await expect(badges).toHaveCount(2)
+  for (const badge of await badges.all()) {
+    await expect(badge).toBeInViewport({ ratio: 1 })
+    const box = (await badge.boundingBox())!
+    expect(box.y + box.height).toBeLessThanOrEqual(bar.y)
+  }
+  const app = dock.locator('[href="#how"]')
+  await app.tap()
+  await expect(app).toHaveAttribute('aria-current', 'location')
+  const heading = (await title.boundingBox())!
+  const phone = (await preview.boundingBox())!
+  expect(phone.y).toBeGreaterThanOrEqual(heading.y + heading.height)
+  expect(phone.y + phone.height).toBeLessThanOrEqual(bar.y)
+  await dock.locator('[href="#top"]').tap()
+  // A portrait 16:10 tablet has room for the side-by-side tour.
+  await page.setViewportSize({ width: 800, height: 1280 })
+  await expect(dock).toBeHidden()
+  await expectPageFits(page)
+  const tabletTitle = (await title.boundingBox())!
+  expect((await preview.boundingBox())!.x).toBeGreaterThan(tabletTitle.x + tabletTitle.width)
+  await page.setViewportSize({ width: 980, height: 1768 })
+  await expect(dock).toBeInViewport({ ratio: 1 })
+  await play.tap()
+  await expect(dock).toBeHidden()
+  await expect(page.locator('.play-dialog')).toBeInViewport({ ratio: 0.99 })
+})
+
 test('the Portuguese opening plays the current Tess recording at a content-versioned URL', async ({
   page,
 }) => {

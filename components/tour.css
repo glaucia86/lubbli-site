@@ -24,7 +24,7 @@
   align-items: center;
   gap: 12px;
   text-align: left;
-  font-size: clamp(18px, 1.48vw, 22px);
+  font-size: clamp(18px, 1.48cqw, 22px);
   border-radius: 20px;
   background: #fff;
   border: 2px solid #efdfbd;
@@ -351,7 +351,7 @@
 .parent-cases > div {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(14px, 2vw, 26px);
+  gap: clamp(14px, 2cqw, 26px);
 }
 .parent-cases article {
   background: white;
@@ -361,7 +361,7 @@
   padding: 12px 12px 24px;
 }
 .parent-cases figure {
-  height: clamp(150px, 16vw, 210px);
+  height: clamp(150px, 16cqw, 210px);
   background: linear-gradient(120deg, #e2f9ff, #b6eaff);
   border-radius: 22px;
   overflow: hidden;
@@ -403,7 +403,7 @@
   border-top: 2px dashed #e6dff6;
   line-height: 1.45;
 }
-@media (max-width: 1040px) {
+@container page (max-width: 1040px) {
   .showcase .wrap {
     grid-template-columns: 54% 42%;
     gap: 20px 4%;
@@ -420,15 +420,20 @@
     padding-inline: 8px;
   }
 }
-@media (max-width: 780px) {
+@container page (max-width: 780px) {
   .showcase .wrap {
     grid-template-columns: 100%;
     grid-template-areas: 'title' 'scene' 'steps';
-    gap: 25px;
+    gap: 20px;
+    padding-top: 24px;
     text-align: center;
   }
   .handset {
-    width: min(85%, 51svh, 270px);
+    /* Leave space for the introduction and the fixed navigation. */
+    width: min(85%, clamp(218px, (100cqh - 296px) * 9 / 17, 270px));
+  }
+  .tour-title h2 {
+    font-size: clamp(28px, 7.5cqw, 37px);
   }
   .display-case::before {
     width: 107%;
@@ -503,7 +508,7 @@
 .showcase .store-links a {
   position: relative;
 }
-@media (max-width: 780px) {
+@container page (max-width: 780px) {
   .showcase .store-links span {
     display: none;
   }
@@ -526,7 +531,7 @@
     font-size: 15px;
   }
 }
-@media (max-width: 375px) {
+@container page (max-width: 375px) {
   .showcase .store-links a {
     padding: 8px 5px;
     column-gap: 4px;

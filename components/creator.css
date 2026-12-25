@@ -30,7 +30,7 @@
   grid-template-columns: 49% 47%;
   gap: 0 4%;
   align-items: center;
-  padding-block: clamp(32px, 4vw, 72px) clamp(68px, 8vw, 125px);
+  padding-block: clamp(32px, 4cqw, 72px) clamp(68px, 8cqw, 125px);
 }
 .creator-title {
   align-self: end;
@@ -43,7 +43,7 @@
   color: #5325b4;
   width: fit-content;
   font:
-    600 clamp(18px, 1.6vw, 22px)/1.2 Fredoka,
+    600 clamp(18px, 1.6cqw, 22px)/1.2 Fredoka,
     sans-serif;
 }
 .creator-title .story-kicker {
@@ -62,7 +62,7 @@
   width: 1.08em;
 }
 .creator h1 {
-  font-size: clamp(48px, 5.8vw, 82px);
+  font-size: clamp(48px, 5.8cqw, 82px);
   margin: 19px 0 22px;
   text-wrap: pretty;
 }
@@ -72,7 +72,7 @@
   display: block;
 }
 .creator-start p {
-  font-size: clamp(18px, 1.5vw, 22px);
+  font-size: clamp(18px, 1.5cqw, 22px);
   line-height: 1.5;
   text-wrap: pretty;
   max-width: 48ch;
@@ -172,7 +172,7 @@
   filter: drop-shadow(0 8px 5px #23407225);
 }
 .storybook {
-  padding-block: clamp(32px, 4vw, 70px) var(--air);
+  padding-block: clamp(32px, 4cqw, 70px) var(--air);
   text-align: center;
 }
 .storybook .story-kicker {
@@ -183,7 +183,7 @@
   margin-inline: auto;
 }
 .open-book {
-  margin: clamp(32px, 4vw, 54px) auto 15px;
+  margin: clamp(32px, 4cqw, 54px) auto 15px;
   width: min(100%, 1000px);
   display: grid;
   grid-template-columns: 48% 52%;
@@ -220,7 +220,7 @@
   position: absolute;
   top: 8%;
   right: 8%;
-  font-size: clamp(22px, 2.3vw, 34px);
+  font-size: clamp(22px, 2.3cqw, 34px);
   background: white;
   color: var(--purple);
   padding: 0.36em 0.7em;
@@ -231,7 +231,7 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  padding: clamp(26px, 4vw, 58px);
+  padding: clamp(26px, 4cqw, 58px);
   background: linear-gradient(90deg, #e7e0f1, transparent 5%);
 }
 .book-leaf:before {
@@ -250,7 +250,7 @@
   font-size: 16px;
 }
 .book-leaf h3 {
-  font-size: clamp(27px, 3vw, 40px);
+  font-size: clamp(27px, 3cqw, 40px);
   margin-block: 14px;
 }
 .book-turn {
@@ -301,7 +301,7 @@
   font-family: monospace;
 }
 .career-lead h2 {
-  font-size: clamp(36px, 4.2vw, 60px);
+  font-size: clamp(36px, 4.2cqw, 60px);
 }
 .career-lead h2 + p {
   color: #f8f3ff;
@@ -352,7 +352,7 @@
 .career-details p,
 .career-details a {
   margin-top: 7px;
-  font-size: clamp(16px, 1.25vw, 18px);
+  font-size: clamp(16px, 1.25cqw, 18px);
   line-height: 1.5;
 }
 .career-details p {
@@ -362,7 +362,7 @@
   background: #ffedb6;
 }
 .creator-note .wrap {
-  padding-block: clamp(46px, 5vw, 76px);
+  padding-block: clamp(46px, 5cqw, 76px);
   grid-template-columns: 45% 47%;
 }
 .note-quote {
@@ -371,7 +371,7 @@
 }
 .note-quote blockquote {
   margin: 0;
-  font-size: clamp(27px, 2.6vw, 38px);
+  font-size: clamp(27px, 2.6cqw, 38px);
   line-height: 1.16;
   padding: 7%;
   color: #5620b8;
@@ -389,7 +389,7 @@
   transform: rotate(-8deg);
 }
 .note-letter h2 {
-  font-size: clamp(34px, 3.5vw, 50px);
+  font-size: clamp(34px, 3.5cqw, 50px);
 }
 .note-letter .forward {
   min-height: 44px;
@@ -402,12 +402,12 @@
   justify-content: center;
   gap: 16px 36px;
   flex-wrap: wrap;
-  padding-block: clamp(30px, 4vw, 54px);
+  padding-block: clamp(30px, 4cqw, 54px);
 }
 .story-actions .forward {
   margin-top: 0;
 }
-@media (max-width: 780px) {
+@container page (max-width: 780px) {
   .creator-intro,
   .creator-engineering .wrap,
   .creator-note .wrap,
@@ -425,7 +425,7 @@
     font-size: 17px;
   }
   .creator h1 {
-    font-size: clamp(34px, 8.9vw, 52px);
+    font-size: clamp(34px, 8.9cqw, 52px);
     margin: 14px auto 0;
   }
   .creator h1 .wordmark {
@@ -469,7 +469,7 @@
     object-position: 50% 59%;
   }
   .book-leaf {
-    padding: 17px clamp(16px, 5vw, 32px) 23px;
+    padding: 17px clamp(16px, 5cqw, 32px) 23px;
     background: none;
   }
   .book-leaf:before {

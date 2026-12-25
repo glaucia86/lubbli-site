@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { Locale } from '../content'
 import { Icon } from './art'
 import './mobile-dock.css'
@@ -22,12 +22,12 @@ const names = {
 
 export function MobileDock({ locale, hidden }: { locale: Locale; hidden: boolean }) {
   const [current, setCurrent] = useState(0)
+  const dock = useRef<HTMLElement>(null)
   const labels = names[locale]
   useEffect(() => {
-    const portrait = window.matchMedia('(max-width: 767px) and (min-height: 540px)')
     const sections = tabs.map(([id]) => document.getElementById(id))
     function update() {
-      if (!portrait.matches) return
+      if (!dock.current?.offsetHeight) return
       const line = window.innerHeight / 3
       let visible = -1
       for (const [i, section] of sections.entries()) {
@@ -46,9 +46,9 @@ export function MobileDock({ locale, hidden }: { locale: Locale; hidden: boolean
       window.removeEventListener('scroll', update)
       window.removeEventListener('resize', update)
     }
-  }, [])
+  }, [hidden])
   return (
-    <nav className="mobile-dock" aria-label={labels.nav} hidden={hidden}>
+    <nav ref={dock} className="mobile-dock" aria-label={labels.nav} hidden={hidden}>
       {tabs.map(([id, icon], i) => (
         <a
           key={id}

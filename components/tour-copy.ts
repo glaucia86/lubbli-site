@@ -3,7 +3,7 @@ export const tourCopy = {
     inside: 'Inside the app',
     preview: 'Interactive preview · App in development',
     title: 'A little dinosaur to teach',
-    intro: 'Try the opening of the story and a move from adventure 07 on the phone below.',
+    intro: 'Hatch the egg, pick a name and teach your dinosaur to jump.',
     steps: ['Open the egg', 'Name your friend', 'Teach a word', 'Keep a memory'],
     notes: [
       'Meet the robot at the Magic Nest and help the baby hatch.',
@@ -37,7 +37,7 @@ export const tourCopy = {
     inside: 'Por dentro do app',
     preview: 'Simulação interativa · App em desenvolvimento',
     title: 'Um filhote para ensinar',
-    intro: 'Experimente no celular abaixo o início da história e um movimento da aventura 07.',
+    intro: 'Abra o ovo, escolha um nome e ensine o dinossaurinho a pular.',
     steps: ['Abra o ovo', 'Escolha um nome', 'Ensine uma palavra', 'Guarde a lembrança'],
     notes: [
       'Encontre a robô no Ninho Mágico e ajude o filhote a sair do ovo.',
@@ -67,7 +67,7 @@ export const tourCopy = {
     inside: 'Dentro de la app',
     preview: 'Simulación interactiva · App en desarrollo',
     title: 'Un dinosaurio al que enseñar',
-    intro: 'Prueba en el móvil de abajo el inicio de la historia y un movimiento de la aventura 07.',
+    intro: 'Abre el huevo, elige un nombre y enseña a tu dinosaurio a saltar.',
     steps: ['Abre el huevo', 'Elige un nombre', 'Enseña una palabra', 'Guarda el recuerdo'],
     notes: [
       'Encuentra a la robot en el Nido Mágico y ayuda al pequeño a salir del huevo.',

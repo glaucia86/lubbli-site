@@ -1,11 +1,15 @@
 .mobile-dock {
   display: none;
 }
+html:has(.mobile-dock) {
+  --mobile-dock: calc(74px + env(safe-area-inset-bottom, 0px));
+}
 @media screen and (max-width: 767px) and (min-height: 540px) {
   html:has(.mobile-dock) {
-    --mobile-dock: calc(74px + env(safe-area-inset-bottom, 0px));
     scroll-padding-bottom: var(--mobile-dock);
   }
+}
+@container page (max-width: 767px) and (min-height: 540px) {
   body:has(.mobile-dock) .horizon {
     padding-bottom: var(--mobile-dock);
   }
@@ -16,7 +20,7 @@
     height: var(--mobile-dock);
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
-    padding: 6px max(6px, (100vw - 520px) / 2) calc(6px + env(safe-area-inset-bottom, 0px));
+    padding: 6px max(6px, (100cqw - 520px) / 2) calc(6px + env(safe-area-inset-bottom, 0px));
     background: white;
     border-radius: 22px 22px 0 0;
     box-shadow: 0 -3px 22px #1b11441a;
@@ -30,7 +34,7 @@
     align-items: center;
     gap: 4px;
     font:
-      570 clamp(13px, 3.4vw, 15px)/1.1 Fredoka,
+      570 clamp(13px, 3.4cqw, 15px)/1.1 Fredoka,
       sans-serif;
     border-radius: 17px;
   }

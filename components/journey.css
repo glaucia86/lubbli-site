@@ -27,7 +27,7 @@
   align-items: center;
   gap: 8px;
   font:
-    580 clamp(16px, 1.4vw, 20px)/1.15 Fredoka,
+    580 clamp(16px, 1.4cqw, 20px)/1.15 Fredoka,
     sans-serif;
   border-radius: 40px;
   padding: 11px 18px;
@@ -64,8 +64,8 @@
   position: relative;
   width: 100%;
   aspect-ratio: 560 / 340;
-  border: clamp(7px, 1vw, 12px) solid #211e40;
-  border-radius: clamp(24px, 4vw, 46px);
+  border: clamp(7px, 1cqw, 12px) solid #211e40;
+  border-radius: clamp(24px, 4cqw, 46px);
   overflow: hidden;
   background: #fbe2bc;
   box-shadow:
@@ -138,7 +138,7 @@
   border-radius: 40px;
   background: white;
   box-shadow: 0 4px 0 #6431162b;
-  font-size: clamp(17px, 2.1vw, 28px);
+  font-size: clamp(17px, 2.1cqw, 28px);
   color: var(--purple);
   animation: journey-cue 0.32s ease-out;
 }
@@ -173,14 +173,14 @@
 .journey-commands button {
   background: #fff;
   box-shadow: 0 5px 0 #17698570;
-  padding-inline: clamp(18px, 2.8vw, 42px);
-  font-size: clamp(19px, 1.8vw, 24px);
+  padding-inline: clamp(18px, 2.8cqw, 42px);
+  font-size: clamp(19px, 1.8cqw, 24px);
 }
 .journey-commands button:active {
   transform: translateY(3px);
   box-shadow: 0 2px 0 #17698570;
 }
-@media (max-width: 780px) {
+@container page (max-width: 780px) {
   .journey-view {
     grid-area: auto;
     margin-top: 20px;
@@ -189,7 +189,7 @@
     gap: 10px;
   }
 }
-@media (max-width: 480px) {
+@container page (max-width: 480px) {
   .journey-mode button,
   .journey-commands button {
     padding-inline: 12px;
