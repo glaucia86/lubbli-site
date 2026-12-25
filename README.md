@@ -1,28 +1,108 @@
-# <img src="public/assets/lubbli.svg" alt="Lubbli" width="171" />
+<p align="center">
+  <a href="https://glaucia86.github.io/lubbli-site/"><img src="public/assets/lubbli.svg" alt="Lubbli" width="245"></a>
+</p>
 
-The site uses **React + TypeScript** with the **Next.js App Router**. Families can hear English words, make the 3D character jump, spin or dance, and print a game to play together.
+<p align="center">
+  <a href="https://github.com/glaucia86/lubbli-site/actions/workflows/pages.yml"><img alt="Build, tests and deployment on main" src="https://img.shields.io/github/actions/workflow/status/glaucia86/lubbli-site/pages.yml?branch=main&amp;label=Build%20%2B%20tests%20%2B%20deploy&amp;logo=githubactions&amp;style=for-the-badge&amp;labelColor=242044&amp;logoColor=white"></a>
+  <a href="https://github.com/glaucia86/lubbli-site/deployments/github-pages"><img alt="Latest GitHub Pages deployment" src="https://img.shields.io/github/deployments/glaucia86/lubbli-site/github-pages?label=Pages&amp;logo=githubpages&amp;style=for-the-badge&amp;labelColor=242044&amp;logoColor=white"></a>
+  <a href="https://glaucia86.github.io/lubbli-site/"><img alt="Live site availability" src="https://img.shields.io/website?url=https%3A%2F%2Fglaucia86.github.io%2Flubbli-site%2F&amp;up_message=online&amp;down_message=offline&amp;label=Site&amp;style=for-the-badge&amp;labelColor=242044"></a>
+</p>
 
-[Open the site in English](https://glaucia86.github.io/lubbli-site/) · [Português do Brasil](https://glaucia86.github.io/lubbli-site/pt-br.html) · [Español](https://glaucia86.github.io/lubbli-site/es.html)
+<p align="center">
+  <a href="next.config.ts"><img alt="Next.js 16.5.3" src="https://img.shields.io/badge/Next.js-16.5.3-592cce?logo=nextdotjs&amp;style=for-the-badge&amp;labelColor=242044&amp;logoColor=white"></a>
+  <a href="components/home.tsx"><img alt="React 19.3.1" src="https://img.shields.io/badge/React-19.3.1-592cce?logo=react&amp;style=for-the-badge&amp;labelColor=242044&amp;logoColor=white"></a>
+  <a href="tsconfig.json"><img alt="TypeScript 5.9.3 in strict mode" src="https://img.shields.io/badge/TypeScript-5.9.3-592cce?logo=typescript&amp;style=for-the-badge&amp;labelColor=242044&amp;logoColor=white"></a>
+  <a href="scene/"><img alt="Three.js 0.188.0" src="https://img.shields.io/badge/Three.js-r188-00766c?logo=threedotjs&amp;style=for-the-badge&amp;labelColor=242044&amp;logoColor=white"></a>
+  <a href="tests/"><img alt="Playwright Test 1.66.1" src="https://img.shields.io/badge/Playwright-1.66.1-00766c?style=for-the-badge&amp;labelColor=242044"></a>
+</p>
 
-[![Lubbli waving beside a baby triceratops on the English homepage](public/assets/lumi-en.jpg)](https://glaucia86.github.io/lubbli-site/)
+<p align="center">
+  <strong><a href="https://glaucia86.github.io/lubbli-site/">Play in English</a></strong> ·
+  <a href="https://glaucia86.github.io/lubbli-site/pt-br.html">Português do Brasil</a> ·
+  <a href="https://glaucia86.github.io/lubbli-site/es.html">Español</a>
+</p>
 
-## How the site works
+# English with Lubbli
 
-| Technology | What it does | Where to look |
+**A baby dinosaur needs help crossing a puddle.** Watch Lubbli jump on the bridge. When it’s your turn, tap the arrow to send the dinosaur over the water. Then put the phone away and let your child make a favorite toy jump with a word or a gesture.
+
+This is the website and playable preview for **Lubbli**, an English app in development for children ages 3–10. The adventure works with sound off, without a camera, microphone or account. Family instructions are available in three languages. The words children practice stay in English.
+
+<p align="center">
+  <a href="docs/preview-desktop.png"><img src="docs/preview-desktop.png" alt="Lubbli and the baby dinosaur on the desktop homepage" width="74%"></a>
+  <a href="docs/preview-mobile.png"><img src="docs/preview-mobile.png" alt="The Lubbli homepage on a narrow phone screen" width="21%"></a>
+</p>
+
+## Contents
+
+1. [Try the adventure](#try-the-adventure)
+2. [On screen and on the table](#on-screen-and-on-the-table)
+3. [Architecture](#architecture) and [technology stack](#technology-stack)
+4. [Run locally](#run-locally)
+5. [Build, test and deploy](#build-test-and-deploy)
+6. [Privacy and launch alerts](#privacy-and-launch-alerts)
+7. [About the creator](#about-the-creator)
+
+## Try the adventure
+
+1. Open [the homepage](https://glaucia86.github.io/lubbli-site/) and select **Try the adventure**. Wait for the robot to demonstrate **Jump!**. Use the arrow by touch or keyboard.
+2. Open the star to pause, even in midair. Choose **Show me** for another example or **Keep playing** to continue. With reduced motion enabled, poses show the action. If WebGL is unavailable, pictures guide the same turns.
+3. After landing, choose **Play again** or [**Play at home**](https://glaucia86.github.io/lubbli-site/familias.html?lang=en). Listen to the word, try it with a toy and switch roles. Select **Print this game** to keep a copy.
+
+[Inside the app](https://glaucia86.github.io/lubbli-site/#how) is an interactive simulation of the planned experience. Open the egg in the Magic Nest, choose a nickname, show the dinosaur how to jump and find a sticker in its book. The preview runs once when it comes into view. You can pause it or pick a step, and reduced motion starts in manual mode. Names come from three presets and stay in memory.
+
+<p align="center">
+  <a href="https://glaucia86.github.io/lubbli-site/#how"><img src="docs/preview-app.png" alt="Interactive phone preview of the Magic Nest and the four steps of the journey" width="85%"></a>
+</p>
+
+The [adventure map](https://glaucia86.github.io/lubbli-site/#journey) previews more missions. Stickers are temporary. A single tap doesn’t tell you whether a child recognizes a word or can use it independently.
+
+## On screen and on the table
+
+Open [the clearing](https://glaucia86.github.io/lubbli-site/#demo). For camera play, have a grown-up choose a clear, stable table.
+
+| Mode | What to try | Limit |
 | --- | --- | --- |
-| React 19 | Renders the interface and manages language selection, sound and the interactive demo. | [Home component](components/home.tsx) · [Word game](components/demo.tsx) |
-| TypeScript 5.9 | Checks component props, translations and animation commands in strict mode. | [Compiler settings](tsconfig.json) · [Language types](content/index.ts) |
-| Next.js 16 | Provides the App Router and generates the static pages for GitHub Pages. | [Routes](app/) · [Export settings](next.config.ts) |
-| Three.js | Renders and animates the robot and dinosaur in the browser. | [Opening scene](scene/opening.ts) · [3D viewer](scene/view.ts) |
-| WebAR | Places the character on a table using WebXR or opens the animated USDZ model in Apple Quick Look. | [AR controls](components/web-ar.tsx) · [Surface detection](scene/ar.ts) |
+| **Play without camera** | Choose **Jump!** or **Dance!** for the dinosaur. | Works on screen even if AR permission is denied. |
+| **WebXR** | Select **Open AR camera**, allow access, move slowly until the ring appears and place the pair. Try both commands, move the scene and exit AR. | Requires a compatible browser and device with immersive AR, hit testing and a DOM overlay in a secure context. |
+| **Apple Quick Look** | Select **Open in Apple Quick Look** on a supported Apple device. In the [animated model](https://glaucia86.github.io/lubbli-site/assets/lubbli.usdz), the robot jumps, the dinosaur follows and the pair dance together. | The system viewer plays a sequence. Return to the browser to choose each move. |
 
-The Portuguese, Spanish and family pages keep their `.html` URLs because `next build` exports the React pages to `out/`. Edit the `.tsx` components and `.ts` modules in the source tree. React handles interactions in the browser after the page loads.
+To update the Apple model after changing the characters, install the project dependencies and run `uv run scripts/export-usdz.py` with Node.js 24 and [uv](https://docs.astral.sh/uv/). The [exporter](scripts/export-usdz.mjs) samples the shared animation. The [packaging script](scripts/export-usdz.py) uses Python 3.11+ and OpenUSD 26.11 to validate both characters, the jump, landing and dance before replacing the checked-in USDZ. This runs separately from the website build.
 
-See [package.json](package.json) for dependencies and scripts, and [package-lock.json](package-lock.json) for the exact installed versions.
+## Architecture
+
+```mermaid
+flowchart TD
+    Source["App Router, React and translations"] --> Build["Next.js static export"]
+    Build --> Pages["GitHub Pages serves out/"]
+    Pages --> Browser["Family browser"]
+    Browser --> Play["Adventure clock and controls"]
+    Play --> Scene["Three.js"]
+    Play -->|"WebGL unavailable"| Pictures["Picture mode"]
+    Scene -->|"Optional camera permission"| XR["WebXR tabletop"]
+    Browser -->|"Optional USDZ"| Apple["Apple Quick Look"]
+    Browser --> Home["Family activity and print view"]
+    Home -.->|"Adult opens launch alerts"| Form["Brevo hosted form"]
+    Form --> Confirm["Email confirmation"]
+```
+
+The [phone preview](components/tour.tsx) loads the 3D crossing for the teaching step. The [adventure controller](components/adventure.ts) tracks whose turn it is and how much time has elapsed. The [3D scene](scene/view.ts) reads that clock so the dinosaur can pause while the AR camera continues to track the table. The [opening](scene/opening.ts) uses the same [dinosaur](scene/dino.ts) inside its egg.
+
+### Technology stack
+
+| Component | Version | Role |
+| --- | --- | --- |
+| [Next.js](next.config.ts) | 16.5.3 | Exports the [App Router pages](app/) as HTML and static assets. |
+| [React](components/home.tsx) | 19.3.1 | Handles language selection, the adventure, sound and family activities. |
+| [TypeScript](tsconfig.json) | 5.9.3 | Checks props, translations and animation commands in strict mode. |
+| [Three.js](scene/) | 0.188.0 | Renders the characters, bridge and clearing in WebGL 2. |
+| [Playwright Test](playwright.config.ts) | 1.66.1 | Runs Chromium tests against the export and exercises the scene logic in Node.js. |
+
+See [package.json](package.json) for scripts and [package-lock.json](package-lock.json) for resolved versions. Update the [English](content/en.json), [Brazilian Portuguese](content/pt-BR.json) and [Spanish](content/es.json) copy together. The [game controls](components/play-copy.ts), [family activity](app/%28english%29/familias/family-copy.ts) and [launch messages](components/launch-copy.ts) have their own translations.
 
 ## Run locally
 
-Use Node.js 24 and npm to match the deployment workflow.
+Use Node.js 24 and npm to match CI. The project declares Node.js 22.14 or newer.
 
 ```sh
 git clone https://github.com/glaucia86/lubbli-site.git
@@ -31,16 +111,15 @@ npm ci
 npm run dev
 ```
 
-Open [the local homepage](http://localhost:3000/lubbli-site/). The default base path is `/lubbli-site`.
+Open [localhost:3000/lubbli-site/](http://localhost:3000/lubbli-site/). The default base path is `/lubbli-site`. Development routes omit the `.html` extension used on GitHub Pages.
 
-| Page | Development | Published site |
+| Language | Local homepage | Published family activity |
 | --- | --- | --- |
-| English | [Home](http://localhost:3000/lubbli-site/) | [Home](https://glaucia86.github.io/lubbli-site/) |
-| Português | [pt-br](http://localhost:3000/lubbli-site/pt-br) | [pt-br.html](https://glaucia86.github.io/lubbli-site/pt-br.html) |
-| Español | [es](http://localhost:3000/lubbli-site/es) | [es.html](https://glaucia86.github.io/lubbli-site/es.html) |
-| Family activity in Portuguese | [familias?lang=pt-BR](http://localhost:3000/lubbli-site/familias?lang=pt-BR) | [familias.html?lang=pt-BR](https://glaucia86.github.io/lubbli-site/familias.html?lang=pt-BR) |
+| English | [Home](http://localhost:3000/lubbli-site/) | [Play at home](https://glaucia86.github.io/lubbli-site/familias.html?lang=en) |
+| Português do Brasil | [pt-br](http://localhost:3000/lubbli-site/pt-br) | [Brincar em casa](https://glaucia86.github.io/lubbli-site/familias.html?lang=pt-BR) |
+| Español | [es](http://localhost:3000/lubbli-site/es) | [Jugar en casa](https://glaucia86.github.io/lubbli-site/familias.html?lang=es) |
 
-## Build and test
+## Build, test and deploy
 
 ```sh
 npm run typecheck
@@ -49,27 +128,51 @@ npx playwright install chromium --no-shell
 npm test
 ```
 
-The [Playwright tests](tests/) start a preview server on port 4173 and use the latest build in `out/`. Rebuild after changing the application. Stop any separate preview before running the tests.
+Playwright starts the [preview server](scripts/preview.mjs) on port 4173. Rebuild after editing the site. For a manual check, run `npm run preview`, open [the exported site](http://127.0.0.1:4173/lubbli-site/). Local tests reuse an existing preview on this port.
 
-The suite checks navigation in all three languages, keyboard controls, the printable activity, reduced motion, the illustrated fallback, camera denial, the Quick Look link and simulated surface detection. Chromium runs at desktop and mobile viewport sizes.
+| Check | What it covers |
+| --- | --- |
+| [Automated tests](tests/) | Chromium at 1440 × 900 and 390 × 844 with touch emulation. Tests cover keyboard play, pausing, replay, language changes, printing, reduced motion and the picture fallback. |
+| [Simulated integrations](tests/placement.spec.ts) | Tests feed poses to the placement code, simulate camera denial and check the USDZ response. [Form tests](tests/family.spec.ts) intercept Brevo requests. |
+| Physical devices | Verify rotation, browser controls, focus and return from another app on a Samsung Galaxy S24+ with Edge. Check actual surface tracking, camera shutdown and Quick Look playback on supported hardware. Browser simulations leave these checks open. |
 
-For a manual check, run `npm run preview` after the build and open [the exported site](http://127.0.0.1:4173/lubbli-site/).
+The [Pages workflow](.github/workflows/pages.yml) checks pull requests and pushes to `main`. It also supports manual runs. On `ubuntu-latest`, `actions/checkout@v7` and `actions/setup-node@v7` prepare Node.js 24. The workflow runs `npm ci`, type checking, the static build, `npx playwright install --with-deps chromium` and `npm test`. Only a successful run on `main` can publish `out/` through `actions/upload-pages-artifact@v5` and `actions/deploy-pages@v5`. A failed check leaves the previous site online.
 
-## Try augmented reality on a device
+The first badge shows the full workflow on `main`. The **Pages** badge reports the deployment separately. Open [the workflow runs](https://github.com/glaucia86/lubbli-site/actions/workflows/pages.yml) to inspect individual test results.
 
-Open [Augmented reality](https://glaucia86.github.io/lubbli-site/#webar) on a compatible phone or tablet. Have a grown-up choose a clear, stable table.
+## Privacy and launch alerts
 
-- **WebXR** — Select **Open AR camera**, allow access and point slowly at the table. When the ring appears, place the character. Try the English commands, reposition the character and exit AR. Check that the camera indicator turns off.
-- **Apple Quick Look** — Select **Open in Apple Quick Look** and place the waving model in the system viewer. Return to the site for the interactive word game.
-- **Without a camera** — Select **Play without camera**. The regular demo works even if you decline AR access. If WebGL is unavailable, an illustration accompanies the recorded words.
+The preview keeps progress in memory. It never requests a microphone or records or uploads camera images. Speech recognition and saved progress belong to the planned app. [Site privacy](https://glaucia86.github.io/lubbli-site/#site-privacy) explains the optional services.
 
-Only the optional AR experience uses the camera. The site does not record or upload camera images or request microphone access. Real surface tracking and Quick Look playback need verification on physical devices.
+**Launch alerts are for adults.** With no configuration, signup stays closed and the activity remains available. To enable alerts, follow the [Brevo setup and verification guide in Portuguese](docs/brevo.md).
 
-## Update content and deploy
+- Verify the **Lubbli** sender and configure three localized forms for one list. Use the adult’s email, language and platform, with country optional. Keep children’s information out of the forms.
+- Supply three distinct public embed URLs at build time through `NEXT_PUBLIC_BREVO_FORM_EN`, `NEXT_PUBLIC_BREVO_FORM_PT_BR` and `NEXT_PUBLIC_BREVO_FORM_ES`. The [URL validator](components/launch-config.ts) checks all three. These values are public. Keep API keys out of the build.
+- The [family page](https://glaucia86.github.io/lubbli-site/familias.html?lang=en#launch) loads the form only when an adult opens it. Brevo handles submission and email confirmation. Verify delivery, duplicate handling, immediate unsubscribe and deletion with test addresses before enabling production forms.
+- Delete signup data after the alert or six months after first confirmation, whichever comes first. The static site cannot enforce this policy. Configure and verify it in Brevo.
 
-- Edit the [English](content/en.json), [Brazilian Portuguese](content/pt-BR.json) and [Spanish](content/es.json) translations together.
-- Use [`branded()`](components/brand.tsx) for visible text containing the product name. It inserts the shared [star logo](public/assets/lubbli.svg) with accessible alternative text.
-- [Local assets](public/assets/) include images, recordings, font licenses and the Apple model. The site footer lists attribution details.
-- After changing the character, optionally regenerate the USDZ with `uv run scripts/export-usdz.py`. This uses Node.js 24 and the installed npm dependencies and runs OpenUSD validation separately from the site build.
+Set `NEXT_PUBLIC_GOOGLE_PLAY_URL` or `NEXT_PUBLIC_APP_STORE_URL` only after verifying the corresponding public listing. Each platform can become available independently.
 
-On each push to `main`, the [GitHub Actions workflow](.github/workflows/pages.yml) runs `npm ci` and `npm run build`, then publishes the contents of `out/` to GitHub Pages.
+[Asset credits](components/credits.tsx) · [Font and Three.js licenses](public/assets/)
+
+## About the creator
+
+<div align="center">
+  <a href="https://github.com/glaucia86"><img src="public/assets/glaucia.png" width="156" height="156" alt="Glaucia Lemos, creator of Lubbli"></a>
+  <h3>Glaucia Lemos</h3>
+  <p><strong>Principal Software Engineer · Applied AI &amp; Agentic Systems</strong></p>
+  <p><strong>Microsoft MVP · Codex Ambassador · Devin Ambassador</strong></p>
+  <p>I build and evaluate AI applications that use retrieval, agents and the Model Context Protocol. I teach developers how to design and test those systems through open-source projects and workshops.</p>
+  <p>Co-author of <a href="https://www.packtpub.com/en-us/product/building-agentic-ai-apps-with-nextjs-and-typescript-9781806700936"><em>Building Agentic AI Apps with Next.js and TypeScript</em></a> with Salim Laimeche.</p>
+  <p>“I want kids to use English when the phone is put away.”<br><a href="https://glaucia86.github.io/lubbli-site/about.html">Why I created Lubbli</a></p>
+  <p><a href="https://glaucialemos.dev">Website</a> · <a href="https://glaucialemos.hashnode.dev/">Blog</a> · <a href="https://dev.to/glaucia86">DEV Community</a></p>
+  <p>
+    <a href="https://github.com/glaucia86"><img alt="Glaucia Lemos on GitHub" src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&amp;logo=github&amp;logoColor=white"></a>
+    <a href="https://www.linkedin.com/in/glaucialemos/"><img alt="Glaucia Lemos on LinkedIn" src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge"></a>
+    <a href="https://www.youtube.com/user/l32759"><img alt="Glaucia Lemos on YouTube" src="https://img.shields.io/badge/YouTube-C92121?style=for-the-badge&amp;logo=youtube&amp;logoColor=white"></a>
+    <a href="https://www.instagram.com/glaucia.lemos.dev/"><img alt="Glaucia Lemos on Instagram" src="https://img.shields.io/badge/Instagram-B5275E?style=for-the-badge&amp;logo=instagram&amp;logoColor=white"></a>
+    <a href="https://x.com/glaucia_lemos86"><img alt="Glaucia Lemos on X" src="https://img.shields.io/badge/X-17171D?style=for-the-badge&amp;logo=x&amp;logoColor=white"></a>
+    <a href="https://www.twitch.tv/glaucia_lemos86"><img alt="Glaucia Lemos on Twitch" src="https://img.shields.io/badge/Twitch-7137C6?style=for-the-badge&amp;logo=twitch&amp;logoColor=white"></a>
+  </p>
+  <p><a href="#english-with-lubbli">Back to top</a></p>
+</div>

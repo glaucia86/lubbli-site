@@ -17,3 +17,5 @@ export function requestedLocale(defaultLocale: Locale) {
   const lang = new URLSearchParams(location.search).get('lang')
   return locales.find((locale) => locale === lang) ?? defaultLocale
 }
+export const storyUrl = (locale: Locale) =>
+  basePath + (locale === 'en' ? '' : '/' + locale.toLowerCase()) + '/about' + extension

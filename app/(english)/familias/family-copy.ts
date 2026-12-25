@@ -1,0 +1,185 @@
+export const familyCopy = {
+  en: {
+    label: 'English at home',
+    language: 'Site language',
+    lead: 'One toy, two turns and an English word you can use right away.',
+    listen: 'Listen to “Jump!”',
+    replay: 'Hear it again',
+    soundError: 'Sound is unavailable. You can still show the jump with a toy.',
+    word: 'Jump!',
+    steps: [
+      ['Show the jump', 'Pick a favorite toy. Say “Jump!” as you make it hop over an imaginary puddle.'],
+      [
+        'Switch roles',
+        'Put your phone away. Let your child give the cue with a word or a gesture. Make the toy jump!',
+      ],
+      ['Play another day', 'Turn two socks into puppets. Let your child choose who jumps and when.'],
+    ],
+    noticeTitle: 'What might you notice?',
+    noticeLead: 'Choose a moment to see what it could mean and what to try next.',
+    moments: [
+      [
+        'Joining in',
+        'Your child follows your example.',
+        'Copying a jump or tapping a symbol is a way to take part. A tap alone can’t tell you whether a child understands or speaks the word.',
+        'Try again with a different toy. Give them time to join in, even without speaking.',
+      ],
+      [
+        'Recognizing',
+        'You say “Jump!” and the puppet jumps.',
+        'After you’ve played with “Jump!” and “Dance!”, ask for one without showing it. Choosing the matching movement can be a sign of understanding.',
+        'Switch the order another day. A gesture can be an answer, too.',
+      ],
+      [
+        'Taking the lead',
+        'Your child says “Jump!” before you do.',
+        'Using a word to start a game is different from repeating it right after you. Follow their lead and make the toy jump.',
+        'When they’re ready, combine two moves. “First jump, then dance!”',
+      ],
+    ],
+    try: 'Try this',
+    accessTitle: 'How will Lubbli work?',
+    accessLead: 'Here’s what we’re planning for families in the app.',
+    free: 'A free start',
+    freeList: [
+      'Adopt a little dinosaur and make a home in the Magic Nest.',
+      'Replay the first adventures in AR or on screen at your own pace.',
+      'No time limit, required account or automatic subscription.',
+    ],
+    paid: 'Optional family subscription',
+    paidList: [
+      'Explore more adventures where familiar words appear in new situations.',
+      'Create up to three child profiles.',
+      'Play side by side on one device in Together mode.',
+    ],
+    accessNote:
+      'Touch controls, on-screen 3D and help stay available to everyone. Only an adult can choose a subscription in the app.',
+    contact: 'Have a question?',
+  },
+  'pt-BR': {
+    label: 'Inglês em casa',
+    language: 'Idioma do site',
+    lead: 'Um brinquedo, uma vez para cada um e uma palavra em inglês para usar agora.',
+    listen: 'Ouvir “Jump!”',
+    replay: 'Ouvir de novo',
+    soundError: 'Áudio indisponível. Você pode mostrar o pulo com o brinquedo.',
+    word: 'Pule!',
+    steps: [
+      [
+        'Mostre o pulo',
+        'Escolha um brinquedo. Diga “Jump!” enquanto faz o brinquedo pular uma poça imaginária.',
+      ],
+      [
+        'Troquem de papel',
+        'Guarde o celular. Espere a criança dar o sinal com uma palavra ou um gesto. Faça o brinquedo pular!',
+      ],
+      [
+        'Brinquem outro dia',
+        'Transforme duas meias em fantoches. Deixe a criança escolher quem pula e quando.',
+      ],
+    ],
+    noticeTitle: 'O que você pode observar?',
+    noticeLead: 'Escolha uma cena para descobrir o que ela pode indicar e como continuar.',
+    moments: [
+      [
+        'Participar',
+        'A criança imita o seu pulo.',
+        'Imitar o pulo ou tocar no símbolo é uma forma de participar. Só pelo toque, não dá para saber se a criança entende ou fala a palavra.',
+        'Troque o brinquedo. Dê tempo para a criança entrar na brincadeira, mesmo em silêncio.',
+      ],
+      [
+        'Reconhecer',
+        'Você diz “Jump!” e o fantoche pula.',
+        'Depois de brincar com “Jump!” e “Dance!”, peça um dos movimentos sem demonstrar. Escolher o movimento correspondente pode indicar compreensão.',
+        'Mude a ordem dos pedidos em outro dia. Um gesto também vale como resposta.',
+      ],
+      [
+        'Tomar a iniciativa',
+        'A criança diz “Jump!” antes de você.',
+        'Usar uma palavra para começar a brincadeira é diferente de repetir o que acabou de ouvir. Entre no jogo e faça o brinquedo pular.',
+        'Quando a criança estiver pronta, combine dois movimentos. “First jump, then dance!” Primeiro pule, depois dance!',
+      ],
+    ],
+    try: 'Para experimentar',
+    accessTitle: 'Como vai funcionar o Lubbli?',
+    accessLead: 'Veja o que estamos preparando para as famílias no app.',
+    free: 'Início gratuito',
+    freeList: [
+      'Adote o dinossaurinho e prepare o Magic Nest, o ninho dele.',
+      'Repita as primeiras aventuras em realidade aumentada ou na tela, no ritmo da família.',
+      'Sem limite de tempo, cadastro obrigatório ou assinatura automática.',
+    ],
+    paid: 'Assinatura familiar opcional',
+    paidList: [
+      'Explore outras aventuras que retomam palavras conhecidas em novas situações.',
+      'Crie até três perfis infantis.',
+      'Brinquem em dupla no mesmo aparelho com o modo Together.',
+    ],
+    accessNote:
+      'O toque, o 3D na tela e a ajuda ficam disponíveis para todos. Só o responsável poderá escolher a assinatura dentro do app.',
+    contact: 'Ficou com alguma dúvida?',
+  },
+  es: {
+    label: 'Inglés en casa',
+    language: 'Idioma del sitio',
+    lead: 'Un juguete, un turno para cada uno y una palabra en inglés para usar ahora mismo.',
+    listen: 'Escuchar “Jump!”',
+    replay: 'Volver a escuchar',
+    soundError: 'El audio no está disponible. Puedes mostrar el salto con el juguete.',
+    word: '¡Salta!',
+    steps: [
+      [
+        'Muestra el salto',
+        'Elige un juguete. Di “Jump!” mientras haces que salte un charco imaginario.',
+      ],
+      [
+        'Cambien de papel',
+        'Guarda el móvil. Espera a que tu peque dé la señal con una palabra o un gesto. ¡Haz saltar al juguete!',
+      ],
+      [
+        'Jueguen otro día',
+        'Convierte dos calcetines en títeres. Deja que tu peque elija quién salta y cuándo.',
+      ],
+    ],
+    noticeTitle: '¿En qué puedes fijarte?',
+    noticeLead: 'Elige un momento para ver qué puede significar y cómo seguir jugando.',
+    moments: [
+      [
+        'Participar',
+        'Tu peque imita el salto.',
+        'Imitar un salto o tocar un símbolo es una forma de participar. Un toque por sí solo no indica que comprenda o diga la palabra.',
+        'Cambia de juguete. Dale tiempo para participar, incluso en silencio.',
+      ],
+      [
+        'Reconocer',
+        'Dices “Jump!” y el títere salta.',
+        'Después de jugar con “Jump!” y “Dance!”, pide un movimiento sin mostrarlo. Elegir el movimiento que corresponde puede indicar comprensión.',
+        'Otro día, cambia el orden de los pedidos. Un gesto también vale como respuesta.',
+      ],
+      [
+        'Tomar la iniciativa',
+        'Tu peque dice “Jump!” antes que tú.',
+        'Usar una palabra para empezar a jugar es distinto de repetirla justo después de oírla. Sigue su iniciativa y haz saltar al juguete.',
+        'Cuando esté listo, combina dos movimientos. “First jump, then dance!” ¡Primero salta y luego baila!',
+      ],
+    ],
+    try: 'Para probar',
+    accessTitle: '¿Cómo funcionará Lubbli?',
+    accessLead: 'Esto es lo que estamos preparando para las familias en la app.',
+    free: 'Inicio gratuito',
+    freeList: [
+      'Adopta un pequeño dinosaurio y prepara su nido, el Magic Nest.',
+      'Repite las primeras aventuras en realidad aumentada o en pantalla a tu ritmo.',
+      'Sin límite de tiempo, registro obligatorio ni suscripción automática.',
+    ],
+    paid: 'Suscripción familiar opcional',
+    paidList: [
+      'Explora más aventuras donde las palabras conocidas aparecen en situaciones nuevas.',
+      'Crea hasta tres perfiles infantiles.',
+      'Jueguen juntos en un mismo dispositivo con el modo Together.',
+    ],
+    accessNote:
+      'El control táctil, el 3D en pantalla y la ayuda estarán disponibles para todos. Solo un adulto podrá elegir la suscripción dentro de la app.',
+    contact: '¿Tienes alguna pregunta?',
+  },
+}

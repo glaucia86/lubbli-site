@@ -7,6 +7,7 @@ const types = {
   html: 'text/html; charset=utf-8',
   css: 'text/css',
   js: 'text/javascript',
+  webp: 'image/webp',
   jpg: 'image/jpeg',
   png: 'image/png',
   svg: 'image/svg+xml',
@@ -31,4 +32,6 @@ createServer(async (req, res) => {
   } catch {
     res.writeHead(404).end()
   }
-}).listen(4173, '127.0.0.1', () => console.log('http://127.0.0.1:4173' + base))
+}).listen(Number(process.env.PORT || 4173), '127.0.0.1', () =>
+  console.log('http://127.0.0.1:' + (process.env.PORT || 4173) + base),
+)

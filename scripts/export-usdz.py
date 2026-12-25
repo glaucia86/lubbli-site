@@ -11,6 +11,23 @@ from tempfile import TemporaryDirectory
 from pxr import Usd, UsdUtils, UsdValidation
 
 
+def check_animation(stage):
+    characters = {prim.GetName(): prim for prim in stage.Traverse()}
+    if "Lubbli" not in characters or "Triceratops" not in characters:
+        raise RuntimeError("Quick Look needs both characters")
+    baby = characters["Triceratops"]
+    move = baby.GetAttribute("xformOp:translate")
+    turn = baby.GetAttribute("xformOp:orient")
+    # Test the actual flattened AR package. A valid USD file can still have
+    # dropped animation, a model frozen in the air or an incomplete dance.
+    jump = [move.Get(time)[1] for time in move.GetTimeSamples()]
+    yaw = [turn.Get(time).GetImaginary()[1] for time in turn.GetTimeSamples()]
+    if not jump or max(jump) < 0.8 or abs(jump[0]) + abs(jump[-1]) > 0.001:
+        raise RuntimeError("Missing jump or landing in Quick Look")
+    if not yaw or max(yaw) - min(yaw) < 0.1:
+        raise RuntimeError("Missing dance in Quick Look")
+
+
 def export(directory):
     source = directory / "source.usdz"
     model = directory / "Lubbli.usdc"
@@ -26,9 +43,11 @@ def export(directory):
     if not UsdUtils.CreateNewARKitUsdzPackage(str(model), str(package)):
         raise RuntimeError("Unable to package Lubbli")
     validators = UsdValidation.ValidationRegistry().GetOrLoadAllValidators()
-    issues = UsdValidation.ValidationContext(validators).Validate(Usd.Stage.Open(str(package)))
+    final = Usd.Stage.Open(str(package))
+    issues = UsdValidation.ValidationContext(validators).Validate(final)
     if issues:
         raise RuntimeError("\n".join(issue.GetMessage() for issue in issues))
+    check_animation(final)
     return package.read_bytes()
 
 

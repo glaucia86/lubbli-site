@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import type { Locale, Copy } from '../content'
+import { tourCopy } from './tour-copy'
 import { Icon } from './art'
 import { Logo } from './brand'
 import { tracks, type Sound } from './sound'
@@ -49,13 +50,35 @@ export function Header({
       </a>
       <nav id="nav" className={panel === 'menu' ? 'show' : ''} onClick={() => open(null)}>
         <a href="#how" ref={firstLink}>
-          {t.how}
+          {tourCopy[locale].inside}
         </a>
         <a href="#family">{t.family}</a>
-        <a href="#faq">{t.faq}</a>
+        <a href="#demo">{t.ar}</a>
+        <a className="nav-launch" href="#launch">
+          {t.availability}
+        </a>
         <a href="#about">{t.about}</a>
+        {(['grove', 'song2'] as const).map((track) => (
+          <button
+            className="menu-track"
+            key={track}
+            aria-pressed={sound.active && sound.track === track}
+            onClick={() => {
+              if (sound.active && sound.track === track) sound.stopMusic()
+              else sound.playMusic(track)
+              hamburger.current?.focus()
+            }}
+          >
+            <Icon name={sound.active && sound.track === track ? 'pause' : 'music'} />
+            {tracks[track]}
+          </button>
+        ))}
       </nav>
       <div className="actions">
+        <a className="parents-shortcut" href="#family">
+          <Icon name="heart" />
+          {t.family}
+        </a>
         <button
           id="sound"
           aria-pressed={sound.active}

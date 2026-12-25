@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import type { Placement, placeOnTable } from '../scene/ar'
-import { asset, type Copy } from '../content'
+import { asset, type Copy, type Locale } from '../content'
 import { branded } from './brand'
 import { Icon } from './art'
-import { commands, useCommands } from './demo'
+import { useAdventure } from './adventure'
+import { PlayButtons, Star } from './play-controls'
+import { playCopy } from './play-copy'
 import type { Sound } from './sound'
 
 type Support = 'checking' | 'quick-look' | 'webxr' | 'none'
@@ -12,25 +14,30 @@ type State = Placement | 'idle' | 'starting' | 'error'
 
 export function WebAR({
   t,
+  locale,
   openDemo,
   sound,
   onActive,
 }: {
   t: Copy
+  locale: Locale
   openDemo: () => void
   sound: Sound
   onActive: (value: boolean) => void
 }) {
   const [support, setSupport] = useState<Support>('checking')
   const [state, setState] = useState<State>('idle')
-  const { view, act, stop, caption } = useCommands(sound)
+  const game = useAdventure(sound)
+  const { player, panel, setPanel, word } = game
+  const copy = playCopy[locale]
   const overlay = useRef<HTMLDivElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
   const session = useRef<XRSession | null>(null)
   const surface = useRef<Surface | null>(null)
   const startButton = useRef<HTMLButtonElement>(null)
   const mounted = useRef(false)
-  const active = state !== 'idle' && state !== 'error' && state !== 'starting'
+  const active = state === 'scanning' || state === 'ready' || state === 'placed'
+
   useEffect(() => {
     mounted.current = true
     const apple = document.createElement('a').relList.supports?.('ar')
@@ -62,16 +69,16 @@ export function WebAR({
       session.current = null
       surface.current?.dispose()
       surface.current = null
-      view.current?.dispose()
-      view.current = null
-      stop()
+      player.detach()
+      player.stop()
       if (!mounted.current) return
       onActive(false)
+      setPanel(null)
       setState(failed ? 'error' : 'idle')
       requestAnimationFrame(() => startButton.current?.focus({ preventScroll: true }))
     }
     try {
-      // Request before any await that would consume the user's browser gesture.
+      // Keep the browser gesture intact until the adult has answered the prompt.
       current = await navigator.xr.requestSession('immersive-ar', {
         requiredFeatures: ['hit-test', 'dom-overlay'],
         domOverlay: { root: overlay.current },
@@ -89,8 +96,8 @@ export function WebAR({
         import('../scene/ar'),
       ])
       if (session.current !== current || !canvas.current) return
-      const model = createView(canvas.current)
-      view.current = model
+      const model = createView(canvas.current, 'stage')
+      player.attach(model)
       const controls = await placeOnTable(current, model, setState)
       if (session.current !== current) {
         controls.dispose()
@@ -103,19 +110,16 @@ export function WebAR({
       finish()
     }
   }
-  function place() {
-    if (surface.current?.place()) act('hello')
-  }
   return (
-    <section id="webar" className="center" aria-labelledby="ar-heading">
-      <h2 id="ar-heading">{branded(t.arCta)}</h2>
-      <p className="sub">{support === 'none' ? t.arFallback : branded(t.arIntro)}</p>
+    <div id="webar">
+      {support === 'none' && <p className="table-tip">{t.arFallback}</p>}
+      {support === 'quick-look' && <p className="table-tip">{copy.apple}</p>}
       {state === 'error' && (
-        <p role="status" className="ar-error">
+        <p role="status" className="table-tip">
           {t.arError}
         </p>
       )}
-      <div className="ar-actions">
+      <div className="table-actions">
         {support === 'webxr' && (
           <button
             id="start-ar"
@@ -136,54 +140,75 @@ export function WebAR({
             data-label={t.arApple}
             aria-label={t.arApple}
           >
-            <img src={asset('pair.png')} alt="" width="42" height="42" />
+            <img src={asset('pair.webp')} alt="" width="42" height="42" />
           </a>
         )}
         <button
-          className={'open ' + (support === 'none' ? 'btn' : 'text-link')}
+          className={'open ' + (support === 'none' || support === 'checking' ? 'btn' : 'play-link')}
           disabled={state === 'starting' || active}
           onClick={openDemo}
         >
+          <Icon name="play" />
           {t.noCamera}
         </button>
       </div>
-      <canvas className="ar-renderer" ref={canvas} aria-hidden="true" />
-      <div id="ar-overlay" ref={overlay} hidden={!active}>
-        <button id="exit-ar" onClick={() => session.current?.end().catch(() => {})}>
-          <Icon name="close" />
-          {t.arExit}
-        </button>
-        <div className="ar-tools">
-          {state === 'scanning' && <p role="status">{t.arScan}</p>}
+      <canvas className="table-renderer" ref={canvas} aria-hidden="true" />
+      <div id="ar-overlay" ref={overlay} hidden={!active} data-panel={panel ?? 'playing'}>
+        <div className="play-bar">
+          <button
+            id="exit-ar"
+            className="play-back"
+            onClick={() => session.current?.end().catch(() => {})}
+          >
+            <Icon name="close" />
+            {t.arExit}
+          </button>
+          {state === 'placed' && <Star game={game} locale={locale} />}
+        </div>
+        <div className="table-tray">
+          {state === 'scanning' && (
+            <p className="table-caption" role="status">
+              {t.arScan}
+            </p>
+          )}
           {state === 'ready' && (
-            <button className="btn" onClick={place}>
+            <button
+              className="play-primary"
+              onClick={() => {
+                if (surface.current?.place()) player.start('stage')
+              }}
+            >
+              <Icon name="table" />
               {branded(t.arPlace)}
             </button>
           )}
           {state === 'placed' && (
             <>
-              <output lang="en" aria-live="polite">
-                {caption}
-              </output>
-              <div className="ar-words" lang="en">
-                {commands.map((key) => (
-                  <button key={key} className="btn" onClick={() => act(key)}>
-                    {key[0].toUpperCase() + key.slice(1)}!
-                  </button>
-                ))}
-              </div>
-              <button
-                onClick={() => {
-                  stop()
-                  surface.current?.reset()
-                }}
-              >
-                {branded(t.arAgain)}
-              </button>
+              {panel ? (
+                <p className="table-caption">{panel === 'rest' ? copy.resting : copy.paused}</p>
+              ) : (
+                <output className="table-caption" lang="en" aria-live="polite">
+                  {word === 'dance' ? 'Dance!' : word === 'jump' ? 'Jump!' : 'Hello!'}
+                </output>
+              )}
+              <PlayButtons game={game} t={t} locale={locale} mode="stage" />
+              {!panel && (
+                <button
+                  className="play-back"
+                  aria-label={t.arAgain}
+                  onClick={() => {
+                    player.clear()
+                    surface.current?.reset()
+                  }}
+                >
+                  <Icon name="table" />
+                  {copy.again}
+                </button>
+              )}
             </>
           )}
         </div>
       </div>
-    </section>
+    </div>
   )
 }

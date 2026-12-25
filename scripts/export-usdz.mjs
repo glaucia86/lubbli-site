@@ -3,40 +3,60 @@ import { writeFile } from 'node:fs/promises'
 import * as T from 'three'
 import { USDZExporter } from 'three/addons/exporters/USDZExporter.js'
 import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js'
-import { animate, makeTeacher } from '../scene/teacher.ts'
+import { makeAnimator, makeTeacher } from '../scene/teacher.ts'
+import { makeDino } from '../scene/dino.ts'
+import { makeCast } from '../scene/cast.ts'
+import { makeClearing } from '../scene/clearing.ts'
 
 const robot = makeTeacher()
-const { root, head, limbs, face } = robot
-root.name = 'Lubbli'
-root.rotation.y = 0.33
-animate(robot, { pose: 'hello', start: 0, talking: false, reduced: false }, 650)
-head.rotation.x = -0.19
+const { head, face } = robot
+const cast = makeCast('stage', robot, makeDino(true), makeAnimator(robot))
+const root = new T.Group()
+root.name = 'JumpAndDance'
+root.add(cast.root, makeClearing('stage'))
+root.scale.setScalar(0.046)
+root.position.y = 0.389 * root.scale.y
 
 // Quick Look uses USD Preview Surface. Reuse the enamel colors and model the
 // visor's WebGL-only lights as raised, emissive shapes on the front glass.
 const visor = head.children.find((child) => child.material === face.material)
 const materials = new Map()
 const shapes = new Map()
+// Quick Look's Preview Surface may ignore vertex tints. Give each painted
+// surface (frill, cheeks, horns...) its own base color without baked shadows.
+function enamel(material, geometry) {
+  const color = material.color.clone()
+  if (!material.vertexColors) return color
+  const tint = geometry.attributes.color
+  const channels = ['getX', 'getY', 'getZ'].map((read) => {
+    const sorted = Array.from({ length: tint.count }, (_, i) => tint[read](i)).sort((a, b) => a - b)
+    return sorted[Math.floor(tint.count * 0.94)]
+  })
+  return color.multiply(new T.Color(...channels))
+}
 root.traverse((mesh) => {
   if (!mesh.isMesh) return
   const { geometry, material } = mesh
   if (!shapes.has(geometry)) {
-    geometry.deleteAttribute('uv')
-    shapes.set(geometry, mergeVertices(geometry))
+    const shape = geometry.clone()
+    shape.deleteAttribute('uv')
+    shape.deleteAttribute('color')
+    shapes.set(geometry, mergeVertices(shape))
   }
   mesh.geometry = shapes.get(geometry)
-  if (!materials.has(material)) {
+  const key = material.vertexColors ? material.uuid + geometry.uuid : material.uuid
+  if (!materials.has(key)) {
     materials.set(
-      material,
+      key,
       new T.MeshStandardMaterial({
-        color: mesh === visor ? '#10162b' : material.color,
+        color: mesh === visor ? '#10162b' : enamel(material, geometry),
         roughness: mesh === visor ? 0.22 : 0.39,
         emissive: material.isMeshBasicMaterial ? material.color : 0,
         emissiveIntensity: 0.5,
       }),
     )
   }
-  mesh.material = materials.get(material)
+  mesh.material = materials.get(key)
 })
 
 const cyan = new T.MeshStandardMaterial({ color: '#88faff', emissive: '#71ecff' })
@@ -60,41 +80,65 @@ for (const side of [-1, 1]) {
   light('SmileTip', new T.SphereGeometry(0.032, 12, 8), cyan, side * 0.15, -0.213)
 }
 
-const bounds = new T.Box3().setFromObject(root, true)
-const scale = 0.2 / (bounds.max.y - bounds.min.y)
-root.scale.setScalar(scale)
-root.position.y = -bounds.min.y * scale
-root.updateMatrixWorld(true)
-
-// A short loop with two waves, a nod and a blink. The feet stay on the plane.
-function gesture(node, axis, degrees) {
-  const keys = degrees.flatMap((angle) =>
-    node.quaternion
-      .clone()
-      .multiply(new T.Quaternion().setFromAxisAngle(axis, T.MathUtils.degToRad(angle)))
-      .toArray(),
-  )
-  return new T.QuaternionKeyframeTrack(
-    node.uuid + '.quaternion',
-    [0, 0.3, 0.6, 0.9, 1.2, 1.5, 2, 2.5, 3],
-    keys,
-  )
+// Bake the same joints used by WebXR as local transforms. Skip constant
+// channels and close the loop by returning to the initial pose.
+const sequence = [
+  ['wait', 'both', 0.4],
+  ['jump', 'teacher', 1.5],
+  ['jump', 'dino', 1.3],
+  ['dance', 'both', 2.1],
+  ['wait', 'both', 0.45],
+]
+const fps = 24
+const times = []
+const channels = []
+cast.root.traverse((node) => {
+  for (const property of ['position', 'quaternion', 'scale']) {
+    channels.push({ node, property, values: [], first: node[property].clone() })
+  }
+})
+let start = 0
+for (const [pose, actor, duration] of sequence) {
+  const frames = Math.round(duration * fps)
+  for (let i = 0; i < frames; i++) {
+    const ms = ((start + i) * 1000) / fps
+    cast.pose(
+      {
+        pose,
+        actor,
+        start: (start * 1000) / fps,
+        duration: (frames * 1000) / fps,
+        talking: false,
+        reduced: false,
+      },
+      ms,
+    )
+    for (const eye of eyes) eye.scale.y = Math.max(0.13, face.open.value + face.joy.value)
+    for (const channel of channels) {
+      const value = channel.node[channel.property]
+      if (!times.length) channel.first.copy(value)
+      channel.values.push(...value.toArray())
+    }
+    times.push(ms / 1000)
+  }
+  start += frames
 }
-const wave = new T.AnimationClip('Hello', 3, [
-  gesture(limbs[0].hand, new T.Vector3(0, 0, 1), [0, 16, -11, 16, -11, 0, 0, 0, 0]),
-  gesture(head, new T.Vector3(1, 0, 0), [0, 1, 0, -2, -3, -3, 6, 1, 0]),
-  ...eyes.map(
-    (eye) =>
-      new T.VectorKeyframeTrack(
-        eye.uuid + '.scale',
-        [0, 1.93, 2.02, 2.11, 3],
-        [1, 1, 0.1, 1, 1].flatMap((height) => [1, height, eye.scale.z]),
-      ),
-  ),
-])
-
+const duration = (start + 7) / fps
+times.push(duration)
+const tracks = []
+for (const { node, property, values, first } of channels) {
+  const initial = first.toArray()
+  if (!values.some((v, i) => Math.abs(v - initial[i % initial.length]) > 1e-5)) continue
+  values.push(...initial)
+  const Track = property === 'quaternion' ? T.QuaternionKeyframeTrack : T.VectorKeyframeTrack
+  tracks.push(new Track(node.uuid + '.' + property, times, values))
+  node[property].copy(first)
+}
+root.updateMatrixWorld(true)
+const animation = new T.AnimationClip('JumpAndDance', duration, tracks)
 const data = await new USDZExporter().parseAsync(root, {
   quickLookCompatible: true,
-  animations: [wave],
+  animations: [animation],
+  animationFrameRate: fps,
 })
 await writeFile(process.argv[2], data)

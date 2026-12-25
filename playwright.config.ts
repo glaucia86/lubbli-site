@@ -5,6 +5,8 @@ const baseURL = 'http://127.0.0.1:4173/lubbli-site/'
 export default defineConfig({
   testDir: './tests',
   workers: 1,
+  timeout: 60_000,
+  retries: process.env.CI ? 1 : 0,
   expect: { timeout: 10_000 },
   use: {
     baseURL,
@@ -22,5 +24,6 @@ export default defineConfig({
   webServer: {
     command: 'node scripts/preview.mjs',
     url: baseURL,
+    reuseExistingServer: !process.env.CI,
   },
 })

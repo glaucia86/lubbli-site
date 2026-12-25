@@ -1,34 +1,37 @@
 import type { Metadata, Viewport } from 'next'
 import type { ReactNode } from 'react'
-import { asset, copies, home, type Locale } from '../content'
+import { asset, copies, home, storyUrl, type Locale } from '../content'
 import './site.css'
 import './ar.css'
 
 export const viewport: Viewport = { themeColor: '#8ae1ff', colorScheme: 'light' }
 
-export function pageMetadata(locale: Locale): Metadata {
+export function pageMetadata(locale: Locale, story = false): Metadata {
   const t = copies[locale]
-  const title = t.h1 + ' ' + t.end
+  const title = story ? t.origin + ' · Glaucia Lemos' : t.h1 + ' ' + t.end
+  const description = story ? t.authorText : t.meta
+  const path = story ? storyUrl : home
   const origin = new URL('https://glaucia86.github.io')
-  const url = (path: string) => new URL(path, origin)
+  const url = (path: string) => new URL(path, origin).href
   return {
     title,
-    description: t.meta,
+    description,
     referrer: 'no-referrer',
     alternates: {
-      canonical: url(home(locale)),
+      canonical: url(path(locale)),
       languages: {
-        en: url(home('en')),
-        'pt-BR': url(home('pt-BR')),
-        es: url(home('es')),
-        'x-default': url(home('en')),
+        en: url(path('en')),
+        'pt-BR': url(path('pt-BR')),
+        es: url(path('es')),
+        'x-default': url(path('en')),
       },
     },
     openGraph: {
       type: 'website',
       siteName: 'Lubbli',
+      url: url(path(locale)),
       title,
-      description: t.meta,
+      description,
       locale: { en: 'en_US', 'pt-BR': 'pt_BR', es: 'es_ES' }[locale],
       images: [url(asset('lumi-' + locale.toLowerCase() + '.jpg'))],
     },

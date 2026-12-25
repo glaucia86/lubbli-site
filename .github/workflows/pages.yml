@@ -1,15 +1,16 @@
-name: Deploy Lubbli to Pages
+name: Lubbli · test and publish
 
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -24,12 +25,23 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - run: npm run typecheck
       - run: npm run build
+        env:
+          NEXT_PUBLIC_BREVO_FORM_EN: ${{ vars.NEXT_PUBLIC_BREVO_FORM_EN }}
+          NEXT_PUBLIC_BREVO_FORM_PT_BR: ${{ vars.NEXT_PUBLIC_BREVO_FORM_PT_BR }}
+          NEXT_PUBLIC_BREVO_FORM_ES: ${{ vars.NEXT_PUBLIC_BREVO_FORM_ES }}
+          NEXT_PUBLIC_GOOGLE_PLAY_URL: ${{ vars.NEXT_PUBLIC_GOOGLE_PLAY_URL }}
+          NEXT_PUBLIC_APP_STORE_URL: ${{ vars.NEXT_PUBLIC_APP_STORE_URL }}
+      - run: npx playwright install --with-deps chromium
+      - run: npm test
       - uses: actions/upload-pages-artifact@v5
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
           path: out
   deploy:
     needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:
       pages: write

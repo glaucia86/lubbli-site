@@ -1,17 +1,20 @@
 import { useEffect, useRef, useState } from 'react'
 import type { Opening } from '../scene'
-import { asset, type Copy } from '../content'
+import { asset, type Copy, type Locale } from '../content'
+import { tourCopy } from './tour-copy'
 import { Icon, wave } from './art'
 import { Logo } from './brand'
 import type { Sound } from './sound'
 
 export function Hero({
   t,
+  locale,
   sound,
   openDemo,
   blocked,
 }: {
   t: Copy
+  locale: Locale
   sound: Sound
   openDemo: () => void
   blocked: boolean
@@ -29,10 +32,15 @@ export function Hero({
     const el = canvas.current!
     const reduce = matchMedia('(prefers-reduced-motion: reduce)')
     let mounted = true
-    let inFrame = true
+    let inFrame = false
+    let started = false
     const sync = () => setVisible(inFrame && !document.hidden)
     const observer = new IntersectionObserver(([item]) => {
       inFrame = item.isIntersecting
+      if (inFrame && !started) {
+        started = true
+        loadOpening()
+      }
       sync()
     })
     observer.observe(root.current!)
@@ -48,19 +56,20 @@ export function Hero({
     reduce.addEventListener('change', motion)
     document.addEventListener('visibilitychange', sync)
     window.addEventListener('resize', resize)
-    import('../scene')
-      .then(({ makeOpening }) => {
-        if (
-          !mounted ||
-          !el.getContext('webgl2', { alpha: true, antialias: true, powerPreference: 'low-power' })
-        )
-          return
-        opening.current = makeOpening(el, ping)
-        setReady(true)
-      })
-      .catch(() => {
-        if (mounted) offline()
-      })
+    const loadOpening = () =>
+      import('../scene')
+        .then(({ makeOpening }) => {
+          if (
+            !mounted ||
+            !el.getContext('webgl2', { alpha: true, antialias: true, powerPreference: 'low-power' })
+          )
+            return
+          opening.current = makeOpening(el, ping)
+          setReady(true)
+        })
+        .catch(() => {
+          if (mounted) offline()
+        })
     return () => {
       mounted = false
       window.clearTimeout(timer.current)
@@ -89,10 +98,10 @@ export function Hero({
       }}
     >
       <div hidden={!ready} className="land">
-        <img id="valley" width="1586" height="992" src={asset('set.png')} alt="" fetchPriority="high" />
+        <img id="valley" width="1586" height="992" src={asset('set.webp')} alt="" fetchPriority="high" />
       </div>
       <div hidden={ready} className="land offline">
-        <img id="art" width="1585" height="992" src={asset('pair.png')} alt={t.scene} />
+        <img id="art" width="1585" height="992" src={asset('pair.webp')} alt={t.scene} />
       </div>
       <div className="action-frame">
         <canvas
@@ -147,17 +156,19 @@ export function Hero({
         <p>
           <span>{t.subtitle}</span>
         </p>
-        <button className="btn open" onClick={openDemo}>
+      </div>
+      <div className="entry">
+        <button id="play-puddle" className="btn open" onClick={openDemo}>
           <Icon name="play" />
           <span>{t.cta}</span>
         </button>
         <div className="hero-links">
-          <a className="release-jump" href="#webar">
-            <Icon name="table" />
-            <span>{t.ar}</span>
+          <a className="release-jump" href="#journey">
+            <Icon name="map" />
+            <span>{t.mapTitle}</span>
           </a>
-          <a className="release-jump" href="#launch">
-            <span>{t.availability}</span>
+          <a className="release-jump" href="#how">
+            <span>{tourCopy[locale].inside}</span>
             <Icon name="down" />
           </a>
         </div>

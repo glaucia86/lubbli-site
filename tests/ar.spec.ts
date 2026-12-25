@@ -34,6 +34,13 @@ test('AR starts only on request and a denied session leaves the 3D demo availabl
   await expect(page.locator('#webar [role=status]')).toHaveText(en.arError)
   await page.locator('#webar .open').click()
   await expect(page.locator('#stage')).toBeVisible()
+  await expect(page.locator('#stage')).toHaveAttribute('data-mode', 'stage')
+  for (const word of ['Jump', 'Dance']) {
+    await page.locator(`#stage [data-cmd="${word.toLowerCase()}"]`).click()
+    await expect(page.locator('#stage output')).toHaveText(word + '!')
+  }
+  await page.locator('#close').click()
+  await expect(page.locator('#webar .open')).toBeFocused()
   expect(await requests()).toEqual([
     {
       mode: 'immersive-ar',
@@ -65,6 +72,8 @@ test('Quick Look links an image to a local USDZ served with its model type', asy
   })
   await page.goto('./')
   const link = page.locator('#webar a[rel="ar"]')
+  await expect(page.locator('#webar .table-tip')).toContainText('Quick Look')
+  await expect(page.locator('#webar .open')).toBeVisible()
   await expect(link.locator(':scope > img')).toHaveCount(1)
   const model = new URL('assets/lubbli.usdz', baseURL)
   await expect(link).toHaveJSProperty('href', model.href)

@@ -1,199 +1,173 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
-import type { Motion, View, Word } from '../scene'
+import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import { asset, type Copy, type Locale } from '../content'
 import { Icon } from './art'
-import { branded } from './brand'
+import { useAdventure, type Mode } from './adventure'
+import { backArrow, PlayButtons, Star } from './play-controls'
+import { playCopy } from './play-copy'
 import type { Sound } from './sound'
 
-const durations = { hello: 880, jump: 1120, spin: 1390, dance: 1780 }
-const words = { hello: 'Hello!', jump: 'Jump!', spin: 'Spin!', dance: 'Dance!' }
-export const commands = ['jump', 'spin', 'dance'] as const
-export function useCommands({ say, stopWord, ping }: Sound) {
-  const view = useRef<View | null>(null)
-  const motion = useRef<Motion | null>(null)
-  const [word, setWord] = useState<Word>('hello')
-  const [busy, setBusy] = useState(false)
-  const cycles = useRef({ hello: 0, jump: 0, spin: 0, dance: 0 })
-  const timer = useRef<number>(undefined)
-  const cheer = useRef<number>(undefined)
-  const pending = useRef<Word | null>(null)
-  const stop = useCallback(() => {
-    window.clearTimeout(timer.current)
-    window.clearTimeout(cheer.current)
-    timer.current = undefined
-    pending.current = null
-    setBusy(false)
-    stopWord()
-  }, [stopWord])
-
-  const act = useCallback(
-    function play(key: Word) {
-      if (timer.current !== undefined) {
-        pending.current = key
-        return
-      }
-      setWord(key)
-      setBusy(true)
-      say(key)
-      const variant = cycles.current[key]++ % 3
-      const duration = durations[key] * [1, 1.1, 0.92][variant]
-      const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
-      const state: Motion = {
-        pose: key,
-        variant,
-        start: performance.now(),
-        duration,
-        reduced,
-        talking: true,
-      }
-      motion.current = state
-      view.current?.motion(state)
-      cheer.current = window.setTimeout(() => {
-        state.talking = false
-        if (key !== 'hello') ping()
-      }, 680)
-      timer.current = window.setTimeout(() => {
-        setBusy(false)
-        motion.current = {
-          pose: 'wait',
-          start: performance.now(),
-          duration: 1000,
-          talking: false,
-          reduced,
-        }
-        view.current?.motion(motion.current)
-        timer.current = undefined
-        const next = pending.current
-        pending.current = null
-        if (next) play(next)
-      }, duration)
-    },
-    [say, ping],
-  )
-
-  useEffect(
-    () => () => {
-      stop()
-      view.current?.dispose()
-      view.current = null
-    },
-    [stop],
-  )
-  return { act, stop, view, motion, word, caption: words[word], busy }
-}
-
-export function Demo({
-  t,
-  locale,
-  sound,
-  open,
-  onClose,
-}: {
+type DemoProps = {
   t: Copy
   locale: Locale
+  mode: Mode
   sound: Sound
   open: boolean
   onClose: () => void
-}) {
+}
+
+export function Demo(props: DemoProps) {
+  return props.open ? <AdventureDialog key={props.mode} {...props} /> : null
+}
+
+function AdventureDialog({ t, locale, mode, sound, onClose }: DemoProps) {
   const dialog = useRef<HTMLDialogElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
-  const [fallback, setFallback] = useState(false)
-  const { view, act, stop, motion, word, caption, busy } = useCommands(sound)
+  const closing = useRef(false)
+  const [fallback, setFallback] = useState(true)
+  const game = useAdventure(sound)
+  const { step, word, panel, setPanel, player } = game
+  const copy = playCopy[locale]
+  const leave = useEffectEvent(onClose)
+  function exit() {
+    if (closing.current) return
+    closing.current = true
+    if (history.state?.lubbliGame) history.back()
+    else onClose()
+  }
+
   useEffect(() => {
-    if (!open) return
     const stage = dialog.current!
     const el = canvas.current!
+    const opener = document.activeElement
     let alive = true
+    let started = false
     stage.showModal()
-    const offline = () => {
-      view.current?.dispose()
-      view.current = null
-      setFallback(true)
+    // Native back and the in-game back button return to the same map stop or CTA.
+    if (!history.state?.lubbliGame) history.pushState({ lubbliGame: true }, '')
+    const back = () => leave()
+    window.addEventListener('popstate', back)
+
+    function begin() {
+      if (!alive || started) return
+      started = true
+      player.start(mode)
     }
-    if (view.current) {
-      view.current.resize()
-      view.current.resume()
-    } else if (!el.getContext('webgl2', { alpha: true, antialias: true, powerPreference: 'low-power' }))
+    function offline() {
+      player.detach()
+      setFallback(true)
+      begin()
+    }
+    const timeout = window.setTimeout(begin, 1000)
+    if (!el.getContext('webgl2', { alpha: true, antialias: true, powerPreference: 'low-power' })) {
       offline()
-    else {
-      import('../scene')
+    } else {
+      import('../scene/view')
         .then(({ createView }) => {
-          if (!alive) return
-          view.current = createView(el)
-          if (motion.current) view.current.motion(motion.current)
+          if (!alive || el.getContext('webgl2')?.isContextLost()) return
+          player.attach(createView(el, mode))
           setFallback(false)
+          begin()
         })
         .catch(() => {
           if (alive) offline()
         })
     }
-    act('hello')
-    const hide = () => {
-      if (document.hidden) stage.close()
+    function hide() {
+      if (document.hidden) {
+        player.pause()
+        setPanel((current) => current ?? 'menu')
+      }
     }
     document.addEventListener('visibilitychange', hide)
     el.addEventListener('webglcontextlost', offline)
     return () => {
       alive = false
-      stop()
-      view.current?.pause()
+      window.clearTimeout(timeout)
+      window.removeEventListener('popstate', back)
       document.removeEventListener('visibilitychange', hide)
       el.removeEventListener('webglcontextlost', offline)
+      player.stop()
+      player.detach()
+      stage.close()
+      if (opener instanceof HTMLElement && opener.isConnected) opener.focus({ preventScroll: true })
     }
-  }, [act, stop, open, view, motion])
+  }, [mode, player, setPanel])
+
+  const finish = step === 'finish'
+  const prompt =
+    panel === 'rest'
+      ? copy.resting
+      : panel
+        ? copy.paused
+        : step === 'loading'
+          ? copy.loading
+          : mode === 'stage'
+            ? step === 'hint'
+              ? copy.example
+              : copy.choose
+            : step === 'turn'
+              ? copy.turn
+              : step === 'cross'
+                ? copy.cross
+                : finish
+                  ? copy.finish
+                  : step === 'cheer'
+                    ? copy.cheer
+                    : copy.watch
+  const airborne =
+    step === 'cross' ||
+    step === 'example' ||
+    step === 'jump' ||
+    (step === 'hint' && word === 'jump') ||
+    step === 'cheer' ||
+    finish
+
   return (
     <dialog
       id="stage"
       ref={dialog}
-      className="center"
+      className="play-dialog"
+      data-step={step}
+      data-mode={mode}
+      data-panel={panel ?? 'playing'}
       aria-labelledby="instruction"
-      onClose={onClose}
-      onPointerMove={(e) => {
-        if (!view.current || matchMedia('(prefers-reduced-motion: reduce)').matches) return
-        const rect = e.currentTarget.getBoundingClientRect()
-        view.current.orient(1, ((e.clientX - rect.left) / rect.width - 0.5) * 0.57)
-      }}
-      onClick={(e) => {
-        if (e.target !== e.currentTarget) return
-        const box = e.currentTarget.getBoundingClientRect()
-        if (
-          e.clientX < box.left ||
-          e.clientX > box.right ||
-          e.clientY < box.top ||
-          e.clientY > box.bottom
-        )
-          e.currentTarget.close()
+      onCancel={(e) => {
+        e.preventDefault()
+        if (panel) {
+          player.resume()
+          setPanel(null)
+        } else exit()
       }}
     >
-      <button id="close" aria-label={t.close} onClick={() => dialog.current?.close()}>
-        <Icon name="close" />
-      </button>
-      <h2 id="instruction">{branded(t.try)}</h2>
-      <p>{branded(t.howplay)}</p>
-      <div className="stage">
-        <canvas ref={canvas} role="img" aria-label="Lubbli" hidden={fallback} />
-        <div id="static" hidden={!fallback}>
-          <img src={asset('pair.png')} alt="Lubbli" width="1585" height="992" />
-        </div>
-        <output lang="en" aria-live="polite">
-          {caption}
-        </output>
-      </div>
-      <div id="choices" lang="en">
-        {commands.map((key) => (
-          <button
-            key={key}
-            className={'btn' + (busy && word === key ? ' active' : '')}
-            data-cmd={key}
-            onClick={() => act(key)}
-          >
-            <Icon name={key === 'dance' ? 'music' : key} />
-            {words[key]}
-            <small lang={locale}>{t[key]}</small>
+      <div className="play-shell">
+        <div className="play-bar">
+          <button id="close" className="play-back" onClick={exit} aria-label={copy.back}>
+            {backArrow}
+            <span>{copy.back}</span>
           </button>
-        ))}
+          <Star game={game} locale={locale} />
+        </div>
+        <div className="play-heading" aria-live="polite">
+          <h2 id="instruction">{finish || step === 'cheer' ? copy.cheer : copy[mode]}</h2>
+          <output lang="en" hidden={step === 'loading' || finish || step === 'cheer'}>
+            {word === 'dance' ? 'Dance!' : word === 'jump' ? 'Jump!' : 'Hello!'}
+          </output>
+        </div>
+        <div className="play-scene">
+          <canvas ref={canvas} role="img" aria-label={copy.picture} aria-hidden={fallback} />
+          {fallback && (
+            <div id="static">
+              <img src={asset(airborne ? 'jump.webp' : 'pair.webp')} alt={copy.picture} />
+              {(step === 'dance' || (step === 'hint' && word === 'dance')) && <Icon name="music" />}
+              <small>{copy.illustrated}</small>
+            </div>
+          )}
+        </div>
+        <div className="play-tray">
+          <p role="status">{prompt}</p>
+          <PlayButtons game={game} t={t} mode={mode} locale={locale} />
+        </div>
       </div>
-      <small id="note">{fallback ? t.still : t.got}</small>
     </dialog>
   )
 }

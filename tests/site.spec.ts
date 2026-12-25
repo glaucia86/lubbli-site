@@ -26,122 +26,141 @@ async function expectPageFits(page: Page) {
     .toBe(true)
 }
 
-test('the three languages survive navigation to the printable family activity and back', async ({
-  page,
-}) => {
+test('localized activity and creator URLs work without losing the parent’s place', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('./')
-  await expect(page).toHaveTitle('English with Lubbli')
-
-  for (const [lang, file, title, homeTitle] of [
-    ['pt-BR', 'pt-br.html', 'Uma brincadeira em família', 'Inglês com Lubbli'],
-    ['es', 'es.html', 'Un juego en familia', 'Inglés con Lubbli'],
-    ['en', '', 'A game for your family', 'English with Lubbli'],
+  for (const [lang, file, title, story] of [
+    ['pt-BR', 'pt-br.html', 'Inglês com Lubbli', 'pt-br/about.html'],
+    ['es', 'es.html', 'Inglés con Lubbli', 'es/about.html'],
+    ['en', '', 'English with Lubbli', 'about.html'],
   ]) {
     await page.locator('#lang').selectOption(lang)
-    await expect(page).toHaveTitle(homeTitle)
+    await expect(page).toHaveTitle(title)
     await expect(page.locator('html')).toHaveAttribute('lang', lang)
-    if (file) await expect(page).toHaveURL((url) => url.pathname === '/lubbli-site/' + file)
-    await expectPageFits(page)
-    const logo = page.locator('h1 img[alt="Lubbli"]')
-    await expect(logo).toBeVisible()
-    await expect(logo).toHaveAttribute('src', '/lubbli-site/assets/lubbli.svg')
-    await expect(page.locator('body')).not.toContainText(/\bLubbli\b/, { useInnerText: true })
-    await page.locator('#join').click()
-    await expect(page).toHaveURL('familias.html?lang=' + lang)
-    await expect(page.locator('html')).toHaveAttribute('lang', lang)
-    await expect(page.locator('h1')).toHaveText(title)
-    await expect(page).toHaveTitle('Lubbli · ' + title)
-    await expect(page.locator('.family .wordmark')).toHaveAttribute('alt', 'Lubbli')
-    await expect(page.locator('#contact')).toHaveAttribute(
+    await expect(page.locator('head link[rel="canonical"]')).toHaveAttribute(
       'href',
-      'https://www.linkedin.com/in/glaucialemos/',
+      'https://glaucia86.github.io/lubbli-site/' + file,
     )
-    await expect(page.locator('input, form')).toHaveCount(0)
+    await expect(page.locator('h1 img[alt="Lubbli"]')).toHaveAttribute(
+      'src',
+      '/lubbli-site/assets/lubbli.svg',
+    )
+    await expect(page.locator('body')).not.toContainText(/\bLubbli\b/, { useInnerText: true })
     await expectPageFits(page)
-
-    await page.evaluate(() => {
-      window.print = () => {
-        document.title = 'Print requested'
-      }
-    })
-    await page.locator('#print').click()
-    await expect(page).toHaveTitle('Print requested')
+    await page.locator('#join').click()
+    await expect(page).toHaveURL('familias.html?lang=' + lang + '#launch')
+    await expect(page.locator('.family .wordmark').first()).toBeVisible()
     await page.locator('#back').click()
     await expect(page).toHaveURL(/#launch$/)
     await expect(page.locator('#lang')).toHaveValue(lang)
+    await page.locator('#about .forward').click()
+    await expect(page).toHaveURL((url) => url.pathname === '/lubbli-site/' + story)
+    await expect(page.locator('html')).toHaveAttribute('lang', lang)
+    await expect(page.locator('link[rel=canonical]')).toHaveAttribute(
+      'href',
+      'https://glaucia86.github.io/lubbli-site/' + story,
+    )
+    await expect(page.locator('h1 .wordmark')).toBeVisible()
+    await expect(page).toHaveTitle(/Glaucia Lemos/)
+    await expectPageFits(page)
+    await page.locator('.creator .btn').click()
+    await expect(page).toHaveURL((url) => url.hash === '#top' && url.pathname === '/lubbli-site/' + file)
   }
+  await page.goto('about.html')
+  await page.locator('#lang').selectOption('pt-BR')
+  await expect(page).toHaveURL(/pt-br\/about.html$/)
 })
 
-test('the 3D demo respects reduced motion and works by keyboard without requesting media', async ({
-  page,
-}) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' })
-  await page.addInitScript(() => {
-    navigator.mediaDevices.getUserMedia = async () => {
-      document.documentElement.dataset.capture = 'requested'
-      throw new Error('The regular demo must not request camera or microphone access')
-    }
-  })
-  await page.goto('./')
-  const motion = page.locator('#motion')
-  await expect(motion).toHaveAccessibleName('Play the scene')
-  await motion.press('Enter')
-  await expect(motion).toHaveAccessibleName('Pause the scene')
-  await expect(page.locator('#cinema')).toBeVisible()
-  await expect(page.locator('#sound')).toHaveAttribute('aria-pressed', 'false')
-
-  const start = page.getByRole('button', { name: 'Try the 3D demo' })
-  await start.press('Enter')
-  const stage = page.locator('#stage')
-  await expect(stage.locator('canvas')).toBeVisible()
-  for (const word of ['Jump', 'Spin', 'Dance']) {
-    await stage.locator(`[data-cmd="${word.toLowerCase()}"]`).press('Enter')
-    await expect(stage.locator('output')).toHaveText(word + '!')
-  }
-  await page.keyboard.press('Escape')
-  await expect(stage).toBeHidden()
-  await expect(start).toBeFocused()
-  await expect(page.locator('html')).not.toHaveAttribute('data-capture', 'requested')
-})
-
-test('the menu, app preview, adventure map and privacy disclosure are interactive', async ({
+test('island exploration, family activity, menu and privacy work with a keyboard', async ({
   page,
   isMobile,
 }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('./')
   if (isMobile) {
-    const menu = page.getByRole('button', { name: 'Menu', exact: true })
-    await menu.tap()
+    await page.locator('.hamb').click()
+    await expectPageFits(page)
+    await expect(page.locator('#nav')).toBeInViewport({ ratio: 1 })
     await expect(page.locator('#nav a').first()).toBeFocused()
     await page.keyboard.press('Escape')
-    await expect(menu).toBeFocused()
+    await expect(page.locator('.hamb')).toBeFocused()
   }
-  await page.locator('[data-view="star"]').click()
-  await expect(page.locator('#starshot')).toBeVisible()
-  await expect(page.locator('#arshot')).toBeHidden()
-  await page.getByRole('button', { name: 'Bridge' }).click()
-  await expect(page.locator('#moment strong')).toHaveText('Jump!')
-  await page.locator('#launch a[href="#site-privacy"]').click()
-  await expect(page.locator('#site-privacy p')).toBeVisible()
-  await expectPageFits(page)
+  await page.locator('.hero-links [href="#journey"]').click()
+  await expect(page.locator('#moment')).toContainText('0/3')
+  for (const i of [1, 2, 0, 0]) {
+    await page.locator('.place').nth(i).press('Enter')
+    await expect(page.locator('.place').nth(i)).toHaveAttribute('aria-pressed', 'true')
+    await expect(page.locator('.mission h3')).toHaveText(
+      ['Puddle crossing', 'The spring', 'Dance clearing'][i],
+    )
+  }
+  await expect(page.locator('#moment')).toContainText('3/3')
+  await page.locator('.control-preview button').last().press('Enter')
+  await expect(page.locator('#control-tip')).toContainText('quiet break')
+  await page.locator('.privacy-btn').click()
+  await expect(page.locator('#site-privacy')).toHaveAttribute('open', '')
+  await page.locator('footer .back-up').press('Enter')
+  await expect(page).toHaveURL(/#top$/)
 })
 
-test('without WebGL the illustrated fallback keeps the words playable', async ({ page }) => {
+test('a direct family link needs no 3D engine or sign-in', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('index.html#family', { waitUntil: 'networkidle' })
+  await expect(page.locator('#family-activity')).toBeInViewport()
+  await expect(page.locator('#cinema')).toBeHidden()
+  await page.locator('#family-activity').click()
+  await expect(page).toHaveURL('familias.html?lang=en')
+  await expect(page.locator('#print')).toBeVisible()
+  await page.locator('#back').click()
+  await expect(page).toHaveURL(/#family$/)
+})
+
+test('opening fits compact, landscape, phone and tablet widths, even without WebGL', async ({
+  page,
+}) => {
   await page.addInitScript(() => {
-    const canvas = HTMLCanvasElement.prototype
-    canvas.getContext = new Proxy(canvas.getContext, {
-      apply(target, element, args) {
-        return args[0].includes('webgl') ? null : Reflect.apply(target, element, args)
-      },
-    })
+    HTMLCanvasElement.prototype.getContext = () => null
   })
-  await page.goto('./')
-  await expect(page.locator('#art')).toBeVisible()
-  await expect(page.locator('#motion')).toBeHidden()
-  await page.getByRole('button', { name: 'Try the 3D demo' }).click()
-  await expect(page.locator('#static img')).toBeVisible()
-  await page.locator('#stage [data-cmd="jump"]').click()
-  await expect(page.locator('#stage output')).toHaveText('Jump!')
-  await page.locator('#close').click()
-  await expect(page.locator('#stage')).toBeHidden()
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('pt-br.html')
+  for (const [width, height] of [
+    [320, 568],
+    [740, 360],
+    [412, 915],
+    [768, 1024],
+    [1024, 768],
+    [1366, 768],
+  ]) {
+    await page.setViewportSize({ width, height })
+    await expectPageFits(page)
+    await expect(page.locator('#play-puddle')).toBeInViewport({ ratio: 1 })
+    await expect(page.locator('#art')).toBeVisible()
+    await expect(page.locator('#cinema')).toBeHidden()
+    await expect(page.locator('.nav')).toBeInViewport()
+    const overlap = await page.evaluate(() => {
+      const [nav, heading, cta] = ['.nav', '.headline', '#play-puddle'].map((s) =>
+        document.querySelector(s)!.getBoundingClientRect(),
+      )
+      return heading.top < nav.bottom - 8 || heading.bottom > cta.top
+    })
+    expect(overlap, 'opening ' + width).toBeFalsy()
+  }
+})
+test('parents can try the app on the phone, teach a word and take it home', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('pt-br.html#how')
+  const phone = page.locator('#sample-screen')
+  await expect(phone).toHaveAttribute('data-scene', '0')
+  await phone.locator('.nest').click()
+  await phone.getByRole('button', { name: 'Mimi' }).click()
+  await expect(phone.locator('.tutor')).toContainText('Jump!')
+  await phone.locator('.tutor button').click()
+  await expect(phone).toHaveAttribute('data-scene', '3')
+  await expect(phone.locator('.memory')).toContainText('Mimi')
+  await expect(phone.locator('a')).toHaveAttribute('href', '/lubbli-site/familias.html?lang=pt-BR')
+  await phone.locator('.tour-toggle').click()
+  await expect(phone).toHaveAttribute('data-scene', '0')
+  await phone.locator('.tour-toggle').click()
+  await expect(phone).toHaveAttribute('data-auto', 'false')
+  await expectPageFits(page)
 })

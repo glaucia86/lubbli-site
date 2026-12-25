@@ -1,10 +1,15 @@
 import * as T from 'three'
-import { group } from './teacher'
 
-// The baby is articulated inside a stationary eggshell. Local +Z faces the audience.
-// All geometry, markings, and poses are generated here, without external resources.
-export function makeDino() {
+// The hatched rig is also sampled by the Node Quick Look exporter. Only the
+// opening needs the canvas-painted egg. Local +Z faces the audience.
+export function makeDino(hatched = false) {
   const root = new T.Group()
+  const group = (parent: T.Object3D, x = 0, y = 0, z = 0) => {
+    const joint = new T.Group()
+    joint.position.set(x, y, z)
+    parent.add(joint)
+    return joint
+  }
   const { PI, cos, sin, sqrt, abs, max, min, pow, exp } = Math
   const TAU = PI * 2
   const sat = (n: number) => min(1, max(0, n))
@@ -153,9 +158,7 @@ export function makeDino() {
         const zigzag = (2 / PI) * Math.asin(0.972 * cos(a * 13 + 0.35 + 0.19 * sin(3 * a)))
         const [f, inset, lum] = profile[j]
         const theta =
-          0.0001 +
-          f * (span - 0.0001) +
-          pow(f, 6) * ((top ? 0.124 : 0.109) * zigzag + 0.023 * sin(a * 4))
+          0.0001 + f * (span - 0.0001) + pow(f, 6) * ((top ? 0.124 : 0.109) * zigzag + 0.023 * sin(a * 4))
         const rad = (r - inset) * sin(theta)
         const y = (top ? 1 : -1) * (h - inset) * cos(theta)
         const paw = top ? 0 : 0.29 * exp(-pow((abs(a) - 0.473) / 0.257, 2) - pow((y - 0.245) / 0.178, 2))
@@ -174,11 +177,13 @@ export function makeDino() {
     )
     return mesh(parent, g, mat)
   }
-  const bowl = shell(root, false)
-  bowl.position.y = 1.042
-  bowl.scale.y = 0.953
-  bowl.rotation.z = -0.026
-  bowl.rotation.y = -0.021
+  if (!hatched) {
+    const bowl = shell(root, false)
+    bowl.position.y = 1.042
+    bowl.scale.y = 0.953
+    bowl.rotation.z = -0.026
+    bowl.rotation.y = -0.021
+  }
 
   const baby = group(root)
   const bust = group(baby, 0, 1.09, 0)
@@ -274,9 +279,11 @@ export function makeDino() {
   })
   mesh(face, headGeo, paintMat)
   const crown = group(face, 0.004, 0.415, -0.259)
-  const cap = shell(crown, true)
-  crown.rotation.set(-0.044, 0.08, -0.095)
-  cap.scale.set(1.046, 1.038, 1.066)
+  if (!hatched) {
+    const cap = shell(crown, true)
+    crown.rotation.set(-0.044, 0.08, -0.095)
+    cap.scale.set(1.046, 1.038, 1.066)
+  }
 
   // Soft rounded keratin horns, including the small horn on the muzzle.
   const hornGeo = surface(32, 23, (u, t) => {
@@ -317,11 +324,7 @@ export function makeDino() {
       b = (v - 0.5) * (PI - 0.0001)
     const x = sin(a) * cos(b),
       y = sin(b)
-    return [
-      0.283 * x * (1 + 0.139 * y),
-      0.168 * y + 0.071 * x * x,
-      0.066 * cos(a) * cos(b) - 0.048 * x * x,
-    ]
+    return [0.283 * x * (1 + 0.139 * y), 0.168 * y + 0.071 * x * x, 0.066 * cos(a) * cos(b) - 0.048 * x * x]
   })
   mesh(smile, laugh, cocoa)
   oval(smile, berry, 0, -0.092, 0.044, 0.146, 0.067, 0.032)
@@ -343,8 +346,7 @@ export function makeDino() {
     const x = sin(a) * cos(b),
       y = sin(b),
       z = cos(a) * cos(b)
-    const shade =
-      (0.65 + 0.35 * sat(y + 0.5)) * (1 - 0.35 * sat(z + 0.1) * exp(-pow((y + 0.27) / 0.42, 2)))
+    const shade = (0.65 + 0.35 * sat(y + 0.5)) * (1 - 0.35 * sat(z + 0.1) * exp(-pow((y + 0.27) / 0.42, 2)))
     return [0.231 * x, 0.189 * y, 0.226 * z, shade, shade, shade]
   })
   const handSkin = mint.clone()
@@ -364,19 +366,67 @@ export function makeDino() {
     oval(wrist, greenBody, 0, -0.16, 0.08, 0.111, 0.043, 0.096)
     return { arm, elbow, wrist }
   })
-  function animate({ t = 0, look = 0, tilt = 0, hop = 0, blink = 0, joy = 0, wave = 0 } = {}) {
+  // Feet stay planted while the pelvis compresses. During flight each leg
+  // folds at a different angle and the trailing foot catches up on landing.
+  const legs = hatched
+    ? [-1, 1].map((side) => {
+        const thigh = group(root, side * 0.42, 0.57, -0.04)
+        oval(thigh, greenBody, 0, 0, 0, 0.33, 0.43, 0.36)
+        const foot = group(root, side * 0.43, 0.194, 0.12)
+        oval(foot, mint, 0, 0.035, 0.085, 0.336, 0.226, 0.433)
+        for (const toe of [-1, 0, 1]) {
+          oval(foot, cream, 0.171 * toe, -0.036, 0.43 - abs(toe) * 0.055, 0.095, 0.09, 0.121)
+        }
+        return { side, thigh, foot }
+      })
+    : []
+  const tail = group(bust, 0, -0.29, -0.37)
+  if (hatched) {
+    const fin = vinyl('#f49350')
+    for (let i = 0; i < 7; i++) {
+      const radius = 0.349 - i * 0.044
+      const z = -0.16 * i,
+        y = -0.055 * i + 0.014 * i * i
+      oval(tail, greenBody, 0, y, z, radius, radius, radius + 0.087)
+      if (i % 2 === 1) oval(tail, fin, 0, y + radius, z, 0.072, radius * 0.55, 0.123)
+    }
+  }
+  function animate({
+    t = 0,
+    look = 0,
+    tilt = 0,
+    hop = 0,
+    blink = 0,
+    joy = 0,
+    wave = 0,
+    crouch = 0,
+    dance = 0,
+    pitch = 0,
+  } = {}) {
     const lift = sat(hop),
       happy = sat(joy),
       raised = sat(wave)
     const breath = sin(2.57 * t)
     const eyeOpen = 1 - 0.95 * sat(blink)
-    baby.position.y = 0.397 * lift
+    baby.position.y = hatched ? -0.19 * crouch + 0.08 * abs(dance) : 0.397 * lift
+    baby.position.x = 0.135 * dance
+    baby.rotation.z = -0.077 * dance
+    tail.rotation.y = 0.29 * sin(t * 2.3) + 0.52 * dance
+    tail.rotation.x = 0.21 * lift - 0.16 * crouch
+    for (const { side, thigh, foot } of legs) {
+      const step = max(0, -dance * side)
+      thigh.position.y = 0.57 - 0.11 * crouch + 0.082 * lift + 0.1 * step
+      thigh.position.z = -0.04 + 0.09 * crouch + 0.16 * lift * side
+      foot.position.y = 0.194 + 0.18 * step + (0.186 + side * 0.058) * lift
+      foot.position.z = 0.12 + side * 0.32 * lift + 0.12 * step
+      foot.rotation.set((-0.59 * side + 0.11) * lift - 0.23 * step, side * 0.14, side * 0.12 * step)
+    }
     bust.position.y = 1.06 + 0.018 * breath
     bust.scale.y = 1 + 0.033 * breath + 0.076 * lift
     face.position.y = 1.929 + 0.024 * breath + 0.041 * happy
     face.position.x = 0.055 * sin(look) - 0.036 * raised
     face.rotation.set(
-      -0.129 - 0.189 * abs(sin(look)) - 0.041 * happy + 0.018 * sin(2 * t),
+      -0.129 - 0.189 * abs(sin(look)) - 0.041 * happy + 0.018 * sin(2 * t) + pitch,
       look,
       tilt + 0.02 * sin(t * 1.7),
       'YXZ',
@@ -400,6 +450,11 @@ export function makeDino() {
         new T.Euler(-1.28, 0.0, 0.22 + 0.26 * sin(t * 7.32 - 0.62), 'ZXY'),
       )
       wrist.quaternion.slerp(parent.invert().multiply(target), w)
+      if (hatched) {
+        arm.rotation.y += s * (0.37 + 0.88 * lift + 0.26 * abs(dance))
+        arm.rotation.x += 0.39 + 0.33 * crouch - 0.92 * lift + 0.81 * dance * s
+        elbow.rotation.x += 0.17 * crouch - 0.26 * abs(dance)
+      }
     })
   }
   animate()

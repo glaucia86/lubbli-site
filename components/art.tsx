@@ -1,4 +1,16 @@
 const icons = {
+  heart: <path d="M12 21C9 18 2 14 2 8a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 6-7 10-10 13Z" />,
+  map: <path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17M15 5v17" />,
+  water: <path fill="#4bc5ff" d="M12 2C11 4 5 11 5 15a7 7 0 0 0 14 0c0-4-6-11-7-13ZM9 15q0 2 2 3" />,
+  next: <path d="M3 12h18m-7-7 7 7-7 7" />,
+  rest: <path fill="currentColor" d="M21 14a10 10 0 0 1-11-11 9.5 9.5 0 1 0 11 11Z" />,
+  help: (
+    <>
+      <path d="M9 18h6c0-5 4-5 4-10a7 7 0 0 0-14 0c0 5 4 5 4 10Zm1 4h4M12 18v-7m-2-1 2 2 2-2" />
+    </>
+  ),
+  check: <path d="M4 12l5 5 11-11" strokeWidth="3.4" />,
+  book: <path d="M12 6q-5-4-10-2v15q5-2 10 2 5-4 10-2V4q-5-2-10 2v15" />,
   muted: (
     <>
       <path d="m11 4-5.2 5H2v6h3.8l5.2 5zM16 9l6 6m0-6-6 6" />
@@ -102,53 +114,6 @@ export function Icon({ name }: { name: keyof typeof icons }) {
     </svg>
   )
 }
-export const places = [
-  <svg viewBox="0 0 100 100" strokeLinecap="round" aria-hidden="true">
-    <ellipse cx="50" cy="79" rx="39" ry="9" fill="#35224e24" />
-    <path fill="#ffebb6" d="M50 10C22 10 2 81 50 81s28-71 0-71" />
-    <g fill="#2fc0b5">
-      <circle cx="49" cy="26" r="7" />
-      <circle cx="32" cy="54" r="8" />
-      <ellipse cx="64" cy="61" rx="10" ry="8" />
-    </g>
-    <path d="M38 30q-6 5-8 12" stroke="#fff" strokeWidth="6" />
-  </svg>,
-  <svg viewBox="0 0 100 100" strokeLinecap="round" aria-hidden="true">
-    <ellipse cx="50" cy="79" rx="39" ry="9" fill="#35224e24" />
-    <path stroke="#78422a" d="M53 41 48 16" strokeWidth="6" />
-    <path fill="#469d47" d="M51 29Q54 4 79 12 73 30 51 29" />
-    <path fill="#f64c45" d="M50 34C15 14 6 56 33 80Q40 85 50 80C80 94 98 17 58 31Z" />
-    <path stroke="#ffbb9f" d="M31 43q-5 5-4 13" strokeWidth="6" />
-  </svg>,
-  <svg viewBox="0 0 100 100" strokeLinecap="round" aria-hidden="true">
-    <ellipse cx="50" cy="79" rx="39" ry="9" fill="#35224e24" />
-    <path fill="#45a0c7" d="M10 75q12-6 26 0t27 0q13-5 27 0v8H10Z" />
-    <path fill="none" d="M12 63Q50 9 88 63" stroke="#a25535" strokeWidth="13" />
-    <path fill="none" d="M12 57Q50 3 88 57" stroke="#ffcd73" strokeWidth="9" />
-    <path stroke="#a25535" d="M15 36v33m70-33v33" strokeWidth="9" />
-    <path fill="none" d="M16 34Q50 2 84 34" stroke="#b56744" strokeWidth="5" />
-  </svg>,
-  <svg viewBox="0 0 100 100" strokeLinecap="round" aria-hidden="true">
-    <ellipse cx="50" cy="79" rx="39" ry="9" fill="#35224e24" />
-    <path fill="#fff3bd" d="M23 38h54v42H23Z" />
-    <path fill="#f3755e" d="M12 40 50 9l38 31q3 6-5 6H17q-8 0-5-6" />
-    <path fill="#5b3b98" d="M40 80V64c0-14 20-14 20 0v16" />
-    <circle cx="50" cy="33" r="7" fill="#fff" />
-    <circle cx="55" cy="68" r="2" fill="#ffcf30" />
-  </svg>,
-]
-export const trail = (
-  <svg className="path" aria-hidden="true" viewBox="0 0 1000 180" preserveAspectRatio="none">
-    <path
-      d="M112 73C251 -64 240 222 418 102S590 29 690 75S819 198 888 124"
-      fill="none"
-      stroke="#fff9eb"
-      strokeWidth="13"
-      strokeDasharray="5 25"
-      strokeLinecap="round"
-    />
-  </svg>
-)
 export const wave = (
   <svg className="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
     <path fill="var(--cream)" d="M0 35Q160 3 310 26T650 47T1040 26T1440 36V80H0Z" />

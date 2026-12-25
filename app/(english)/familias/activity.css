@@ -1,133 +1,489 @@
-.activity {
-  font-size: 17px;
-  font-weight: 650;
+.family {
+  background: linear-gradient(#a8eaff, #e2f8ff 465px, var(--cream) 818px);
+  color: var(--ink);
+  padding-bottom: 48px;
 }
-.activity header,
-.activity main {
-  max-width: 730px;
-  margin: auto;
-  padding: 0 24px;
-}
-.activity header {
+.family-bar,
+.family-bar > div,
+.family-bar #back,
+.family-language {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  padding-block: 21px;
 }
-.activity .brand {
-  width: 105px;
+.family-bar {
+  width: min(90%, 1110px);
+  justify-content: space-between;
+  margin-inline: auto;
+  padding-block: 22px;
+  gap: 14px;
 }
-.activity .back,
-.activity .link {
-  font-weight: 850;
-  color: #5124b7;
+.family-bar > div {
+  gap: clamp(12px, 3vw, 34px);
+  font-size: 16px;
+  font-weight: 900;
+}
+.family-bar #back {
+  gap: 7px;
+  line-height: 1.1;
+  min-height: 46px;
+}
+.family-bar #back:hover {
+  text-decoration: underline;
+}
+.family-bar #back > span:first-child {
+  font-size: 23px;
+}
+.family-language {
+  position: relative;
+  min-height: 46px;
+  padding: 10px 15px;
+  border-radius: 32px;
+  background: #ffffffb3;
+  gap: 5px;
+}
+.family-language .icon {
+  width: 18px;
+  height: 18px;
+}
+.family-language select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+.family-language:focus-within {
+  outline: 3px solid var(--purple);
+}
+.family-play,
+.family-learning,
+.family-access,
+.family-contact {
+  width: min(90%, 1090px);
+  margin: auto;
+}
+.family-lead,
+.family-learning,
+.family-access,
+.family-contact {
+  text-align: center;
+}
+.family-lead {
+  padding: 18px 0 38px;
+}
+.family-lead > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font:
+    580 20px Fredoka,
+    sans-serif;
+  color: #473191;
+}
+.family-lead h1 {
+  margin: 12px auto;
+  font-size: clamp(42px, 5.4vw, 76px);
+}
+.family-lead p,
+.family-learning > p,
+.family-access > p {
+  font-size: clamp(17px, 1.45vw, 21px);
+  line-height: 1.45;
+  margin: 14px auto 0;
+  max-width: 64ch;
+  text-wrap: balance;
+}
+.family-sheet {
+  border-radius: 46px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  background: #fffefa;
+  border: 3px solid white;
+  position: relative;
+  align-items: center;
+  padding: clamp(26px, 3vw, 46px);
+  gap: clamp(24px, 4vw, 60px);
+  box-shadow:
+    0 8px 0 #ffe3a5,
+    0 18px 46px #1b346621;
+}
+.family-scene {
+  position: relative;
+  text-align: center;
+  isolation: isolate;
+  padding-top: 10px;
+}
+.family-scene img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 34px;
+  box-shadow: 0 6px 0 #85d4ad;
+}
+.family-scene figcaption {
+  position: absolute;
+  top: 0;
+  right: 3%;
+  border-radius: 24px;
+  background: white;
+  box-shadow: 0 5px 0 #22315e19;
+  color: var(--purple);
+  transform: rotate(7deg);
+  line-height: 1.15;
+  padding: 8px 18px;
+}
+.family-scene figcaption strong {
+  font:
+    620 clamp(27px, 2.65vw, 36px)/1.15 Fredoka,
+    sans-serif;
+  display: block;
+}
+.family-scene figcaption span {
+  font-weight: 900;
+  font-size: 15px;
+}
+.family-scene .btn {
+  margin-top: -24px;
+  position: relative;
+  padding: 12px 22px;
+}
+.family-scene .btn[data-playing='true'] {
+  background: #244291;
+  box-shadow: 0 5px 0 #172b65;
+}
+.family-scene .btn[data-playing='true'] .icon {
+  color: var(--yellow);
+}
+.family-scene p {
+  font-size: 16px;
+  margin-top: 20px;
+}
+.family-instructions ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.family-instructions li {
+  display: flex;
+  gap: clamp(12px, 1.2vw, 18px);
+  align-items: flex-start;
+}
+.family-instructions li + li {
+  margin-top: 22px;
+}
+.family-instructions li > span {
+  flex: none;
+  display: grid;
+  place-items: center;
+  background: var(--yellow);
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  font:
+    630 25px Fredoka,
+    sans-serif;
+  box-shadow: inset 0 -4px 0 #19245117;
+}
+.family-instructions li:nth-child(2) > span {
+  background: var(--mint);
+}
+.family-instructions li:nth-child(3) > span {
+  background: #ff9d88;
+}
+.family-instructions h3 {
+  font-size: clamp(23px, 2vw, 28px);
+  margin: 0 0 6px;
+  line-height: 1.12;
+}
+.family-instructions p,
+.family-example p,
+.family-access li {
+  font-size: clamp(16px, 1.25vw, 18px);
+  line-height: 1.52;
+}
+.family-instructions #print,
+.family-contact a {
+  font-weight: 900;
+  display: inline-flex;
+  color: #5029b5;
+  align-items: center;
+  min-height: 46px;
   text-decoration: underline;
   text-underline-offset: 4px;
-  padding-block: 10px;
 }
-.activity main {
-  padding-bottom: 56px;
+.family-instructions #print {
+  gap: 9px;
+  margin: 10px 0 -10px;
+  font-size: 17px;
 }
-.activity h1 {
-  font-size: clamp(34px, 4.4vw, 48px);
-  line-height: 1.05;
+.family-learning,
+.family-access {
+  margin-top: clamp(58px, 6vw, 88px);
+  max-width: 980px;
 }
-.activity h2 {
-  font-size: clamp(27px, 3.5vw, 35px);
-  margin-bottom: 10px;
+.family-learning h2,
+.family-access h2 {
+  font-size: clamp(35px, 4.2vw, 56px);
+  line-height: 1.09;
 }
-.game {
+.family-example {
+  margin: 32px auto 0;
+  text-align: left;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 36%;
-  background: #d8f6ef;
-  border-radius: 30px;
-  overflow: hidden;
-  align-items: stretch;
-  margin: 8px 0 24px;
+  grid-template-columns: 30% minmax(0, 1fr);
+  gap: 4%;
+  background: #ebe5ff;
+  padding: clamp(22px, 3.2vw, 44px);
+  border-radius: 34px;
+  align-items: center;
 }
-.game div {
-  padding: 26px 18px 23px 26px;
-  align-self: center;
+.family-picks {
+  display: grid;
+  gap: 10px;
 }
-.game p {
-  line-height: 1.42;
+.family-picks button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font:
+    580 20px/1.1 Fredoka,
+    sans-serif;
+  min-height: 68px;
+  padding: 10px 12px;
+  background: #ffffffa8;
+  border-radius: 18px;
+  text-align: left;
+}
+.family-picks svg,
+.family-access svg {
+  width: 43px;
+  height: 43px;
+  flex: none;
+}
+.family-picks button[aria-pressed='true'] {
+  color: white;
+  background: var(--purple);
+  box-shadow: 0 4px 0 #381993;
+}
+.family-picks button:hover {
+  outline: 2px solid #5d38b8;
+}
+#family-moment h3 {
+  font-size: clamp(24px, 2vw, 29px);
+}
+#family-moment p {
+  margin-top: 13px;
+}
+#family-moment p:last-child {
+  padding: 14px 18px;
+  background: white;
+  border-radius: 16px;
+}
+#family-moment strong {
+  display: block;
+  color: #5029b5;
+  font-weight: 900;
+}
+.family-access > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin: 32px auto 22px;
+  text-align: left;
+}
+.family-access article {
+  padding: clamp(22px, 3.2vw, 38px);
+  background: #c3f6e4;
+  border-radius: 32px;
+}
+.family-access article + article {
+  background: #ffedb4;
+}
+.family-access h3 {
+  display: flex;
+  align-items: center;
+  font-size: clamp(24px, 2.3vw, 30px);
+  line-height: 1.1;
+  gap: 12px;
+}
+.family-access ul {
+  margin: 18px 0 0;
+  padding-inline-start: 22px;
+}
+.family-access li + li {
   margin-top: 12px;
 }
-.game img {
-  height: 100%;
-  width: 100%;
-  object-fit: cover;
-  object-position: 50% center;
-  max-height: 270px;
-  align-self: center;
-}
-.activity .family {
-  padding-top: 24px;
-  border-top: 2px solid #24245623;
-  margin: 18px auto 10px;
-}
-.activity .family p {
-  margin: 10px auto 16px;
-}
-.activity small {
-  display: block;
-  font-size: 15px;
-  line-height: 1.35;
-  margin-top: 5px;
-}
-.activity .btn {
-  margin: 7px 0 12px;
-}
-.activity .print {
-  display: block;
+.family-access > p:last-child,
+.family-contact small {
   font-size: 16px;
-  margin: 6px auto 0;
+  display: block;
+  max-width: 72ch;
+  margin-inline: auto;
 }
-@media (max-width: 570px) {
-  .activity {
-    font-size: 16px;
+.family-contact h2 {
+  font-size: clamp(26px, 2.7vw, 36px);
+}
+.family-contact a {
+  margin: 8px 0;
+}
+
+@media (max-width: 760px) {
+  .family-bar {
+    padding-block: 13px;
+    gap: 6px;
   }
-  .activity header,
-  .activity main {
-    padding-inline: 18px;
-  }
-  .activity header {
-    padding-block: 14px;
-  }
-  .activity .brand {
-    width: 87px;
-  }
-  .activity .back {
+  .family-bar > div {
     font-size: 15px;
+    gap: 14px;
   }
-  .game {
+  .family-language {
+    padding: 8px 12px;
+  }
+  .family-language .icon:first-child {
+    display: none;
+  }
+  .family-sheet {
     grid-template-columns: 1fr;
-    margin-bottom: 18px;
-    border-radius: 23px;
+    gap: 34px;
+    padding: clamp(17px, 5vw, 34px);
+    border-radius: 30px;
   }
-  .game div {
-    padding: 18px 19px;
+  .family-play,
+  .family-learning,
+  .family-access {
+    max-width: 535px;
   }
-  .game img {
-    height: 153px;
-    grid-row: 1;
+  .family-lead {
+    padding: 14px 0 24px;
   }
-  .game p {
-    margin-top: 9px;
+  .family-lead h1 {
+    margin: 9px auto;
+    line-height: 1.02;
   }
-  .activity .btn {
-    width: 100%;
-    font-size: 18px;
-    padding: 14px;
+  .family-lead > span {
+    font-size: 17px;
+  }
+  .family-lead p {
+    margin-top: 8px;
+  }
+  .family-scene img {
+    border-radius: 20px;
+  }
+  .family-scene figcaption {
+    padding: 6px 11px;
+    border-radius: 16px;
+  }
+  .family-scene figcaption strong {
+    font-size: 22px;
+  }
+  .family-scene figcaption span {
+    font-size: 13px;
+  }
+  .family-scene .btn {
+    font-size: 17px;
+    min-height: 47px;
+    padding: 10px 15px;
+  }
+  .family-instructions li > span {
+    width: 33px;
+    height: 33px;
+    font-size: 20px;
+  }
+  .family-instructions #print {
+    margin: 14px auto 0;
+    display: flex;
+  }
+  .family-example {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 18px;
+    gap: 22px;
+    border-radius: 26px;
+    margin-top: 22px;
+  }
+  .family-picks {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+  }
+  .family-picks button {
+    flex-direction: column;
+    gap: 6px;
+    padding: 7px 2px 10px;
+    text-align: center;
+    font-size: clamp(14px, 3.8vw, 18px);
+    overflow-wrap: anywhere;
+  }
+  .family-picks svg {
+    width: 35px;
+    height: 35px;
+  }
+  .family-access > div {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 370px) {
+  .family-bar .brand {
+    width: 72px;
+  }
+  .family-bar > div {
+    gap: 6px;
+    font-size: 14px;
+  }
+  .family-bar #back {
+    gap: 2px;
+  }
+  .family-language {
+    padding: 6px 8px;
+  }
+  .family-lead h1 {
+    font-size: 36px;
+  }
+  .family-picks {
+    grid-template-columns: 1fr;
+  }
+  .family-picks button {
+    flex-direction: row;
+    padding: 6px 14px;
+    min-height: 50px;
   }
 }
 @media print {
-  .activity .back,
-  .activity .print,
-  .activity .family {
+  .family {
+    background: white;
+    padding: 0;
+  }
+  .family-bar > div,
+  .family main > section:not(.family-play),
+  .family #print,
+  .family #listen,
+  .family-scene p,
+  .family-scene img {
     display: none;
   }
-  .game {
+  .family-bar,
+  .family-play {
+    width: 100%;
+    padding: 0;
+  }
+  .family-sheet {
+    display: block;
+    box-shadow: none;
+    padding: 0;
+    border: none;
+  }
+  .family-scene figcaption {
+    position: static;
+    transform: none;
+    box-shadow: none;
+    padding: 8px;
+    margin-bottom: 20px;
+  }
+  .family-lead {
+    padding: 16px 0;
+  }
+  .family-lead h1 {
+    font-size: 28pt;
+  }
+  .family-instructions li {
     break-inside: avoid;
   }
 }

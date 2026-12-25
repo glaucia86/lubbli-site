@@ -24,10 +24,32 @@ export function useSound() {
   const music = useRef<HTMLAudioElement | null>(null)
   const [track, setTrack] = useState<Track>('grove')
   const [active, setActive] = useState(false)
+  const [muted, setMuted] = useState(false)
+  const quiet = useRef(false)
   const duck = useRef<number>(undefined)
   const get = useCallback((key: Clip) => {
-    if (!bank.current.has(key)) bank.current.set(key, clip(key))
+    if (!bank.current.has(key)) {
+      const audio = clip(key)
+      audio.muted = quiet.current
+      bank.current.set(key, audio)
+    }
     return bank.current.get(key)!
+  }, [])
+  const mute = useCallback((value: boolean) => {
+    quiet.current = value
+    setMuted(value)
+    for (const audio of bank.current.values()) audio.muted = value
+  }, [])
+  const hold = useCallback(() => {
+    const playing = [word.current, music.current].filter(
+      (audio): audio is HTMLAudioElement => !!audio && !audio.paused,
+    )
+    for (const audio of bank.current.values()) audio.pause()
+    return () => {
+      for (const audio of playing) {
+        if (audio === word.current || audio === music.current) audio.play().catch(() => {})
+      }
+    }
   }, [])
   const ping = useCallback(() => {
     if (!music.current) return
@@ -44,6 +66,7 @@ export function useSound() {
   }, [])
   const stopWord = useCallback(() => {
     word.current?.pause()
+    word.current = null
     bank.current.get('sprout')?.pause()
     window.clearTimeout(duck.current)
     if (music.current) music.current.volume = 0.2
@@ -64,6 +87,7 @@ export function useSound() {
   )
   function playMusic(key: Track) {
     stopMusic()
+    mute(false)
     const song = get(key)
     setTrack(key)
     setActive(true)
@@ -88,6 +112,17 @@ export function useSound() {
       stopMusic()
     }
   }, [stopMusic, stopWord])
-  return { track, active, ping, say, playMusic, stopMusic, stopWord }
+  return {
+    track,
+    active: active && !muted,
+    ping,
+    say,
+    playMusic,
+    stopMusic,
+    stopWord,
+    muted,
+    mute,
+    hold,
+  }
 }
 export type Sound = ReturnType<typeof useSound>

@@ -1,4 +1,4 @@
-import { DoubleSide, Group, Mesh, MeshBasicMaterial, RingGeometry, Vector3 } from 'three'
+import { DoubleSide, Group, Mesh, MeshBasicMaterial, RingGeometry } from 'three'
 import type { View } from './view'
 
 export type Placement = 'scanning' | 'ready' | 'placed'
@@ -14,6 +14,8 @@ export async function placeOnTable(session: XRSession, view: View, update: (next
   const hits = await session.requestHitTestSource?.({ space: viewer })
   if (!hits) throw new Error('Hit testing is unavailable')
   const ring = new Group()
+  // Preview the full clearing footprint, aligned with the viewer before placement.
+  ring.scale.set(2.02, 1, 1.1)
   for (const [inner, outer, color] of [
     [0.068, 0.083, 0x592cce],
     [0.071, 0.08, 0xffffff],
@@ -28,7 +30,6 @@ export async function placeOnTable(session: XRSession, view: View, update: (next
   }
   ring.visible = false
   scene.add(ring)
-  const eyes = new Vector3()
   let placed = false
   view.xrFrame((frame) => {
     if (placed) return
@@ -46,7 +47,7 @@ export async function placeOnTable(session: XRSession, view: View, update: (next
     const { x, y, z } = pose.transform.position
     ring.position.set(x, y, z)
     const eye = viewerPose.transform.position
-    eyes.set(eye.x, eye.y, eye.z)
+    ring.rotation.y = Math.atan2(eye.x - x, eye.z - z)
   })
   return {
     place() {
@@ -54,7 +55,7 @@ export async function placeOnTable(session: XRSession, view: View, update: (next
       placed = true
       world.position.copy(ring.position)
       world.scale.setScalar(0.046)
-      world.rotation.y = Math.atan2(eyes.x - world.position.x, eyes.z - world.position.z)
+      world.rotation.y = ring.rotation.y
       ring.visible = false
       world.visible = true
       update('placed')
@@ -62,11 +63,13 @@ export async function placeOnTable(session: XRSession, view: View, update: (next
     },
     reset() {
       placed = false
+      ring.visible = false
       world.visible = false
       update('scanning')
     },
     dispose() {
       view.xrFrame()
+      ring.visible = false
       // A session that has already ended also invalidates its hit test source.
       try {
         hits.cancel()
