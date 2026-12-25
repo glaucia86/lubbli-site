@@ -30,7 +30,7 @@ export const launchCopy = {
     retention:
       'You can unsubscribe at any time to stop messages immediately. We’ll delete your signup details after the alert or six months after confirmation, whichever comes first.',
     confirm:
-      'Brevo will email you a link that expires in 30 days. Signing up is free and won’t create an app account.',
+      'Brevo will email you a link to confirm your request. Signing up is free and won’t create an app account.',
   },
   'pt-BR': {
     title: 'Lubbli no celular',
@@ -63,7 +63,7 @@ export const launchCopy = {
     retention:
       'Você pode cancelar a qualquer momento para interromper os envios de imediato. Excluiremos os dados da inscrição após o aviso ou seis meses depois da confirmação, o que ocorrer primeiro.',
     confirm:
-      'A Brevo enviará um link por e-mail que expira em 30 dias. A inscrição é gratuita e não cria uma conta no app.',
+      'A Brevo enviará um link para confirmar seu e-mail. A inscrição é gratuita e não cria uma conta no app.',
   },
   es: {
     title: 'Lubbli en tu móvil',
@@ -98,6 +98,6 @@ export const launchCopy = {
     retention:
       'Puedes darte de baja en cualquier momento para dejar de recibir mensajes de inmediato. Eliminaremos los datos de tu inscripción tras el aviso o seis meses después de la confirmación, lo que ocurra primero.',
     confirm:
-      'Brevo te enviará por correo un enlace que caduca en 30 días. La inscripción es gratuita y no crea una cuenta en la app.',
+      'Brevo te enviará un enlace para confirmar tu correo. La inscripción es gratuita y no crea una cuenta en la app.',
   },
 }

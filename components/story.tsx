@@ -1,6 +1,6 @@
 'use client'
 
-import { asset, copies, home, storyUrl, activityUrl, type Locale } from '../content'
+import { asset, copies, home, storyUrl, activityUrl, privacyUrl, type Locale } from '../content'
 import { Logo, branded } from './brand'
 import { Icon } from './art'
 import { Credits } from './credits'
@@ -73,7 +73,9 @@ export function Footer({
         </div>
         <div className="attribution">
           <p>© {new Date().getFullYear()} Glaucia Lemos</p>
-          <a href={root + '#site-privacy'}>{t.privacyLink}</a>
+          <a className="privacy-link" href={privacyUrl(locale)}>
+            <Icon name="shield" /> {t.privacyTitle}
+          </a>
           <Credits t={t} />
           <a href="#top" className="back-up" aria-label={t.again}>
             <Icon name="arrow" />

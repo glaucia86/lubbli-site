@@ -105,6 +105,76 @@ test('language, songs and mobile navigation open one panel at a time', async ({ 
   await expectPageFits(page)
 })
 
+test('families can read the privacy notice in three languages without loading third parties', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('./pt-br.html')
+  const footerLink = page.locator('footer .privacy-link')
+  await expect(footerLink).toHaveText('Privacidade e LGPD')
+  await footerLink.click()
+  await expect(page).toHaveURL('pt-br/privacy.html')
+  await page.locator('.privacy-body nav [href="#camera"]').click()
+  for (const [lang, file, title] of [
+    ['pt-BR', 'pt-br/privacy.html', 'Privacidade e LGPD'],
+    ['es', 'es/privacy.html', 'Privacidad y LGPD'],
+    ['en', 'privacy.html', 'Privacy and the LGPD'],
+  ]) {
+    if (lang !== 'pt-BR') {
+      await page.locator('#lang').click()
+      await page.locator('#languages button[lang="' + lang + '"]').click()
+    }
+    await expect(page).toHaveURL(file + '#camera')
+    await expect(page.locator('html')).toHaveAttribute('lang', lang)
+    await expect(page.locator('h1')).toHaveText(title)
+    await expect(page.locator('#camera')).toBeInViewport()
+    await expect(page.locator('#email')).toContainText('Brevo')
+    await expect(page.locator('#rights')).toContainText('ANPD')
+    await expect(page.locator('#hosting')).toContainText('IP')
+    await expect(page.locator('form, iframe, input')).toHaveCount(0)
+    await expectPageFits(page)
+  }
+})
+
+test('mobile store badges and adventure fit above a touch navigation bar', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(!isMobile)
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('./pt-br.html')
+  const dock = page.locator('.mobile-dock')
+  const badges = page.locator('.hero-stores a')
+  await expect(badges).toHaveCount(2)
+  await expect(badges.first()).toContainText('Google Play')
+  await expect(badges.last()).toContainText('App Store')
+  for (const [width, height] of [
+    [320, 568],
+    [412, 915],
+  ]) {
+    await page.setViewportSize({ width, height })
+    await expectPageFits(page)
+    await expect(dock).toBeInViewport({ ratio: 1 })
+    for (const target of [page.locator('#play-puddle'), badges.first(), badges.last()]) {
+      await expect(target).toBeInViewport({ ratio: 1 })
+      const box = (await target.boundingBox())!
+      expect(box.y + box.height).toBeLessThanOrEqual((await dock.boundingBox())!.y)
+    }
+  }
+  if ((await badges.first().getAttribute('href')) === '#launch') {
+    await badges.first().tap()
+    await expect(page.locator('#launch')).toBeInViewport()
+  }
+  for (const id of ['how', 'journey', 'demo', 'family', 'top']) {
+    const link = dock.locator('[href="#' + id + '"]')
+    await link.tap()
+    await expect(link).toHaveAttribute('aria-current', 'location')
+    await expect(page.locator('#' + id)).toBeInViewport()
+  }
+  await page.locator('#play-puddle').tap()
+  await expect(dock).toBeHidden()
+})
+
 test('Hello Grove loops after the extended section and softens until Tess finishes', async ({
   page,
   isMobile,
@@ -168,7 +238,8 @@ test('island exploration, family activity, menu and privacy work with a keyboard
     await page.keyboard.press('Escape')
     await expect(page.locator('.hamb')).toBeFocused()
   }
-  await page.locator('.hero-links [href="#journey"]').click()
+  const shortcuts = page.locator(isMobile ? '.mobile-dock' : '.hero-links')
+  await shortcuts.locator('[href="#journey"]').click()
   await expect(page.locator('#moment')).toContainText('0/3')
   for (const i of [1, 2, 0, 0]) {
     await page.locator('.place').nth(i).press('Enter')

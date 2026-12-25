@@ -1,0 +1,155 @@
+import type { Locale } from '../content'
+
+type Topic = [heading: string, first: string, second: string]
+type Notice = {
+  badge: string
+  date: string
+  children: string
+  say: string
+  index: string
+  sections: Record<'play' | 'camera' | 'email' | 'hosting' | 'app' | 'rights', Topic>
+  closed: string
+  open: string
+  contact: string
+  send: string
+  petition: string
+  law: string
+}
+
+export const notices: Record<Locale, Notice> = {
+  'pt-BR': {
+    badge: 'Guia para famílias',
+    date: 'Atualizado em 25 de dezembro de 2026',
+    children: 'Para ler com a criança',
+    say: 'Pode brincar sem contar seu nome. A Tess fala e você pode repetir. O site não escuta você. Quer ver o dinossauro na mesa? Chame um adulto para abrir a câmera.',
+    index: 'Nesta página',
+    sections: {
+      play: [
+        'Brincar no site',
+        'A aventura funciona sem cadastro. O site usa os toques e as escolhas para mostrar a próxima etapa. O progresso fica na memória da página e se perde ao recarregar. As falas da Tess são pré-gravadas. A brincadeira não pede acesso ao microfone.',
+        'O site não cria perfis de crianças, não exibe anúncios e não usa ferramentas de análise de visitas. O navegador pode guardar páginas no histórico, o idioma no endereço e arquivos em cache.',
+      ],
+      camera: [
+        'Câmera e realidade aumentada',
+        'Dá para brincar em 3D sem câmera. Na realidade aumentada, o navegador ou o visualizador do aparelho usa a câmera e sensores para encontrar uma superfície. O site posiciona o personagem sem gravar ou enviar imagens do ambiente.',
+        'Peça a um adulto para escolher um espaço seguro, longe de rostos e documentos. Para desligar a câmera, saia da realidade aumentada ou feche o visualizador. Pausar a música mantém a câmera ligada. Você pode revogar a permissão nos ajustes do aparelho ou do navegador.',
+      ],
+      email: [
+        'Aviso de lançamento',
+        'A inscrição é opcional e só para adultos. Ao abrir o formulário, o navegador se conecta à Brevo antes mesmo do envio. Com sua autorização, a Brevo usa seu e-mail, idioma, plataforma e país, se informado, para confirmar a inscrição e enviar um único aviso. Não inclua dados da criança.',
+        'Você pode retirar sua autorização a qualquer momento. O prazo previsto para excluir os dados da lista é logo após o aviso ou seis meses depois da confirmação, o que ocorrer primeiro. Para cancelar ou pedir a exclusão antes, use o contato abaixo.',
+      ],
+      hosting: [
+        'Hospedagem e serviços externos',
+        'O GitHub Pages entrega as páginas e registra o endereço IP de cada visita por segurança. O GitHub administra o prazo de guarda desses registros. A equipe do site não recebe uma lista dos IPs dos visitantes.',
+        'Se você abrir um link externo, como o LinkedIn, o serviço de destino recebe a visita e aplica sua própria política. Consulte as informações de cada serviço para saber onde e por quanto tempo ele trata os dados.',
+      ],
+      app: [
+        'E o aplicativo?',
+        'Este aviso cobre o site. O app Android está em testes e terá um aviso próprio antes do lançamento. Na versão em testes, os comandos são por toque. A atividade na tela funciona sem câmera e sem microfone.',
+        'No modo de mesa do app, um adulto autoriza a câmera. O ARCore do Google usa a câmera e sensores para localizar superfícies e coleta identificadores de conta ou aparelho, dados de uso, desempenho e diagnóstico.',
+      ],
+      rights: [
+        'Seus direitos e contato',
+        'A Lei Geral de Proteção de Dados (LGPD) exige que o melhor interesse da criança venha em primeiro lugar. Você pode perguntar se há dados seus ou da criança que representa, pedir acesso, correção e informações sobre compartilhamento, revogar o consentimento e solicitar a exclusão quando aplicável.',
+        'Glaucia Lemos é a responsável pelo site. Envie uma mensagem privada com o assunto “Privacidade” e diga o que precisa. Evite enviar fotos, documentos ou dados da criança. O LinkedIn pode exigir uma conta. Guarde uma cópia do pedido. Se ele não for atendido, você pode recorrer à ANPD.',
+      ],
+    },
+    closed: 'Inscrições fechadas. Veja como a lista vai funcionar.',
+    open: 'A confirmação é feita pelo e-mail do adulto.',
+    contact: 'Mensagem a Glaucia no LinkedIn',
+    send: 'Pedir ajuda com meus dados',
+    petition: 'Como recorrer à ANPD',
+    law: 'Consultar a LGPD',
+  },
+  en: {
+    badge: 'Family guide',
+    date: 'Updated December 25, 2026',
+    children: 'Read this together',
+    say: 'You can play without telling us your name. Listen to Tess and repeat after her. The site can’t hear you. Want to see the dinosaur on your table? Ask a grown-up to open the camera.',
+    index: 'On this page',
+    sections: {
+      play: [
+        'Playing on the site',
+        'You can play without an account. Taps and choices tell the page what to show next. Progress stays in memory and resets when you reload. The voices are prerecorded. The game never requests microphone access.',
+        'The site does not build child profiles, display ads or use visitor analytics. Your browser may keep page history, a language setting in the URL and cached files.',
+      ],
+      camera: [
+        'Camera and augmented reality',
+        'You can play in 3D without a camera. In augmented reality, your browser or device viewer uses the camera and sensors to find a surface. The site places the character without recording or uploading images of your surroundings.',
+        'Ask an adult to choose a safe space away from faces and documents. Exit AR or close the viewer to turn off the camera. Pausing the music leaves the camera on. You can revoke permission in your device or browser settings.',
+      ],
+      email: [
+        'Launch alert',
+        'Signup is optional and for adults only. Opening the form connects your browser to Brevo before you submit anything. With your permission, Brevo uses your email, language, platform and optional country to confirm your request and send one launch alert. Leave out your child’s details.',
+        'You can withdraw consent at any time. We plan to remove signup details after the alert or six months after confirmation, whichever comes first. To cancel or request earlier deletion, contact us below.',
+      ],
+      hosting: [
+        'Hosting and external services',
+        'GitHub Pages delivers the site and logs the IP address of every visit for security. GitHub manages how long these logs are kept. The site team does not receive a list of visitors’ IP addresses.',
+        'If you follow an external link, such as LinkedIn, that service receives the visit and applies its own policy. Check each service for details on where it handles your data and for how long.',
+      ],
+      app: [
+        'What about the app?',
+        'This notice covers the website. The Android app is in testing and will have its own notice before launch. In the test version, your child taps to play. On-screen play works without a camera or microphone.',
+        'Tabletop mode in the app asks an adult to allow camera access. Google’s ARCore uses the camera and sensors to find surfaces and collects account or device identifiers, usage, performance and diagnostic data.',
+      ],
+      rights: [
+        'Your rights and contact',
+        'Brazil’s General Data Protection Law (LGPD) puts children’s best interests first. For yourself or a child you represent, you can ask if data is held, request access or corrections, ask who receives it, withdraw consent and request deletion where applicable.',
+        'Glaucia Lemos is responsible for the site. Send a private message with the subject “Privacy” describing your request. Leave out photos, documents and your child’s details. LinkedIn may require an account. Keep a copy. If your request goes unresolved, you can petition Brazil’s data protection authority (ANPD).',
+      ],
+    },
+    closed: 'Signups are closed. Here’s how the list will work.',
+    open: 'Confirmation goes to the adult’s email.',
+    contact: 'Message Glaucia on LinkedIn',
+    send: 'Get help with my data',
+    petition: 'How to petition the ANPD',
+    law: 'Read the LGPD',
+  },
+  es: {
+    badge: 'Guía para familias',
+    date: 'Actualizado el 25 de diciembre de 2026',
+    children: 'Para leer en familia',
+    say: 'Puedes jugar sin decir tu nombre. Escucha a Tess y repite lo que dice. El sitio no te escucha. ¿Quieres ver al dinosaurio en tu mesa? Pide a un adulto que abra la cámara.',
+    index: 'En esta página',
+    sections: {
+      play: [
+        'Jugar en el sitio',
+        'Puedes jugar sin crear una cuenta. El sitio usa los toques y las elecciones para mostrar el siguiente paso. El progreso queda en la memoria de la página y se pierde al recargar. La voz de Tess está pregrabada. El juego no solicita acceso al micrófono.',
+        'El sitio no crea perfiles infantiles, muestra publicidad ni utiliza herramientas de análisis de visitas. El navegador puede guardar el historial, el idioma en la dirección y archivos en caché.',
+      ],
+      camera: [
+        'Cámara y realidad aumentada',
+        'Se puede jugar en 3D sin cámara. En realidad aumentada, el navegador o el visor del dispositivo usa la cámara y los sensores para encontrar una superficie. El sitio coloca al personaje sin grabar ni enviar imágenes del entorno.',
+        'Pide a un adulto que elija un espacio seguro, lejos de caras y documentos. Para apagar la cámara, sal de la realidad aumentada o cierra el visor. Al pausar la música, la cámara sigue encendida. Puedes retirar el permiso en los ajustes del dispositivo o del navegador.',
+      ],
+      email: [
+        'Aviso de lanzamiento',
+        'La inscripción es opcional y solo para adultos. Al abrir el formulario, el navegador se conecta a Brevo antes del envío. Con tu permiso, Brevo usa tu correo, idioma, plataforma y país, si lo indicas, para confirmar tu solicitud y enviar un único aviso. No incluyas datos de menores.',
+        'Puedes retirar tu consentimiento cuando quieras. Está previsto borrar los datos de la lista tras el aviso o seis meses después de la confirmación, lo que ocurra primero. Para cancelar o solicitar la eliminación antes, usa el contacto que aparece más abajo.',
+      ],
+      hosting: [
+        'Alojamiento y servicios externos',
+        'GitHub Pages entrega las páginas y registra la dirección IP de cada visita por seguridad. GitHub gestiona la conservación de esos registros. El equipo del sitio no recibe una lista de las direcciones IP de los visitantes.',
+        'Si abres un enlace externo, como LinkedIn, ese servicio recibe la visita y aplica su propia política. Consulta la información de cada servicio para saber dónde trata los datos y durante cuánto tiempo.',
+      ],
+      app: [
+        '¿Y la aplicación?',
+        'Este aviso cubre el sitio web. La aplicación para Android está en pruebas y tendrá su propio aviso antes del lanzamiento. En la versión de prueba se juega con toques. El juego en pantalla funciona sin cámara ni micrófono.',
+        'En el modo de mesa de la aplicación, un adulto autoriza la cámara. ARCore de Google usa la cámara y los sensores para detectar superficies y recopila identificadores de cuenta o dispositivo, datos de uso, rendimiento y diagnóstico.',
+      ],
+      rights: [
+        'Tus derechos y contacto',
+        'La Ley General de Protección de Datos de Brasil (LGPD) exige priorizar el interés superior del menor. Puedes preguntar si hay datos tuyos o del menor que representas, solicitar acceso y corrección, saber con quién se comparten, retirar el consentimiento y pedir la eliminación cuando corresponda.',
+        'Glaucia Lemos es la responsable del sitio. Envía un mensaje privado con el asunto “Privacidad” y explica tu solicitud. Evita enviar fotos, documentos o datos del menor. LinkedIn puede exigir una cuenta. Guarda una copia. Si tu solicitud queda sin resolver, puedes recurrir a la autoridad brasileña de protección de datos (ANPD).',
+      ],
+    },
+    closed: 'Inscripciones cerradas. Así funcionará la lista.',
+    open: 'La confirmación llega al correo del adulto.',
+    contact: 'Mensaje a Glaucia en LinkedIn',
+    send: 'Ayuda con mis datos',
+    petition: 'Cómo recurrir a la ANPD',
+    law: 'Consultar la LGPD',
+  },
+}

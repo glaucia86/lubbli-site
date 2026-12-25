@@ -1,4 +1,6 @@
 const icons = {
+  house: <path d="M3 10 12 2l9 8v10a1 1 0 0 1-1 1h-5v-8H9v8H4a1 1 0 0 1-1-1Z" />,
+  phone: <path d="M7 2h10q2 0 2 2v16q0 2-2 2H7q-2 0-2-2V4q0-2 2-2Zm4 16h2M10 5h4" />,
   heart: <path d="M12 21C9 18 2 14 2 8a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 6-7 10-10 13Z" />,
   map: <path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17M15 5v17" />,
   water: <path fill="#4bc5ff" d="M12 2C11 4 5 11 5 15a7 7 0 0 0 14 0c0-4-6-11-7-13ZM9 15q0 2 2 3" />,

@@ -19,3 +19,5 @@ export function requestedLocale(defaultLocale: Locale) {
 }
 export const storyUrl = (locale: Locale) =>
   basePath + (locale === 'en' ? '' : '/' + locale.toLowerCase()) + '/about' + extension
+export const privacyUrl = (locale: Locale) =>
+  basePath + (locale === 'en' ? '' : '/' + locale.toLowerCase()) + '/privacy' + extension

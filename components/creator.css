@@ -1,8 +1,6 @@
 .story-world {
   background: #a6e8ff;
 }
-.story-head,
-.story-home,
 .story-kicker,
 .story-open,
 .book-turn,
@@ -11,19 +9,6 @@
   display: flex;
   align-items: center;
 }
-.story-head {
-  gap: clamp(14px, 3vw, 36px);
-  padding-block: clamp(14px, 1.8vw, 28px);
-}
-.story-home {
-  margin-left: auto;
-  min-height: 44px;
-  gap: 7px;
-  font:
-    600 18px Fredoka,
-    sans-serif;
-}
-.story-home .icon,
 .book-turn button:first-child svg {
   transform: rotate(180deg);
 }
@@ -429,20 +414,6 @@
   .open-book {
     grid-template-columns: 1fr;
     gap: 0;
-  }
-  .story-head {
-    width: 91%;
-    max-width: 540px;
-  }
-  .story-head .brand {
-    width: 86px;
-  }
-  .story-home {
-    font-size: 16px;
-    gap: 4px;
-  }
-  .story-home svg {
-    width: 19px;
   }
   .creator-intro {
     text-align: center;

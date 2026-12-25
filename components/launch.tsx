@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { activityUrl, asset, copies, locales, type Locale } from '../content'
+import { activityUrl, asset, copies, locales, privacyUrl, type Locale } from '../content'
 import { Icon } from './art'
 import { branded } from './brand'
 import { launchForms, stores } from './launch-config'
@@ -60,19 +60,32 @@ function Platform({ platform }: { platform: 'android' | 'iphone' }) {
 }
 
 const devices = { android: 'Android', iphone: 'iPhone' }
+const storeNames = { android: 'Google Play', iphone: 'App Store' }
 
-export function StoreLinks({ locale }: { locale: Locale }) {
+export function StoreLinks({ locale, showStores = false }: { locale: Locale; showStores?: boolean }) {
   const t = launchCopy[locale]
   return (
     <div className="store-links">
-      {(['android', 'iphone'] as const).map((platform) => (
-        <a key={platform} data-platform={platform} href={stores[platform] ?? '#launch'}>
-          <Platform platform={platform} />
-          <strong>{devices[platform]}</strong>
-          <span aria-hidden="true">•</span>
-          {stores[platform] ? t.download + ' ↗' : t[platform]}
-        </a>
-      ))}
+      {(['android', 'iphone'] as const).map((platform) => {
+        const url = stores[platform]
+        const status = url ? t.download : t[platform]
+        return (
+          <a
+            key={platform}
+            data-platform={platform}
+            href={url ?? '#launch'}
+            aria-label={
+              showStores ? `${storeNames[platform]}, ${devices[platform]} · ${status}` : undefined
+            }
+          >
+            <Platform platform={platform} />
+            <strong>{showStores ? storeNames[platform] : devices[platform]}</strong>
+            <span aria-hidden="true">•</span>
+            {status}
+            {url && ' ↗'}
+          </a>
+        )
+      })}
     </div>
   )
 }
@@ -85,7 +98,7 @@ function StoreBadge({ platform, locale }: { platform: 'android' | 'iphone'; loca
       <Platform platform={platform} />
       <span>
         <small>{devices[platform]}</small>
-        <strong>{platform === 'android' ? 'Google Play' : 'App Store'}</strong>
+        <strong>{storeNames[platform]}</strong>
       </span>
     </>
   )
@@ -177,8 +190,11 @@ function Alerts({ locale, preview }: { locale: Locale; preview: boolean }) {
           </svg>
         </div>
         <h3 id="release-letter-title">{t.letter}</h3>
-        <p className={src || preview ? undefined : 'release-pending'}>
-          {src || preview ? t.invitation : t.pending}
+        <p>
+          {src || preview ? t.invitation : <span className="release-pending">{t.pending}</span>}{' '}
+          <a className="release-privacy" href={privacyUrl(locale) + '#email'}>
+            {copies[locale].privacyTitle}
+          </a>
         </p>
         {src && (
           <button

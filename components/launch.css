@@ -240,6 +240,14 @@ a.release-store:hover {
   font-size: clamp(30px, 3vw, 40px);
   line-height: 1.1;
 }
+.release-letter .release-privacy {
+  display: inline-flex;
+  align-items: center;
+  color: var(--purple);
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
 .release-letter p {
   max-width: 59ch;
   font-size: clamp(16px, 1.35vw, 19px);

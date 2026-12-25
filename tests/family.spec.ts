@@ -145,6 +145,10 @@ test('launch links preserve context and only an explicit adult action can load a
   await expect(page).toHaveURL('familias.html?lang=pt-BR#launch')
   const letter = page.locator('.release-alerts')
   const privacy = letter.locator('summary')
+  await expect(letter.locator('.release-privacy')).toHaveAttribute(
+    'href',
+    '/lubbli-site/pt-br/privacy.html#email',
+  )
   const steps = letter.locator('ol')
   const copy = launchCopy['pt-BR']
   await expect(steps).toBeHidden()
@@ -176,7 +180,7 @@ test('launch links preserve context and only an explicit adult action can load a
     await expect(page.locator('iframe')).toHaveCount(0)
   } else {
     await expect(page.locator('.release-pending')).toHaveText(launchCopy['pt-BR'].pending)
-    await expect(letter.getByRole('link')).toHaveAttribute(
+    await expect(letter.locator('a.btn')).toHaveAttribute(
       'href',
       'https://www.linkedin.com/in/glaucialemos/',
     )

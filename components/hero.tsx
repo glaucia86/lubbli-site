@@ -4,7 +4,9 @@ import { asset, type Copy, type Locale } from '../content'
 import { tourCopy } from './tour-copy'
 import { Icon, wave } from './art'
 import { Logo } from './brand'
+import { StoreLinks } from './launch'
 import type { Sound } from './sound'
+import './hero-stores.css'
 
 export function Hero({
   t,
@@ -162,6 +164,9 @@ export function Hero({
           <Icon name="play" />
           <span>{t.cta}</span>
         </button>
+        <div className="hero-stores">
+          <StoreLinks locale={locale} showStores />
+        </div>
         <div className="hero-links">
           <a className="release-jump" href="#journey">
             <Icon name="map" />

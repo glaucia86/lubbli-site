@@ -1,11 +1,11 @@
 'use client'
 
 import { useState } from 'react'
-import { asset, copies, home, storyUrl, activityUrl, type Locale } from '../content'
-import { Logo, branded } from './brand'
+import { asset, copies, home, activityUrl, type Locale } from '../content'
+import { branded } from './brand'
 import { Icon, wave } from './art'
 import { Footer } from './story'
-import { LanguageMenu } from './header-menu'
+import { InnerHeader } from './inner-header'
 import './creator.css'
 
 function Portrait() {
@@ -150,19 +150,7 @@ export function Story({ locale }: { locale: Locale }) {
   const t = copies[locale]
   return (
     <div className="story-world">
-      <header className="story-head wrap" id="top">
-        <a className="brand" href={home(locale)}>
-          <Logo />
-        </a>
-        <a className="story-home" href={home(locale)}>
-          <Icon name="next" /> {t.story.back}
-        </a>
-        <LanguageMenu
-          locale={locale}
-          label={t.lang}
-          change={(lang) => location.assign(storyUrl(lang) + location.hash)}
-        />
-      </header>
+      <InnerHeader locale={locale} page="story" />
       <main className="creator">
         <section className="creator-sky">
           <div className="creator-intro wrap">

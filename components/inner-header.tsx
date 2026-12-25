@@ -1,0 +1,27 @@
+'use client'
+
+import { copies, home, privacyUrl, storyUrl, type Locale } from '../content'
+import { Icon } from './art'
+import { Logo } from './brand'
+import { LanguageMenu } from './header-menu'
+import './inner-header.css'
+
+export function InnerHeader({ locale, page }: { locale: Locale; page: 'story' | 'privacy' }) {
+  const t = copies[locale]
+  const path = page === 'privacy' ? privacyUrl : storyUrl
+  return (
+    <header className="story-head wrap" id="top">
+      <a className="brand" href={home(locale)}>
+        <Logo />
+      </a>
+      <a className="story-home" href={home(locale)}>
+        <Icon name="next" /> {t.story.back}
+      </a>
+      <LanguageMenu
+        locale={locale}
+        label={t.lang}
+        change={(lang) => location.assign(path(lang) + location.hash)}
+      />
+    </header>
+  )
+}

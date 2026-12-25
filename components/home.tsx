@@ -1,10 +1,20 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { asset, home, copies, activityUrl, requestedLocale, type Copy, type Locale } from '../content'
+import {
+  asset,
+  home,
+  copies,
+  activityUrl,
+  privacyUrl,
+  requestedLocale,
+  type Copy,
+  type Locale,
+} from '../content'
 import { Icon } from './art'
 import { branded } from './brand'
 import { Header } from './header'
+import { MobileDock } from './mobile-dock'
 import { Hero } from './hero'
 import { Journey } from './journey'
 import { Launch } from './launch'
@@ -92,7 +102,7 @@ function Family({ t, locale, sound }: { t: Copy; locale: Locale; sound: Sound })
   )
 }
 
-function Questions({ t }: { t: Copy }) {
+function Questions({ t, locale }: { t: Copy; locale: Locale }) {
   const privacy = useRef<HTMLDetailsElement>(null)
   useEffect(() => {
     const reveal = () => {
@@ -134,6 +144,9 @@ function Questions({ t }: { t: Copy }) {
           <Icon name="down" />
         </summary>
         <p>{t.pSite}</p>
+        <a className="forward" href={privacyUrl(locale)}>
+          {t.privacyTitle} <Icon name="next" />
+        </a>
       </details>
     </section>
   )
@@ -207,10 +220,11 @@ export function Home({ initialLocale }: { initialLocale: Locale }) {
         <Vocabulary locale={locale} />
         <Family t={t} locale={locale} sound={sound} />
         <Launch locale={locale} />
-        <Questions t={t} />
+        <Questions t={t} locale={locale} />
         <Author locale={locale} />
       </main>
       <Footer locale={locale} />
+      <MobileDock locale={locale} hidden={demo !== null || ar} />
       <Demo
         t={t}
         sound={sound}

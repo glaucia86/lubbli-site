@@ -1,16 +1,18 @@
 import type { Metadata, Viewport } from 'next'
 import type { ReactNode } from 'react'
-import { asset, copies, home, storyUrl, type Locale } from '../content'
+import { asset, copies, home, storyUrl, privacyUrl, type Locale } from '../content'
 import './site.css'
 import './ar.css'
 
 export const viewport: Viewport = { themeColor: '#8ae1ff', colorScheme: 'light' }
 
-export function pageMetadata(locale: Locale, story = false): Metadata {
+export function pageMetadata(locale: Locale, page: 'home' | 'story' | 'privacy' = 'home'): Metadata {
   const t = copies[locale]
-  const title = story ? t.origin + ' · Glaucia Lemos' : t.h1 + ' ' + t.end
-  const description = story ? t.story.meta : t.meta
-  const path = story ? storyUrl : home
+  const { title, description, path } = {
+    home: { title: t.h1 + ' ' + t.end, description: t.meta, path: home },
+    story: { title: t.origin + ' · Glaucia Lemos', description: t.story.meta, path: storyUrl },
+    privacy: { title: t.privacyTitle + ' · Lubbli', description: t.pSite, path: privacyUrl },
+  }[page]
   const origin = new URL('https://glaucia86.github.io')
   const url = (path: string) => new URL(path, origin).href
   return {

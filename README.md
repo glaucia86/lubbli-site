@@ -63,6 +63,8 @@ The [adventure map](https://glaucia86.github.io/lubbli-site/#journey) lets you s
 
 The [family activities](https://glaucia86.github.io/lubbli-site/familias.html?lang=en) pair each word with examples of a child copying, recognizing a cue or leading the game. A single tap doesn’t tell you whether a child recognizes a word or can use it independently.
 
+**On phones** the first screen puts the playable adventure beside Google Play and App Store availability. Each store button leads to launch details until its verified listing URL is configured. Portrait shortcuts let families jump between Home, App, Map, AR and Family. The bar hides during the game and AR session.
+
 The [creator’s story](https://glaucia86.github.io/lubbli-site/about.html) includes a three-page picture book and a look at the engineering behind the preview.
 
 **Listen together.** The language and music menus share the same controls. Use the arrow keys to explore and Escape to close. Choose *Hello Grove* for a 1 minute 59 second instrumental that loops automatically. Music softens while Tess speaks. *Jump!* and *Dance!* use the Android app’s original recordings. The other English prompts use the same Tess voice from OpenAI Sound.
@@ -153,6 +155,8 @@ The [Pages workflow](.github/workflows/pages.yml) checks pull requests and pushe
 The first badge shows the full workflow on `main`. The **Pages** badge reports the deployment separately. Open [the workflow runs](https://github.com/glaucia86/lubbli-site/actions/workflows/pages.yml) to inspect individual test results.
 
 ## Privacy and launch alerts
+
+Every footer links to the family privacy notice in [English](https://glaucia86.github.io/lubbli-site/privacy.html), [Portuguese](https://glaucia86.github.io/lubbli-site/pt-br/privacy.html) and [Spanish](https://glaucia86.github.io/lubbli-site/es/privacy.html). It explains camera permissions, GitHub Pages IP logging, adult launch alerts and how to request help. Review [the notice](components/privacy-copy.ts) and the contact channel before opening signups. The Android release needs its own review of runtime permissions, SDKs and data practices.
 
 The preview keeps progress in memory. It never requests a microphone or records or uploads camera images. Families can listen to the words and repeat them together. Touch controls trigger the actions. Speech recognition is planned for a future version of the app. [Site privacy](https://glaucia86.github.io/lubbli-site/#site-privacy) explains the optional services.
 
