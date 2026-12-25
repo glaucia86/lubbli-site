@@ -67,14 +67,64 @@ test('direct links keep the game printable and language changes preserve the ret
     await expect(page.locator('.release-badges li')).toHaveCount(2)
     await expect(page.locator('.release-badges button')).toHaveCount(0)
     await expect(page.locator('iframe')).toHaveCount(0)
+    await expect(page.locator('#release-letter-title')).toHaveText(launchCopy[lang].letter)
+    await expect(page.locator('.release-alerts summary')).toHaveText(launchCopy[lang].privacy)
     await page.emulateMedia({ media: 'print' })
     await expect(page.locator('.family-instructions')).toBeVisible()
-    for (const selector of ['#launch', '#listen', '#print', '.family-access', '#contact']) {
+    for (const selector of [
+      '#launch',
+      '#listen',
+      '#print',
+      '.family-access',
+      '#contact',
+      'footer',
+      '.family-games',
+    ]) {
       await expect(page.locator(selector)).toBeHidden()
     }
     await page.emulateMedia({ media: 'screen' })
   }
   expect(external).toEqual([])
+})
+
+test('selected word carries through listening, family examples and the printable activity', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('./familias.html?lang=en')
+  const footer = page.getByRole('contentinfo')
+  await expect(footer).toBeVisible()
+  await expect(footer.locator('a[href="#launch"]')).toBeVisible()
+  for (const [id, word, lang, story] of [
+    ['dance', 'Dance!', 'pt-BR', 'pt-br/about.html'],
+    ['spin', 'Spin!', 'es', 'es/about.html'],
+    ['jump', 'Jump!', 'en', 'about.html'],
+  ] as const) {
+    const button = page.getByRole('button', { name: word, exact: true })
+    await button.press('Enter')
+    await expect(button).toHaveAttribute('aria-pressed', 'true')
+    await expect(page.locator('audio')).toHaveAttribute('src', '/lubbli-site/assets/' + id + '.wav')
+    await page.locator('#family-lang').selectOption(lang)
+    await page.locator('#listen').click()
+    await expect(page.locator('#listen')).toContainText(familyCopy[lang].replay)
+    await expect(footer.getByRole('link', { name: 'Glaucia Lemos', exact: true })).toHaveAttribute(
+      'href',
+      '/lubbli-site/' + story,
+    )
+    await expect(page.locator('.family-instructions')).toContainText(familyCopy[lang][id].steps[0][1])
+    for (const [label] of familyCopy[lang].moments) {
+      await page.getByRole('button', { name: label, exact: true }).click()
+      await expect(page.locator('.family-dialogue')).toContainText(word)
+      await expect(page.locator('#family-moment')).not.toContainText(/\{(word|move)\}/)
+    }
+    await page.emulateMedia({ media: 'print' })
+    await expect(page.locator('.family-instructions')).toContainText(word)
+    await expect(page.locator('figcaption strong')).toHaveText(word)
+    await expect(footer).toBeHidden()
+    await page.emulateMedia({ media: 'screen' })
+    await footer.locator('.back-up').click()
+    await expect(page.locator('#top')).toBeInViewport()
+  }
 })
 
 test('launch links preserve context and only an explicit adult action can load a Brevo form', async ({
@@ -90,11 +140,24 @@ test('launch links preserve context and only an explicit adult action can load a
   await page.locator('#family-lang').selectOption('pt-BR')
   await expect(page.locator('#back')).toHaveAttribute('href', '/lubbli-site/pt-br.html#launch')
   await expect(page).toHaveURL('familias.html?lang=pt-BR#launch')
+  const letter = page.locator('.release-alerts')
+  const privacy = letter.locator('summary')
+  const steps = letter.locator('ol')
+  const copy = launchCopy['pt-BR']
+  await expect(steps).toBeHidden()
+  await privacy.press('Enter')
+  await expect(steps).toBeVisible()
+  await expect(steps.locator('h4')).toHaveText(copy.steps)
+  await expect(steps.locator('p')).toHaveText([copy.policy, copy.confirm, copy.retention])
+  await privacy.press('Enter')
+  await expect(steps).toBeHidden()
   await expect(page.locator('iframe')).toHaveCount(0)
   expect(calls).toHaveLength(0)
   const toggle = page.locator('[aria-controls="release-notify"]')
   if (await toggle.count()) {
+    await expect(letter).toContainText(copy.invitation)
     await toggle.click()
+    await expect(steps).toBeVisible()
     const select = page.locator('#release-notify select')
     await expect(select).toHaveValue('pt-BR')
     for (const lang of ['pt-BR', 'en', 'es'] as const) {
@@ -110,6 +173,10 @@ test('launch links preserve context and only an explicit adult action can load a
     await expect(page.locator('iframe')).toHaveCount(0)
   } else {
     await expect(page.locator('.release-pending')).toHaveText(launchCopy['pt-BR'].pending)
+    await expect(letter.getByRole('link', { name: copy.play })).toHaveAttribute(
+      'href',
+      '/lubbli-site/pt-br.html#top',
+    )
     await expect(page.locator('input,form,iframe')).toHaveCount(0)
     await page.locator('.release-alerts summary').click()
     await expect(page.locator('.release-alerts details')).toContainText(launchCopy['pt-BR'].retention)

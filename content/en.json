@@ -8,7 +8,7 @@
   "menu": "Menu",
   "h1": "English with",
   "end": "Lubbli",
-  "subtitle": "An English app for ages 3–10. Help a baby dinosaur jump over a puddle!",
+  "subtitle": "English for ages 3–10. Explore animals, food, colors and more through play.",
   "cta": "Try the adventure",
   "say": "Hear Lubbli say Hello",
   "scene": "Lubbli waves and a little triceratops pops up in its egg to wave back.",
@@ -20,8 +20,8 @@
   "cap2": "Your child taps the arrow. The little dinosaur jumps across the puddle.",
   "cap3": "At home, a gesture or a “Jump!” from your child makes a favorite toy hop.",
   "home": "English at home",
-  "care": "Put the phone down. Say “Jump!” as you make a toy hop over a pretend puddle. Then switch roles.",
-  "prompt": "Can your toy jump, too?",
+  "care": "Turn snack time into a game. Choose a fruit on the screen, then ask your child to find it in your kitchen or draw it for the picnic.",
+  "prompt": "What’s in our picnic basket?",
   "tip": "Look for little signs over time. One tap can’t tell you what a child understands.",
   "questions": "Frequently asked questions",
   "q2": "Do children need to read or speak English?",
@@ -36,7 +36,7 @@
   "jump": "Jump!",
   "dance": "Dance!",
   "about": "Our story",
-  "authorText": "Games got me into technology. I’m a Brazilian software engineer with over 13 years of experience. At Microsoft, I taught developers in Portuguese, English and Spanish.",
+  "authorText": "In high school in Brazil, I’d play Carmen Sandiego and wonder, “How do you make a game like this?” That question led me to software engineering. Now I want kids to feel that same curiosity when they hear a new word in English.",
   "ar": "Augmented reality",
   "arHeading": "Your table becomes a stage",
   "arStory": "Can the little dinosaur dance? Try “Jump!” and “Dance!” on screen or bring the pair to your table with an adult.",
@@ -63,7 +63,7 @@
   "a6": "The first adventures will be free with no time limit. An optional family subscription is planned with more adventures, up to three profiles and Together mode for playing on one device.",
   "q7": "How can we play together safely?",
   "a7": "Play with a grown-up. Use a clear, stable table and check the space around it. Pause whenever you like.",
-  "meta": "Meet Lubbli, an English app for kids aged 3–10. Try a dinosaur adventure, explore augmented reality and take a word home.",
+  "meta": "Explore an English app for kids ages 3–10. Meet a little dinosaur, discover words about animals, family and food, and try an augmented reality adventure.",
   "availability": "App launch",
   "parentCta": "Play at home",
   "privacyLink": "Privacy on this site",
@@ -72,8 +72,8 @@
   "starHeading": "Play at your own pace",
   "starStory": "In the adventure, tap the star to take a break or see the example again. Explore the controls here.",
   "safe": "For AR play, stay with your child and check the area around the table for obstacles.",
-  "q8": "Which language will my child learn?",
-  "a8": "English. Family instructions are planned in English, Portuguese and Spanish.",
+  "q8": "What will my child learn in English?",
+  "a8": "The app will explore everyday topics like family, animals, food, colors, objects at home and actions. A child might start with “dog”, notice “a little dog” and then ask “Where’s the dog?”",
   "arStart": "Open AR camera",
   "arApple": "Open in Apple Quick Look",
   "arFallback": "For AR, open this page on a compatible phone or tablet. You can play in 3D here without a camera.",
@@ -85,11 +85,12 @@
   "noCamera": "Play without camera",
   "arLoading": "Opening AR…",
   "activity": {
-    "head": "A game for your family",
+    "head": "Where does this word belong?",
     "contact": "Contact Glaucia on LinkedIn",
     "privacy": "For parents and caregivers. Please leave out any information about your child.",
     "back": "Back to Lubbli",
-    "print": "Print this game"
+    "print": "Print this game",
+    "description": "Match words to pictures across six topics, try short English phrases and practice actions with your family."
   },
   "controls": ["Pause", "Sound", "Help", "Rest"],
   "effects": [
@@ -101,19 +102,58 @@
   "stamps": "Stickers found",
   "available": "Playable preview",
   "planned": "Future mission",
-  "signals": ["Copying", "Understanding", "Taking the lead"],
+  "signals": ["A word", "A description", "A request"],
   "observations": [
-    "Your child copies the hop after seeing it.",
-    "Try saying “Jump!” without moving. Does the toy hop?",
-    "Wait for your child to ask for another jump with a gesture or a word."
+    "Show an apple and say “apple” together.",
+    "Add a color. Is it a red apple or a green apple?",
+    "Take turns packing the basket. Try “An apple, please.”"
   ],
-  "nextTime": "Ready for two steps?",
+  "nextTime": "Ready to ask for more?",
   "origin": "Why I created Lubbli",
-  "quote": "I want kids to use English when the phone is put away.",
-  "idea": "From games to English",
-  "vision": "What if a child’s first English word could help a friend? That’s where the little dinosaur comes in. A puddle blocks the way. “Jump!” gives the two of you a reason to act together.",
-  "dream": "The next morning, imagine hearing “Jump!” at breakfast as a toy hops over a napkin. That’s the moment I’m building Lubbli for.",
+  "quote": "I want kids to use English to tell us what they love, what they need and what they wonder about.",
+  "story": {
+    "meta": "Glaucia Lemos shares how a childhood love of games inspired Lubbli and how one little dinosaur can bring English into family play.",
+    "hello": "Hi, I’m Glaucia!",
+    "read": "Open the storybook",
+    "chapter": "Our first adventure",
+    "title": "What if one word could help a friend?",
+    "pages": [
+      [
+        "A puddle in the way",
+        "I wanted kids to have a reason to try a word in English. Imagine a little dinosaur trying to cross a puddle. How could your child help?",
+        "A robot meets a baby dinosaur hatching from an egg."
+      ],
+      [
+        "One little word",
+        "The robot calls out “Jump!” and jumps. Your child can tap to help the dinosaur follow. They can join in before they’re ready to say a word.",
+        "The robot and the little dinosaur jump together."
+      ],
+      [
+        "The adventure comes home",
+        "On a phone or tablet, augmented reality brings our little friend to your table. What will you teach him next? Imagine a picnic where he asks for water and you offer a red apple.",
+        "A phone shows the robot and little dinosaur on a table in augmented reality."
+      ]
+    ],
+    "previous": "Previous page",
+    "next": "Next page",
+    "again": "Read again",
+    "page": "Page",
+    "heading": "A note to families",
+    "career": "From playing games to building them",
+    "bio": "I’m a Principal Software Engineer from Brazil with over 13 years in software development. In my applied AI work, I build and test agents that look up information and use tools through the Model Context Protocol (MCP).",
+    "teaching": "Teaching at Microsoft",
+    "advocacy": "In more than six years as a Developer Advocate, I reached over 100,000 developers through talks, workshops and open source projects in English, Portuguese and Spanish.",
+    "writing": "Writing about AI",
+    "book": "With Salim Laimeche, I co-wrote a practical guide to building apps with AI agents.",
+    "tech": "Behind the adventure",
+    "stack": "I built this website with Next.js, React and TypeScript. Three.js brings the dinosaur to life in 3D, and WebXR lets you place it on a table in supported browsers.",
+    "code": "Explore the code on GitHub",
+    "letter": "If you’re learning English too, let your child choose a topic on the screen. One day you might introduce a family of toys. Another day you might order breakfast in English.",
+    "profile": "More about my work",
+    "back": "Home"
+  },
   "discover": "Explore",
   "contact": "Contact",
-  "creditsLine": "An English app for ages 3–10"
+  "creditsLine": "An English app for ages 3–10",
+  "words": "Words by topic"
 }

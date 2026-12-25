@@ -33,7 +33,11 @@ export function Author({ locale }: Props) {
   )
 }
 
-export function Footer({ locale, inner = false }: Props & { inner?: boolean }) {
+export function Footer({
+  locale,
+  inner = false,
+  family = false,
+}: Props & { inner?: boolean; family?: boolean }) {
   const t = copies[locale],
     root = inner ? home(locale) : ''
   return (
@@ -49,14 +53,15 @@ export function Footer({ locale, inner = false }: Props & { inner?: boolean }) {
           <div>
             <h3>{t.discover}</h3>
             <a href={root + '#how'}>{t.how}</a>
+            <a href={root + '#words'}>{t.words}</a>
             <a href={root + '#journey'}>{t.mapTitle}</a>
             <a href={root + '#demo'}>{t.ar}</a>
           </div>
           <div>
             <h3>{t.family}</h3>
             <a href={root + '#family'}>{t.home}</a>
-            <a href={activityUrl(locale)}>{t.parentCta}</a>
-            <a href={root + '#launch'}>{t.availability}</a>
+            <a href={family ? '#top' : activityUrl(locale)}>{t.parentCta}</a>
+            <a href={family ? '#launch' : root + '#launch'}>{t.availability}</a>
           </div>
           <div>
             <h3>{t.about}</h3>
@@ -75,62 +80,5 @@ export function Footer({ locale, inner = false }: Props & { inner?: boolean }) {
         </div>
       </div>
     </footer>
-  )
-}
-export function Story({ locale }: Props) {
-  const t = copies[locale]
-  return (
-    <>
-      <header className="story-head wrap" id="top">
-        <a className="brand" href={home(locale)}>
-          <Logo />
-        </a>
-        <label className="lang">
-          <Icon name="globe" />
-          {locale.slice(0, 2).toUpperCase()} <Icon name="down" />
-          <select
-            id="lang"
-            aria-label={t.lang}
-            value={locale}
-            onChange={(e) => location.assign(storyUrl(e.target.value as Locale))}
-          >
-            <option value="en">English</option>
-            <option value="pt-BR">Português</option>
-            <option value="es">Español</option>
-          </select>
-        </label>
-      </header>
-      <main className="creator">
-        <div className="story-intro">
-          <img
-            className="portrait"
-            src={asset('glaucia.webp')}
-            width="460"
-            height="460"
-            alt="Glaucia Lemos"
-          />
-          <div>
-            <p className="tag">Glaucia Lemos</p>
-            <h1>{branded(t.origin)}</h1>
-            <p>{t.authorText}</p>
-          </div>
-        </div>
-        <article>
-          <h2>{t.idea}</h2>
-          <p>{t.vision}</p>
-          <img className="story-pair" src={asset('pair.webp')} width="1585" height="992" alt={t.scene} />
-          <blockquote className="toy">“{t.quote}”</blockquote>
-          <p>{branded(t.dream)}</p>
-          <a className="forward" href="https://glaucialemos.dev/en/sobre">
-            Glaucia Lemos ↗
-          </a>
-          <a className="btn" href={home(locale) + '#top'}>
-            <Icon name="play" />
-            {t.cta}
-          </a>
-        </article>
-      </main>
-      <Footer locale={locale} inner />
-    </>
   )
 }

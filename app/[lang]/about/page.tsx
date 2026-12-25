@@ -1,4 +1,4 @@
-import { Story } from '../../../components/story'
+import { Story } from '../../../components/creator'
 import { pageMetadata } from '../../document'
 import { localized, type Route } from '../locales'
 export async function generateMetadata({ params }: Route) {

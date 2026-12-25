@@ -14,6 +14,7 @@ import { WebAR } from './web-ar'
 import { useSound } from './sound'
 
 import { Tour, Benefits } from './tour'
+import { Vocabulary } from './vocabulary'
 
 function Controls({ t }: { t: Copy }) {
   const [current, setCurrent] = useState(0)
@@ -78,10 +79,10 @@ function Family({ t, locale }: { t: Copy; locale: Locale }) {
           <p>{t.tip}</p>
         </div>
         <div className="next-play">
-          <Icon name="music" />
+          <Icon name="heart" />
           <span>{t.nextTime}</span>
           <strong className="toy" lang="en">
-            First jump, then dance!
+            Can I have a red apple, please?
           </strong>
         </div>
       </div>
@@ -150,7 +151,8 @@ export function Home({ initialLocale }: { initialLocale: Locale }) {
       <main>
         <Hero locale={locale} t={t} sound={sound} openDemo={play} blocked={demo !== null || ar} />
         <Tour locale={locale} sound={sound} blocked={demo !== null || ar} />
-        <Journey t={t} play={play} />
+        <Vocabulary locale={locale} />
+        <Journey t={t} locale={locale} play={play} sound={sound} />
         <section id="demo">
           <div className="wrap theater">
             <div className="projector">

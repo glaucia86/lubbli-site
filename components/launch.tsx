@@ -1,7 +1,8 @@
 'use client'
 
 import { useState } from 'react'
-import { activityUrl, copies, type Locale } from '../content'
+import { activityUrl, asset, copies, home, type Locale } from '../content'
+import { Icon } from './art'
 import { branded } from './brand'
 import { launchForms, stores } from './launch-config'
 import { launchCopy } from './launch-copy'
@@ -110,21 +111,64 @@ function Alerts({ locale }: { locale: Locale }) {
   const [open, setOpen] = useState(false)
   const t = launchCopy[locale]
   const src = launchForms?.[language]
+  const steps = [
+    { icon: 'heart', body: t.policy },
+    { icon: 'check', body: t.confirm },
+    { icon: 'star', body: t.retention },
+  ] as const
   return (
-    <div className="release-alerts">
-      {src ? (
-        <button
-          className="btn release-action"
-          aria-expanded={open}
-          aria-controls="release-notify"
-          onClick={() => setOpen(!open)}
-        >
-          {t.notify}
-          <span aria-hidden="true">{open ? '−' : '+'}</span>
-        </button>
-      ) : (
-        <p className="release-pending">{t.pending}</p>
-      )}
+    <article className="release-alerts" aria-labelledby="release-letter-title">
+      <div className="release-letter">
+        <div className="release-stamp" aria-hidden="true">
+          <img src={asset('wave.webp')} alt="" width="900" height="900" loading="lazy" />
+          <svg
+            viewBox="0 0 108 44"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="3"
+            strokeLinecap="round"
+          >
+            <path d="M3 9q13 -11 30 0t32 0t32 0M3 21q13 -11 30 0t32 0t32 0M3 33q13 -11 30 0t32 0t32 0" />
+          </svg>
+        </div>
+        <h3 id="release-letter-title">{t.letter}</h3>
+        <p className={src ? undefined : 'release-pending'}>{src ? t.invitation : t.pending}</p>
+        {src ? (
+          <button
+            type="button"
+            className="btn"
+            aria-expanded={open}
+            aria-controls="release-notify"
+            onClick={() => setOpen(!open)}
+          >
+            {t.notify}
+            <span aria-hidden="true">{open ? '−' : '+'}</span>
+          </button>
+        ) : (
+          <a href={home(locale) + '#top'} className="btn">
+            <Icon name="play" />
+            {t.play}
+          </a>
+        )}
+      </div>
+      <details open={open}>
+        <summary>
+          <Icon name="shield" />
+          {t.privacy}
+          <Icon name="down" />
+        </summary>
+        <ol>
+          {steps.map(({ icon, body }, i) => (
+            <li key={icon}>
+              <h4>
+                <Icon name={icon} />
+                {t.steps[i]}
+              </h4>
+              <p>{body}</p>
+            </li>
+          ))}
+        </ol>
+      </details>
 
       {src && (
         <div id="release-notify" hidden={!open}>
@@ -146,9 +190,6 @@ function Alerts({ locale }: { locale: Locale }) {
                   </option>
                 </select>
               </label>
-              <p>{t.policy}</p>
-              <p>{t.retention}</p>
-              <p>{t.confirm}</p>
               <a href={src} target="_blank" rel="noopener noreferrer">
                 {t.openForm} ↗
               </a>
@@ -165,15 +206,7 @@ function Alerts({ locale }: { locale: Locale }) {
           )}
         </div>
       )}
-      {!src && (
-        <details>
-          <summary>{t.privacy}</summary>
-          <p>{t.policy}</p>
-          <p>{t.retention}</p>
-          <p>{t.confirm}</p>
-        </details>
-      )}
-    </div>
+    </article>
   )
 }
 

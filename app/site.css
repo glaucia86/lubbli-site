@@ -891,8 +891,7 @@ svg {
 body {
   font-size: clamp(17px, 1.3vw, 20px);
 }
-.wrap h2,
-.creator h2 {
+.wrap h2 {
   font-size: clamp(37px, 4.15vw, 65px);
   line-height: 1.04;
   letter-spacing: -0.025em;
@@ -931,8 +930,7 @@ body {
 }
 .theater,
 #controls,
-#family .wrap,
-.story-intro {
+#family .wrap {
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-items: center;
@@ -1375,8 +1373,7 @@ body {
   background: #ffebad;
   border-radius: 50% 50% 0 0/10% 10% 0 0;
 }
-#about .wrap,
-.story-intro {
+#about .wrap {
   display: flex;
   gap: 6%;
   align-items: center;
@@ -1423,7 +1420,8 @@ body {
   align-items: center;
 }
 .footer-nav p {
-  max-width: 21ch;
+  max-width: 25ch;
+  text-wrap: balance;
   margin-top: 10px;
   color: #bbe8ff;
 }
@@ -1477,65 +1475,6 @@ body {
   background: #ffffff18;
   width: 44px;
   border-radius: 50%;
-}
-/* Creator */
-.story-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding-top: 20px;
-}
-.story-head .lang {
-  display: flex;
-  align-items: center;
-  font-weight: 900;
-  min-height: 44px;
-  background: white;
-}
-.story-intro {
-  margin: auto;
-  width: 86%;
-  justify-content: center;
-}
-.story-intro .portrait {
-  width: 32%;
-}
-.creator h1 {
-  font-size: clamp(43px, 5vw, 72px);
-  margin-bottom: 22px;
-}
-.creator article {
-  max-width: 760px;
-  margin: auto;
-  width: 88%;
-  padding-bottom: var(--air);
-}
-.creator article h2 {
-  font-size: clamp(30px, 3.5vw, 46px);
-  margin-bottom: 20px;
-}
-.creator article p {
-  line-height: 1.62;
-  font-size: clamp(18px, 1.6vw, 22px);
-}
-.story-pair {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 2;
-  object-fit: cover;
-  object-position: center bottom;
-  margin-top: 30px;
-  border-radius: 36px;
-}
-.creator blockquote {
-  font-size: clamp(29px, 3vw, 42px);
-  color: #5826bc;
-  line-height: 1.15;
-  margin: 1em auto;
-}
-.creator .btn {
-  margin-top: 24px;
 }
 @media (max-width: 960px) {
   .wrap {
@@ -1642,8 +1581,7 @@ body {
   .next-play {
     gap: 8px;
   }
-  #about .wrap,
-  .story-intro {
+  #about .wrap {
     flex-direction: column;
     text-align: center;
     gap: 28px;
@@ -1651,8 +1589,7 @@ body {
   #about .forward {
     margin-inline: auto;
   }
-  .portrait,
-  .story-intro .portrait {
+  .portrait {
     width: 150px;
   }
   #about .wrap {

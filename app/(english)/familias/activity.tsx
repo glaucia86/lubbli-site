@@ -5,7 +5,9 @@ import { activityUrl, asset, home, copies, requestedLocale, type Locale } from '
 import { Logo, branded } from '../../../components/brand'
 import { Icon } from '../../../components/art'
 import { Launch } from '../../../components/launch'
+import { Footer } from '../../../components/story'
 import { familyCopy } from './family-copy'
+import { WordGame, ActionsHeading } from '../../../components/vocabulary'
 
 function Egg() {
   return (
@@ -37,7 +39,14 @@ const signs = [
   <Icon key="star" name="star" />,
 ]
 
-function JumpCard({ locale }: { locale: Locale }) {
+const games = [
+  { id: 'jump', word: 'Jump!', icon: 'jump', picture: 'leap.webp' },
+  { id: 'dance', word: 'Dance!', icon: 'music', picture: 'buddies.webp' },
+  { id: 'spin', word: 'Spin!', icon: 'spin', picture: 'wave.webp' },
+] as const
+type Game = (typeof games)[number]
+
+function WordCard({ locale, game }: { locale: Locale; game: Game }) {
   const t = familyCopy[locale]
   const player = useRef<HTMLAudioElement>(null)
   const [played, setPlayed] = useState(false)
@@ -67,19 +76,29 @@ function JumpCard({ locale }: { locale: Locale }) {
     }
   }
   return (
-    <figure className="family-scene">
-      <img src={asset('pair.webp')} width="1585" height="992" fetchPriority="high" alt="" />
+    <figure className="family-scene" data-game={game.id}>
+      <div className="family-landscape" aria-hidden="true">
+        <img src={asset('set.webp')} width="1586" height="992" fetchPriority="high" alt="" />
+        <img src={asset(game.picture)} width="900" height="900" fetchPriority="high" alt="" />
+        <Icon name={game.icon} />
+      </div>
       <figcaption>
-        <strong lang="en">Jump!</strong>
-        {locale !== 'en' && <span>{t.word}</span>}
+        <strong lang="en">{game.word}</strong>
+        {locale !== 'en' && <span>{t[game.id].word}</span>}
       </figcaption>
       <button type="button" className="btn" id="listen" onClick={listen} data-playing={playing}>
         <Icon name="volume" />
-        {played ? t.replay : t.listen}
+        {played ? (
+          t.replay
+        ) : (
+          <span>
+            {t.listen} “<span lang="en">{game.word}</span>”
+          </span>
+        )}
       </button>
       <audio
         ref={player}
-        src={asset('jump.wav')}
+        src={asset(game.id + '.wav')}
         preload="none"
         onPlaying={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
@@ -90,38 +109,52 @@ function JumpCard({ locale }: { locale: Locale }) {
   )
 }
 
-function Moments({ locale }: { locale: Locale }) {
+function Moments({ locale, game }: { locale: Locale; game: Game }) {
   const [moment, setMoment] = useState(0)
   const t = familyCopy[locale]
-  const [, title, body, next] = t.moments[moment]
+  const [, title, body, next, adult, child] = t.moments[moment]
+  const scene = (line: string) => line.replace('{word}', game.word).replace('{move}', t[game.id].move)
   return (
     <section className="family-learning" aria-labelledby="moments-title">
       <h2 id="moments-title">{t.noticeTitle}</h2>
       <p>{t.noticeLead}</p>
-      <div className="family-example">
-        <div className="family-picks" role="group" aria-labelledby="moments-title">
-          {t.moments.map(([name], i) => (
-            <button
-              type="button"
-              key={i}
-              aria-pressed={i === moment}
-              aria-controls="family-moment"
-              onClick={() => setMoment(i)}
-            >
-              {signs[i]}
-              <span>{name}</span>
-            </button>
-          ))}
+      <div className="family-picks" role="group" aria-labelledby="moments-title">
+        {t.moments.map(([name], i) => (
+          <button
+            type="button"
+            key={i}
+            aria-pressed={i === moment}
+            aria-controls="family-moment"
+            onClick={() => setMoment(i)}
+          >
+            {signs[i]}
+            <span>{name}</span>
+          </button>
+        ))}
+      </div>
+      <article id="family-moment" aria-live="polite" aria-atomic="true">
+        <div className="family-dialogue">
+          <p>
+            <strong>{t.adult}</strong>
+            {scene(adult)}
+          </p>
+          <p>
+            <strong>{t.child}</strong>
+            {scene(child)}
+          </p>
         </div>
-        <article id="family-moment" aria-live="polite" aria-atomic="true">
+        <div className="family-coach">
           <h3>{title}</h3>
           <p>{body}</p>
           <p>
-            <strong>{t.try}</strong>
-            {next}
+            <strong>
+              <Icon name="help" />
+              {t.try}
+            </strong>
+            {scene(next)}
           </p>
-        </article>
-      </div>
+        </div>
+      </article>
     </section>
   )
 }
@@ -141,7 +174,10 @@ function Access({ locale }: { locale: Locale }) {
             </h3>
             <ul>
               {list.map((item) => (
-                <li key={item}>{item}</li>
+                <li key={item}>
+                  <Icon name="check" />
+                  {item}
+                </li>
               ))}
             </ul>
           </article>
@@ -155,6 +191,7 @@ function Access({ locale }: { locale: Locale }) {
 export function Activity() {
   const [locale, setLocale] = useState<Locale>('en')
   const [origin, setOrigin] = useState('#family')
+  const [game, setGame] = useState<Game>(games[0])
   const t = copies[locale].activity
   const family = familyCopy[locale]
   useEffect(() => {
@@ -177,8 +214,8 @@ export function Activity() {
   return (
     <div className="family">
       <title>{'Lubbli · ' + t.head}</title>
-      <meta name="description" content={family.lead} />
-      <header className="family-bar">
+      <meta name="description" content={t.description} />
+      <header className="family-bar" id="top">
         <a className="brand" id="logo" href={home(locale)}>
           <Logo />
         </a>
@@ -208,24 +245,44 @@ export function Activity() {
         </div>
       </header>
       <main>
-        <section className="family-play" aria-labelledby="family-heading">
+        <section className="family-words" aria-labelledby="family-heading">
           <div className="family-lead">
             <span>
               <Icon name="star" />
               {family.label}
             </span>
             <h1 id="family-heading">{t.head}</h1>
+            <WordGame locale={locale} />
+          </div>
+        </section>
+        <section className="family-play" aria-labelledby="actions">
+          <div className="family-lead">
+            <ActionsHeading locale={locale} />
             <p>{family.lead}</p>
           </div>
-          <div className="family-sheet">
-            <JumpCard locale={locale} />
+          <div className="family-games" role="group" aria-label={family.pick}>
+            {games.map((option) => (
+              <button
+                key={option.id}
+                type="button"
+                lang="en"
+                aria-pressed={game.id === option.id}
+                aria-controls="family-sheet family-moment"
+                onClick={() => setGame(option)}
+              >
+                <Icon name={option.icon} /> {option.word}
+              </button>
+            ))}
+          </div>
+          <div id="family-sheet" className="family-sheet">
+            <WordCard key={game.id} locale={locale} game={game} />
             <div className="family-instructions">
               <ol>
-                {family.steps.map(([headline, text], i) => (
+                {family[game.id].steps.map(([headline, text], i) => (
                   <li key={i}>
                     <span aria-hidden="true">{i + 1}</span>
                     <div>
-                      <h3>{headline}</h3>
+                      <h2>{headline}</h2>
                       <p>{text}</p>
                     </div>
                   </li>
@@ -240,22 +297,26 @@ export function Activity() {
             </div>
           </div>
         </section>
-        <Moments locale={locale} />
+        <Moments locale={locale} game={game} />
         <Access locale={locale} />
         <Launch locale={locale} forFamily />
         <section className="family-contact">
-          <h2>{family.contact}</h2>
-          <a
-            id="contact"
-            target="_blank"
-            rel="noopener noreferrer"
-            href="https://www.linkedin.com/in/glaucialemos/"
-          >
-            {t.contact} ↗
-          </a>
-          <small>{t.privacy}</small>
+          <img src={asset('glaucia.webp')} width="460" height="460" alt="Glaucia Lemos" loading="lazy" />
+          <div>
+            <h2>{family.contact}</h2>
+            <a
+              id="contact"
+              target="_blank"
+              rel="noopener noreferrer"
+              href="https://www.linkedin.com/in/glaucialemos/"
+            >
+              {t.contact} ↗
+            </a>
+            <small>{t.privacy}</small>
+          </div>
         </section>
       </main>
+      <Footer locale={locale} inner family />
     </div>
   )
 }

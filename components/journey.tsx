@@ -1,9 +1,220 @@
-import { useState } from 'react'
-import type { Copy } from '../content'
+import { useEffect, useRef, useState } from 'react'
+import { asset, type Copy, type Locale } from '../content'
+import type { View } from '../scene/view'
+import type { Sound } from './sound'
 import { Icon } from './art'
+import './journey.css'
 
 const words = ['Jump!', 'Water!', 'Dance!']
 const symbols = ['jump', 'water', 'music'] as const
+
+const journeyCopy = {
+  en: {
+    map: 'Map',
+    preview: 'AR preview',
+    camera: 'Camera off',
+    invite: 'Choose a word to see the dinosaur move on a pretend table.',
+    stage: 'The robot and little dinosaur on a miniature island in a playroom.',
+    jump: 'Watch the dinosaur jump on the table. At home, say “Jump!” and make a toy hop, too.',
+    dance: 'Try “Dance!” and “Jump!” in a different order. Can you and your child follow along?',
+    planned: 'The water mission is still in the works. Try “Jump!” or “Dance!” on the table instead.',
+    try: 'Explore AR with a grown-up',
+  },
+  'pt-BR': {
+    map: 'Mapa',
+    preview: 'Prévia em RA',
+    camera: 'Câmera desligada',
+    invite: 'Escolha uma palavra para ver o dinossaurinho se mexer numa mesa de faz de conta.',
+    stage: 'O robô e o dinossaurinho numa ilha em miniatura sobre a mesa de uma brinquedoteca.',
+    jump: 'Veja o dinossaurinho pular na mesa. Em casa, diga “Jump!” e faça um brinquedo pular também.',
+    dance: 'Alterne entre “Dance!” e “Jump!”. Vocês conseguem acompanhar os movimentos juntos?',
+    planned: 'A missão da água ainda está em desenvolvimento. Experimente “Jump!” ou “Dance!” na mesa.',
+    try: 'Explorar a RA com um adulto',
+  },
+  es: {
+    map: 'Mapa',
+    preview: 'Vista en RA',
+    camera: 'Cámara apagada',
+    invite: 'Elige una palabra para ver cómo se mueve el dinosaurio en una mesa imaginaria.',
+    stage: 'El robot y el dinosaurio en una isla en miniatura sobre una mesa en la sala de juegos.',
+    jump: 'Mira cómo salta el dinosaurio en la mesa. En casa, di “Jump!” y haz saltar un juguete.',
+    dance: 'Combina “Dance!” y “Jump!” en distinto orden. ¿Pueden seguir juntos los movimientos?',
+    planned: 'La misión del agua sigue en desarrollo. Prueba “Jump!” o “Dance!” en la mesa.',
+    try: 'Explorar la RA con un adulto',
+  },
+}
+
+function Playroom() {
+  return (
+    <svg className="journey-room" viewBox="0 0 560 340" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="desk" x2="0.2" y2="1">
+          <stop stopColor="#ffd8a1" />
+          <stop offset="1" stopColor="#f5ad67" />
+        </linearGradient>
+        <linearGradient id="wall">
+          <stop stopColor="#fff4cc" />
+          <stop offset="1" stopColor="#ffcdad" />
+        </linearGradient>
+      </defs>
+      <path fill="url(#wall)" d="M0 0h560v340H0z" />
+      <g stroke="white" strokeWidth="9">
+        <rect x="-20" y="-30" width="198" height="166" rx="8" fill="#97e6ff" />
+        <path d="M0 112Q16 70 49 100Q93 60 132 107Q154 83 174 87V132H0" fill="#9ed263" stroke="none" />
+        <path d="M0 55h176M87 0v136M0 137h192" />
+      </g>
+      <path d="M393 129h167v80H393z" fill="#c7865a" />
+      <path d="M425 72h18v55h-18z" fill="#9754ca" />
+      <path d="M445 64h17v63h-17z" fill="#4daba4" />
+      <path d="M465 81h17v46h-17z" transform="rotate(-12 480 127)" fill="#e47d58" />
+      <path d="M385 122h175v14H385z" fill="#eea869" />
+      <path d="M512 79Q477 34 512 46Q491 7 524 32Q546 -3 542 50Q586 24 543 79" fill="#60a661" />
+      <path d="M501 74H556L547 116Q528 124 511 116Z" fill="#fff9ed" />
+      <path d="M0 186Q280 154 560 186V340H0Z" fill="url(#desk)" />
+      <path
+        d="M0 220Q280 199 560 220M0 266Q280 249 560 266M0 318Q280 305 560 318"
+        stroke="#b967413b"
+        strokeWidth="2"
+        fill="none"
+      />
+      <path d="M0 139L181 139L435 340H154Z" fill="#fffad531" />
+      <ellipse
+        cx="280"
+        cy="268"
+        rx="208"
+        ry="41"
+        fill="none"
+        stroke="white"
+        strokeWidth="3"
+        strokeDasharray="10 7"
+      />
+    </svg>
+  )
+}
+
+// The preview uses the same models as WebXR. It never requests a camera or an XR session.
+function TablePreview({
+  stop,
+  locale,
+  choose,
+  sound,
+}: {
+  stop: number
+  locale: Locale
+  choose: (index: number) => void
+  sound: Sound
+}) {
+  const copy = journeyCopy[locale]
+  const canvas = useRef<HTMLCanvasElement>(null)
+  const [stage, setStage] = useState<View | null>(null)
+  const [take, setTake] = useState(0)
+  useEffect(() => {
+    let disposed = false
+    let scene: View | undefined
+    const el = canvas.current!
+    const clear = () => {
+      disposed = true
+      scene?.dispose()
+      scene = undefined
+    }
+    const fallback = () => {
+      clear()
+      setStage(null)
+    }
+    el.addEventListener('webglcontextlost', fallback)
+    import('../scene/view')
+      .then(({ createView }) => {
+        if (
+          disposed ||
+          !el.getContext('webgl2', { alpha: true, antialias: true, powerPreference: 'low-power' })
+        )
+          return
+        scene = createView(el, 'stage')
+        scene.pause()
+        setStage(scene)
+      })
+      .catch(fallback)
+    return () => {
+      el.removeEventListener('webglcontextlost', fallback)
+      clear()
+    }
+  }, [])
+
+  useEffect(() => {
+    if (!stage) return
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
+    const duration = stop === 2 ? 1900 : 1300
+    const start = performance.now()
+    stage.motion({
+      pose: stop === 0 ? 'jump' : stop === 2 ? 'dance' : 'hello',
+      actor: 'dino',
+      start,
+      duration,
+      reduced,
+      talking: false,
+    })
+    // Render on demand after the cue ends, including when a phone rotates.
+    const resize = new ResizeObserver(() => stage.renderAt(performance.now()))
+    resize.observe(canvas.current!)
+    if (!reduced) stage.resume()
+    const done = window.setTimeout(() => stage.pause(), duration + 100)
+    return () => {
+      resize.disconnect()
+      window.clearTimeout(done)
+      stage.pause()
+    }
+  }, [stage, stop, take])
+  return (
+    <div className="journey-preview">
+      <div className="journey-device" role="img" aria-label={copy.stage + ' ' + words[stop]}>
+        <Playroom />
+        <canvas ref={canvas} hidden={!stage} aria-hidden="true" />
+        {!stage && (
+          <div className="journey-picture">
+            {stop === 0 ? (
+              <>
+                <img alt="" src={asset('wave.webp')} />
+                <img alt="" src={asset('leap.webp')} />
+              </>
+            ) : (
+              <>
+                {stop === 2 && <Icon name="music" />}
+                <img alt="" src={asset('buddies.webp')} />
+                {stop === 2 && <Icon name="music" />}
+              </>
+            )}
+          </div>
+        )}
+        <span className="journey-caption toy" key={take} lang="en">
+          <Icon name={symbols[stop]} /> {words[stop]}
+        </span>
+      </div>
+      <span className="journey-camera">
+        <Icon name="shield" />
+        {copy.camera}
+      </span>
+      <div className="journey-commands" role="group" aria-label={copy.invite}>
+        {([0, 2] as const).map((i) => (
+          <button
+            className="toy"
+            key={i}
+            type="button"
+            lang="en"
+            aria-pressed={i === stop}
+            onClick={() => {
+              choose(i)
+              setTake(take + 1)
+              sound.say(i === 0 ? 'jump' : 'dance')
+            }}
+          >
+            <Icon name={symbols[i]} />
+            {words[i]}
+          </button>
+        ))}
+      </div>
+    </div>
+  )
+}
 
 function Island() {
   return (
@@ -87,38 +298,77 @@ function Island() {
   )
 }
 
-export function Journey({ t, play }: { t: Copy; play: () => void }) {
+export function Journey({
+  t,
+  play,
+  locale,
+  sound,
+}: {
+  t: Copy
+  play: () => void
+  locale: Locale
+  sound: Sound
+}) {
   const [stop, select] = useState(0)
   const [stamps, collect] = useState<number[]>([])
+  const [preview, setPreview] = useState(false)
+  const copy = journeyCopy[locale]
+  const choose = (i: number) => {
+    select(i)
+    collect((prev) => (prev.includes(i) ? prev : [...prev, i]))
+  }
   return (
     <section id="journey" className="sea">
       <div className="wrap">
         <div className="directions">
           <h2>{t.mapTitle}</h2>
-          <p>{t.mapSub}</p>
+          <p>{preview ? copy.invite : t.mapSub}</p>
         </div>
-        <div className="atlas">
-          <Island />
-          {words.map((word, i) => (
+        <div className="journey-view">
+          <div className="journey-mode" role="group" aria-label={t.mapTitle}>
             <button
-              key={word}
-              className="place toy"
-              aria-pressed={i === stop}
-              aria-controls="moment"
-              onClick={() => {
-                select(i)
-                collect((prev) => (prev.includes(i) ? prev : [...prev, i]))
-              }}
+              type="button"
+              aria-controls="journey-scene"
+              aria-pressed={!preview}
+              onClick={() => setPreview(false)}
             >
-              <Icon name={symbols[i]} />
-              <span lang="en">{word}</span>
-              {stamps.includes(i) && (
-                <i>
-                  <Icon name="check" />
-                </i>
-              )}
+              <Icon name="map" /> {copy.map}
             </button>
-          ))}
+            <button
+              type="button"
+              aria-controls="journey-scene"
+              aria-pressed={preview}
+              onClick={() => setPreview(true)}
+            >
+              <Icon name="table" /> {copy.preview}
+            </button>
+          </div>
+          <div id="journey-scene">
+            {preview ? (
+              <TablePreview locale={locale} stop={stop} choose={choose} sound={sound} />
+            ) : (
+              <div className="atlas">
+                <Island />
+                {words.map((word, i) => (
+                  <button
+                    key={word}
+                    className="place toy"
+                    aria-pressed={i === stop}
+                    aria-controls="moment"
+                    onClick={() => choose(i)}
+                  >
+                    <Icon name={symbols[i]} />
+                    <span lang="en">{word}</span>
+                    {stamps.includes(i) && (
+                      <i>
+                        <Icon name="check" />
+                      </i>
+                    )}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
         </div>
         <div id="moment" aria-live="polite">
           <div className="souvenirs">
@@ -133,12 +383,21 @@ export function Journey({ t, play }: { t: Copy; play: () => void }) {
           </div>
           <div className="mission">
             <span className="tag">
-              <Icon name={stop === 1 ? 'book' : 'play'} />
-              {stop === 1 ? t.planned : t.available}
+              <Icon name={stop === 1 ? 'book' : preview ? 'table' : 'play'} />
+              {stop === 1 ? t.planned : preview ? copy.preview : t.available}
             </span>
             <h3>{[t.stop1, t.stop2, t.stop3][stop]}</h3>
-            <p>{[t.story1, t.story2, t.story3][stop]}</p>
-            {stop === 0 ? (
+            <p>
+              {preview
+                ? [copy.jump, copy.planned, copy.dance][stop]
+                : [t.story1, t.story2, t.story3][stop]}
+            </p>
+            {preview ? (
+              <a className="forward" href="#demo">
+                {copy.try}
+                <Icon name="next" />
+              </a>
+            ) : stop === 0 ? (
               <button className="forward" onClick={play}>
                 {t.cta}
                 <Icon name="next" />

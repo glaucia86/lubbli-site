@@ -8,7 +8,7 @@
   "menu": "Menú",
   "h1": "Inglés con",
   "end": "Lubbli",
-  "subtitle": "Una app de inglés de 3 a 10 años. ¡Ayuda al dinosaurio a saltar el charco!",
+  "subtitle": "Inglés de 3 a 10 años. Descubre animales, comida, colores y mucho más jugando.",
   "cta": "Probar la aventura",
   "say": "Escuchar a Lubbli decir Hello",
   "scene": "Lubbli saluda y un pequeño triceratops se asoma del huevo para devolverle el saludo.",
@@ -20,8 +20,8 @@
   "cap2": "Al tocar la flecha, el dinosaurio salta y cruza el charco.",
   "cap3": "En casa, un gesto o un “Jump!” de tu peque hace saltar a su juguete favorito.",
   "home": "Inglés en casa",
-  "care": "Guarda el teléfono. Di “Jump!” al hacer saltar a un juguete sobre un charco imaginario. Luego cambien de papel.",
-  "prompt": "¿Tu juguete también salta?",
+  "care": "Conviertan la merienda en un juego. Elijan una fruta en la pantalla y pídele a tu peque que la busque en la cocina o la dibuje para el picnic.",
+  "prompt": "¿Qué llevamos de picnic?",
   "tip": "Observa estas pistas con el tiempo. Un toque por sí solo no indica lo que ha entendido.",
   "questions": "Preguntas frecuentes",
   "q2": "¿Hace falta leer o hablar inglés?",
@@ -36,7 +36,7 @@
   "jump": "Saltar",
   "dance": "Bailar",
   "about": "Nuestra historia",
-  "authorText": "Los juegos me llevaron a la tecnología. Soy ingeniera de software brasileña y tengo más de 13 años de experiencia. En Microsoft enseñé a desarrolladores en portugués, inglés y español.",
+  "authorText": "En la secundaria jugaba a Carmen Sandiego y me preguntaba cómo se hacía un juego así. Esa curiosidad me llevó a la ingeniería de software. Hoy quiero despertar en los niños esa misma curiosidad por el inglés.",
   "ar": "Realidad aumentada",
   "arHeading": "Tu mesa se convierte en escenario",
   "arStory": "¿Sabe bailar el dinosaurio? Prueba “Jump!” y “Dance!” en pantalla o lleva a los dos amigos a la mesa con ayuda de un adulto.",
@@ -63,7 +63,7 @@
   "a6": "Las primeras aventuras serán gratuitas sin límite de tiempo. La suscripción familiar opcional incluirá más aventuras, hasta tres perfiles y el modo Together para jugar en un mismo dispositivo.",
   "q7": "¿Cómo podemos jugar en familia con seguridad?",
   "a7": "Jueguen con un adulto en una mesa estable y despejada. Revisen el espacio alrededor y descansen cuando quieran.",
-  "meta": "Conoce Lubbli, una app de inglés para niños de 3 a 10 años. Ayuda al dinosaurio, explora la realidad aumentada y juega en casa.",
+  "meta": "Descubre la app de inglés para niños de 3 a 10 años. Explora temas como animales, familia y comida y juega con un dinosaurio en realidad aumentada.",
   "availability": "Lanzamiento",
   "parentCta": "Jugar en casa",
   "privacyLink": "Privacidad en este sitio",
@@ -72,8 +72,8 @@
   "starHeading": "Cada peque a su ritmo",
   "starStory": "En la aventura, toca la estrella para hacer una pausa o volver a ver el ejemplo. Explora los controles aquí.",
   "safe": "Al jugar con realidad aumentada, acompaña a tu peque y comprueba que no haya obstáculos alrededor de la mesa.",
-  "q8": "¿Qué idioma aprenderá mi peque?",
-  "a8": "Inglés. Las instrucciones para las familias están previstas en inglés, portugués y español.",
+  "q8": "¿Qué aprenderá mi peque en inglés?",
+  "a8": "La app explorará temas cotidianos como la familia, los animales, la comida, los colores, los objetos de la casa y las acciones. Tu peque puede pasar de “dog” a “a little dog” y luego preguntar “Where’s the dog?”",
   "arStart": "Abrir cámara para RA",
   "arApple": "Abrir en Quick Look de Apple",
   "arFallback": "Para usar la realidad aumentada, abre esta página en un móvil o tableta compatible. Aquí puedes jugar en 3D sin cámara.",
@@ -85,11 +85,12 @@
   "noCamera": "Jugar sin cámara",
   "arLoading": "Abriendo la RA…",
   "activity": {
-    "head": "Un juego en familia",
+    "head": "¿A qué grupo pertenece?",
     "contact": "Hablar con Glaucia en LinkedIn",
     "privacy": "Para familias. No envíes datos de menores.",
     "back": "Volver a Lubbli",
-    "print": "Imprimir el juego"
+    "print": "Imprimir el juego",
+    "description": "Explora seis temas en inglés, relaciona palabras con dibujos y prueba frases cortas y juegos en familia."
   },
   "controls": ["Pausa", "Sonido", "Ayuda", "Descanso"],
   "effects": [
@@ -101,19 +102,58 @@
   "stamps": "Pegatinas encontradas",
   "available": "Vista previa jugable",
   "planned": "Misión futura",
-  "signals": ["Imitar", "Reconocer", "Pedir"],
+  "signals": ["Una palabra", "Una descripción", "Una petición"],
   "observations": [
-    "Tu peque ve el salto y lo imita.",
-    "Di “Jump!” sin hacer el gesto. ¿Salta el juguete?",
-    "Espera a que tu peque pida otro salto con un gesto o una palabra."
+    "Muestra una manzana y digan “apple” juntos.",
+    "¿De qué color es? Puede ser una “red apple” o una “green apple”.",
+    "Túrnense para llenar la cesta. Prueben a pedir “An apple, please.”"
   ],
-  "nextTime": "¿Probamos dos movimientos?",
+  "nextTime": "¿Hacemos el pedido completo?",
   "origin": "Por qué creé Lubbli",
-  "quote": "Quiero que los niños usen el inglés cuando ya hayan guardado el teléfono.",
-  "idea": "De los juegos al inglés",
-  "vision": "¿Y si la primera palabra en inglés sirviera para ayudar a un amigo? Ahí entra el dinosaurio. Un charco bloquea el camino y “Jump!” les da un motivo para actuar juntos.",
-  "dream": "Imagina oír “Jump!” en el desayuno del día siguiente, mientras un juguete salta sobre una servilleta. Para ese momento estoy creando Lubbli.",
+  "quote": "Quiero que los niños usen el inglés para contar lo que les gusta, pedir lo que necesitan y hacer preguntas sobre el mundo.",
+  "story": {
+    "meta": "Glaucia Lemos cuenta cómo los juegos inspiraron la creación de Lubbli y cómo un pequeño dinosaurio puede llevar el inglés a los juegos en familia.",
+    "hello": "¡Hola, soy Glaucia!",
+    "read": "Abrir el cuento",
+    "chapter": "Nuestra primera aventura",
+    "title": "¿Y si una palabra pudiera ayudar a un amigo?",
+    "pages": [
+      [
+        "Un charco en el camino",
+        "Quería darles a los niños un motivo para usar el inglés. Así imaginé a un pequeño dinosaurio frente a un charco. Necesita ayuda para cruzar.",
+        "Un robot conoce a un pequeño dinosaurio que acaba de salir del huevo."
+      ],
+      [
+        "Una sola palabra",
+        "El robot dice “Jump!” y salta. Con un toque, tu peque ayuda al dinosaurio a hacer lo mismo. Puede participar incluso antes de animarse a hablar.",
+        "El robot y el dinosaurio saltan juntos."
+      ],
+      [
+        "La aventura llega a la mesa",
+        "Con la realidad aumentada, el dinosaurio aparece sobre la mesa en la pantalla del móvil o la tableta. ¿Qué le enseñarán ahora? Imaginen un picnic en el que pide agua y ustedes le ofrecen una manzana roja.",
+        "Un móvil muestra al robot y al pequeño dinosaurio sobre una mesa en realidad aumentada."
+      ]
+    ],
+    "previous": "Página anterior",
+    "next": "Página siguiente",
+    "again": "Volver a leer",
+    "page": "Página",
+    "heading": "Una carta a las familias",
+    "career": "De jugar a crear juegos",
+    "bio": "Soy brasileña y llevo más de 13 años desarrollando software. Hoy trabajo como Principal Software Engineer y me especializo en IA aplicada. Creo y pruebo agentes que buscan información y usan herramientas mediante el Model Context Protocol (MCP).",
+    "teaching": "Mis años en Microsoft",
+    "advocacy": "En más de seis años como Developer Advocate, llegué a más de 100 mil desarrolladores con charlas, talleres y proyectos de código abierto en portugués, inglés y español.",
+    "writing": "Mi libro sobre IA",
+    "book": "Con Salim Laimeche escribí una guía práctica para crear aplicaciones con agentes de IA.",
+    "tech": "Detrás de la aventura",
+    "stack": "Creé este sitio con Next.js, React y TypeScript. Three.js da vida al dinosaurio en 3D y WebXR permite colocarlo en tu mesa en navegadores compatibles.",
+    "code": "Explora el código en GitHub",
+    "letter": "Si tú también estás aprendiendo inglés, deja que tu peque elija un tema en la pantalla. Hoy pueden presentar a una familia de juguetes. Mañana, ¿qué tal pedir el desayuno en inglés?",
+    "profile": "Conoce mi trabajo",
+    "back": "Inicio"
+  },
   "discover": "Explorar",
   "contact": "Contacto",
-  "creditsLine": "Una app de inglés de 3 a 10 años"
+  "creditsLine": "Una app de inglés de 3 a 10 años",
+  "words": "Palabras por tema"
 }

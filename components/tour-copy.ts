@@ -29,7 +29,7 @@ export const tourCopy = {
     ],
     answers: [
       'The robot demonstrates one move at a time. Your child can follow along by watching and tapping a picture.',
-      'Say “Jump!” without showing the move. Give your child time to respond with a gesture, a toy or a word.',
+      'Ask “Where’s the dog?” and let your child point to a picture. Later, try the same question with a toy.',
       'Listen to the example together. Take turns helping the dinosaur, then try the same game at breakfast.',
     ],
   },
@@ -59,7 +59,7 @@ export const tourCopy = {
     questions: ['E se ainda não souber ler?', 'Como saber se entendeu?', 'Preciso falar inglês?'],
     answers: [
       'A robô demonstra um movimento por vez. A criança acompanha o gesto e toca no desenho para participar.',
-      'Diga “Jump!” sem mostrar o movimento. Dê tempo para a criança responder com um gesto, um brinquedo ou uma palavra.',
+      'Pergunte “Where’s the dog?” e deixe a criança apontar uma figura. Depois, tente a mesma pergunta com um brinquedo.',
       'Ouçam o exemplo juntos. Revezem-se para ajudar o filhote e retomem a brincadeira no café da manhã.',
     ],
   },
@@ -90,7 +90,7 @@ export const tourCopy = {
     questions: ['¿Y si aún no sabe leer?', '¿Cómo sé si ha entendido?', '¿Tengo que hablar inglés?'],
     answers: [
       'La robot muestra un movimiento a la vez. Tu peque puede imitar el gesto y tocar un dibujo para participar.',
-      'Di “Jump!” sin hacer el movimiento. Dale tiempo para responder con un gesto, un juguete o una palabra.',
+      'Pregunta “Where’s the dog?” y deja que tu peque señale un dibujo. Luego prueba con un juguete.',
       'Escuchen juntos el ejemplo. Túrnense para ayudar al dinosaurio y repitan el juego durante el desayuno.',
     ],
   },

@@ -9,7 +9,7 @@ export const viewport: Viewport = { themeColor: '#8ae1ff', colorScheme: 'light' 
 export function pageMetadata(locale: Locale, story = false): Metadata {
   const t = copies[locale]
   const title = story ? t.origin + ' · Glaucia Lemos' : t.h1 + ' ' + t.end
-  const description = story ? t.authorText : t.meta
+  const description = story ? t.story.meta : t.meta
   const path = story ? storyUrl : home
   const origin = new URL('https://glaucia86.github.io')
   const url = (path: string) => new URL(path, origin).href

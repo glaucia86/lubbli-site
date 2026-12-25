@@ -1,0 +1,234 @@
+'use client'
+
+import { useState } from 'react'
+import { asset, copies, home, storyUrl, activityUrl, type Locale } from '../content'
+import { Logo, branded } from './brand'
+import { Icon, wave } from './art'
+import { Footer } from './story'
+import './creator.css'
+
+function Portrait() {
+  return (
+    <div className="creator-photo">
+      <svg className="creator-doodles" viewBox="0 0 510 456" aria-hidden="true">
+        <g fill="none" strokeLinecap="round" strokeLinejoin="round">
+          <path
+            d="M21 191C-8 96 73 71 77 105S25 104 36 73Q43 50 79 44M467 317C557 363 482 431 440 374S326 409 317 448"
+            stroke="#4a8bbe"
+            strokeWidth="3"
+            strokeDasharray="6 9"
+          />
+          <path
+            d="M426 58l9-32m14 43 26-24m-10 44 27-7M85 345l-32 12m38 5-19 22"
+            stroke="#fff"
+            strokeWidth="9"
+          />
+          <path
+            d="M75 40l29-3-35 21 1-14-13-6 47-15-11 30Z"
+            stroke="#4a8bbe"
+            strokeWidth="3"
+            fill="white"
+          />
+          <path d="m70 44 34-21-29 26" stroke="#4a8bbe" strokeWidth="3" />
+        </g>
+      </svg>
+      <figure className="creator-print">
+        <img src={asset('glaucia.webp')} width="460" height="460" alt="" />
+        <figcaption className="toy">
+          Glaucia Lemos <Icon name="heart" />
+        </figcaption>
+      </figure>
+      <span className="creator-star">
+        <Icon name="star" />
+      </span>
+      <img className="creator-friends" src={asset('buddies.webp')} width="900" height="900" alt="" />
+    </div>
+  )
+}
+
+function Storybook({ locale }: { locale: Locale }) {
+  const t = copies[locale].story
+  const [index, setIndex] = useState(0)
+  const [title, text, alt] = t.pages[index]
+  const last = index === t.pages.length - 1
+  return (
+    <section className="storybook wrap" id="storybook" aria-labelledby="book-title">
+      <p className="story-kicker">
+        <Icon name="book" />
+        {t.chapter}
+      </p>
+      <h2 id="book-title">{t.title}</h2>
+      <div className="open-book">
+        <div className={'book-art' + (last ? ' book-table' : '')} key={index}>
+          <img src={asset(['pair.webp', 'jump.webp', 'ar.webp'][index])} alt={alt} loading="lazy" />
+          {index === 1 && (
+            <span className="toy" lang="en">
+              Jump!
+            </span>
+          )}
+        </div>
+        <div className="book-leaf">
+          <div aria-live="polite" aria-atomic="true" id="book-text">
+            <p className="book-page">
+              {t.page} {index + 1} / {t.pages.length}
+            </p>
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </div>
+          <div className="book-turn">
+            <button
+              type="button"
+              aria-label={t.previous}
+              disabled={!index}
+              onClick={() => setIndex(index - 1)}
+              aria-controls="book-text"
+            >
+              <Icon name="next" />
+            </button>
+            <button
+              type="button"
+              aria-controls="book-text"
+              onClick={() => setIndex(last ? 0 : index + 1)}
+            >
+              {last ? t.again : t.next}
+              <Icon name={last ? 'replay' : 'next'} />
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function Engineering({ locale }: { locale: Locale }) {
+  const t = copies[locale].story
+  return (
+    <section className="creator-engineering">
+      <div className="wrap">
+        <div className="career-lead">
+          <p className="story-kicker">
+            <span aria-hidden="true">&lt;/&gt;</span> Glaucia Lemos
+          </p>
+          <h2>{t.career}</h2>
+          <p>{t.bio}</p>
+          <p className="career-community" lang="en">
+            Microsoft MVP · OpenAI Codex Ambassador · Devin Ambassador
+          </p>
+          <a href="https://glaucialemos.dev/en/sobre">{t.profile} ↗</a>
+        </div>
+        <div className="career-details">
+          <div>
+            <Icon name="globe" />
+            <h3>{t.teaching}</h3>
+            <p>{t.advocacy}</p>
+          </div>
+          <div>
+            <Icon name="book" />
+            <h3>{t.writing}</h3>
+            <p>{t.book}</p>
+            <a
+              lang="en"
+              href="https://www.packtpub.com/en-us/product/building-agentic-ai-apps-with-nextjs-and-typescript-9781806700936"
+            >
+              Building Agentic AI Apps with Next.js and TypeScript ↗
+            </a>
+          </div>
+          <div>
+            <Icon name="table" />
+            <h3>{t.tech}</h3>
+            <p>{t.stack}</p>
+            <a href="https://github.com/glaucia86/lubbli-site">{t.code} ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+export function Story({ locale }: { locale: Locale }) {
+  const t = copies[locale]
+  return (
+    <div className="story-world">
+      <header className="story-head wrap" id="top">
+        <a className="brand" href={home(locale)}>
+          <Logo />
+        </a>
+        <a className="story-home" href={home(locale)}>
+          <Icon name="next" /> {t.story.back}
+        </a>
+        <label className="lang">
+          <Icon name="globe" />
+          {locale.slice(0, 2).toUpperCase()} <Icon name="down" />
+          <select
+            id="lang"
+            aria-label={t.lang}
+            value={locale}
+            onChange={(e) => location.assign(storyUrl(e.target.value as Locale))}
+          >
+            <option value="en" lang="en">
+              English
+            </option>
+            <option value="pt-BR" lang="pt-BR">
+              Português
+            </option>
+            <option value="es" lang="es">
+              Español
+            </option>
+          </select>
+        </label>
+      </header>
+      <main className="creator">
+        <section className="creator-sky">
+          <div className="creator-intro wrap">
+            <div className="creator-title">
+              <p className="story-kicker">
+                <Icon name="heart" /> {t.story.hello}
+              </p>
+              <h1>{branded(t.origin)}</h1>
+            </div>
+            <Portrait />
+            <div className="creator-start">
+              <p>{t.authorText}</p>
+              <a className="story-open" href="#storybook">
+                <Icon name="book" />
+                {t.story.read}
+                <Icon name="arrow" />
+              </a>
+            </div>
+          </div>
+          {wave}
+        </section>
+        <Storybook locale={locale} />
+        <Engineering locale={locale} />
+        <section className="creator-note">
+          <div className="wrap">
+            <div className="note-quote">
+              <blockquote className="toy">“{t.quote}”</blockquote>
+              <img src={asset('wave.webp')} width="900" height="900" alt="" loading="lazy" />
+            </div>
+            <div className="note-letter">
+              <h2>{t.story.heading}</h2>
+              <p>{t.story.letter}</p>
+              <div className="note-signed">
+                <strong className="toy">
+                  Glaucia Lemos <Icon name="heart" />
+                </strong>
+              </div>
+            </div>
+          </div>
+        </section>
+        <div className="story-actions wrap">
+          <a className="btn" href={home(locale) + '#top'}>
+            <Icon name="play" />
+            {t.cta}
+          </a>
+          <a className="forward" href={activityUrl(locale)}>
+            {t.parentCta}
+            <Icon name="next" />
+          </a>
+        </div>
+      </main>
+      <Footer locale={locale} inner />
+    </div>
+  )
+}

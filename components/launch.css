@@ -144,22 +144,18 @@ a.release-store:hover {
   border-color: white;
   box-shadow: 0 0 0 3px #ffffffbf;
 }
-.release-next,
-.release-alerts {
+.release-next {
   grid-column: 1 / -1;
   border-top: 1px solid #ffffff42;
   padding-top: 26px;
   text-align: center;
-}
-.release-next {
   display: flex;
   align-items: center;
   justify-content: center;
   flex-wrap: wrap;
   gap: 18px 38px;
 }
-#launch.release .privacy-btn,
-.release-alerts summary {
+#launch.release .privacy-btn {
   color: white;
   margin: 0;
   min-height: 44px;
@@ -178,23 +174,152 @@ a.release-store:hover {
 .release-action.btn:hover {
   background: #ffdd77;
 }
-.release-pending,
+.release-alerts {
+  grid-column: 1 / -1;
+  position: relative;
+  border-radius: 26px;
+  background: var(--cream);
+  box-shadow:
+    0 7px 0 #b9aaf1,
+    0 14px 30px #100b4e44;
+  color: var(--ink);
+  text-align: left;
+  padding: clamp(22px, 3vw, 38px) clamp(22px, 3.5vw, 44px) 12px;
+}
+.release-alerts::before {
+  content: '';
+  position: absolute;
+  inset: 0 18px auto;
+  height: 7px;
+  border-radius: 16px 16px 4px 4px;
+  background: repeating-linear-gradient(
+    -52deg,
+    #ff846f 0 14px,
+    transparent 14px 24px,
+    #69cef1 24px 38px,
+    transparent 38px 48px
+  );
+}
+.release-letter {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px 10%;
+  align-items: center;
+}
+.release-stamp {
+  grid-column: 2;
+  grid-row: 1 / 4;
+  position: relative;
+  width: clamp(100px, 11vw, 140px);
+  padding: 8px;
+  background: white;
+  box-shadow:
+    0 3px 0 #32256229,
+    0 6px 18px #45237621;
+  border-radius: 6px;
+  transform: rotate(6deg);
+  margin-right: 2vw;
+}
+.release-stamp img {
+  display: block;
+  width: 100%;
+  height: auto;
+  padding: 4%;
+  background: linear-gradient(150deg, #95e6fc, #b0ffe2);
+  border: 2px dashed #3076a777;
+}
+.release-stamp svg {
+  position: absolute;
+  color: #5f4eb77d;
+  width: 80%;
+  right: 76%;
+  bottom: 8%;
+  transform: rotate(-17deg);
+}
+.release-letter h3 {
+  font-size: clamp(30px, 3vw, 40px);
+  line-height: 1.1;
+}
+.release-letter p {
+  max-width: 59ch;
+  font-size: clamp(16px, 1.35vw, 19px);
+  line-height: 1.42;
+  text-wrap: pretty;
+}
+.release-letter .btn {
+  justify-self: start;
+  text-align: center;
+  min-height: 48px;
+  margin-block: 6px 4px;
+  padding: 12px 22px;
+  font-size: 18px;
+}
 .release-alerts details {
-  max-width: 56ch;
-  margin-inline: auto;
-  font-size: 17px;
+  margin-top: 24px;
+  border-top: 2px dashed #ddcfb5;
 }
 .release-alerts summary {
-  font-weight: 850;
-  text-decoration: underline;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #4b2aab;
+  font:
+    600 18px/1.15 Fredoka,
+    sans-serif;
+  min-height: 52px;
+  padding-block: 10px;
 }
-.release-alerts details p {
-  text-align: left;
-  margin-top: 10px;
+.release-alerts summary:hover {
+  color: #241355;
+}
+.release-alerts summary::-webkit-details-marker {
+  display: none;
+}
+.release-alerts summary .icon:last-child {
+  width: 20px;
+  margin-left: auto;
+}
+.release-alerts details[open] summary .icon:last-child {
+  transform: rotate(180deg);
+}
+.release-alerts ol {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 30px);
+  padding: 10px 0 18px;
+  margin: 0;
+  list-style: none;
+}
+.release-alerts h4 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-size: 21px;
+  line-height: 1.12;
+}
+.release-alerts h4 .icon {
+  background: #ffe1d6;
+  color: #a93724;
+  border-radius: 50%;
+  width: 35px;
+  height: 35px;
+  padding: 7px;
+}
+.release-alerts li:nth-child(2) .icon {
+  background: #b9f4e0;
+  color: #166744;
+}
+.release-alerts li:last-child .icon {
+  background: #ffedb4;
+}
+.release-alerts li p {
   font-size: 16px;
+  line-height: 1.45;
 }
 #release-notify {
-  margin: 32px auto 0;
+  margin: 12px auto;
   background: white;
   padding: clamp(16px, 4vw, 36px);
   max-width: 670px;
@@ -245,6 +370,59 @@ a.release-store:hover {
   .release-badges {
     width: min(100%, 475px);
     margin-inline: auto;
+  }
+}
+@media (max-width: 840px) {
+  .release-alerts ol {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .release-alerts h4 {
+    margin-bottom: 5px;
+  }
+  .release-alerts li p {
+    padding-left: 45px;
+  }
+}
+@media (max-width: 620px) {
+  .release-alerts {
+    padding: 22px 18px 8px;
+    border-radius: 20px;
+  }
+  .release-letter {
+    gap: 12px;
+  }
+  .release-letter h3 {
+    font-size: clamp(23px, 6vw, 30px);
+  }
+  .release-stamp {
+    grid-row: 1;
+    width: clamp(55px, 16vw, 84px);
+    padding: 4px;
+    margin-right: 2px;
+  }
+  .release-stamp svg {
+    width: 46%;
+    right: 80%;
+    bottom: 0;
+  }
+  .release-letter p,
+  .release-letter .btn {
+    grid-column: 1 / -1;
+  }
+  .release-letter .btn {
+    width: 100%;
+    padding-inline: 12px;
+    font-size: 17px;
+  }
+  .release-alerts summary {
+    font-size: 17px;
+    gap: 6px;
+  }
+  .release-alerts li p {
+    padding-left: 0;
+  }
+  .release-alerts h4 {
+    font-size: 19px;
   }
 }
 @media (max-width: 550px) {

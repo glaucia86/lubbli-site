@@ -8,18 +8,24 @@ export const launchCopy = {
     details: 'Launch details & contact',
     notify: 'Notify me at launch',
     download: 'Download the app',
-    pending: 'Launch alerts aren’t open yet. You can still try the game and talk to Glaucia.',
+    letter: 'A note for your family',
+    pending:
+      'Signups for the launch email aren’t open yet. In the meantime, a little dinosaur needs help crossing a puddle!',
+    invitation:
+      'Parents and caregivers can sign up for one email when the app launches on their platform.',
+    play: 'Play the puddle adventure',
     language: 'Email language',
     formTitle: 'Launch notification for parents and caregivers',
     openForm: 'Open the form in a new tab',
     help: 'Choose a language, then enter your email and select Android or iPhone. Country is optional.',
-    privacy: 'How launch alerts work',
+    privacy: 'Your email and privacy',
+    steps: ['An adult signs up', 'Confirm your email', 'One launch email'],
     policy:
-      'For adults only. Brevo will send a link to confirm your email. We’ll use your email, language, platform and optional country only to notify you of the launch. Please leave out any information about your child.',
+      'We’ll use your email, language, platform and optional country only for the launch alert. Please leave out your child’s information.',
     retention:
       'You can unsubscribe at any time to stop messages immediately. We’ll delete your signup details after the alert or six months after confirmation, whichever comes first.',
     confirm:
-      'The confirmation link expires after 30 days. Signing up is free and won’t create an app account.',
+      'Brevo will email you a link that expires in 30 days. Signing up is free and won’t create an app account.',
   },
   'pt-BR': {
     title: 'Lubbli no celular',
@@ -30,18 +36,24 @@ export const launchCopy = {
     details: 'Lançamento e contato',
     notify: 'Quero ser avisado',
     download: 'Baixar o app',
-    pending: 'A lista de avisos ainda não abriu. Você já pode brincar em família e falar com a Glaucia.',
+    letter: 'Um recado para sua família',
+    pending:
+      'As inscrições para o aviso de lançamento ainda não abriram. Enquanto isso, tem um dinossaurinho precisando de ajuda para atravessar a poça!',
+    invitation:
+      'Pais e responsáveis podem se inscrever para receber um único e-mail quando o app chegar à plataforma escolhida.',
+    play: 'Brincar de atravessar a poça',
     language: 'Idioma do e-mail',
     formTitle: 'Aviso de lançamento para responsáveis',
     openForm: 'Abrir formulário em outra aba',
     help: 'Escolha o idioma, informe seu e-mail e selecione Android ou iPhone. O país é opcional.',
-    privacy: 'Como funciona o aviso',
+    privacy: 'Seu e-mail e sua privacidade',
+    steps: ['Um adulto se inscreve', 'Confirme seu e-mail', 'Um único aviso'],
     policy:
-      'Só para adultos. A Brevo enviará um link para confirmar seu e-mail. Usaremos seu e-mail, idioma, plataforma e país, se informado, apenas para avisar sobre o lançamento. Não envie dados da criança.',
+      'Usaremos seu e-mail, idioma, plataforma e país, se informado, só para o aviso de lançamento. Não envie dados da criança.',
     retention:
       'Você pode cancelar a qualquer momento para interromper os envios de imediato. Excluiremos os dados da inscrição após o aviso ou seis meses depois da confirmação, o que ocorrer primeiro.',
     confirm:
-      'O link de confirmação expira em 30 dias. A inscrição é gratuita e não cria uma conta no app.',
+      'A Brevo enviará um link por e-mail que expira em 30 dias. A inscrição é gratuita e não cria uma conta no app.',
   },
   es: {
     title: 'Lubbli en tu móvil',
@@ -53,17 +65,23 @@ export const launchCopy = {
     details: 'Lanzamiento y contacto',
     notify: 'Avísame del lanzamiento',
     download: 'Descargar la app',
-    pending: 'La lista de avisos aún no está abierta. Ya pueden jugar en familia y hablar con Glaucia.',
+    letter: 'Una carta para tu familia',
+    pending:
+      'Las inscripciones para el aviso de lanzamiento aún no están abiertas. ¡Mientras tanto, un pequeño dinosaurio necesita ayuda para cruzar un charco!',
+    invitation:
+      'Los adultos responsables pueden inscribirse para recibir un solo correo cuando la app llegue a la plataforma elegida.',
+    play: 'Jugar a cruzar el charco',
     language: 'Idioma del correo',
     formTitle: 'Aviso de lanzamiento para las familias',
     openForm: 'Abrir el formulario en otra pestaña',
     help: 'Elige el idioma, escribe tu correo y selecciona Android o iPhone. El país es opcional.',
-    privacy: 'Cómo funciona el aviso',
+    privacy: 'Tu correo y tu privacidad',
+    steps: ['Un adulto se inscribe', 'Confirma tu correo', 'Un solo aviso'],
     policy:
-      'Solo para adultos. Brevo enviará un enlace para confirmar tu correo. Usaremos tu correo, idioma, plataforma y país, si lo indicas, solo para avisarte del lanzamiento. No envíes datos de menores.',
+      'Usaremos tu correo, idioma, plataforma y país, si lo indicas, solo para el aviso de lanzamiento. No envíes datos de menores.',
     retention:
       'Puedes darte de baja en cualquier momento para dejar de recibir mensajes de inmediato. Eliminaremos los datos de tu inscripción tras el aviso o seis meses después de la confirmación, lo que ocurra primero.',
     confirm:
-      'El enlace de confirmación caduca a los 30 días. La inscripción es gratuita y no crea una cuenta en la app.',
+      'Brevo te enviará por correo un enlace que caduca en 30 días. La inscripción es gratuita y no crea una cuenta en la app.',
   },
 }

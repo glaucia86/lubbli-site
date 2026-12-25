@@ -24,7 +24,9 @@
 
 # English with Lubbli
 
-**A baby dinosaur needs help crossing a puddle.** Watch Lubbli jump on the bridge. When it’s your turn, tap the arrow to send the dinosaur over the water. Then put the phone away and let your child make a favorite toy jump with a word or a gesture.
+**From a first word to a conversation.** The [vocabulary preview](https://glaucia86.github.io/lubbli-site/#words) includes 36 examples across family, animals, food, colors, home and actions. Pick a topic and turn a word like *apple* into a request like *Can I have an apple?*
+
+**In the first adventure, a baby dinosaur needs help crossing a puddle.** Watch Lubbli jump on the bridge. When it’s your turn, tap the arrow to send the dinosaur over the water. On a phone or tablet, take turns choosing a word and acting it out with a favorite toy.
 
 This is the website and playable preview for **Lubbli**, an English app in development for children ages 3–10. The adventure works with sound off, without a camera, microphone or account. Family instructions are available in three languages. The words children practice stay in English.
 
@@ -47,7 +49,7 @@ This is the website and playable preview for **Lubbli**, an English app in devel
 
 1. Open [the homepage](https://glaucia86.github.io/lubbli-site/) and select **Try the adventure**. Wait for the robot to demonstrate **Jump!**. Use the arrow by touch or keyboard.
 2. Open the star to pause, even in midair. Choose **Show me** for another example or **Keep playing** to continue. With reduced motion enabled, poses show the action. If WebGL is unavailable, pictures guide the same turns.
-3. After landing, choose **Play again** or [**Play at home**](https://glaucia86.github.io/lubbli-site/familias.html?lang=en). Listen to the word, try it with a toy and switch roles. Select **Print this game** to keep a copy.
+3. After landing, choose **Play again** or [**Play at home**](https://glaucia86.github.io/lubbli-site/familias.html?lang=en). Match English words to topic pictures, then pick an action in the sound activity, listen to the word, try it with a toy and switch roles. Select **Print this game** to keep a copy.
 
 [Inside the app](https://glaucia86.github.io/lubbli-site/#how) is an interactive simulation of the planned experience. Open the egg in the Magic Nest, choose a nickname, show the dinosaur how to jump and find a sticker in its book. The preview runs once when it comes into view. You can pause it or pick a step, and reduced motion starts in manual mode. Names come from three presets and stay in memory.
 
@@ -55,7 +57,11 @@ This is the website and playable preview for **Lubbli**, an English app in devel
   <a href="https://glaucia86.github.io/lubbli-site/#how"><img src="docs/preview-app.png" alt="Interactive phone preview of the Magic Nest and the four steps of the journey" width="85%"></a>
 </p>
 
-The [adventure map](https://glaucia86.github.io/lubbli-site/#journey) previews more missions. Stickers are temporary. A single tap doesn’t tell you whether a child recognizes a word or can use it independently.
+The [adventure map](https://glaucia86.github.io/lubbli-site/#journey) lets you switch between **Map** and **AR preview**. The preview shows the characters on an illustrated table without requesting camera access. Try **Jump!** and **Dance!**, then switch back to see the stickers you collected. The water mission is planned. Stickers are temporary.
+
+The [family activities](https://glaucia86.github.io/lubbli-site/familias.html?lang=en) pair each word with examples of a child copying, recognizing a cue or leading the game. A single tap doesn’t tell you whether a child recognizes a word or can use it independently.
+
+The [creator’s story](https://glaucia86.github.io/lubbli-site/about.html) includes a three-page picture book and a look at the engineering behind the preview.
 
 ## On screen and on the table
 
@@ -164,7 +170,7 @@ Set `NEXT_PUBLIC_GOOGLE_PLAY_URL` or `NEXT_PUBLIC_APP_STORE_URL` only after veri
   <p><strong>Microsoft MVP · Codex Ambassador · Devin Ambassador</strong></p>
   <p>I build and evaluate AI applications that use retrieval, agents and the Model Context Protocol. I teach developers how to design and test those systems through open-source projects and workshops.</p>
   <p>Co-author of <a href="https://www.packtpub.com/en-us/product/building-agentic-ai-apps-with-nextjs-and-typescript-9781806700936"><em>Building Agentic AI Apps with Next.js and TypeScript</em></a> with Salim Laimeche.</p>
-  <p>“I want kids to use English when the phone is put away.”<br><a href="https://glaucia86.github.io/lubbli-site/about.html">Why I created Lubbli</a></p>
+  <p>“I want kids to use English to tell us what they love, what they need and what they wonder about.”<br><a href="https://glaucia86.github.io/lubbli-site/about.html">Why I created Lubbli</a></p>
   <p><a href="https://glaucialemos.dev">Website</a> · <a href="https://glaucialemos.hashnode.dev/">Blog</a> · <a href="https://dev.to/glaucia86">DEV Community</a></p>
   <p>
     <a href="https://github.com/glaucia86"><img alt="Glaucia Lemos on GitHub" src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&amp;logo=github&amp;logoColor=white"></a>
