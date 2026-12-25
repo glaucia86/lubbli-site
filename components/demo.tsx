@@ -78,13 +78,14 @@ function AdventureDialog({ t, locale, mode, sound, onClose }: DemoProps) {
         setPanel((current) => current ?? 'menu')
       }
     }
-    document.addEventListener('visibilitychange', hide)
+    // Hold the current cue before the page's sound handler discards background speech.
+    document.addEventListener('visibilitychange', hide, true)
     el.addEventListener('webglcontextlost', offline)
     return () => {
       alive = false
       window.clearTimeout(timeout)
       window.removeEventListener('popstate', back)
-      document.removeEventListener('visibilitychange', hide)
+      document.removeEventListener('visibilitychange', hide, true)
       el.removeEventListener('webglcontextlost', offline)
       player.stop()
       player.detach()

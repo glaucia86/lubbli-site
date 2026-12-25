@@ -27,7 +27,7 @@ export const notices: Record<Locale, Notice> = {
       play: [
         'Brincar no site',
         'A aventura funciona sem cadastro. O site usa os toques e as escolhas para mostrar a próxima etapa. O progresso fica na memória da página e se perde ao recarregar. As falas da Tess são pré-gravadas. A brincadeira não pede acesso ao microfone.',
-        'O site não cria perfis de crianças, não exibe anúncios e não usa ferramentas de análise de visitas. O navegador pode guardar páginas no histórico, o idioma no endereço e arquivos em cache.',
+        'O site não cria perfis de crianças, não exibe anúncios e não usa ferramentas de análise de visitas. O navegador pode guardar páginas no histórico, o idioma no endereço e arquivos em cache. Se você desligar a música, o navegador lembra dessa escolha neste dispositivo. A faixa e o ponto de reprodução ficam só na sessão da aba. Você pode apagar essas preferências ao limpar os dados do site.',
       ],
       camera: [
         'Câmera e realidade aumentada',
@@ -72,7 +72,7 @@ export const notices: Record<Locale, Notice> = {
       play: [
         'Playing on the site',
         'You can play without an account. Taps and choices tell the page what to show next. Progress stays in memory and resets when you reload. The voices are prerecorded. The game never requests microphone access.',
-        'The site does not build child profiles, display ads or use visitor analytics. Your browser may keep page history, a language setting in the URL and cached files.',
+        'The site does not build child profiles, display ads or use visitor analytics. Your browser may keep page history, a language setting in the URL and cached files. If you turn off the music, your browser remembers that choice on this device. The track and playback position last only for the tab session. Clearing site data removes these preferences.',
       ],
       camera: [
         'Camera and augmented reality',
@@ -117,7 +117,7 @@ export const notices: Record<Locale, Notice> = {
       play: [
         'Jugar en el sitio',
         'Puedes jugar sin crear una cuenta. El sitio usa los toques y las elecciones para mostrar el siguiente paso. El progreso queda en la memoria de la página y se pierde al recargar. La voz de Tess está pregrabada. El juego no solicita acceso al micrófono.',
-        'El sitio no crea perfiles infantiles, muestra publicidad ni utiliza herramientas de análisis de visitas. El navegador puede guardar el historial, el idioma en la dirección y archivos en caché.',
+        'El sitio no crea perfiles infantiles, muestra publicidad ni utiliza herramientas de análisis de visitas. El navegador puede guardar el historial, el idioma en la dirección y archivos en caché. Si apagas la música, el navegador recuerda tu elección en este dispositivo. La canción y el punto de reproducción solo se guardan durante la sesión de la pestaña. Puedes borrar estas preferencias al limpiar los datos del sitio.',
       ],
       camera: [
         'Cámara y realidad aumentada',

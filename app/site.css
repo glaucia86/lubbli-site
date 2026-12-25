@@ -197,9 +197,16 @@ svg {
 }
 #sound {
   gap: 8px;
+  min-width: 44px;
+  min-height: 46px;
+  justify-content: center;
   font-size: 16px;
   background: #ffffffab;
   border: 2px solid #fffc;
+  border-radius: 28px;
+  padding: 5px 14px;
+}
+.actions #sound {
   border-radius: 28px 4px 4px 28px;
   padding: 5px 12px 5px 16px;
 }
@@ -544,8 +551,10 @@ svg {
   .sound-label {
     display: none;
   }
-  #sound {
-    padding: 5px 10px;
+  #sound,
+  .actions #sound {
+    width: 46px;
+    padding: 5px;
   }
 }
 @media (max-width: 1150px) {
@@ -718,12 +727,15 @@ svg {
   }
   .actions .parents-shortcut {
     font-size: clamp(13px, 3.5vw, 16px);
-    padding: 6px 10px;
+    padding: 6px;
+    gap: 4px;
   }
   .actions .tracks,
-  .actions #sound,
   .lang svg:first-child {
     display: none;
+  }
+  .actions #sound {
+    border-radius: 50%;
   }
   .lang {
     padding: 8px;
@@ -731,15 +743,15 @@ svg {
     font-size: 14px;
   }
 }
-@media (max-width: 359px) {
-  .parents-shortcut svg {
-    display: none;
-  }
+@media (max-width: 379px) {
   .actions {
     gap: 4px;
   }
   .actions .parents-shortcut {
-    padding-inline: 7px;
+    width: 46px;
+    padding: 0;
+    gap: 0;
+    font-size: 0;
   }
 }
 @media (max-width: 767px) and (max-height: 735px) {

@@ -3,6 +3,7 @@ import { tourCopy } from './tour-copy'
 import { Icon } from './art'
 import { Logo } from './brand'
 import { tracks, type Sound } from './sound'
+import { MusicToggle } from './music-toggle'
 import { HeaderPicker, LanguageMenu, useHeaderMenu } from './header-menu'
 
 export function Header({
@@ -35,7 +36,7 @@ export function Header({
           {t.availability}
         </a>
         <a href="#about">{t.about}</a>
-        {(['grove', 'song2'] as const).map((track) => (
+        {(Object.keys(tracks) as (keyof typeof tracks)[]).map((track) => (
           <button
             className="menu-track"
             key={track}
@@ -52,22 +53,11 @@ export function Header({
         ))}
       </nav>
       <div className="actions">
-        <a className="parents-shortcut" href="#family">
+        <a className="parents-shortcut" href="#family" aria-label={t.family}>
           <Icon name="heart" />
           {t.family}
         </a>
-        <button
-          id="sound"
-          aria-pressed={sound.active}
-          aria-label={t.sound}
-          title={t.sound}
-          onClick={() => (sound.active ? sound.stopMusic() : sound.playMusic(sound.track))}
-        >
-          <span>
-            <Icon name={sound.active ? 'volume' : 'muted'} />
-          </span>
-          <span className="sound-label">{t.music}</span>
-        </button>
+        <MusicToggle sound={sound} t={t} />
         <HeaderPicker
           id="song-list"
           label={t.track}

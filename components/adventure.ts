@@ -99,13 +99,14 @@ function createPlayer(sound: Sound, update: (step: Step) => void, caption: (word
     if (pausedAt !== undefined) return
     pausedAt = performance.now()
     window.clearTimeout(timer)
-    resumeAudio = sound.hold()
+    sound.hold()
   }
 
   function resume() {
     if (pausedAt === undefined) return
     offset += performance.now() - pausedAt
     pausedAt = undefined
+    sound.release()
     resumeAudio?.()
     resumeAudio = undefined
     schedule()
@@ -120,6 +121,7 @@ function createPlayer(sound: Sound, update: (step: Step) => void, caption: (word
     pausedAt = undefined
     resumeAudio = undefined
     sound.stopWord()
+    sound.release()
   }
 
   return {
@@ -152,10 +154,7 @@ function createPlayer(sound: Sound, update: (step: Step) => void, caption: (word
     pause,
     resume,
     clear,
-    stop() {
-      clear()
-      sound.stopMusic()
-    },
+    stop: clear,
   }
 }
 

@@ -1,4 +1,6 @@
 import { test, expect } from '@playwright/test'
+import { createHash } from 'node:crypto'
+import { readFileSync } from 'node:fs'
 import { copies } from '../content'
 
 test('families take turns serving drinks and can play with just the keyboard', async ({
@@ -12,9 +14,17 @@ test('families take turns serving drinks and can play with just the keyboard', a
   })
   const clips: string[] = []
   page.on('response', (response) => {
-    const name = new URL(response.url()).pathname.split('/').pop()
-    if (name?.endsWith('.wav') && response.ok()) clips.push(name)
+    const url = new URL(response.url())
+    if (url.pathname.endsWith('.wav') && response.ok())
+      clips.push(url.pathname.split('/').pop() + url.search)
   })
+  async function expectClip(name: string) {
+    const version = createHash('sha256')
+      .update(readFileSync('public/assets/' + name + '.wav'))
+      .digest('hex')
+      .slice(0, 12)
+    await expect.poll(() => clips.at(-1)).toBe(name + '.wav?v=' + version)
+  }
   await page.goto('pt-br.html#lessons')
   await page.locator('.lesson-picker button').last().press('Enter')
   await page.locator('#island-lesson a').press('Enter')
@@ -40,7 +50,7 @@ test('families take turns serving drinks and can play with just the keyboard', a
   await expect(preview.getByRole('status')).toContainText('bolhinhas')
   expect(clips).toEqual([])
   await phrase.press('Enter')
-  await expect.poll(() => clips).toContain('water-please.wav')
+  await expectClip('water-please')
   await water.press('Enter')
   await expect(phrase).toBeFocused()
   await expect(phrase).toHaveText('Water! Thank you!')
@@ -48,8 +58,11 @@ test('families take turns serving drinks and can play with just the keyboard', a
   await expect(phrase).toHaveText('What would you like?')
   await juice.press('Enter')
   await expect(phrase).toHaveText('Juice, please.')
+  await phrase.press('Enter')
+  await expectClip('juice-please')
+  await expect(preview.locator('.picnic-phrase')).toContainText('Can I have some juice, please?')
   await preview.locator('.picnic-phrase').press('Enter')
-  await expect.poll(() => clips).toContain('ask-juice.wav')
+  await expectClip('ask-juice')
   await next.press('Enter')
   await expect(phrase).toHaveText('Juice, please.')
   await juice.click()
@@ -57,6 +70,8 @@ test('families take turns serving drinks and can play with just the keyboard', a
   await next.click()
   await water.click()
   await expect(preview.locator('.picnic-phrase')).toContainText('Can I have some water, please?')
+  await preview.locator('.picnic-phrase').click()
+  await expectClip('ask-water')
   await checkFamilySpacing()
   await next.click()
   await expect(preview.locator('.picnic-choice').first()).toHaveText('Juice')

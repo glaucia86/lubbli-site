@@ -564,6 +564,24 @@
     font-size: 16px;
   }
 }
+@media (max-width: 460px) {
+  .family-bar {
+    width: 94%;
+  }
+  .family-bar .brand {
+    width: 86px;
+  }
+  .family-bar > div {
+    gap: 7px;
+  }
+  .family-bar #back {
+    min-width: 44px;
+    justify-content: center;
+  }
+  .family-bar #back > span:last-child {
+    display: none;
+  }
+}
 @media (max-width: 370px) {
   .family-bar .brand {
     width: 72px;

@@ -20,6 +20,16 @@ const test = base.extend({
   },
 })
 
+// Make the allowed case deterministic. The blocked case below rejects only the music request.
+test.use({
+  launchOptions: async ({ launchOptions }, use) => {
+    await use({
+      ...launchOptions,
+      args: [...(launchOptions.args ?? []), '--autoplay-policy=no-user-gesture-required'],
+    })
+  },
+})
+
 async function expectPageFits(page: Page) {
   await expect
     .poll(() =>
@@ -101,6 +111,9 @@ test('language, songs and mobile navigation open one panel at a time', async ({ 
   await expect(options).toBeHidden()
   await other.click()
   await expect(panel).toBeVisible()
+  const songs = panel.locator(isMobile ? '.menu-track' : 'button')
+  await expect(songs.first()).toBeVisible()
+  await expect(songs.first()).toHaveText('Hello Grove')
   await lang.click()
   await expect(panel).toBeHidden()
   await expect(options).toBeVisible()
@@ -192,32 +205,86 @@ test('the Portuguese opening plays the current Tess recording at a content-versi
   expect((await response.body()).equals(wav)).toBe(true)
 })
 
-test('Hello Grove loops after the extended section and softens until Tess finishes', async ({
-  page,
-  isMobile,
-}) => {
+async function observeHelloGrove(page: Page, blockAutoplay = false) {
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  await page.addInitScript(() => {
+  await page.addInitScript((blocked) => {
+    window.addEventListener('pointerdown', () => (blocked = false), { once: true, capture: true })
     const play = HTMLMediaElement.prototype.play
     HTMLMediaElement.prototype.play = function () {
       if (this.src && new URL(this.src).pathname.endsWith('/hello-grove.mp3')) {
         this.id = 'test-music'
-        document.body.append(this)
+        if (!this.isConnected) document.body.append(this)
+        if (blocked) return Promise.reject(new DOMException('Interaction required', 'NotAllowedError'))
       }
       return play.call(this)
     }
-  })
+  }, blockAutoplay)
+  return page.locator('#test-music')
+}
+
+test('Hello Grove starts by default and remembers the music switch across pages', async ({
+  page,
+  isMobile,
+}) => {
+  if (isMobile) await page.setViewportSize({ width: 320, height: 568 })
+  const music = await observeHelloGrove(page)
+  const toggle = page.locator('#sound')
+  let pausedAt = 0
+  for (const path of ['pt-br.html', 'familias.html?lang=pt-BR', 'about.html', 'pt-br/privacy.html']) {
+    await page.goto(path)
+    await expect(toggle).toBeInViewport({ ratio: 1 })
+    await expectPageFits(page)
+    if (path.startsWith('familias')) {
+      await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR')
+      await page.locator('#listen').click()
+      await expect(toggle).toHaveAttribute('aria-pressed', 'false')
+      await expect(music).toHaveCount(0)
+      await toggle.click()
+    }
+    await expect(toggle).toHaveAttribute('aria-pressed', 'true')
+    await expect(music).toHaveJSProperty('paused', false)
+    const time = () => music.evaluate((el: HTMLAudioElement) => el.currentTime)
+    if (path === 'pt-br.html') {
+      await expect.poll(time).toBeGreaterThan(1)
+      await toggle.click()
+      await expect(music).toHaveJSProperty('paused', true)
+      pausedAt = await time()
+    } else {
+      expect(await time()).toBeGreaterThanOrEqual(pausedAt - 0.15)
+    }
+  }
+})
+
+test('blocked music waits for a gesture and stays off after a manual pause', async ({ page }) => {
+  const music = await observeHelloGrove(page, true)
+  const toggle = page.locator('#sound')
   await page.goto('./')
-  await page.locator(isMobile ? '.hamb' : '#song-list').click()
-  await page.getByRole('button', { name: 'Hello Grove' }).click()
-  const music = page.locator('#test-music')
+  await expect(music).toHaveJSProperty('paused', true)
+  await expect(toggle).toHaveAttribute('aria-pressed', 'false')
+  await page.locator('#hi').click()
+  await expect(music).toHaveJSProperty('paused', false)
+  await expect(toggle).toHaveAttribute('aria-pressed', 'true')
+  await toggle.click()
+  await expect(music).toHaveJSProperty('paused', true)
+  await page.locator('#hi').click()
+  await expect(toggle).toHaveAttribute('aria-pressed', 'false')
+  await expect(music).toHaveJSProperty('paused', true)
+})
+
+test('Hello Grove loops after the extended section and softens until Tess finishes', async ({
+  page,
+  isMobile,
+}) => {
+  const music = await observeHelloGrove(page)
+  await page.goto('./')
+  await expect(page.locator('#sound')).toHaveAttribute('aria-pressed', 'true')
   await expect(music).toHaveJSProperty('loop', true)
   await expect(music).toHaveJSProperty('paused', false)
   await expect.poll(() => music.evaluate((el: HTMLAudioElement) => el.readyState)).toBeGreaterThan(2)
   const duration = await music.evaluate((el: HTMLAudioElement) => el.duration)
   expect(duration).toBeGreaterThan(110)
   expect(duration).toBeLessThanOrEqual(120)
-  // Play the entire file. The static preview server doesn't support range requests.
+  // Play the entire file at speed to exercise the actual loop boundary.
   await music.evaluate((el: HTMLAudioElement) => {
     el.playbackRate = 10
   })

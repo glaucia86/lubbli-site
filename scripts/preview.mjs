@@ -24,10 +24,24 @@ createServer(async (req, res) => {
     const file = resolve(root, path.slice(base.length) || 'index.html')
     if (!file.startsWith(root + sep)) throw new Error('outside preview')
     const body = await readFile(file)
-    res.writeHead(200, {
-      'Content-Type': types[file.split('.').pop()] ?? 'application/octet-stream',
-      'Content-Length': body.length,
-    })
+    const type = types[file.split('.').pop()] ?? 'application/octet-stream'
+    // Browsers seek to a saved playback position using byte ranges on GitHub Pages.
+    const audio = type.startsWith('audio/')
+    if (audio) res.setHeader('Accept-Ranges', 'bytes')
+    const range = audio && /^bytes=(\d+)-(\d*)$/.exec(req.headers.range ?? '')
+    if (range) {
+      const start = Number(range[1])
+      const end = Math.min(Number(range[2] || body.length - 1), body.length - 1)
+      if (start > end) {
+        res.writeHead(416, { 'Content-Range': `bytes */${body.length}` }).end()
+        return
+      }
+      res.setHeader('Content-Range', `bytes ${start}-${end}/${body.length}`)
+      res.writeHead(206, { 'Content-Type': type, 'Content-Length': end - start + 1 })
+      res.end(body.subarray(start, end + 1))
+      return
+    }
+    res.writeHead(200, { 'Content-Type': type, 'Content-Length': body.length })
     res.end(body)
   } catch {
     res.writeHead(404).end()

@@ -4,9 +4,12 @@ import { copies, home, privacyUrl, storyUrl, type Locale } from '../content'
 import { Icon } from './art'
 import { Logo } from './brand'
 import { LanguageMenu } from './header-menu'
+import { MusicToggle } from './music-toggle'
+import { useSound } from './sound'
 import './inner-header.css'
 
 export function InnerHeader({ locale, page }: { locale: Locale; page: 'story' | 'privacy' }) {
+  const sound = useSound()
   const t = copies[locale]
   const path = page === 'privacy' ? privacyUrl : storyUrl
   return (
@@ -17,6 +20,7 @@ export function InnerHeader({ locale, page }: { locale: Locale; page: 'story' | 
       <a className="story-home" href={home(locale)}>
         <Icon name="next" /> {t.story.back}
       </a>
+      <MusicToggle sound={sound} t={t} />
       <LanguageMenu
         locale={locale}
         label={t.lang}

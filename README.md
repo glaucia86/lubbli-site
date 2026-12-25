@@ -67,7 +67,9 @@ The [family activities](https://glaucia86.github.io/lubbli-site/familias.html?la
 
 The [creator’s story](https://glaucia86.github.io/lubbli-site/about.html) includes a three-page picture book and a look at the engineering behind the preview.
 
-**Listen together.** The language and music menus share the same controls. Use the arrow keys to explore and Escape to close. Choose *Hello Grove* for a 1 minute 59 second instrumental that loops automatically. Music softens while Tess speaks. *Jump!* and *Dance!* use the Android app’s original recordings. The other English prompts use the same Tess voice from OpenAI Sound.
+**Listen together.** *Hello Grove* is the first track on every page. The 1 minute 59 second instrumental loops, softens while Tess speaks and pauses in a hidden tab. Browsers that block autoplay wait for a tap, click or key press. Use the music button in any header to turn it off. When browser storage is available, the site remembers that choice on this device and keeps the track and playback position for the current tab session.
+
+On the home page, use the arrow keys to explore the language and music menus and Escape to close them. *Jump!* and *Dance!* use the Android app’s original recordings. The other English prompts use the same Tess voice from OpenAI Sound. The picnic pairs each short drink request with a longer question from the same recording session.
 
 ## On screen and on the table
 

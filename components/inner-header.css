@@ -34,3 +34,12 @@
     width: 19px;
   }
 }
+@media (max-width: 390px) {
+  .story-head {
+    gap: 7px;
+    width: 94%;
+  }
+  .story-head .brand {
+    width: 76px;
+  }
+}

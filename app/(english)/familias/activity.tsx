@@ -15,6 +15,8 @@ import { Icon } from '../../../components/art'
 import { Launch } from '../../../components/launch'
 import { Footer } from '../../../components/story'
 import { LanguageMenu } from '../../../components/header-menu'
+import { MusicToggle } from '../../../components/music-toggle'
+import { useSound, type Sound } from '../../../components/sound'
 import { familyCopy } from './family-copy'
 import { WordGame, ActionsHeading } from '../../../components/vocabulary'
 
@@ -55,34 +57,18 @@ const games = [
 ] as const
 type Game = (typeof games)[number]
 
-function WordCard({ locale, game }: { locale: Locale; game: Game }) {
+function WordCard({ locale, game, sound }: { locale: Locale; game: Game; sound: Sound }) {
   const t = familyCopy[locale]
   const player = useRef<HTMLAudioElement>(null)
   const [played, setPlayed] = useState(false)
   const [playing, setPlaying] = useState(false)
   const [failed, setFailed] = useState(false)
-  useEffect(() => {
-    const audio = player.current!
-    const stop = () => {
-      if (document.hidden) audio.pause()
-    }
-    document.addEventListener('visibilitychange', stop)
-    return () => {
-      document.removeEventListener('visibilitychange', stop)
-      audio.pause()
-    }
-  }, [])
+  useEffect(() => sound.stopWord, [sound.stopWord])
 
   const listen = async () => {
-    const audio = player.current!
     setFailed(false)
-    audio.currentTime = 0
-    try {
-      await audio.play()
-      setPlayed(true)
-    } catch {
-      setFailed(true)
-    }
+    if (await sound.say(game.id, player.current!)) setPlayed(true)
+    else setFailed(true)
   }
   return (
     <figure className="family-scene" data-game={game.id}>
@@ -198,6 +184,7 @@ function Access({ locale }: { locale: Locale }) {
 }
 
 export function Activity() {
+  const sound = useSound()
   const [locale, setLocale] = useState<Locale>('en')
   const [origin, setOrigin] = useState('#family')
   const [game, setGame] = useState<Game>(games[0])
@@ -229,9 +216,10 @@ export function Activity() {
           <Logo />
         </a>
         <div>
-          <a id="back" href={home(locale) + origin}>
+          <a id="back" href={home(locale) + origin} aria-label={t.back}>
             <span aria-hidden="true">←</span> {branded(t.back)}
           </a>
+          <MusicToggle sound={sound} t={copies[locale]} />
           <LanguageMenu id="family-lang" locale={locale} label={family.language} change={change} />
         </div>
       </header>
@@ -275,7 +263,7 @@ export function Activity() {
             ))}
           </div>
           <div id="family-sheet" className="family-sheet">
-            <WordCard key={game.id} locale={locale} game={game} />
+            <WordCard key={game.id} locale={locale} game={game} sound={sound} />
             <div className="family-instructions">
               <ol>
                 {family[game.id].steps.map(([headline, text], i) => (
