@@ -1,4 +1,4 @@
-import type { Locale, Copy } from '../content'
+import { activityUrl, type Locale, type Copy } from '../content'
 import { tourCopy } from './tour-copy'
 import { Icon } from './art'
 import { Logo } from './brand'
@@ -30,7 +30,7 @@ export function Header({
         onClick={() => menu.setOpen(false)}
       >
         <a href="#how">{tourCopy[locale].inside}</a>
-        <a href="#family">{t.family}</a>
+        <a href={activityUrl(locale) + '#family-guide'}>{t.family}</a>
         <a href="#demo">{t.ar}</a>
         <a className="nav-launch" href="#launch">
           {t.availability}
@@ -53,7 +53,11 @@ export function Header({
         ))}
       </nav>
       <div className="actions">
-        <a className="parents-shortcut" href="#family" aria-label={t.family}>
+        <a
+          className="parents-shortcut"
+          href={activityUrl(locale) + '#family-guide'}
+          aria-label={t.family}
+        >
           <Icon name="heart" />
           {t.family}
         </a>

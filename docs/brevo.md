@@ -2,7 +2,7 @@
 
 A lista é para **adultos que querem saber quando o aplicativo estará disponível**. A atividade em família funciona mesmo com a lista fechada. A publicação do site e o envio de uma campanha são ações separadas.
 
-**Inscrições fechadas** — enquanto a conta e os três formulários estiverem em preparação, deixe as variáveis de formulário ausentes. O site explica que a lista ainda está fechada e permite falar com Glaucia pelo LinkedIn. Não há campo de e-mail nem requisição à Brevo na página pública.
+**Inscrições fechadas** — enquanto a conta e os três formulários estiverem em preparação, deixe as variáveis de formulário ausentes. O convite principal leva à brincadeira de Dois copos no navegador. O contato pelo LinkedIn fica em uma área separada. Não há campo de e-mail nem requisição à Brevo na página pública.
 
 ### Conferir o desenho do formulário sem abrir inscrições
 
@@ -95,6 +95,8 @@ A exportação estática do site não administra contatos. **Os controles de pra
 - Teste a rotina com datas de teste e volumes compatíveis com o plano. Se a automação não cobrir algum cenário, valide uma rotina operacional equivalente antes de colocar os endereços públicos no build. Não importe listas antigas de volta.
 
 ## 6. Conectar ao site e testar
+
+O [guia de validação da área de famílias](family-preview.md) descreve como o convite muda com os links disponíveis. A comparação de preços é independente. Abrir os planos ou o exemplo do Parent Hub não abre a Brevo. Não inclua plano, perfil, desempenho ou escolhas da criança no endereço do formulário.
 
 As variáveis são **públicas**. O Next.js incorpora os valores ao gerar o site. Para uma prévia local, defina-as no ambiente do processo de build e use apenas formulários de teste sob seu controle. Mantenha a configuração local fora do Git.
 

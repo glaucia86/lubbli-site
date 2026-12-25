@@ -24,7 +24,7 @@
 
 # English with Lubbli
 
-**From a first word to a conversation.** The [first cycle](https://glaucia86.github.io/lubbli-site/#lessons) proposes 12 adventures in four parts. In [Two cups](https://glaucia86.github.io/lubbli-site/#family), a child can point to a drink, say *Water!*, ask for *Water, please.* or use a longer request. Tap a speech bubble to hear the English, then take turns ordering and serving drinks. The first family pilot is planned around adventures 01, 02, 03 and 07 with a short visit inspired by 12.
+**From a first word to a conversation.** The [first cycle](#what-families-can-explore) introduces 22 English words and expressions in four chapters. The first 11 adventures each introduce a pair. The twelfth brings familiar colors, positions and movements together at an island party. In [Two cups](https://glaucia86.github.io/lubbli-site/#family), a child can point to a drink, say *Water!*, ask for *Water, please.* or use a longer request. Tap a speech bubble to hear the English, then take turns ordering and serving drinks. The first family pilot is planned around adventures 01, 02, 03 and 07 with a short visit inspired by 12.
 
 The [extra word games](https://glaucia86.github.io/lubbli-site/#words) offer 36 examples about family, animals, food, colors, home and actions. These are supplementary activities on the website. Explore the [12 proposed adventures](https://glaucia86.github.io/lubbli-site/#lessons) or try the [family activities](https://glaucia86.github.io/lubbli-site/#family) together.
 
@@ -39,7 +39,7 @@ This is the website and playable preview for **Lubbli**, an English app in devel
 
 ## Contents
 
-1. [Try the adventure](#try-the-adventure)
+1. [Try the adventure](#try-the-adventure) and [explore the course with your family](#what-families-can-explore)
 2. [On screen and on the table](#on-screen-and-on-the-table)
 3. [Architecture](#architecture) and [technology stack](#technology-stack)
 4. [Run locally](#run-locally)
@@ -51,7 +51,7 @@ This is the website and playable preview for **Lubbli**, an English app in devel
 
 1. Open [the homepage](https://glaucia86.github.io/lubbli-site/) and select **Try the adventure**. Wait for the robot to demonstrate **Jump!**. Use the arrow by touch or keyboard.
 2. Open the star to pause, even in midair. Choose **Show me** for another example or **Keep playing** to continue. With reduced motion enabled, poses show the action. If WebGL is unavailable, pictures guide the same turns.
-3. After landing, choose **Play again** or [**Play at home**](https://glaucia86.github.io/lubbli-site/familias.html?lang=en). Match English words to topic pictures, then pick an action in the sound activity, listen to the word, try it with a toy and switch roles. Select **Print this game** to keep a copy.
+3. After landing, choose **Play again** or [**Play at home**](https://glaucia86.github.io/lubbli-site/familias.html?lang=en#play-at-home). Listen to the same command, act it out with a toy, then switch roles. You can print the game or explore the picture vocabulary on that page.
 
 [Inside the app](https://glaucia86.github.io/lubbli-site/#how) is an interactive simulation of the planned experience. Open the egg in the Magic Nest, choose a nickname, show the dinosaur how to jump and find a sticker in its book. The preview runs once when it comes into view. You can pause it or pick a step, and reduced motion starts in manual mode. Names come from three presets and stay in memory.
 
@@ -80,6 +80,27 @@ On the home page, use the arrow keys to explore the language and music menus and
 
 **Tess’s voice.** The [opening “Hello!”](public/assets/hello.wav) is the reference for every English cue. The picnic and *Spin!* come from that same OpenAI Sound recording. Each longer question reuses the short request, so children hear the same *Juice, please!* or *Water, please!* in both versions. The site uses edits of the Android recordings for *Jump!* and *Dance!* to match the opening more closely. Listen to all three commands alongside *Hello!* before replacing any of them.
 
+## What families can explore
+
+The [course map](components/learning-path.tsx) uses one [lesson sequence](components/lessons.ts) for all three languages. Try pointing, a single word or a short exchange. Children can skip reading and speaking. The first island covers Pre-A1 and early A1 interactions. Later cycles might extend to A2, longer stories at B1 and workshops at B2 or C1. The examples illustrate participation, without assigning levels by age or promising certification.
+
+| Chapter | Adventures | One way to play |
+| --- | --- | --- |
+| The first nest | 01–03 | Point to a drink, then swap roles in *Two cups*. |
+| The picnic | 04–06 | Offer an apple, ask for more and hand it over. |
+| Your child takes the lead | 07–09 | Let the child choose *Jump!* or *Dance!* and lead a turn. |
+| The garden and the party | 10–12 | Hide a leaf, then bring positions, colors and movement together. |
+
+**The hiding place · 11.** Choose **Explore “in” and “on”**. Put the leaf inside the box, move it onto the lid and change scenes. The illustrated table simulates AR without opening the camera. The [3D box](scene/hiding-place.ts) loads on demand, with a picture fallback. A grown-up can read the optional sentence clue. There is no new recording for these phrases. Six prompts cover listening, speaking, optional reading, grammar, lesson practice and taking turns. Writing is a possible future activity.
+
+<p align="center">
+  <a href="docs/preview-hiding-place.png"><img src="docs/preview-hiding-place.png" alt="Adventure 11 with a leaf inside a box and a family listening prompt in Portuguese" width="95%"></a>
+</p>
+
+**From snack time to the Parent Hub.** Follow the example after *Two cups*, or open **For families** directly. The [Parent Hub preview](components/parent-hub.tsx) shows a fictional week of practice, a suggested next step and an activity to try together. Switch between drinks and fruit. No child profile, score or progress history is created.
+
+**Planned Android launch in Brazil.** The [comparison](components/plans.tsx) is in the adult area, separate from the game. Choose **View Android plans for Brazil** to see the free start and the planned monthly family prices in BRL. The [benefits](components/plan-copy.ts) describe what stays free, the available 3D course and what Premium adds through full AR on compatible devices and the Parent Hub. There is no checkout. See the [local review guide](docs/family-preview.md) for routes, prices and release scenarios.
+
 ## On screen and on the table
 
 The public preview is available [on the website](https://glaucia86.github.io/lubbli-site/#demo). For AR, a grown-up should choose a clear, stable table in good light and keep the camera unobstructed.
@@ -90,7 +111,7 @@ The public preview is available [on the website](https://glaucia86.github.io/lub
 | **WebXR** | A grown-up selects **Open AR camera**, grants permission and places the pair when the ring appears. Try both commands, choose **Move** to place the scene again, then exit AR. | Requires a compatible browser and device with immersive AR, hit testing and a DOM overlay in a secure context. |
 | **Apple Quick Look** | Select **Open in Apple Quick Look** on a supported Apple device. In the [animated model](https://glaucia86.github.io/lubbli-site/assets/lubbli.usdz), the robot jumps, the dinosaur follows and the pair dance together. | The system viewer plays a sequence. Return to the browser to choose each move. |
 
-**In the Android app we’re testing** · In adventure 07, *Who’s in charge now?*, a grown-up placed the robot and baby dinosaur together on a real table. Pinching resized the clearing. Dragging with one finger moved both characters and the clearing together at the chosen size. The adult can check the area, confirm placement or undo it. The child chooses the next move by tapping. The microphone stays off. These gestures belong to the Android test build.
+**In the Android app we’re testing** · In adventure 07, *Who’s in charge now?*, a grown-up placed the robot and baby dinosaur together on a real table. Pinching resized the clearing. Dragging with one finger moved both characters and the clearing together at the chosen size. The adult can check the area, confirm placement or undo it. Touch works throughout. With separate adult permission, the Android prototype recognizes *Jump!* and *Dance!* on the device in 3D and AR. *Hello!* is a recorded greeting that can be replayed. The web controls use touch or a keyboard and never request microphone access.
 
 To update the Apple model after changing the characters, install the project dependencies and run `uv run scripts/export-usdz.py` with Node.js 24 and [uv](https://docs.astral.sh/uv/). The [exporter](scripts/export-usdz.mjs) samples the shared animation. The [packaging script](scripts/export-usdz.py) uses Python 3.11+ and OpenUSD 26.11 to validate both characters, the jump, landing and dance before replacing the checked-in USDZ. This runs separately from the website build.
 
@@ -106,7 +127,13 @@ flowchart TD
     Play -->|"WebGL unavailable"| Pictures["Picture mode"]
     Scene -->|"Optional camera permission"| XR["WebXR tabletop"]
     Browser -->|"Optional USDZ"| Apple["Apple Quick Look"]
-    Browser --> Home["Family activity and print view"]
+    Browser --> Course["Four chapters and twelve adventures"]
+    Course -->|"Open adventure 11"| Box["Three.js box or picture"]
+    Course -->|"Two cups"| Teaser["Snack time example"]
+    Browser --> Home["Family guide and activities"]
+    Teaser --> Hub["Fictional Parent Hub week"]
+    Home --> Hub
+    Home -->|"Choose Android in Brazil"| Plans["Plan comparison in BRL"]
     Home -.->|"Adult opens launch alerts"| Form["Brevo hosted form"]
     Form --> Confirm["Email confirmation"]
 ```
@@ -118,10 +145,10 @@ The [phone preview](components/tour.tsx) loads the 3D crossing for the teaching 
 | Component | Version | Role |
 | --- | --- | --- |
 | [Next.js](next.config.ts) | 16.5.3 | Exports the [App Router pages](app/) as HTML and static assets. |
-| [React](components/home.tsx) | 19.3.1 | Handles language selection, the adventure, sound and family activities. |
+| [React](components/home.tsx) | 19.3.1 | Handles language selection, adventure controls, sound, the lesson map and family previews. |
 | [TypeScript](tsconfig.json) | 5.9.3 | Checks props, translations and animation commands in strict mode. |
-| [Three.js](scene/) | 0.188.0 | Renders the characters, bridge and clearing in WebGL 2. |
-| [Playwright Test](playwright.config.ts) | 1.66.1 | Tests the export in Chromium, checks phone and tablet layouts in Firefox and WebKit, and exercises the scene logic in Node.js. |
+| [Three.js](scene/) | 0.188.0 | Renders the characters, bridge, clearing and hiding place in WebGL 2. |
+| [Playwright Test](playwright.config.ts) | 1.66.1 | Tests the export in Chromium, also checks layouts and the learning and family journeys in Firefox and WebKit, and exercises the scene logic in Node.js. |
 
 See [package.json](package.json) for scripts and [package-lock.json](package-lock.json) for resolved versions. Update the [English](content/en.json), [Brazilian Portuguese](content/pt-BR.json) and [Spanish](content/es.json) copy together. The [game controls](components/play-copy.ts), [family activity](app/%28english%29/familias/family-copy.ts) and [launch messages](components/launch-copy.ts) have their own translations.
 
@@ -158,7 +185,9 @@ Playwright starts the [preview server](scripts/preview.mjs) on port 4173. Rebuil
 | Check | What it covers |
 | --- | --- |
 | [Automated tests](tests/) | Chromium at 1440 × 900 and 390 × 844. Tests cover keyboard play, pausing, replay, language changes, printing, reduced motion and the picture fallback. |
-| [Phone and tablet layouts](tests/mobile-layout.spec.ts) | Chromium, Firefox and WebKit check store buttons, shortcuts and the preview at different viewport sizes. The suite includes tall 980 px viewports, tablet rotation and a desktop profile without touch. |
+| [Design and family experience](AGENTS.md) | Review the path from a playable lesson to the Parent Hub, plans and launch information. Compare the same screen at 390 px and 1440 px before and after changes. |
+| [Phone and tablet layouts](tests/mobile-layout.spec.ts) | Chromium, Firefox and WebKit check store buttons, shortcuts, curved section edges and the preview. The suite includes tall 980 px viewports, tablet rotation and a desktop profile without touch. |
+| [Curriculum](tests/learning-path.spec.ts) and [family guide](tests/family-guide.spec.ts) | Chromium, Firefox and WebKit cover the island, the 22 targets, optional clues, the FAQ, the [Parent Hub](tests/parent-hub.spec.ts) and [Android plans](tests/plans.spec.ts). |
 | [Simulated integrations](tests/placement.spec.ts) | Tests feed poses to the placement code, simulate camera denial and check the USDZ response. [Form tests](tests/family.spec.ts) intercept Brevo requests. |
 | Physical devices | Check Chrome and Edge on a Samsung Galaxy S24+, Chrome on an Android tablet and Safari on an iPad. Verify rotation, browser controls, focus and returning from another app. Check actual surface tracking, camera shutdown and Quick Look playback on supported hardware. |
 
@@ -170,9 +199,9 @@ The first badge shows the full workflow on `main`. The **Pages** badge reports t
 
 Every footer links to the family privacy notice in [English](https://glaucia86.github.io/lubbli-site/privacy.html), [Portuguese](https://glaucia86.github.io/lubbli-site/pt-br/privacy.html) and [Spanish](https://glaucia86.github.io/lubbli-site/es/privacy.html). It explains camera permissions, GitHub Pages IP logging, adult launch alerts and how to request help. Review [the notice](components/privacy-copy.ts) and the contact channel before opening signups. The Android release needs its own review of runtime permissions, SDKs and data practices.
 
-The preview keeps progress in memory. It never requests a microphone or records or uploads camera images. Families can listen to the words and repeat them together. Touch controls trigger the actions. Speech recognition is planned for a future version of the app. [Site privacy](https://glaucia86.github.io/lubbli-site/#site-privacy) explains the optional services.
+The preview keeps progress in memory. It never requests a microphone or records or uploads camera images. Families can listen to the words and repeat them together. Touch controls trigger the actions. On-device voice commands are limited to the Android prototype. [Site privacy](https://glaucia86.github.io/lubbli-site/#site-privacy) explains the optional services.
 
-**Launch alerts are for adults.** With no configuration, signup stays closed and the activity remains available. To enable alerts, follow the [Brevo setup and verification guide in Portuguese](docs/brevo.md).
+**Launch alerts are for adults.** With no configuration, signup stays closed and the family guide points back to the playable preview. A complete set of approved form links enables the alert invitation. A verified Google Play listing takes priority in the family guide for the Brazilian Android launch. To enable alerts, follow the [Brevo setup and verification guide in Portuguese](docs/brevo.md).
 
 To review the layout locally, open the [signup preview](http://127.0.0.1:4173/lubbli-site/familias.html?lang=pt-BR&preview=brevo#launch) after starting the preview server. Use sample data. This local mockup has no submit action or connection to Brevo.
 

@@ -63,8 +63,11 @@ test('direct links keep the game printable and language changes preserve the ret
       await expect(button).toHaveAttribute('aria-pressed', 'true')
       await expect(page.locator('#family-moment h3')).toHaveText(heading)
     }
-    await expect(page.locator('.family-access article')).toHaveCount(2)
-    await expect(page.locator('.family-access')).toContainText(copy.paid)
+    await expect(page.locator('#plans button[aria-controls="android-brasil"]')).toHaveAttribute(
+      'aria-expanded',
+      'false',
+    )
+    await expect(page.locator('#plans')).not.toContainText('R$')
     await expect(page.locator('.release-badges li')).toHaveCount(2)
     await expect(page.locator('.release-badges button')).toHaveCount(0)
     await expect(page.locator('iframe')).toHaveCount(0)
@@ -76,7 +79,9 @@ test('direct links keep the game printable and language changes preserve the ret
       '#launch',
       '#listen',
       '#print',
-      '.family-access',
+      '#plans',
+      '#family-guide',
+      '#parent-hub',
       '#contact',
       'footer',
       '.family-games',
@@ -185,7 +190,7 @@ test('launch links preserve context and only an explicit adult action can load a
     await expect(page.locator('.release-pending')).toHaveText(launchCopy['pt-BR'].pending)
     await expect(letter.locator('a.btn')).toHaveAttribute(
       'href',
-      'https://www.linkedin.com/in/glaucialemos/',
+      /(?:pt-br\.html#family|^https:\/\/play\.google\.com\/store\/apps\/details)/,
     )
     await expect(page.locator('input,form,iframe')).toHaveCount(0)
     await page.locator('.release-alerts summary').click()

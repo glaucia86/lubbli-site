@@ -75,12 +75,6 @@
     0 20px 34px #075d5022;
   container-type: inline-size;
 }
-@container page (min-width: 781px) and (min-height: 700px) {
-  .picnic {
-    position: sticky;
-    top: 32px;
-  }
-}
 .picnic-scene {
   position: relative;
   height: clamp(184px, 58cqw, 272px);

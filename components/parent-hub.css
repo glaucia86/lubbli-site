@@ -1,0 +1,307 @@
+#parent-teaser,
+#parent-hub {
+  font-size: clamp(16px, 1.25cqw, 18px);
+  line-height: 1.45;
+  scroll-margin-top: 24px;
+}
+.hub-label,
+.hub-link {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  font:
+    600 17px/1.2 Fredoka,
+    sans-serif;
+  color: #5029b5;
+}
+.hub-link {
+  min-height: 46px;
+  text-align: center;
+  border-radius: 18px;
+  font-size: clamp(18px, 1.5cqw, 20px);
+  text-underline-offset: 4px;
+}
+#parent-teaser .hub-link:is(:hover, :focus-visible),
+#parent-hub .hub-link:is(:hover, :focus-visible) {
+  text-decoration: underline;
+}
+#parent-teaser strong,
+.hub-timeline strong {
+  color: #5122b9;
+  font-weight: 900;
+}
+#parent-teaser {
+  grid-column: 1/-1;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  color: var(--ink);
+  text-decoration: none;
+  grid-template-columns: minmax(90px, 14%) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(16px, 2.2cqw, 32px);
+  background: white;
+  border-radius: 30px;
+  box-shadow: 0 5px #91dac3;
+  padding: clamp(20px, 2.2cqw, 32px);
+}
+/* The one link covers the card while the tip remains a separate reading unit. */
+#parent-teaser .hub-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 24px;
+}
+#parent-teaser .hub-link:focus-visible::after {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 7px white;
+}
+#parent-teaser .hub-cups {
+  width: 100%;
+  transform: rotate(-6deg);
+  background: #cff8ef;
+  padding: 12% 4%;
+  border-radius: 50% 48% 52% 44%;
+}
+#parent-teaser small {
+  display: inline-block;
+  margin: 4px 10px;
+  font-size: 14px;
+  font-weight: 800;
+}
+#parent-teaser h3 {
+  margin: 10px 0 6px;
+  line-height: 1.12;
+}
+#parent-teaser .hub-link {
+  max-width: 22ch;
+}
+#parent-hub {
+  max-width: 1050px;
+  width: 90%;
+  text-align: center;
+  margin: clamp(58px, 6cqw, 88px) auto 0;
+}
+#parent-hub h2 {
+  font-size: clamp(35px, 4.2cqw, 56px);
+  margin: 12px auto;
+}
+#parent-hub > p {
+  font-size: clamp(17px, 1.45cqw, 21px);
+  margin-inline: auto;
+  max-width: 59ch;
+  text-wrap: balance;
+}
+#parent-hub small {
+  display: block;
+  font-size: 15px;
+  font-weight: 850;
+  margin-top: 10px;
+  color: #513993;
+  text-wrap: balance;
+}
+.hub-book {
+  margin: 26px auto 17px;
+  background: #e6deff;
+  border-radius: 36px;
+  padding: 12px;
+  box-shadow: 0 6px #b7a4ef;
+}
+.hub-picker {
+  display: flex;
+  gap: 12px;
+  margin: 0 auto 12px;
+  justify-content: center;
+}
+.hub-picker button {
+  border-radius: 22px;
+  padding: 9px 18px;
+  font:
+    600 clamp(17px, 1.66cqw, 22px)/1.15 Fredoka,
+    sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  overflow-wrap: anywhere;
+}
+.hub-picker button span {
+  font-variant-numeric: tabular-nums;
+}
+.hub-picker button:hover {
+  background: #f6f2ff;
+}
+.hub-picker button[aria-pressed='true'] {
+  background: var(--purple);
+  color: white;
+  box-shadow: inset 0 -4px #381993;
+}
+#hub-week {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: center;
+  text-align: left;
+  padding: clamp(24px, 3cqw, 40px);
+  gap: clamp(24px, 3cqw, 48px);
+  border-radius: 26px;
+  background: white;
+}
+#hub-week h3 {
+  font-size: clamp(22px, 1.95cqw, 29px);
+  line-height: 1.1;
+}
+.hub-timeline {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hub-timeline li {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 6px 14px;
+}
+.hub-timeline li + li {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid #ded8ec;
+}
+.hub-timeline .icon {
+  grid-row: span 2;
+  width: 44px;
+  height: 44px;
+  background: #c6eeff;
+  color: #215394;
+  border-radius: 50%;
+  padding: 9px;
+}
+.hub-timeline li + li .icon {
+  background: #ffdeb2;
+  color: #923608;
+}
+.hub-idea {
+  border-radius: 22px;
+  background: #cff8e9;
+  padding: clamp(18px, 2cqw, 30px);
+}
+.hub-idea h3 {
+  color: #07564b;
+}
+.hub-dialogue {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  margin: 12px auto;
+}
+.hub-dialogue svg {
+  width: 30%;
+  max-width: 108px;
+  height: 76px;
+  flex: none;
+}
+.hub-dialogue strong {
+  background: white;
+  color: var(--purple);
+  border-radius: 20px 20px 20px 4px;
+  box-shadow: 0 4px #94ddc8;
+  padding: 12px 15px;
+  font:
+    600 clamp(20px, 1.8cqw, 26px)/1.1 Fredoka,
+    sans-serif;
+  text-wrap: balance;
+}
+@container page (max-width: 970px) {
+  #parent-teaser {
+    grid-template-columns: minmax(88px, 18%) minmax(0, 1fr);
+    gap: 12px 20px;
+    text-align: left;
+  }
+  #parent-teaser .hub-cups {
+    grid-row: span 2;
+  }
+  #parent-teaser .hub-link {
+    max-width: none;
+    justify-self: start;
+  }
+}
+@container page (max-width: 760px) {
+  #parent-hub {
+    max-width: 535px;
+  }
+  .hub-book {
+    padding: 7px;
+    border-radius: 25px;
+  }
+  .hub-picker {
+    gap: 5px;
+    margin-bottom: 7px;
+  }
+  .hub-picker button {
+    flex: 1;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 16px;
+    padding: 8px 4px 11px;
+    border-radius: 18px;
+  }
+  #hub-week {
+    grid-template-columns: minmax(0, 1fr);
+    padding: clamp(13px, 4.5cqw, 25px);
+    padding-top: 23px;
+    gap: 26px;
+    border-radius: 19px;
+  }
+  .hub-timeline li {
+    grid-template-columns: 36px 1fr;
+    column-gap: 10px;
+  }
+  .hub-timeline .icon {
+    width: 36px;
+    height: 36px;
+    padding: 7px;
+  }
+  .hub-dialogue {
+    gap: 8px;
+    margin: 6px 0;
+  }
+  .hub-dialogue strong {
+    padding: 9px 11px;
+  }
+}
+@container page (max-width: 520px) {
+  #parent-teaser {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    border-radius: 24px;
+    padding: 18px;
+    gap: 10px;
+  }
+  #parent-teaser .hub-cups {
+    width: 98px;
+    padding: 7px;
+  }
+  #parent-teaser small {
+    display: block;
+    margin: 5px auto;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hub-picker button,
+  .hub-link .icon,
+  #parent-teaser .hub-cups {
+    transition: transform 180ms ease;
+  }
+  .hub-picker button:hover {
+    transform: translateY(-2px);
+  }
+  #parent-teaser:hover .hub-cups {
+    transform: rotate(3deg);
+  }
+  #parent-teaser .hub-link:is(:hover, :focus-visible) .icon {
+    transform: translateX(4px);
+  }
+}

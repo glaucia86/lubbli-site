@@ -1,9 +1,8 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { activityUrl, asset, copies, locales, privacyUrl, type Locale } from '../content'
+import { activityUrl, copies, home, locales, privacyUrl, type Locale } from '../content'
 import { Icon } from './art'
-import { branded } from './brand'
 import { launchForms, stores } from './launch-config'
 import { launchCopy } from './launch-copy'
 import './launch.css'
@@ -160,6 +159,31 @@ function LocalDraft({ language }: { language: Locale }) {
   )
 }
 
+function SignupFrame({ language, src }: { language: Locale; src: string }) {
+  const [loading, setLoading] = useState(true)
+  return (
+    <div className="signup-frame" aria-busy={loading}>
+      {loading && (
+        <div className="signup-placeholder" aria-hidden="true">
+          <span />
+          <span />
+          <span />
+          <span />
+        </div>
+      )}
+      <iframe
+        referrerPolicy="no-referrer"
+        src={src}
+        title={launchCopy[language].formTitle}
+        lang={language}
+        sandbox="allow-forms allow-scripts allow-same-origin allow-popups"
+        allow="camera 'none'; microphone 'none'; geolocation 'none'"
+        onLoad={() => setLoading(false)}
+      />
+    </div>
+  )
+}
+
 function Alerts({ locale, preview }: { locale: Locale; preview: boolean }) {
   const [language, setLanguage] = useState(locale)
   const [open, setOpen] = useState(false)
@@ -177,18 +201,6 @@ function Alerts({ locale, preview }: { locale: Locale; preview: boolean }) {
   return (
     <article className="release-alerts" aria-labelledby="release-letter-title">
       <div className="release-letter">
-        <div className="release-stamp" aria-hidden="true">
-          <img src={asset('wave.webp')} alt="" width="900" height="900" loading="lazy" />
-          <svg
-            viewBox="0 0 108 44"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="3"
-            strokeLinecap="round"
-          >
-            <path d="M3 9q13 -11 30 0t32 0t32 0M3 21q13 -11 30 0t32 0t32 0M3 33q13 -11 30 0t32 0t32 0" />
-          </svg>
-        </div>
         <h3 id="release-letter-title">{t.letter}</h3>
         <p>
           {src || preview ? t.invitation : <span className="release-pending">{t.pending}</span>}{' '}
@@ -208,14 +220,10 @@ function Alerts({ locale, preview }: { locale: Locale; preview: boolean }) {
             <span aria-hidden="true">{open ? '−' : '+'}</span>
           </button>
         )}
-        {!src && !preview && (
-          <a
-            href="https://www.linkedin.com/in/glaucialemos/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn"
-          >
-            {copies[locale].activity.contact} ↗
+        {!preview && (stores.android || !src) && (
+          <a className="btn" href={stores.android ?? home(locale) + '#family'}>
+            <Icon name={stores.android ? 'phone' : 'play'} />
+            {stores.android ? t.tryFree : t.play}
           </a>
         )}
       </div>
@@ -248,15 +256,7 @@ function Alerts({ locale, preview }: { locale: Locale; preview: boolean }) {
           {open && src && (
             <>
               <p>{t.help}</p>
-              <iframe
-                key={language}
-                referrerPolicy="no-referrer"
-                src={src}
-                title={launchCopy[language].formTitle}
-                lang={language}
-                sandbox="allow-forms allow-scripts allow-same-origin allow-popups"
-                allow="camera 'none'; microphone 'none'; geolocation 'none'"
-              />
+              <SignupFrame key={language} language={language} src={src} />
               <a href={src} target="_blank" rel="noopener noreferrer">
                 {t.openForm} ↗
               </a>
@@ -299,7 +299,7 @@ export function Launch({ locale, forFamily = false }: { locale: Locale; forFamil
       <div className="release-sky">
         <div className="release-intro">
           <div>
-            <h2 id="releaseTitle">{branded(t.title)}</h2>
+            <h2 id="releaseTitle">{t.title}</h2>
             <p>{stores.android || stores.iphone ? t.live : t.intro}</p>
           </div>
           <SparkleMail />
@@ -314,7 +314,17 @@ export function Launch({ locale, forFamily = false }: { locale: Locale; forFamil
               <h3>{t.mailHeading}</h3>
               <p>{launchForms ? t.invitation : t.mailStatus}</p>
             </div>
-            <a className="btn release-action" id="join" href={activityUrl(locale) + '#launch'}>
+            {(stores.android || !launchForms) && (
+              <a className="btn release-action" href={stores.android ?? '#family'}>
+                <Icon name={stores.android ? 'phone' : 'play'} />
+                {stores.android ? t.tryFree : t.play}
+              </a>
+            )}
+            <a
+              className={!stores.android && launchForms ? 'btn release-action' : 'release-info'}
+              id="join"
+              href={activityUrl(locale) + '#launch'}
+            >
               {launchForms ? t.notify : t.details} <span aria-hidden="true">→</span>
             </a>
             <a href="#site-privacy" className="privacy-btn">

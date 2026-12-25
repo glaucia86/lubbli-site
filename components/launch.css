@@ -83,9 +83,6 @@
   width: clamp(86px, 10cqw, 154px);
   flex: none;
 }
-#launch.release .wordmark {
-  filter: drop-shadow(0 2px 0 #15134c47);
-}
 .release-badges {
   margin: 0;
   padding: 0;
@@ -170,6 +167,7 @@ a.release-store:hover {
   font-size: clamp(16px, 1.3cqw, 18px);
   text-wrap: pretty;
 }
+#launch.release .release-info,
 #launch.release .privacy-btn {
   color: white;
   margin: 0;
@@ -186,6 +184,10 @@ a.release-store:hover {
   text-align: center;
   font-size: 20px;
 }
+.release-action.btn:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 6px;
+}
 .release-action.btn:hover {
   background: #ffdd77;
 }
@@ -201,55 +203,9 @@ a.release-store:hover {
   text-align: left;
   padding: clamp(22px, 3cqw, 38px) clamp(22px, 3.5cqw, 44px) 12px;
 }
-.release-alerts::before {
-  content: '';
-  position: absolute;
-  inset: 0 18px auto;
-  height: 7px;
-  border-radius: 16px 16px 4px 4px;
-  background: repeating-linear-gradient(
-    -52deg,
-    #ff846f 0 14px,
-    transparent 14px 24px,
-    #69cef1 24px 38px,
-    transparent 38px 48px
-  );
-}
 .release-letter {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 12px 10%;
-  align-items: center;
-}
-.release-stamp {
-  grid-column: 2;
-  grid-row: 1 / 4;
-  position: relative;
-  width: clamp(100px, 11cqw, 140px);
-  padding: 8px;
-  background: white;
-  box-shadow:
-    0 3px 0 #32256229,
-    0 6px 18px #45237621;
-  border-radius: 6px;
-  transform: rotate(6deg);
-  margin-right: 2cqw;
-}
-.release-stamp img {
-  display: block;
-  width: 100%;
-  height: auto;
-  padding: 4%;
-  background: linear-gradient(150deg, #95e6fc, #b0ffe2);
-  border: 2px dashed #3076a777;
-}
-.release-stamp svg {
-  position: absolute;
-  color: #5f4eb77d;
-  width: 80%;
-  right: 76%;
-  bottom: 8%;
-  transform: rotate(-17deg);
+  gap: 12px;
 }
 .release-letter h3 {
   font-size: clamp(30px, 3cqw, 40px);
@@ -276,14 +232,6 @@ a.release-store:hover {
   margin-block: 6px 4px;
   padding: 12px 22px;
   font-size: 18px;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .release-stamp {
-    transition: transform 0.26s ease-out;
-  }
-  .release-letter:is(:hover, :focus-within) .release-stamp {
-    transform: translateY(-4px) rotate(-3deg);
-  }
 }
 .release-alerts details {
   margin-top: 24px;
@@ -406,6 +354,43 @@ a.release-store:hover {
   color: var(--purple);
   text-decoration: underline;
   font-weight: 900;
+}
+.signup-frame {
+  position: relative;
+}
+.signup-placeholder {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: var(--cream);
+  padding: 24px 6%;
+  display: grid;
+  align-content: start;
+  gap: 42px;
+}
+.signup-placeholder span {
+  display: grid;
+  gap: 10px;
+}
+.signup-placeholder span::before,
+.signup-placeholder span::after {
+  content: '';
+  background: #e6e2ef;
+  border-radius: 10px;
+  height: 48px;
+}
+.signup-placeholder span::before {
+  width: 38%;
+  height: 18px;
+}
+.signup-placeholder span:nth-child(3)::after {
+  height: 108px;
+}
+.signup-placeholder span:last-child {
+  width: min(100%, 240px);
+}
+.signup-placeholder span:last-child::before {
+  width: 100%;
 }
 #release-notify iframe {
   width: 100%;
@@ -535,26 +520,8 @@ a.release-store:hover {
     padding: 22px 18px 8px;
     border-radius: 20px;
   }
-  .release-letter {
-    gap: 12px;
-  }
   .release-letter h3 {
     font-size: clamp(23px, 6cqw, 30px);
-  }
-  .release-stamp {
-    grid-row: 1;
-    width: clamp(55px, 16cqw, 84px);
-    padding: 4px;
-    margin-right: 2px;
-  }
-  .release-stamp svg {
-    width: 46%;
-    right: 80%;
-    bottom: 0;
-  }
-  .release-letter p,
-  .release-letter .btn {
-    grid-column: 1 / -1;
   }
   .release-letter .btn {
     width: 100%;

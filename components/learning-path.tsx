@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
+import { HidingPlace } from './hiding-place'
 import { asset, copies, type Locale } from '../content'
 import { Icon } from './art'
 import { chapters } from './lessons'
@@ -7,15 +8,16 @@ import './learning-path.css'
 
 const copy = {
   en: {
-    island: 'English on the island',
-    title: 'What will my child learn?',
+    title: '12 English adventures',
     intro:
-      'The first 12 adventures follow a little dinosaur from hatching to a party. Pick a chapter and an adventure to see what your child might say.',
+      'Four chapters introduce 22 words and expressions. Your child can listen, point, speak or read a clue.',
+    sample: 'Explore “in” and “on”',
+    review: 'Review',
     phases: 'Chapters',
     lessons: 'Adventures',
     adventure: 'Adventure',
     formats: ['First words', 'Putting words together', 'Conversation'],
-    note: 'Your child can point, tap or speak. The examples change with what they already know in each situation.',
+    note: 'The examples vary with what your child already knows in each situation.',
     pilot: 'Planned for the first family pilot',
     pilotText:
       'Adventures 01, 02, 03 and 07, plus a short visit inspired by 12. The full island party comes later.',
@@ -23,15 +25,16 @@ const copy = {
     tag: 'In development',
   },
   'pt-BR': {
-    island: 'Inglês na ilha',
-    title: 'O que a criança vai aprender?',
+    title: '12 aventuras em inglês',
     intro:
-      'As 12 aventuras do primeiro ciclo vão do nascimento do filhote à festa da ilha. Escolha uma parte e uma aventura para conhecer as falas.',
-    phases: 'Partes',
+      'Quatro capítulos apresentam 22 palavras e expressões. A criança pode ouvir, apontar, falar ou ler uma pista.',
+    sample: 'Explorar “in” e “on”',
+    review: 'Revisão',
+    phases: 'Capítulos',
     lessons: 'Aventuras',
     adventure: 'Aventura',
     formats: ['Primeiras palavras', 'Combinações', 'Já conversa'],
-    note: 'A criança pode apontar, tocar ou falar. As frases são exemplos e variam com o que ela já sabe em cada situação.',
+    note: 'Os exemplos variam com o que a criança já sabe em cada situação.',
     pilot: 'Previsão para o primeiro piloto com famílias',
     pilotText:
       'Aventuras 01, 02, 03 e 07, mais uma visita curta inspirada na 12. A festa completa vem depois.',
@@ -39,15 +42,16 @@ const copy = {
     tag: 'Em desenvolvimento',
   },
   es: {
-    island: 'Inglés en la isla',
-    title: '¿Qué aprenderá mi peque?',
+    title: '12 aventuras en inglés',
     intro:
-      'Las 12 aventuras del primer ciclo van desde el nacimiento del dinosaurio hasta la fiesta de la isla. Elige una parte y una aventura para descubrir las frases.',
-    phases: 'Partes',
+      'Cuatro capítulos presentan 22 palabras y expresiones. Tu peque puede escuchar, señalar, hablar o leer una pista.',
+    sample: 'Explorar “in” y “on”',
+    review: 'Repaso',
+    phases: 'Capítulos',
     lessons: 'Aventuras',
     adventure: 'Aventura',
     formats: ['Primeras palabras', 'Combinaciones', 'Conversación'],
-    note: 'Tu peque puede señalar, tocar o hablar. Las frases son ejemplos y se adaptan a lo que ya sabe en cada situación.',
+    note: 'Los ejemplos varían según lo que tu peque ya sabe en cada situación.',
     pilot: 'Primer piloto previsto con familias',
     pilotText:
       'Aventuras 01, 02, 03 y 07, más una visita breve inspirada en la 12. La fiesta completa llegará después.',
@@ -74,17 +78,45 @@ export function LearningPath({ locale }: { locale: Locale }) {
   const lang = { en: 0, 'pt-BR': 1, es: 2 }[locale]
   const [chapter, setChapter] = useState(0)
   const [selected, select] = useState(0)
+  const sampleButton = useRef<HTMLButtonElement>(null)
+  const openingSample = useRef(false)
   const current = chapters[chapter]
   const lesson = current.lessons[selected]
   const number = (index: number) => String(chapter * 3 + index + 1).padStart(2, '0')
+  const id = number(selected)
+
+  function focusSample() {
+    sampleButton.current?.focus({ preventScroll: true })
+    sampleButton.current?.scrollIntoView({ block: 'start' })
+  }
+
+  // Move focus with the new chapter, before the next keystroke can reach the lesson.
+  useLayoutEffect(() => {
+    if (id === '11' && openingSample.current) {
+      openingSample.current = false
+      focusSample()
+    }
+  }, [id])
+
   return (
     <section id="lessons" className="wrap learning-path" aria-labelledby="island-title">
-      <p className="tag">
-        <Icon name="book" />
-        {t.island} · {t.tag}
-      </p>
+      <p className="lesson-status">{t.tag}</p>
       <h2 id="island-title">{t.title}</h2>
       <p>{t.intro}</p>
+      <button
+        type="button"
+        className="lesson-sample toy"
+        aria-controls="island-book"
+        onClick={() => {
+          if (id === '11') return focusSample()
+          openingSample.current = true
+          setChapter(3)
+          select(1)
+        }}
+      >
+        {t.sample}
+        <Icon name="down" />
+      </button>
       <div className="chapter-picker" role="group" aria-label={t.phases}>
         {chapters.map((item, i) => (
           <button
@@ -109,6 +141,7 @@ export function LearningPath({ locale }: { locale: Locale }) {
             <button
               type="button"
               key={i}
+              ref={i === 1 ? sampleButton : undefined}
               aria-pressed={selected === i}
               aria-controls="island-lesson"
               onClick={() => select(i)}
@@ -118,27 +151,29 @@ export function LearningPath({ locale }: { locale: Locale }) {
             </button>
           ))}
         </div>
+        {id === '11' && <HidingPlace locale={locale} />}
         <article id="island-lesson" aria-live="polite" aria-atomic="true">
           <div>
             <span className="lesson-number">
-              {t.adventure} {number(selected)}
+              {t.adventure} {id}
             </span>
+            {id === '12' && <span className="lesson-review">{t.review}</span>}
             <h3 lang="en">{lesson.terms}</h3>
             <p>{lesson.scene[lang]}</p>
-            {number(selected) === '03' && (
+            {id === '03' && (
               <a href="#family" className="forward">
                 {copies[locale].playCups}
                 <Icon name="next" />
               </a>
             )}
-            {number(selected) === '07' && (
+            {id === '07' && (
               <a href="#demo" className="forward">
                 {t.demo}
                 <Icon name="next" />
               </a>
             )}
           </div>
-          <dl key={number(selected)}>
+          <dl key={id}>
             {lesson.examples.map((phrase, i) => (
               <div key={i}>
                 <dt>{t.formats[i]}</dt>

@@ -28,19 +28,29 @@
   line-height: 1.1;
   min-height: 46px;
 }
+/* Keep the controls aligned while the static family page applies the locale. */
+@container page (min-width: 761px) {
+  .family-bar #back {
+    min-width: 10em;
+  }
+  .family-bar #sound {
+    min-width: 120px;
+  }
+  .family-bar #family-lang {
+    min-width: 96px;
+  }
+}
 .family-bar #back > span:first-child {
   font-size: 23px;
 }
 .family-play,
 .family-learning,
-.family-access,
 .family-contact {
   width: min(90%, 1090px);
   margin: auto;
 }
 .family-lead,
 .family-learning,
-.family-access,
 .family-contact {
   text-align: center;
 }
@@ -69,13 +79,12 @@
     sans-serif;
   color: #473191;
 }
-.family-lead h1 {
+.family-lead #family-heading {
   margin: 12px auto;
-  font-size: clamp(42px, 5.4cqw, 76px);
+  font-size: clamp(42px, 4.4cqw, 60px);
 }
 .family-lead p,
-.family-learning > p,
-.family-access > p {
+.family-learning > p {
   font-size: clamp(17px, 1.45cqw, 21px);
   line-height: 1.45;
   margin: 14px auto 0;
@@ -251,8 +260,7 @@
   margin: 0 0 6px;
   line-height: 1.12;
 }
-.family-instructions p,
-.family-access li {
+.family-instructions p {
   font-size: clamp(16px, 1.25cqw, 18px);
   line-height: 1.52;
 }
@@ -271,13 +279,11 @@
   margin: 10px 0 -10px;
   font-size: 16px;
 }
-.family-learning,
-.family-access {
+.family-learning {
   margin-top: clamp(58px, 6cqw, 88px);
   max-width: 1050px;
 }
-.family-learning h2,
-.family-access h2 {
+.family-learning h2 {
   font-size: clamp(35px, 4.2cqw, 56px);
   line-height: 1.09;
 }
@@ -359,58 +365,6 @@
   width: 20px;
   height: 20px;
 }
-.family-access > div {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 22px;
-  margin: 32px auto 22px;
-  text-align: left;
-}
-.family-access article {
-  padding: clamp(22px, 3.2cqw, 38px);
-  background: #c3f6e4;
-  border-radius: 32px;
-}
-.family-access article + article {
-  background: #ffedb4;
-}
-.family-access h3 {
-  display: flex;
-  align-items: center;
-  font-size: clamp(24px, 2.3cqw, 30px);
-  line-height: 1.1;
-  gap: 12px;
-}
-.family-access h3 svg {
-  width: 42px;
-  height: 42px;
-  flex: none;
-}
-.family-access ul {
-  list-style: none;
-  margin: 18px 0 0;
-  padding: 0;
-}
-.family-access li {
-  display: flex;
-  gap: 12px;
-}
-.family-access li svg {
-  width: 23px;
-  height: 23px;
-  margin-top: 2px;
-  padding: 4px;
-  border-radius: 50%;
-  color: #126652;
-  background: #fff;
-}
-.family-access article + article li svg {
-  color: #975206;
-}
-.family-access li + li {
-  margin-top: 12px;
-}
-.family-access > p:last-child,
 .family-contact small {
   font-size: 16px;
   display: block;
@@ -424,8 +378,8 @@
   align-items: center;
   width: 100%;
   background: #ffedb4;
-  padding: clamp(40px, 5cqw, 72px) 5%;
-  border-radius: 50% 50% 0 0 / 12% 12% 0 0;
+  --contact-space: clamp(40px, 5cqw, 72px);
+  padding: var(--contact-space) 5% calc(var(--contact-space) + var(--section-rise) / 2);
   text-align: left;
 }
 .family-contact img {
@@ -476,14 +430,13 @@
     border-radius: 30px;
   }
   .family-play,
-  .family-learning,
-  .family-access {
+  .family-learning {
     max-width: 535px;
   }
   .family-lead {
     padding: 10px 0 18px;
   }
-  .family-lead h1 {
+  .family-lead #family-heading {
     margin: 9px auto;
     line-height: 1.02;
   }
@@ -552,13 +505,9 @@
     width: 35px;
     height: 35px;
   }
-  .family-access > div {
-    grid-template-columns: 1fr;
-  }
   .family-contact {
     flex-direction: column;
     text-align: center;
-    border-radius: 50% 50% 0 0 / 6% 6% 0 0;
   }
   .family-contact a {
     font-size: 16px;
@@ -593,7 +542,7 @@
   .family-bar #back {
     gap: 2px;
   }
-  .family-lead h1 {
+  .family-lead #family-heading {
     font-size: 36px;
   }
   .family-picks {
@@ -611,6 +560,9 @@
     padding: 0;
   }
   .family-bar > div,
+  .family #family-guide,
+  .family #plans,
+  .family #parent-hub,
   .family footer,
   .family-landscape,
   .family-games,
@@ -643,7 +595,7 @@
   .family-lead {
     padding: 16px 0;
   }
-  .family-lead h1 {
+  .family-lead #family-heading {
     font-size: 28pt;
   }
   .family-instructions li {

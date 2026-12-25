@@ -46,7 +46,7 @@ export const notices: Record<Locale, Notice> = {
       ],
       app: [
         'E o aplicativo?',
-        'Este aviso cobre o site. O app Android está em testes e terá um aviso próprio antes do lançamento. Na versão em testes, os comandos são por toque. A atividade na tela funciona sem câmera e sem microfone.',
+        'Este aviso cobre o site. O app Android está em testes e terá um aviso próprio antes do lançamento. Na aventura 07 do protótipo, a criança pode tocar ou usar a voz para Jump! e Dance! com reconhecimento local. O adulto autoriza câmera e microfone separadamente. O 3D por toque funciona sem ambos.',
         'No modo de mesa do app, um adulto autoriza a câmera. O ARCore do Google usa a câmera e sensores para localizar superfícies e coleta identificadores de conta ou aparelho, dados de uso, desempenho e diagnóstico.',
       ],
       rights: [
@@ -91,7 +91,7 @@ export const notices: Record<Locale, Notice> = {
       ],
       app: [
         'What about the app?',
-        'This notice covers the website. The Android app is in testing and will have its own notice before launch. In the test version, your child taps to play. On-screen play works without a camera or microphone.',
+        'This notice covers the website. The Android app is in testing and will have its own notice before launch. In adventure 07 of the prototype, your child can tap or use on-device voice recognition for Jump! and Dance! A grown-up chooses camera and microphone permissions separately. Touch works in 3D without either.',
         'Tabletop mode in the app asks an adult to allow camera access. Google’s ARCore uses the camera and sensors to find surfaces and collects account or device identifiers, usage, performance and diagnostic data.',
       ],
       rights: [
@@ -136,7 +136,7 @@ export const notices: Record<Locale, Notice> = {
       ],
       app: [
         '¿Y la aplicación?',
-        'Este aviso cubre el sitio web. La aplicación para Android está en pruebas y tendrá su propio aviso antes del lanzamiento. En la versión de prueba se juega con toques. El juego en pantalla funciona sin cámara ni micrófono.',
+        'Este aviso cubre el sitio web. La aplicación para Android está en pruebas y tendrá su propio aviso antes del lanzamiento. En la aventura 07 del prototipo se puede tocar o usar el reconocimiento de voz local para Jump! y Dance! Un adulto autoriza la cámara y el micrófono por separado. El modo 3D táctil funciona sin ambos.',
         'En el modo de mesa de la aplicación, un adulto autoriza la cámara. ARCore de Google usa la cámara y los sensores para detectar superficies y recopila identificadores de cuenta o dispositivo, datos de uso, rendimiento y diagnóstico.',
       ],
       rights: [

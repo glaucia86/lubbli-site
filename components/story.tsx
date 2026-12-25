@@ -62,6 +62,8 @@ export function Footer({
             <h3>{t.family}</h3>
             <a href={root + '#family'}>{t.home}</a>
             <a href={family ? '#top' : activityUrl(locale)}>{t.parentCta}</a>
+            <a href={(family ? '' : activityUrl(locale)) + '#parent-hub'}>Parent Hub</a>
+            <a href={(family ? '' : activityUrl(locale)) + '#plans'}>{t.plansLabel}</a>
             <a href={family ? '#launch' : root + '#launch'}>{t.availability}</a>
           </div>
           <div>

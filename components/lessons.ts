@@ -129,7 +129,7 @@ export const chapters = [
           'Uma caixa aparece na mesa. A criança experimenta “in” e “on” para esconder a folha dentro da caixa ou deixá-la na tampa.',
           'Aparece una caja en la mesa. Tu peque prueba “in” y “on” para poner la hoja dentro de la caja o sobre la tapa.',
         ],
-        examples: ['In!', 'On the box.', 'Put the leaf in the box and the flower on top.'],
+        examples: ['In!', 'On the box!', 'Put it in the box.'],
       },
       {
         title: ['The island party', 'A festa da ilha', 'La fiesta de la isla'],

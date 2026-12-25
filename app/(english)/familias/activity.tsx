@@ -12,6 +12,9 @@ import {
 } from '../../../content'
 import { Logo, branded } from '../../../components/brand'
 import { Icon } from '../../../components/art'
+import { ParentHub } from '../../../components/parent-hub'
+import { Plans } from '../../../components/plans'
+import { FamilyGuide } from '../../../components/family-guide'
 import { Launch } from '../../../components/launch'
 import { Footer } from '../../../components/story'
 import { LanguageMenu } from '../../../components/header-menu'
@@ -154,35 +157,6 @@ function Moments({ locale, game }: { locale: Locale; game: Game }) {
   )
 }
 
-function Access({ locale }: { locale: Locale }) {
-  const t = familyCopy[locale]
-  return (
-    <section className="family-access" aria-labelledby="family-access-title">
-      <h2 id="family-access-title">{branded(t.accessTitle)}</h2>
-      <p>{t.accessLead}</p>
-      <div>
-        {[t.freeList, t.paidList].map((list, i) => (
-          <article key={i}>
-            <h3>
-              {i ? <Icon name="star" /> : <Egg />}
-              {i ? t.paid : t.free}
-            </h3>
-            <ul>
-              {list.map((item) => (
-                <li key={item}>
-                  <Icon name="check" />
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </article>
-        ))}
-      </div>
-      <p>{t.accessNote}</p>
-    </section>
-  )
-}
-
 export function Activity() {
   const sound = useSound()
   const [locale, setLocale] = useState<Locale>('en')
@@ -194,7 +168,9 @@ export function Activity() {
     const readLocation = () => {
       const lang = requestedLocale('en')
       setLocale(lang)
-      setOrigin(location.hash === '#launch' ? '#launch' : '#family')
+      setOrigin(
+        location.hash === '#launch' ? '#launch' : location.hash === '#play-at-home' ? '#top' : '#family',
+      )
       document.documentElement.lang = lang
     }
     readLocation()
@@ -224,13 +200,14 @@ export function Activity() {
         </div>
       </header>
       <main>
+        <FamilyGuide locale={locale} />
         <section className="family-words" aria-labelledby="family-heading">
           <div className="family-lead">
             <span>
               <Icon name="star" />
               {family.label}
             </span>
-            <h1 id="family-heading">{t.head}</h1>
+            <h2 id="family-heading">{t.head}</h2>
             <WordGame locale={locale} />
             <a className="family-lessons" href={home(locale) + '#lessons'}>
               <Icon name="book" />
@@ -238,7 +215,7 @@ export function Activity() {
             </a>
           </div>
         </section>
-        <section className="family-play" aria-labelledby="actions">
+        <section className="family-play" id="play-at-home" aria-labelledby="actions">
           <div className="family-lead">
             <ActionsHeading locale={locale} />
             <p>{family.lead}</p>
@@ -286,7 +263,8 @@ export function Activity() {
           </div>
         </section>
         <Moments locale={locale} game={game} />
-        <Access locale={locale} />
+        <ParentHub locale={locale} />
+        <Plans locale={locale} />
         <Launch locale={locale} forFamily />
         <section className="family-contact">
           <img src={asset('glaucia.webp')} width="460" height="460" alt="Glaucia Lemos" loading="lazy" />

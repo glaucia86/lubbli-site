@@ -6,6 +6,11 @@ const chromium = {
   launchOptions: { args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] },
 }
 
+// Cross-engine coverage for the responsive journey and the adult area.
+const crossBrowser = ['mobile-layout', 'learning-path', 'parent-hub', 'plans', 'family-guide'].map(
+  (file) => `**/${file}.spec.ts`,
+)
+
 export default defineConfig({
   testDir: './tests',
   workers: 1,
@@ -24,12 +29,12 @@ export default defineConfig({
     },
     {
       name: 'webkit',
-      testMatch: '**/mobile-layout.spec.ts',
+      testMatch: crossBrowser,
       use: { browserName: 'webkit', isMobile: true, hasTouch: true },
     },
     {
       name: 'firefox',
-      testMatch: '**/mobile-layout.spec.ts',
+      testMatch: crossBrowser,
       use: { browserName: 'firefox', hasTouch: true },
     },
   ],

@@ -287,10 +287,14 @@ svg {
   max-height: calc(var(--page-height) - 100px);
   overflow-y: auto;
   border-radius: 24px;
-  box-shadow: 0 5px 0 #29315f17, 0 12px 34px #19245130;
+  box-shadow:
+    0 5px 0 #29315f17,
+    0 12px 34px #19245130;
   padding: 10px;
   background: #fff;
-  font: 600 17px/1.25 Fredoka, sans-serif;
+  font:
+    600 17px/1.25 Fredoka,
+    sans-serif;
   transform-origin: top right;
 }
 .header-options button {
@@ -331,7 +335,9 @@ svg {
 }
 :is(.nav nav a, .story-home, .family-bar :where(#back)):is(:hover, :focus-visible) {
   background: #fff;
-  box-shadow: 0 0 0 6px #fff, 0 8px 0 5px #29315f17;
+  box-shadow:
+    0 0 0 6px #fff,
+    0 8px 0 5px #29315f17;
   color: var(--purple);
 }
 :is(.nav nav a, .story-home, .family-bar #back):is(:hover, :focus-visible)::after {
@@ -344,7 +350,12 @@ svg {
   background: #ffba21;
   clip-path: polygon(50% 0, 65% 35%, 100% 50%, 65% 65%, 50% 100%, 35% 65%, 0 50%, 35% 35%);
 }
-:is(.nav, .story-head, .family-bar) :is(.lang, .hamb, #song-list, .parents-shortcut, #sound):is(:hover, :focus-visible, [aria-expanded='true']) {
+:is(.nav, .story-head, .family-bar)
+  :is(.lang, .hamb, #song-list, .parents-shortcut, #sound):is(
+    :hover,
+    :focus-visible,
+    [aria-expanded='true']
+  ) {
   background: white;
   color: var(--purple);
   box-shadow: 0 4px 0 #29315f26;
@@ -355,13 +366,17 @@ svg {
 @media (prefers-reduced-motion: no-preference) {
   .header-options,
   .nav nav.show {
-    animation: header-open 190ms cubic-bezier(.2, .8, .3, 1.24);
+    animation: header-open 190ms cubic-bezier(0.2, 0.8, 0.3, 1.24);
   }
   :is(.nav nav a, .story-home, .family-bar #back):is(:hover, :focus-visible)::after {
     animation: header-twinkle 320ms ease-out;
   }
   :is(.nav, .story-head, .family-bar) :is(a, button, .icon) {
-    transition: transform 180ms ease, color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+    transition:
+      transform 180ms ease,
+      color 180ms ease,
+      background-color 180ms ease,
+      box-shadow 180ms ease;
   }
   :is(.nav, .story-head, .family-bar) a.brand:hover {
     transform: rotate(0) scale(1.06);
@@ -376,12 +391,12 @@ svg {
 @keyframes header-open {
   from {
     opacity: 0;
-    transform: translateY(-5px) scale(.95);
+    transform: translateY(-5px) scale(0.95);
   }
 }
 @keyframes header-twinkle {
   from {
-    transform: rotate(-75deg) scale(.25);
+    transform: rotate(-75deg) scale(0.25);
   }
   70% {
     transform: rotate(8deg) scale(1.17);
@@ -651,6 +666,15 @@ svg {
     box-shadow: none;
   }
 }
+.entry::before {
+  position: absolute;
+  bottom: calc(100% - 1px);
+  height: var(--section-rise);
+  inset-inline: 0;
+  background: var(--cream);
+  border-radius: var(--section-arc);
+  pointer-events: none;
+}
 @container page (max-width: 767px) or (max-aspect-ratio: 4/5) {
   .hero {
     display: grid;
@@ -683,13 +707,6 @@ svg {
   }
   .entry::before {
     content: '';
-    position: absolute;
-    bottom: calc(100% - 1px);
-    height: 24px;
-    left: -5%;
-    width: 110%;
-    background: var(--cream);
-    border-radius: 50% 50% 0 0;
   }
   .entry .btn {
     width: min(100%, 420px);
@@ -865,8 +882,11 @@ svg {
     background: none;
     padding: 0;
   }
+  .hero .wave {
+    display: block;
+    height: min(5cqh, var(--section-rise));
+  }
   .entry:before,
-  .wave,
   .more {
     display: none;
   }
@@ -978,6 +998,29 @@ svg {
 }
 :root {
   --air: clamp(58px, 7cqw, 110px);
+  /* Size the arc from the viewport, independent of translated content height. */
+  --section-rise: clamp(20px, 3.2cqw, 58px);
+  --section-arc: 50% 50% 0 0 / var(--section-rise) var(--section-rise) 0 0;
+}
+/* Full-width bands only. Controls, cards and content wrappers keep their own shape. */
+:where(.sea, #demo, #family, #about, .creator-engineering, .creator-note, .family-contact, .horizon) {
+  border-radius: var(--section-arc);
+}
+/* At a color change, let the previous surface show through the two corners. */
+:where(#demo, .creator-note, .horizon) {
+  position: relative;
+  margin-block-start: calc(-1 * var(--section-rise));
+  padding-block-start: calc(var(--section-rise) / 2);
+}
+/* Where the following section has a narrow wrapper, draw the cream edge here. */
+:where(#demo, #family, .creator-note)::after {
+  content: '';
+  display: block;
+  height: var(--section-rise);
+  margin-block-start: calc(var(--section-rise) / -2);
+  border-radius: var(--section-arc);
+  background: var(--cream);
+  pointer-events: none;
 }
 body {
   font-size: clamp(17px, 1.3cqw, 20px);
@@ -1041,7 +1084,6 @@ body {
 /* Island */
 .sea {
   background: linear-gradient(#bcf2ff, #70dbf2);
-  border-radius: 50% 50% 0 0/5% 5% 0 0;
   padding-block: var(--air);
   overflow: clip;
 }
@@ -1406,7 +1448,6 @@ body {
 /* Take the lesson home */
 #family {
   background: #d1f6e8;
-  border-radius: 50% 50% 0 0/6% 6% 0 0;
 }
 
 #family .tag {
@@ -1465,6 +1506,54 @@ body {
   margin-bottom: 32px;
   font-size: clamp(32px, 4cqw, 54px);
 }
+.faq-topics {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 auto 20px;
+}
+.faq-topics button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 12px 20px;
+  color: var(--ink);
+  background: white;
+  min-height: 48px;
+  border-radius: 18px;
+  box-shadow: 0 4px #e7dac3;
+  font:
+    580 clamp(17px, 1.55cqw, 21px)/1.16 Fredoka,
+    sans-serif;
+}
+.faq-topics button:hover {
+  background: #eee8ff;
+}
+.faq-topics button[aria-pressed='true'] {
+  background: var(--purple);
+  color: white;
+  box-shadow: 0 4px #381482;
+}
+.faq-topics button .icon {
+  width: 22px;
+  height: 22px;
+}
+@container page (max-width:680px) {
+  .faq-topics {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.1fr;
+    gap: 5px;
+  }
+  .faq-topics button {
+    flex-direction: column;
+    gap: 5px;
+    padding: 10px 3px;
+    font-size: clamp(14px, 3.7cqw, 17px);
+    border-radius: 14px;
+    text-wrap: balance;
+  }
+}
 #faq details {
   border-bottom: 2px solid #19245122;
 }
@@ -1496,7 +1585,7 @@ body {
 }
 #about {
   background: #ffebad;
-  border-radius: 50% 50% 0 0/10% 10% 0 0;
+  padding-block-end: calc(var(--section-rise) / 2);
 }
 #about .wrap {
   display: flex;
@@ -1543,6 +1632,9 @@ body {
   min-height: 44px;
   display: inline-flex;
   align-items: center;
+}
+.footer-nav > div > a:not(.brand) {
+  width: 100%;
 }
 .footer-nav p {
   max-width: 25ch;
@@ -1642,9 +1734,6 @@ body {
     gap: 32px;
   }
 
-  .sea {
-    border-radius: 50% 50% 0 0/3% 3% 0 0;
-  }
   .sea .wrap {
     gap: 0;
   }
@@ -1715,9 +1804,6 @@ body {
   }
   #control-tip {
     font-size: 16px;
-  }
-  #family {
-    border-radius: 50% 50% 0 0/3% 3% 0 0;
   }
   .notebook {
     margin-block: 16px 8px;

@@ -26,7 +26,10 @@ test('pause freezes the jump, rest and sound are independent, and replay starts 
   await expect(scene).toHaveAttribute('data-step', 'cross')
   await scene.locator('#resume-play').click()
   await expect(scene).toHaveAttribute('data-step', 'finish')
-  await expect(scene.locator('#at-home')).toHaveAttribute('href', '/lubbli-site/familias.html?lang=en')
+  await expect(scene.locator('#at-home')).toHaveAttribute(
+    'href',
+    '/lubbli-site/familias.html?lang=en#play-at-home',
+  )
   await scene.locator('#repeat').click()
   await expect(scene).toHaveAttribute('data-step', 'intro')
   await expect(volume).toHaveAttribute('aria-pressed', 'false')
@@ -60,6 +63,8 @@ test('illustrated help repeats the example and hands play back in the selected l
   await expect(scene).toHaveAttribute('data-step', 'turn')
   await scene.locator('[data-cmd=jump]').click()
   await scene.locator('#at-home').click()
-  await expect(page).toHaveURL('familias.html?lang=pt-BR')
+  await expect(page).toHaveURL('familias.html?lang=pt-BR#play-at-home')
+  await expect(page.locator('#play-at-home')).toBeInViewport()
+  await expect(page.locator('.family-instructions')).toContainText('Jump!')
   await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR')
 })

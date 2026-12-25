@@ -28,6 +28,53 @@ async function checkOpening(page: Page, width: number, height: number) {
   ).toBeLessThanOrEqual(1)
 }
 
+test('curved section edges stay clear of content on phones, tablets and desktop', async ({ page }) => {
+  await page.goto('pt-br.html')
+  await page.evaluate(() => document.fonts.ready)
+  for (const [width, height] of [
+    [390, 844],
+    [820, 1180],
+    [1180, 820],
+    [1440, 900],
+  ]) {
+    await page.setViewportSize({ width, height })
+    const geometry = await page.evaluate(() => {
+      const tips = document.querySelector('.picnic-tips')!
+      tips.scrollIntoView({ block: 'start', behavior: 'instant' })
+      const bands = Array.from(document.querySelectorAll('.sea, #demo, #family, #about, .horizon'))
+      const edges = Array.from(document.querySelectorAll('#demo, #family')).map((band) => {
+        const edge = getComputedStyle(band, '::after')
+        const content = band.lastElementChild!
+        const contentEnd =
+          content.getBoundingClientRect().bottom - parseFloat(getComputedStyle(content).paddingBottom)
+        const clearance = band.getBoundingClientRect().bottom - contentEnd
+        return (
+          edge.pointerEvents === 'none' &&
+          parseFloat(edge.height) > 0 &&
+          clearance >= parseFloat(edge.height)
+        )
+      })
+      return {
+        curved: bands.filter((band) => {
+          const style = getComputedStyle(band)
+          return (
+            parseFloat(style.borderTopLeftRadius) > 0 &&
+            style.borderTopLeftRadius === style.borderTopRightRadius
+          )
+        }).length,
+        edges,
+        gameBottom: document.querySelector('.picnic')!.getBoundingClientRect().bottom,
+        tipsTop: tips.getBoundingClientRect().top,
+        overflow: document.documentElement.scrollWidth - innerWidth,
+      }
+    })
+    expect(geometry.curved).toBe(5)
+    expect(geometry.edges).toEqual([true, true])
+    expect(geometry.gameBottom).toBeLessThanOrEqual(geometry.tipsTop)
+    expect(geometry.overflow).toBeLessThanOrEqual(1)
+  }
+})
+
 test('phone controls stay readable when browser bars or the reported pointer change', async ({
   page,
 }) => {

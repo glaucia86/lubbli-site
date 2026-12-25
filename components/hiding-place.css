@@ -1,0 +1,256 @@
+#hiding-place {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: clamp(14px, 2.6cqw, 32px);
+  align-items: center;
+  margin: 20px 0;
+  padding: clamp(16px, 2.4cqw, 28px);
+  border-radius: 24px;
+  background: #fff;
+  text-align: center;
+}
+.hiding-clue,
+.hiding-switch button,
+.hiding-words button,
+.hiding-skills button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 46px;
+  font-weight: 900;
+  font-size: 16px;
+  line-height: 1.2;
+  color: var(--purple);
+}
+.hiding-label {
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--purple);
+  margin: 0 0 10px;
+}
+.hiding-stage,
+.hiding-guide {
+  min-width: 0;
+}
+.hiding-switch,
+.hiding-words {
+  display: flex;
+  gap: 6px;
+  border-radius: 24px;
+  background: #f3efff;
+  padding: 4px;
+}
+.hiding-switch button,
+.hiding-words button {
+  border-radius: 24px;
+  flex: 1;
+  padding: 4px 9px;
+}
+.hiding-switch button:last-child {
+  flex: 1.38;
+}
+.hiding-switch .icon,
+.hiding-clue .icon,
+.hiding-words .icon,
+.hiding-skills .icon {
+  width: 20px;
+  height: 20px;
+}
+.hiding-landscape {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(#8ae2ff, #ddf9ff 72%);
+  width: 100%;
+  height: clamp(195px, 21cqw, 260px);
+  border-radius: 21px;
+  margin-top: 12px;
+}
+.hiding-setting,
+.hiding-canvas,
+.hiding-picture {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.hiding-setting {
+  z-index: -2;
+}
+.hiding-landscape::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 4%;
+  width: 66%;
+  max-width: 220px;
+  height: 15%;
+  background: #4e5c2360;
+  filter: blur(3px);
+  transform: translateX(-50%);
+  border-radius: 50%;
+  z-index: -1;
+}
+.hiding-prompt {
+  font-size: 15px;
+  font-weight: 800;
+  margin: 9px 0 6px;
+}
+.hiding-words {
+  padding: 0;
+  background: none;
+  gap: 12px;
+}
+.hiding-words button {
+  font-size: 24px;
+  border: 2px solid var(--purple);
+  background: #fff;
+  box-shadow: 0 3px #d9cdf8;
+}
+.hiding-words [aria-pressed='true'] {
+  box-shadow: 0 3px #341780;
+}
+.hiding-feedback {
+  margin: 13px auto 0;
+  font-size: 16px;
+  line-height: 1.45;
+  font-weight: 800;
+}
+#hiding-sentence {
+  font-size: 24px;
+  line-height: 1.28;
+  margin-top: 4px;
+}
+#hiding-sentence b,
+#hiding-tip b {
+  color: var(--purple);
+}
+.hiding-clue {
+  margin: 0 auto;
+  padding: 4px 10px;
+}
+.hiding-clue[aria-expanded='true'] .icon:last-child {
+  transform: rotate(180deg);
+}
+.hiding-guide {
+  text-align: left;
+}
+#hiding-place .hiding-guide h3 {
+  font-size: clamp(24px, 2.55cqw, 32px);
+  line-height: 1.13;
+}
+.hiding-skills {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 19px 0;
+}
+.hiding-skills button {
+  color: var(--ink);
+  background: #f4efff;
+  border-radius: 16px;
+  justify-content: start;
+  padding: 10px 12px;
+  font-size: clamp(15px, 1.38cqw, 18px);
+}
+.hiding-skills button .icon {
+  color: var(--purple);
+}
+#hiding-place button[aria-pressed='true'] {
+  background: var(--purple);
+  color: #fff;
+}
+.hiding-skills [aria-pressed='true'] .icon {
+  color: inherit;
+}
+#hiding-tip {
+  padding: 15px 18px;
+  font-size: clamp(16px, 1.42cqw, 18px);
+  line-height: 1.46;
+  min-height: 6.4em;
+  text-wrap: pretty;
+  border-radius: 4px 20px 20px;
+  background: #fff4c7;
+}
+@media (hover: hover) {
+  #hiding-place button:hover {
+    box-shadow: inset 0 0 0 2px #a98ff8;
+  }
+  .hiding-clue:hover {
+    border-radius: 24px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #hiding-place button {
+    transition:
+      transform 165ms ease,
+      background-color 165ms ease;
+  }
+  #hiding-place button:active {
+    transform: scale(0.96);
+  }
+}
+@container page (max-width:920px) {
+  #hiding-place {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 16px;
+    gap: 8px;
+  }
+  #hiding-place .hiding-guide h3 {
+    text-align: center;
+  }
+  .hiding-skills {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .hiding-skills button {
+    justify-content: center;
+  }
+  #hiding-tip {
+    min-height: 0;
+  }
+  .hiding-landscape {
+    height: clamp(195px, 47cqw, 285px);
+  }
+}
+@container page (max-width:570px) {
+  #hiding-place {
+    padding: 12px;
+    border-radius: 18px;
+  }
+  .hiding-skills {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+    margin: 12px 0;
+  }
+  .hiding-skills button,
+  .hiding-switch button {
+    padding: 6px 3px;
+    gap: 5px;
+    font-size: 15px;
+  }
+  #hiding-place .hiding-guide h3 {
+    font-size: 22px;
+  }
+  .hiding-label {
+    font-size: 14px;
+  }
+  .hiding-switch button:last-child {
+    flex: 1.8;
+  }
+  #hiding-tip {
+    padding: 12px;
+    font-size: 16px;
+  }
+}
+@container page (max-width:360px) {
+  .hiding-skills button {
+    flex-direction: column;
+    font-size: 14px;
+  }
+  .hiding-switch .icon {
+    display: none;
+  }
+}

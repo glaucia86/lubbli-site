@@ -80,22 +80,6 @@ export const familyCopy = {
       ],
     ],
     try: 'Try this next',
-    accessTitle: 'How will Lubbli work?',
-    accessLead: 'Here’s what we’re planning for families in the app.',
-    free: 'A free start',
-    freeList: [
-      'Adopt a little dinosaur and make a home in the Magic Nest.',
-      'Replay the first adventures in AR or on screen at your own pace.',
-      'No time limit, required account or automatic subscription.',
-    ],
-    paid: 'Optional family subscription',
-    paidList: [
-      'Explore more adventures where familiar words appear in new situations.',
-      'Create up to three child profiles.',
-      'Play side by side on one device in Together mode.',
-    ],
-    accessNote:
-      'Touch controls, on-screen 3D and help stay available to everyone. Only an adult can choose a subscription in the app.',
     contact: 'Have a question?',
   },
   'pt-BR': {
@@ -192,22 +176,6 @@ export const familyCopy = {
       ],
     ],
     try: 'Na próxima rodada',
-    accessTitle: 'Como vai funcionar o Lubbli?',
-    accessLead: 'Veja o que estamos preparando para as famílias no app.',
-    free: 'Início gratuito',
-    freeList: [
-      'Adote o dinossaurinho e prepare o Magic Nest, o ninho dele.',
-      'Repita as primeiras aventuras em realidade aumentada ou na tela, no ritmo da família.',
-      'Sem limite de tempo, cadastro obrigatório ou assinatura automática.',
-    ],
-    paid: 'Assinatura familiar opcional',
-    paidList: [
-      'Explore outras aventuras que retomam palavras conhecidas em novas situações.',
-      'Crie até três perfis infantis.',
-      'Brinquem em dupla no mesmo aparelho com o modo Together.',
-    ],
-    accessNote:
-      'O toque, o 3D na tela e a ajuda ficam disponíveis para todos. Só o responsável poderá escolher a assinatura dentro do app.',
     contact: 'Ficou com alguma dúvida?',
   },
   es: {
@@ -301,22 +269,6 @@ export const familyCopy = {
       ],
     ],
     try: 'En la siguiente ronda',
-    accessTitle: '¿Cómo funcionará Lubbli?',
-    accessLead: 'Esto es lo que estamos preparando para las familias en la app.',
-    free: 'Inicio gratuito',
-    freeList: [
-      'Adopta un pequeño dinosaurio y prepara su nido, el Magic Nest.',
-      'Repite las primeras aventuras en realidad aumentada o en pantalla a tu ritmo.',
-      'Sin límite de tiempo, registro obligatorio ni suscripción automática.',
-    ],
-    paid: 'Suscripción familiar opcional',
-    paidList: [
-      'Explora más aventuras donde las palabras conocidas aparecen en situaciones nuevas.',
-      'Crea hasta tres perfiles infantiles.',
-      'Jueguen juntos en un mismo dispositivo con el modo Together.',
-    ],
-    accessNote:
-      'El control táctil, el 3D en pantalla y la ayuda estarán disponibles para todos. Solo un adulto podrá elegir la suscripción dentro de la app.',
     contact: '¿Tienes alguna pregunta?',
   },
 }

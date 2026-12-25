@@ -86,7 +86,6 @@
       display: grid;
       min-height: 0;
       max-height: none;
-      padding-bottom: var(--mobile-dock);
     }
     .hero .entry {
       margin: 0;
@@ -143,9 +142,13 @@
       grid-row: 2;
     }
     .hero .entry {
+      position: relative;
       grid-row: 3;
-      padding: 10px 20px 24px;
+      padding: 10px 20px calc(24px + var(--mobile-dock));
       background: var(--cream);
+    }
+    .hero .entry::before {
+      content: '';
     }
     .hero .land {
       bottom: calc(var(--mobile-dock) + 154px);
@@ -159,6 +162,17 @@
       grid-template-columns: 46% 54%;
       grid-template-rows: 1fr 1fr;
       padding-top: 80px;
+      padding-bottom: var(--mobile-dock);
+    }
+    .hero.center::after {
+      content: '';
+      position: absolute;
+      inset: auto 0 0;
+      z-index: -1;
+      height: calc(var(--mobile-dock) + var(--section-rise));
+      border-radius: var(--section-arc);
+      background: var(--cream);
+      pointer-events: none;
     }
     .hero .land {
       bottom: var(--mobile-dock);
@@ -167,7 +181,8 @@
       left: auto;
       width: 57%;
       height: calc(100% - var(--mobile-dock) - 100px);
-      mask-image: linear-gradient(transparent, black 30%), linear-gradient(to right, transparent, black 18%);
+      mask-image:
+        linear-gradient(transparent, black 30%), linear-gradient(to right, transparent, black 18%);
       mask-composite: intersect;
     }
     .hero .action-frame {

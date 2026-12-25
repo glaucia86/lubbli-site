@@ -156,7 +156,7 @@ export function PlayButtons({ game, mode, t, locale }: Controls) {
         <>
           <a
             className="play-primary"
-            href={activityUrl(locale)}
+            href={activityUrl(locale) + '#play-at-home'}
             id="at-home"
             onClick={(e) => {
               if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return

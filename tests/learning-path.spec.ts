@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { chapters } from '../components/lessons'
+import { copies } from '../content'
 
 test('the proposed cycle spans twelve adventures and separates the pilot from the full party', async ({
   page,
@@ -8,6 +9,7 @@ test('the proposed cycle spans twelve adventures and separates the pilot from th
   await page.emulateMedia({ reducedMotion: 'reduce' })
   if (isMobile) await page.setViewportSize({ width: 320, height: 670 })
   await page.goto('pt-br.html#lessons')
+  await expect(page.locator('#motion')).toHaveAttribute('aria-label', copies['pt-BR'].resumeScene)
   const path = page.locator('#lessons')
   const parts = path.locator('.chapter-picker button')
   const picker = path.locator('.lesson-picker button')
@@ -44,3 +46,100 @@ test('the proposed cycle spans twelve adventures and separates the pilot from th
   ])
   await expect(page.locator('#words')).toContainText('atividades extras do site')
 })
+
+test('the eleven introductions cover 22 distinct targets before the party review', () => {
+  const lessons = chapters.flatMap((chapter) => [...chapter.lessons])
+  const terms = lessons.slice(0, 11).flatMap((lesson) => lesson.terms.split(' · '))
+  expect(terms).toEqual([
+    'hello',
+    'come here',
+    'leaf',
+    'flower',
+    'water',
+    'juice',
+    'apple',
+    'banana',
+    'more',
+    'all done',
+    'give me',
+    'here you are',
+    'jump',
+    'dance',
+    'go',
+    'stop',
+    'my turn',
+    'your turn',
+    'red',
+    'blue',
+    'in',
+    'on',
+  ])
+  expect(terms).toEqual(expect.arrayContaining(lessons[11].terms.split(' · ')))
+})
+
+for (const [url, locale, inside, above] of [
+  ['./#lessons', 'en', 'inside the box', 'on the lid'],
+  ['pt-br.html#lessons', 'pt-BR', 'dentro da caixa', 'em cima da tampa'],
+  ['es.html#lessons', 'es', 'dentro de la caja', 'sobre la tapa'],
+] as const) {
+  test(
+    'the hiding place keeps the leaf in place without sensors · ' + locale,
+    async ({ page, isMobile, browserName }) => {
+      await page.emulateMedia({ reducedMotion: 'reduce' })
+      if (isMobile) await page.setViewportSize({ width: 320, height: 684 })
+      if (locale === 'es')
+        await page.addInitScript(() => {
+          HTMLCanvasElement.prototype.getContext = () => null
+        })
+      await page.addInitScript(() => {
+        for (const [object, key] of [
+          [navigator.mediaDevices, 'getUserMedia'],
+          [navigator.xr, 'requestSession'],
+        ] as const) {
+          if (object)
+            Object.defineProperty(object, key, {
+              value: () => {
+                document.documentElement.dataset.sensor = key
+                throw new Error('Unexpected sensor request')
+              },
+            })
+        }
+      })
+      await page.goto(url)
+      await expect(page.locator('#motion')).toHaveAttribute('aria-label', copies[locale].resumeScene)
+      const activity = page.locator('#hiding-place')
+      await expect(activity).toHaveCount(0)
+      await page.locator('.lesson-sample').press('Enter')
+      await expect(page.locator('.lesson-picker button').nth(1)).toHaveAttribute('aria-pressed', 'true')
+      await expect(page.locator('.lesson-picker button').nth(1)).toBeFocused()
+      await expect(activity.getByRole('status')).toContainText(inside)
+      await expect(activity.locator('#hiding-sentence')).toBeHidden()
+      if (locale === 'es') await expect(activity.locator('.hiding-picture')).toBeVisible()
+      if (locale === 'pt-BR' && browserName === 'chromium')
+        await expect(activity.locator('canvas')).toHaveCSS('opacity', '1')
+      const on = activity.getByRole('button', { name: 'on', exact: true })
+      if (isMobile) await on.tap()
+      else await on.press('Space')
+      await expect(on).toHaveAttribute('aria-pressed', 'true')
+      await activity.locator('[data-scene="table"]').press('Enter')
+      await expect(activity).toHaveAttribute('data-setting', 'table')
+      await expect(activity).toHaveAttribute('data-position', 'on')
+      await expect(activity.getByRole('status')).toContainText(above)
+      await activity.locator('.hiding-clue').click()
+      await expect(activity.locator('#hiding-sentence')).toHaveText('Put it on the box.')
+      await activity.getByRole('button', { name: 'in', exact: true }).press('Enter')
+      await expect(activity.locator('#hiding-sentence')).toHaveText('Put it in the box.')
+      await activity.locator('[data-scene="island"]').click()
+      await expect(activity).toHaveAttribute('data-position', 'in')
+      const skills = activity.locator('.hiding-skills button')
+      await expect(skills).toHaveCount(6)
+      await skills.last().press('Enter')
+      await expect(skills.last()).toHaveAttribute('aria-pressed', 'true')
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+      await expect(page.locator('html')).not.toHaveAttribute('data-sensor', /.+/)
+      await page.locator('.lesson-picker button').last().press('Enter')
+      await expect(activity).toHaveCount(0)
+      await expect(page.locator('.lesson-review')).toBeVisible()
+    },
+  )
+}

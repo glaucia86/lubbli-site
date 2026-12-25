@@ -69,6 +69,7 @@ export function HeaderPicker<T extends string>({
 }) {
   const { open, setOpen, trigger, panel, dismiss } = useHeaderMenu<HTMLDivElement>()
   const music = id === 'song-list'
+  const code = value.slice(0, 2).toUpperCase()
   const listId = music ? 'tracks' : 'languages'
   return (
     <div className={music ? 'tracks' : 'languages'}>
@@ -79,7 +80,7 @@ export function HeaderPicker<T extends string>({
         className={music ? undefined : 'lang'}
         aria-expanded={open}
         aria-controls={listId}
-        aria-label={music ? label : label + ', ' + names[value]}
+        aria-label={music ? label : code + ' · ' + label + ', ' + names[value]}
         onClick={() => setOpen(!open)}
         onKeyDown={(event) => {
           if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
@@ -91,7 +92,7 @@ export function HeaderPicker<T extends string>({
         {!music && (
           <>
             <Icon name="globe" />
-            <b id="code">{value.slice(0, 2).toUpperCase()}</b>
+            <b id="code">{code}</b>
           </>
         )}
         <Icon name="down" />

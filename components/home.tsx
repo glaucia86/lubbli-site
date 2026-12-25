@@ -13,6 +13,9 @@ import {
 } from '../content'
 import { Icon } from './art'
 import { branded } from './brand'
+import { stores, launchForms } from './launch-config'
+import { launchCopy } from './launch-copy'
+import { ParentTeaser } from './parent-hub'
 import { Header } from './header'
 import { MobileDock } from './mobile-dock'
 import { Hero } from './hero'
@@ -97,12 +100,20 @@ function Family({ t, locale, sound }: { t: Copy; locale: Locale; sound: Sound })
             <p>{t.tip}</p>
           </div>
         </details>
+        <ParentTeaser locale={locale} />
       </div>
     </section>
   )
 }
 
 function Questions({ t, locale }: { t: Copy; locale: Locale }) {
+  const [topic, setTopic] = useState(0)
+  const sections = [
+    [1, 8, 2, 9, 5],
+    [10, 3, 4, 7],
+    [11, 6, 12, 13, 14, 15, 16],
+  ] as const
+  const launch = launchCopy[locale]
   const privacy = useRef<HTMLDetailsElement>(null)
   useEffect(() => {
     const reveal = () => {
@@ -123,21 +134,68 @@ function Questions({ t, locale }: { t: Copy; locale: Locale }) {
   return (
     <section id="faq" className="wrap">
       <h2 className="center">{t.questions}</h2>
-      {([8, 2, 3, 4, 5, 6, 7] as const).map((i) => (
-        <details key={i}>
-          <summary>
-            <span>{branded(t[`q${i}`])}</span>
-            <Icon name="down" />
-          </summary>
-          <p>{branded(t[`a${i}`])}</p>
-          {i === 5 && (
-            <a className="forward" href="#family">
-              {t.playCups}
-              <Icon name="next" />
-            </a>
-          )}
-        </details>
-      ))}
+      <div className="faq-topics" role="group" aria-label={t.questions}>
+        {t.faqTopics.map((label, i) => (
+          <button
+            key={label}
+            type="button"
+            aria-pressed={topic === i}
+            aria-controls="faq-answers"
+            onClick={() => setTopic(i)}
+          >
+            <Icon name={i === 0 ? 'book' : i === 1 ? 'heart' : 'star'} /> {label}
+          </button>
+        ))}
+      </div>
+      <div id="faq-answers">
+        {sections[topic].map((i) => (
+          <details key={i}>
+            <summary>
+              <span>{branded(t[`q${i}`])}</span>
+              <Icon name="down" />
+            </summary>
+            <p>
+              {branded(
+                i === 15 && stores.android
+                  ? launch.live
+                  : i === 16 && launchForms
+                    ? launch.invitation
+                    : t[`a${i}`],
+              )}
+            </p>
+            {i === 9 && (
+              <a className="forward" href="#lessons">
+                {t.lessons}
+                <Icon name="next" />
+              </a>
+            )}
+            {i === 6 && (
+              <a className="forward" href={activityUrl(locale) + '#plans'}>
+                {t.plansLabel}
+                <Icon name="next" />
+              </a>
+            )}
+            {i === 12 && (
+              <a className="forward" href={activityUrl(locale) + '#parent-hub'}>
+                Parent Hub
+                <Icon name="next" />
+              </a>
+            )}
+            {(i === 15 || i === 16) && (
+              <a className="forward" href="#launch">
+                {t.availability}
+                <Icon name="next" />
+              </a>
+            )}
+            {i === 5 && (
+              <a className="forward" href="#family">
+                {t.playCups}
+                <Icon name="next" />
+              </a>
+            )}
+          </details>
+        ))}
+      </div>
       <details id="site-privacy" ref={privacy}>
         <summary>
           <span>{t.privacyLink}</span>
