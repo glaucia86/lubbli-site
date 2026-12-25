@@ -20,11 +20,22 @@ test('families take turns serving drinks and can play with just the keyboard', a
   await page.locator('#island-lesson a').press('Enter')
   await expect(page).toHaveURL(/#family$/)
   const preview = page.locator('.picnic')
+  async function checkFamilySpacing() {
+    const gap = await page.locator('#family .wrap').evaluate((grid) => {
+      const bottom = Math.max(
+        ...Array.from(grid.children, (child) => child.getBoundingClientRect().bottom),
+      )
+      return grid.getBoundingClientRect().bottom - bottom
+    })
+    expect(gap).toBeGreaterThanOrEqual(0)
+    expect(gap).toBeLessThanOrEqual(64)
+  }
   const phrase = preview.locator('.picnic-speech')
   const next = preview.locator('.picnic-next')
   const water = preview.locator('.picnic-choice').filter({ hasText: 'Water' })
   const juice = preview.locator('.picnic-choice').filter({ hasText: 'Juice' })
   await expect(phrase).toHaveText('Water, please.')
+  await checkFamilySpacing()
   await juice.press('Enter')
   await expect(preview.getByRole('status')).toContainText('bolhinhas')
   expect(clips).toEqual([])
@@ -46,10 +57,12 @@ test('families take turns serving drinks and can play with just the keyboard', a
   await next.click()
   await water.click()
   await expect(preview.locator('.picnic-phrase')).toContainText('Can I have some water, please?')
+  await checkFamilySpacing()
   await next.click()
   await expect(preview.locator('.picnic-choice').first()).toHaveText('Juice')
   await expect(page.locator('#about')).toContainText(copies['pt-BR'].quote)
   await page.locator('.picnic-tips summary').click()
   await expect(page.locator('.notebook')).toBeVisible()
+  await checkFamilySpacing()
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
 })

@@ -1,7 +1,7 @@
 'use client'
 
-import { useState } from 'react'
-import { activityUrl, asset, copies, home, type Locale } from '../content'
+import { useEffect, useRef, useState } from 'react'
+import { activityUrl, asset, copies, locales, type Locale } from '../content'
 import { Icon } from './art'
 import { branded } from './brand'
 import { launchForms, stores } from './launch-config'
@@ -106,11 +106,56 @@ function StoreBadge({ platform, locale }: { platform: 'android' | 'iphone'; loca
   )
 }
 
-function Alerts({ locale }: { locale: Locale }) {
+const languages = { en: 'English', 'pt-BR': 'Português', es: 'Español' }
+
+// Layout review only. No form, submission handler or state containing typed data.
+function LocalDraft({ language }: { language: Locale }) {
+  const t = launchCopy[language]
+  return (
+    <div className="release-draft" lang={language}>
+      <p className="draft-notice">
+        <Icon name="shield" />
+        {t.preview}
+      </p>
+      <label>
+        {t.email}
+        <input type="email" placeholder="alex@example.com" autoComplete="off" required />
+      </label>
+      <label>
+        {t.country}
+        <input type="text" autoComplete="off" />
+      </label>
+      <fieldset>
+        <legend>{t.platform}</legend>
+        {(['android', 'iphone'] as const).map((device) => (
+          <label key={device}>
+            <input type="radio" name="draft-platform" required />
+            <Platform platform={device} />
+            {devices[device]}
+          </label>
+        ))}
+      </fieldset>
+      <label className="draft-consent">
+        <input type="checkbox" required />
+        {t.consent}
+      </label>
+      <p>{t.retention}</p>
+      <button type="button" className="btn" disabled>
+        {t.send}
+      </button>
+    </div>
+  )
+}
+
+function Alerts({ locale, preview }: { locale: Locale; preview: boolean }) {
   const [language, setLanguage] = useState(locale)
   const [open, setOpen] = useState(false)
+  const panel = useRef<HTMLDivElement>(null)
   const t = launchCopy[locale]
-  const src = launchForms?.[language]
+  const src = preview ? undefined : launchForms?.[language]
+  useEffect(() => {
+    if (open) panel.current?.focus()
+  }, [open])
   const steps = [
     { icon: 'heart', body: t.policy },
     { icon: 'check', body: t.confirm },
@@ -132,8 +177,10 @@ function Alerts({ locale }: { locale: Locale }) {
           </svg>
         </div>
         <h3 id="release-letter-title">{t.letter}</h3>
-        <p className={src ? undefined : 'release-pending'}>{src ? t.invitation : t.pending}</p>
-        {src ? (
+        <p className={src || preview ? undefined : 'release-pending'}>
+          {src || preview ? t.invitation : t.pending}
+        </p>
+        {src && (
           <button
             type="button"
             className="btn"
@@ -144,14 +191,64 @@ function Alerts({ locale }: { locale: Locale }) {
             {t.notify}
             <span aria-hidden="true">{open ? '−' : '+'}</span>
           </button>
-        ) : (
-          <a href={home(locale) + '#top'} className="btn">
-            <Icon name="play" />
-            {t.play}
+        )}
+        {!src && !preview && (
+          <a
+            href="https://www.linkedin.com/in/glaucialemos/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn"
+          >
+            {copies[locale].activity.contact} ↗
           </a>
         )}
       </div>
-      <details open={open}>
+      {(src || preview) && (
+        <div
+          id="release-notify"
+          ref={panel}
+          role="region"
+          aria-label={t.formTitle}
+          tabIndex={-1}
+          hidden={!open && !preview}
+        >
+          <div className="release-language" role="group" aria-label={t.language}>
+            <span>
+              <Icon name="globe" /> {t.language}
+            </span>
+            {locales.map((code) => (
+              <button
+                type="button"
+                key={code}
+                lang={code}
+                aria-pressed={code === language}
+                onClick={() => setLanguage(code)}
+              >
+                {languages[code]}
+              </button>
+            ))}
+          </div>
+          {preview && <LocalDraft key={language} language={language} />}
+          {open && src && (
+            <>
+              <p>{t.help}</p>
+              <iframe
+                key={language}
+                referrerPolicy="no-referrer"
+                src={src}
+                title={launchCopy[language].formTitle}
+                lang={language}
+                sandbox="allow-forms allow-scripts allow-same-origin allow-popups"
+                allow="camera 'none'; microphone 'none'; geolocation 'none'"
+              />
+              <a href={src} target="_blank" rel="noopener noreferrer">
+                {t.openForm} ↗
+              </a>
+            </>
+          )}
+        </div>
+      )}
+      <details>
         <summary>
           <Icon name="shield" />
           {t.privacy}
@@ -169,49 +266,18 @@ function Alerts({ locale }: { locale: Locale }) {
           ))}
         </ol>
       </details>
-
-      {src && (
-        <div id="release-notify" hidden={!open}>
-          {open && (
-            <>
-              <h3>{t.formTitle}</h3>
-              <p>{t.help}</p>
-              <label>
-                {t.language}
-                <select value={language} onChange={(e) => setLanguage(e.target.value as Locale)}>
-                  <option lang="en" value="en">
-                    English
-                  </option>
-                  <option lang="pt-BR" value="pt-BR">
-                    Português (Brasil)
-                  </option>
-                  <option lang="es" value="es">
-                    Español
-                  </option>
-                </select>
-              </label>
-              <a href={src} target="_blank" rel="noopener noreferrer">
-                {t.openForm} ↗
-              </a>
-              <iframe
-                key={language}
-                referrerPolicy="no-referrer"
-                src={src}
-                title={launchCopy[language].formTitle}
-                lang={language}
-                sandbox="allow-forms allow-scripts allow-same-origin allow-popups"
-                allow="camera 'none'; microphone 'none'; geolocation 'none'"
-              />
-            </>
-          )}
-        </div>
-      )}
     </article>
   )
 }
 
 export function Launch({ locale, forFamily = false }: { locale: Locale; forFamily?: boolean }) {
   const t = launchCopy[locale]
+  const [preview, setPreview] = useState(false)
+  useEffect(() => {
+    if (forFamily && ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)) {
+      setPreview(new URLSearchParams(location.search).get('preview') === 'brevo')
+    }
+  }, [forFamily])
   return (
     <section id="launch" className="release" aria-labelledby="releaseTitle">
       <div className="release-sky">
@@ -236,7 +302,7 @@ export function Launch({ locale, forFamily = false }: { locale: Locale; forFamil
             </a>
           </div>
         )}
-        {forFamily && <Alerts key={locale} locale={locale} />}
+        {forFamily && <Alerts key={locale} locale={locale} preview={preview} />}
       </div>
     </section>
   )

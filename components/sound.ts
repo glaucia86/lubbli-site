@@ -28,7 +28,6 @@ export function useSound() {
   const [active, setActive] = useState(false)
   const [muted, setMuted] = useState(false)
   const quiet = useRef(false)
-  const duck = useRef<number>(undefined)
   const get = useCallback((key: Clip) => {
     if (!bank.current.has(key)) {
       const audio = clip(key)
@@ -67,10 +66,13 @@ export function useSound() {
     setActive(false)
   }, [])
   const stopWord = useCallback(() => {
-    word.current?.pause()
+    if (word.current) {
+      word.current.onended = null
+      word.current.onerror = null
+      word.current.pause()
+    }
     word.current = null
     bank.current.get('sprout')?.pause()
-    window.clearTimeout(duck.current)
     if (music.current) music.current.volume = 0.2
   }, [])
   const say = useCallback(
@@ -80,10 +82,16 @@ export function useSound() {
       word.current = audio
       audio.currentTime = 0
       if (music.current) music.current.volume = 0.04
-      audio.play().catch(() => {})
-      duck.current = window.setTimeout(() => {
+      const finish = () => {
+        if (word.current !== audio) return
+        word.current = null
         if (music.current) music.current.volume = 0.2
-      }, key.startsWith('ask-') ? 2800 : key.includes('-') ? 2000 : 1150)
+      }
+      audio.onended = finish
+      audio.onerror = finish
+      audio.play().catch((error) => {
+        if (error.name !== 'AbortError') finish()
+      })
     },
     [get, stopWord],
   )
@@ -94,7 +102,7 @@ export function useSound() {
     setTrack(key)
     setActive(true)
     music.current = song
-    song.volume = 0.2
+    song.volume = word.current ? 0.04 : 0.2
     song.play().catch((error) => {
       if (error.name !== 'AbortError' && music.current === song) stopMusic()
     })

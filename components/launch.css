@@ -254,6 +254,14 @@ a.release-store:hover {
   padding: 12px 22px;
   font-size: 18px;
 }
+@media (prefers-reduced-motion: no-preference) {
+  .release-stamp {
+    transition: transform 0.26s ease-out;
+  }
+  .release-letter:is(:hover, :focus-within) .release-stamp {
+    transform: translateY(-4px) rotate(-3deg);
+  }
+}
 .release-alerts details {
   margin-top: 24px;
   border-top: 2px dashed #ddcfb5;
@@ -319,43 +327,147 @@ a.release-store:hover {
   line-height: 1.45;
 }
 #release-notify {
-  margin: 12px auto;
+  margin: 18px auto;
   background: white;
-  padding: clamp(16px, 4vw, 36px);
-  max-width: 670px;
+  padding: clamp(14px, 3vw, 28px);
+  max-width: 740px;
   border-radius: 24px;
   color: var(--ink);
   text-align: left;
-}
-#release-notify p {
-  margin-top: 10px;
+  line-height: 1.4;
   font-size: 16px;
+  box-shadow: 0 4px 0 #ebdec5;
 }
-#release-notify label,
-#release-notify a {
-  display: block;
-  margin-block: 16px;
+#release-notify:focus-visible,
+.release-draft input:focus-visible {
+  outline: 3px solid var(--purple);
+  outline-offset: 3px;
+}
+.release-language,
+.release-language span,
+.release-draft fieldset,
+.release-draft fieldset label,
+.draft-notice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.release-language {
+  flex-wrap: wrap;
+  margin-bottom: 16px;
   font-weight: 900;
 }
+.release-language span {
+  margin-right: auto;
+}
+.release-language button {
+  flex-grow: 1;
+  min-height: 44px;
+  background: #f5f1ff;
+  border-radius: 14px;
+  color: #4a25b0;
+  padding-inline: 12px;
+}
+.release-language button:hover {
+  background: #e7deff;
+}
+.release-language button[aria-pressed='true'] {
+  color: white;
+  background: var(--purple);
+  box-shadow: 0 3px #351a8b;
+}
 #release-notify a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   color: var(--purple);
   text-decoration: underline;
-  font-size: 16px;
-}
-#release-notify select {
-  background: #f0edff;
-  border: 2px solid #b3a8ff;
-  border-radius: 10px;
-  padding: 10px;
-  margin-top: 6px;
-  display: block;
-  max-width: 100%;
+  font-weight: 900;
 }
 #release-notify iframe {
   width: 100%;
   height: 800px;
   display: block;
   border: 0;
+}
+.release-draft {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 14px;
+}
+.release-draft > :not(label),
+.release-draft .draft-consent {
+  grid-column: 1 / -1;
+}
+.draft-notice {
+  background: #fff1bc;
+  color: #583d12;
+  padding: 12px;
+  border-radius: 14px;
+}
+.release-draft label,
+.release-draft legend {
+  font-weight: 900;
+}
+.release-draft input {
+  accent-color: var(--purple);
+  margin: 0;
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+.release-draft input:is([type='email'], [type='text']) {
+  display: block;
+  width: 100%;
+  height: 48px;
+  margin-top: 5px;
+  padding-inline: 12px;
+  font:
+    700 16px Nunito,
+    sans-serif;
+  border: 2px solid #bcb3e0;
+  border-radius: 12px;
+  color: var(--ink);
+}
+.release-draft fieldset {
+  min-width: 0;
+  flex-wrap: wrap;
+  margin: 0;
+  border: 0;
+  padding: 6px 0 0;
+}
+.release-draft legend {
+  padding: 0;
+}
+.release-draft fieldset label {
+  flex: 1 1 135px;
+  min-height: 50px;
+  padding: 6px 10px;
+  border-radius: 14px;
+  border: 2px solid #e3dcfa;
+  cursor: pointer;
+}
+.release-draft fieldset label:has(:checked) {
+  border-color: var(--purple);
+  background: #f3edff;
+}
+.release-draft fieldset svg {
+  width: 25px;
+  height: 25px;
+}
+.draft-consent {
+  display: flex;
+  gap: 10px;
+  cursor: pointer;
+}
+.release-draft .btn:disabled {
+  cursor: not-allowed;
+  background: #6d6499;
+  box-shadow: 0 3px #463871;
+  transform: none;
+  justify-self: start;
+  font-size: 17px;
+  padding: 10px 16px;
 }
 @media (max-width: 960px) {
   .release-sky {
@@ -384,6 +496,18 @@ a.release-store:hover {
   }
 }
 @media (max-width: 620px) {
+  .release-language span {
+    width: 100%;
+  }
+  .release-language button {
+    padding: 4px 7px;
+  }
+  .release-draft {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .release-draft .btn:disabled {
+    width: 100%;
+  }
   .release-alerts {
     padding: 22px 18px 8px;
     border-radius: 20px;
@@ -469,6 +593,8 @@ a.release-store:hover {
   }
   #release-notify {
     margin-inline: -14px;
+    padding: 12px;
+    border-radius: 16px;
   }
 }
 @media (max-width: 400px) {

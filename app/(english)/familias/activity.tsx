@@ -6,6 +6,7 @@ import { Logo, branded } from '../../../components/brand'
 import { Icon } from '../../../components/art'
 import { Launch } from '../../../components/launch'
 import { Footer } from '../../../components/story'
+import { LanguageMenu } from '../../../components/header-menu'
 import { familyCopy } from './family-copy'
 import { WordGame, ActionsHeading } from '../../../components/vocabulary'
 
@@ -223,25 +224,7 @@ export function Activity() {
           <a id="back" href={home(locale) + origin}>
             <span aria-hidden="true">←</span> {branded(t.back)}
           </a>
-          <label className="family-language">
-            <Icon name="globe" /> {locale.slice(0, 2).toUpperCase()} <Icon name="down" />
-            <select
-              id="family-lang"
-              value={locale}
-              aria-label={family.language}
-              onChange={(e) => change(e.target.value as Locale)}
-            >
-              <option lang="en" value="en">
-                English
-              </option>
-              <option lang="pt-BR" value="pt-BR">
-                Português
-              </option>
-              <option lang="es" value="es">
-                Español
-              </option>
-            </select>
-          </label>
+          <LanguageMenu id="family-lang" locale={locale} label={family.language} change={change} />
         </div>
       </header>
       <main>

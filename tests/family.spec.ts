@@ -50,7 +50,8 @@ test('direct links keep the game printable and language changes preserve the ret
 
   for (const lang of locales) {
     const copy = familyCopy[lang]
-    await page.locator('#family-lang').selectOption(lang)
+    await page.locator('#family-lang').click()
+    await page.locator(`#languages button[lang="${lang}"]`).click()
     await expect(page.locator('html')).toHaveAttribute('lang', lang)
     await expect(page).toHaveURL('familias.html?lang=' + lang)
     await expect(page.locator('#back')).toHaveAttribute('href', /#family$/)
@@ -104,7 +105,8 @@ test('selected word carries through listening, family examples and the printable
     await button.press('Enter')
     await expect(button).toHaveAttribute('aria-pressed', 'true')
     await expect(page.locator('audio')).toHaveAttribute('src', '/lubbli-site/assets/' + id + '.wav')
-    await page.locator('#family-lang').selectOption(lang)
+    await page.locator('#family-lang').click()
+    await page.locator(`#languages button[lang="${lang}"]`).click()
     await page.locator('#listen').click()
     await expect(page.locator('#listen')).toContainText(familyCopy[lang].replay)
     await expect(footer.getByRole('link', { name: 'Glaucia Lemos', exact: true })).toHaveAttribute(
@@ -137,7 +139,8 @@ test('launch links preserve context and only an explicit adult action can load a
   })
   await page.goto('./familias.html?lang=es#launch')
   await expect(page.locator('#back')).toHaveAttribute('href', '/lubbli-site/es.html#launch')
-  await page.locator('#family-lang').selectOption('pt-BR')
+  await page.locator('#family-lang').click()
+  await page.locator('#languages button[lang="pt-BR"]').click()
   await expect(page.locator('#back')).toHaveAttribute('href', '/lubbli-site/pt-br.html#launch')
   await expect(page).toHaveURL('familias.html?lang=pt-BR#launch')
   const letter = page.locator('.release-alerts')
@@ -157,11 +160,11 @@ test('launch links preserve context and only an explicit adult action can load a
   if (await toggle.count()) {
     await expect(letter).toContainText(copy.invitation)
     await toggle.click()
-    await expect(steps).toBeVisible()
-    const select = page.locator('#release-notify select')
-    await expect(select).toHaveValue('pt-BR')
+    await expect(steps).toBeHidden()
+    const languages = page.locator('#release-notify .release-language')
+    await expect(languages.locator('[aria-pressed="true"]')).toHaveAttribute('lang', 'pt-BR')
     for (const lang of ['pt-BR', 'en', 'es'] as const) {
-      await select.selectOption(lang)
+      await languages.locator(`button[lang="${lang}"]`).click()
       await expect(page.locator('#release-notify iframe')).toHaveAttribute(
         'title',
         launchCopy[lang].formTitle,
@@ -173,9 +176,9 @@ test('launch links preserve context and only an explicit adult action can load a
     await expect(page.locator('iframe')).toHaveCount(0)
   } else {
     await expect(page.locator('.release-pending')).toHaveText(launchCopy['pt-BR'].pending)
-    await expect(letter.getByRole('link', { name: copy.play })).toHaveAttribute(
+    await expect(letter.getByRole('link')).toHaveAttribute(
       'href',
-      '/lubbli-site/pt-br.html#top',
+      'https://www.linkedin.com/in/glaucialemos/',
     )
     await expect(page.locator('input,form,iframe')).toHaveCount(0)
     await page.locator('.release-alerts summary').click()
@@ -187,4 +190,52 @@ test('launch links preserve context and only an explicit adult action can load a
   await expect
     .poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
     .toBe(true)
+})
+
+test('local launch preview accepts sample input but cannot submit it or load Brevo', async ({
+  page,
+  baseURL,
+}) => {
+  const unexpected: string[] = []
+  const site = new URL(baseURL!).origin
+  await page.route('**/*', (route) => {
+    const request = route.request()
+    const url = new URL(request.url())
+    if (url.origin === site && request.method() === 'GET' && !url.href.includes('example.com'))
+      return route.continue()
+    unexpected.push(url.hostname)
+    return route.abort()
+  })
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('./familias.html?lang=pt-BR&preview=brevo#launch')
+  const panel = page.locator('#release-notify')
+  const draft = panel.locator('.release-draft')
+  await expect(draft).toHaveAttribute('lang', 'pt-BR')
+  await expect(page.locator('form,iframe,[aria-controls="release-notify"]')).toHaveCount(0)
+  await expect(draft.getByRole('radio', { checked: true })).toHaveCount(0)
+  for (const lang of locales) {
+    const t = launchCopy[lang]
+    await panel.locator(`.release-language button[lang="${lang}"]`).click()
+    await expect(draft).toHaveAttribute('lang', lang)
+    await expect(draft).toContainText(t.preview)
+    await expect(draft).toContainText(t.retention)
+    const email = draft.getByLabel(t.email)
+    await expect(email).toHaveValue('')
+    await email.fill('alex@example.com')
+    await email.press('Enter')
+    await draft.getByLabel(t.country).fill('Brasil')
+    await draft.getByRole('radio', { name: 'Android' }).check()
+    await draft.getByRole('radio', { name: 'iPhone' }).check()
+    await expect(draft.getByRole('radio', { name: 'Android' })).not.toBeChecked()
+    const consent = draft.getByRole('checkbox', { name: t.consent })
+    await expect(consent).not.toBeChecked()
+    await consent.check()
+    await expect(draft.getByRole('button', { name: t.send })).toBeDisabled()
+    await expect(page).toHaveURL('familias.html?lang=pt-BR&preview=brevo#launch')
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+  }
+  await page.reload()
+  await expect(page.locator('.release-draft input[type="email"]')).toHaveValue('')
+  await expect(page.locator('form,iframe')).toHaveCount(0)
+  expect(unexpected).toEqual([])
 })

@@ -34,7 +34,8 @@ test('localized activity and creator URLs work without losing the parent’s pla
     ['es', 'es.html', 'Inglés con Lubbli', 'es/about.html'],
     ['en', '', 'English with Lubbli', 'about.html'],
   ]) {
-    await page.locator('#lang').selectOption(lang)
+    await page.locator('#lang').click()
+    await page.locator(`#languages button[lang="${lang}"]`).click()
     await expect(page).toHaveTitle(title)
     await expect(page.locator('html')).toHaveAttribute('lang', lang)
     await expect(page.locator('head link[rel="canonical"]')).toHaveAttribute(
@@ -52,7 +53,7 @@ test('localized activity and creator URLs work without losing the parent’s pla
     await expect(page.locator('.family .wordmark').first()).toBeVisible()
     await page.locator('#back').click()
     await expect(page).toHaveURL(/#launch$/)
-    await expect(page.locator('#lang')).toHaveValue(lang)
+    await expect(page.locator('#languages button[aria-pressed="true"]')).toHaveAttribute('lang', lang)
     await page.locator('#about .forward').click()
     await expect(page).toHaveURL((url) => url.pathname === '/lubbli-site/' + story)
     await expect(page.locator('html')).toHaveAttribute('lang', lang)
@@ -67,8 +68,75 @@ test('localized activity and creator URLs work without losing the parent’s pla
     await expect(page).toHaveURL((url) => url.hash === '#top' && url.pathname === '/lubbli-site/' + file)
   }
   await page.goto('about.html')
-  await page.locator('#lang').selectOption('pt-BR')
+  await page.locator('#lang').click()
+  await page.getByRole('button', { name: 'Português', exact: true }).click()
   await expect(page).toHaveURL(/pt-br\/about.html$/)
+})
+
+test('language, songs and mobile navigation open one panel at a time', async ({ page, isMobile }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  if (isMobile) await page.setViewportSize({ width: 320, height: 568 })
+  await page.goto('./')
+  const lang = page.locator('#lang')
+  const options = page.locator('#languages')
+  const other = page.locator(isMobile ? '.hamb' : '#song-list')
+  const panel = page.locator(isMobile ? '#nav' : '#tracks')
+  await lang.press('Enter')
+  await expect(lang).toHaveAttribute('aria-expanded', 'true')
+  await expect(options).toBeInViewport({ ratio: 1 })
+  const icons = options.locator('button .icon:first-child')
+  const leftEdges = await icons.evaluateAll((nodes) =>
+    nodes.map((node) => Math.round(node.getBoundingClientRect().left)),
+  )
+  expect(new Set(leftEdges).size).toBe(1)
+  await expect(options.getByRole('button', { name: 'English', pressed: true })).toBeFocused()
+  await page.keyboard.press('ArrowUp')
+  await expect(options.getByRole('button', { name: 'Español' })).toBeFocused()
+  await page.keyboard.press('Escape')
+  await expect(lang).toBeFocused()
+  await expect(options).toBeHidden()
+  await other.click()
+  await expect(panel).toBeVisible()
+  await lang.click()
+  await expect(panel).toBeHidden()
+  await expect(options).toBeVisible()
+  await page.locator('.nav .brand').click()
+  await expect(lang).toHaveAttribute('aria-expanded', 'false')
+  await expectPageFits(page)
+})
+
+test('Hello Grove loops after the extended section and softens until Tess finishes', async ({
+  page,
+  isMobile,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.addInitScript(() => {
+    const play = HTMLMediaElement.prototype.play
+    HTMLMediaElement.prototype.play = function () {
+      if (this.src.endsWith('/hello-grove.mp3')) {
+        this.id = 'test-music'
+        document.body.append(this)
+      }
+      return play.call(this)
+    }
+  })
+  await page.goto('./')
+  await page.locator(isMobile ? '.hamb' : '#song-list').click()
+  await page.getByRole('button', { name: 'Hello Grove' }).click()
+  const music = page.locator('#test-music')
+  await expect(music).toHaveJSProperty('loop', true)
+  await expect(music).toHaveJSProperty('paused', false)
+  await expect.poll(() => music.evaluate((el: HTMLAudioElement) => el.duration)).toBeGreaterThan(30)
+  await page.locator('.picnic-speech').click()
+  await expect(music).toHaveJSProperty('volume', 0.04)
+  await expect(music).toHaveJSProperty('volume', 0.2)
+  if (isMobile) {
+    await page.locator('.hamb').click()
+    await page.getByRole('button', { name: 'Hello Grove' }).click()
+  } else {
+    await page.locator('#sound').click()
+  }
+  await expect(music).toHaveJSProperty('paused', true)
 })
 
 test('island exploration, family activity, menu and privacy work with a keyboard', async ({

@@ -5,6 +5,7 @@ import { asset, copies, home, storyUrl, activityUrl, type Locale } from '../cont
 import { Logo, branded } from './brand'
 import { Icon, wave } from './art'
 import { Footer } from './story'
+import { LanguageMenu } from './header-menu'
 import './creator.css'
 
 function Portrait() {
@@ -156,26 +157,11 @@ export function Story({ locale }: { locale: Locale }) {
         <a className="story-home" href={home(locale)}>
           <Icon name="next" /> {t.story.back}
         </a>
-        <label className="lang">
-          <Icon name="globe" />
-          {locale.slice(0, 2).toUpperCase()} <Icon name="down" />
-          <select
-            id="lang"
-            aria-label={t.lang}
-            value={locale}
-            onChange={(e) => location.assign(storyUrl(e.target.value as Locale))}
-          >
-            <option value="en" lang="en">
-              English
-            </option>
-            <option value="pt-BR" lang="pt-BR">
-              Português
-            </option>
-            <option value="es" lang="es">
-              Español
-            </option>
-          </select>
-        </label>
+        <LanguageMenu
+          locale={locale}
+          label={t.lang}
+          change={(lang) => location.assign(storyUrl(lang) + location.hash)}
+        />
       </header>
       <main className="creator">
         <section className="creator-sky">

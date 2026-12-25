@@ -7,8 +7,7 @@
 }
 .family-bar,
 .family-bar > div,
-.family-bar #back,
-.family-language {
+.family-bar #back {
   display: flex;
   align-items: center;
 }
@@ -29,33 +28,8 @@
   line-height: 1.1;
   min-height: 46px;
 }
-.family-bar #back:hover {
-  text-decoration: underline;
-}
 .family-bar #back > span:first-child {
   font-size: 23px;
-}
-.family-language {
-  position: relative;
-  min-height: 46px;
-  padding: 10px 15px;
-  border-radius: 32px;
-  background: #ffffffb3;
-  gap: 5px;
-}
-.family-language .icon {
-  width: 18px;
-  height: 18px;
-}
-.family-language select {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-}
-.family-language:focus-within {
-  outline: 3px solid var(--purple);
 }
 .family-play,
 .family-learning,
@@ -477,12 +451,6 @@
     font-size: 15px;
     gap: 14px;
   }
-  .family-language {
-    padding: 8px 12px;
-  }
-  .family-language .icon:first-child {
-    display: none;
-  }
   .family-games {
     justify-content: stretch;
     width: min(100%, 395px);
@@ -606,9 +574,6 @@
   }
   .family-bar #back {
     gap: 2px;
-  }
-  .family-language {
-    padding: 6px 8px;
   }
   .family-lead h1 {
     font-size: 36px;

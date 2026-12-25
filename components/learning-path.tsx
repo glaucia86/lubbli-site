@@ -138,7 +138,7 @@ export function LearningPath({ locale }: { locale: Locale }) {
               </a>
             )}
           </div>
-          <dl>
+          <dl key={number(selected)}>
             {lesson.examples.map((phrase, i) => (
               <div key={i}>
                 <dt>{t.formats[i]}</dt>

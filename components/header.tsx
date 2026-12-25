@@ -1,9 +1,9 @@
-import { useEffect, useRef, useState } from 'react'
 import type { Locale, Copy } from '../content'
 import { tourCopy } from './tour-copy'
 import { Icon } from './art'
 import { Logo } from './brand'
 import { tracks, type Sound } from './sound'
+import { HeaderPicker, LanguageMenu, useHeaderMenu } from './header-menu'
 
 export function Header({
   t,
@@ -16,42 +16,19 @@ export function Header({
   change: (locale: Locale) => void
   sound: Sound
 }) {
-  const [panel, open] = useState<'menu' | 'songs' | null>(null)
-  const hamburger = useRef<HTMLButtonElement>(null)
-  const songs = useRef<HTMLButtonElement>(null)
-  const firstLink = useRef<HTMLAnchorElement>(null)
-  useEffect(() => {
-    if (!panel) return
-    if (panel === 'menu') firstLink.current?.focus({ preventScroll: true })
-    const outside = (e: Event) => {
-      if (e.target instanceof Element && !e.target.closest(panel === 'menu' ? '.hamb,#nav' : '.tracks'))
-        open(null)
-    }
-    const keydown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        open(null)
-        const trigger = panel === 'menu' ? hamburger : songs
-        trigger.current?.focus({ preventScroll: true })
-      }
-    }
-    document.addEventListener('pointerdown', outside)
-    document.addEventListener('focusin', outside)
-    document.addEventListener('keydown', keydown)
-    return () => {
-      document.removeEventListener('pointerdown', outside)
-      document.removeEventListener('focusin', outside)
-      document.removeEventListener('keydown', keydown)
-    }
-  }, [panel])
+  const menu = useHeaderMenu<HTMLElement>()
   return (
     <header className="nav">
       <a className="brand" href="#top">
         <Logo />
       </a>
-      <nav id="nav" className={panel === 'menu' ? 'show' : ''} onClick={() => open(null)}>
-        <a href="#how" ref={firstLink}>
-          {tourCopy[locale].inside}
-        </a>
+      <nav
+        id="nav"
+        ref={menu.panel}
+        className={menu.open ? 'show' : ''}
+        onClick={() => menu.setOpen(false)}
+      >
+        <a href="#how">{tourCopy[locale].inside}</a>
         <a href="#family">{t.family}</a>
         <a href="#demo">{t.ar}</a>
         <a className="nav-launch" href="#launch">
@@ -66,7 +43,7 @@ export function Header({
             onClick={() => {
               if (sound.active && sound.track === track) sound.stopMusic()
               else sound.playMusic(track)
-              hamburger.current?.focus()
+              menu.dismiss()
             }}
           >
             <Icon name={sound.active && sound.track === track ? 'pause' : 'music'} />
@@ -91,59 +68,23 @@ export function Header({
           </span>
           <span className="sound-label">{t.music}</span>
         </button>
-        <div className="tracks">
-          <button
-            ref={songs}
-            id="song-list"
-            aria-controls="tracks"
-            aria-expanded={panel === 'songs'}
-            aria-label={t.track}
-            onClick={() => open(panel === 'songs' ? null : 'songs')}
-          >
-            <Icon name="down" />
-          </button>
-          <div id="tracks" hidden={panel !== 'songs'}>
-            {(['grove', 'song2'] as const).map((key) => (
-              <button
-                key={key}
-                data-track={key}
-                aria-pressed={key === sound.track}
-                onClick={() => {
-                  sound.playMusic(key)
-                  open(null)
-                  songs.current?.focus({ preventScroll: true })
-                }}
-              >
-                <Icon name="music" />
-                {tracks[key]}
-              </button>
-            ))}
-          </div>
-        </div>
-        <label className="lang">
-          <Icon name="globe" />
-          <b id="code">{locale.slice(0, 2).toUpperCase()}</b>
-          <Icon name="down" />
-          <select
-            id="lang"
-            aria-label={t.lang}
-            value={locale}
-            onChange={(e) => change(e.target.value as Locale)}
-          >
-            <option value="en">English</option>
-            <option value="pt-BR">Português</option>
-            <option value="es">Español</option>
-          </select>
-        </label>
+        <HeaderPicker
+          id="song-list"
+          label={t.track}
+          value={sound.track}
+          names={tracks}
+          change={sound.playMusic}
+        />
+        <LanguageMenu locale={locale} label={t.lang} change={change} />
         <button
-          ref={hamburger}
+          ref={menu.trigger}
           className="hamb"
-          aria-expanded={panel === 'menu'}
+          aria-expanded={menu.open}
           aria-controls="nav"
           aria-label={t.menu}
-          onClick={() => open(panel === 'menu' ? null : 'menu')}
+          onClick={() => menu.setOpen(!menu.open)}
         >
-          <Icon name="menu" />
+          <Icon name={menu.open ? 'close' : 'menu'} />
         </button>
       </div>
     </header>

@@ -4,16 +4,7 @@ export function Credits({ t }: { t: Copy }) {
     <details>
       <summary>{t.credits}</summary>
       <div className="credits">
-        <a href="https://commons.wikimedia.org/wiki/File:En-us-jump.ogg">Jump</a> · TreeMama &nbsp; /
-        &nbsp; <a href="https://commons.wikimedia.org/wiki/File:En-us-dance.ogg">Dance</a> +{' '}
-        <a href="https://commons.wikimedia.org/wiki/File:En-us-spin.ogg">Spin</a> · Dvortygirl ·{' '}
-        <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>
-        <br />
-        {t.stop2} · OpenAI Sound
-        <br />
-        <a href="https://commons.wikimedia.org/wiki/File:En-uk-hello.ogg">Hello</a> · Association
-        Shtooka, Judith Franck ·{' '}
-        <a href="https://creativecommons.org/licenses/by/3.0/us/">CC BY 3.0 US</a>
+        <span lang="en">Hello! · Jump! · Dance! · Spin!</span> · {t.stop2} · Tess (OpenAI Sound)
         <br />
         WAV · mono 24 kHz · {t.credits} ·{' '}
         <a href="https://github.com/glaucia86/lumi/tree/9b2818045c719827beb9345bfa2669cf8b8c36f7">

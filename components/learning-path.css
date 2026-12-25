@@ -20,6 +20,7 @@
 }
 .chapter-picker button,
 .lesson-picker button {
+  --edge: #e6d7bd;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -28,9 +29,10 @@
   border-radius: 20px;
   padding: 12px 10px;
   background: white;
-  box-shadow: 0 4px 0 #e6d7bd;
+  box-shadow: 0 4px var(--edge);
 }
 .chapter-picker button {
+  position: relative;
   font-size: clamp(18px, 1.55vw, 23px);
   line-height: 1.13;
   text-align: left;
@@ -41,14 +43,36 @@
   height: auto;
   flex-shrink: 0;
 }
-.chapter-picker button:hover,
-.lesson-picker button:hover {
-  outline: 2px solid var(--purple);
+.chapter-picker button::after {
+  content: '';
+  position: absolute;
+  top: -8px;
+  right: 9px;
+  width: 22px;
+  aspect-ratio: 1;
+  background: #ffbf22;
+  clip-path: polygon(
+    50% 0,
+    65% 32%,
+    100% 37%,
+    74% 62%,
+    81% 100%,
+    50% 82%,
+    17% 100%,
+    24% 62%,
+    0 37%,
+    35% 32%
+  );
+  opacity: 0;
+  pointer-events: none;
 }
 .chapter-picker [aria-pressed='true'] {
+  --edge: #331683;
   background: var(--purple);
   color: white;
-  box-shadow: 0 5px #331683;
+}
+.chapter-picker [aria-pressed='true']::after {
+  opacity: 1;
 }
 #island-book {
   margin-top: 24px;
@@ -61,12 +85,12 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 .lesson-picker button {
+  --edge: #cbb8ff;
   font-size: clamp(16px, 1.35vw, 20px);
   font-weight: 900;
   line-height: 1.22;
   border-radius: 14px;
   background: #f6f3ff;
-  box-shadow: 0 3px #cbb8ff;
 }
 .lesson-picker strong {
   display: grid;
@@ -80,12 +104,81 @@
   font-size: 20px;
 }
 .lesson-picker [aria-pressed='true'] {
+  --edge: #e69e25;
   background: #ffdf78;
-  box-shadow: 0 4px #e69e25;
 }
 .lesson-picker [aria-pressed='true'] strong {
   background: #fff9df;
   color: #563983;
+}
+@media (hover: hover) {
+  :is(.chapter-picker, .lesson-picker) button:hover {
+    box-shadow:
+      0 6px var(--edge),
+      0 12px 18px #38199326;
+  }
+  :is(.chapter-picker, .lesson-picker) button[aria-pressed='false']:hover {
+    color: var(--purple);
+    box-shadow:
+      inset 0 0 0 2px #9775ea,
+      0 6px var(--edge),
+      0 12px 18px #38199326;
+  }
+}
+:is(.chapter-picker, .lesson-picker) button:active {
+  box-shadow: 0 1px var(--edge);
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(.chapter-picker, .lesson-picker) button {
+    transition:
+      transform 160ms ease,
+      box-shadow 160ms ease;
+  }
+  .chapter-picker :is(img, .topic-art),
+  .lesson-picker strong {
+    transition: transform 260ms cubic-bezier(0.2, 1.6, 0.5, 1);
+  }
+  @media (hover: hover) {
+    :is(.chapter-picker, .lesson-picker) button:hover {
+      transform: translateY(-3px);
+    }
+    :is(.chapter-picker, .lesson-picker) button:hover :is(img, .topic-art, strong) {
+      transform: rotate(-8deg) scale(1.08);
+    }
+  }
+  :is(.chapter-picker, .lesson-picker) button:focus-visible :is(img, .topic-art, strong) {
+    transform: rotate(-8deg) scale(1.08);
+  }
+  :is(.chapter-picker, .lesson-picker) button:active {
+    transform: translateY(3px);
+    transition-duration: 70ms;
+  }
+  .chapter-picker [aria-pressed='true']::after {
+    animation: chapter-star 360ms ease-out;
+  }
+  #island-lesson dl div {
+    animation: lesson-phrase 250ms ease-out backwards;
+  }
+  #island-lesson dl div:nth-child(2) {
+    animation-delay: 55ms;
+  }
+  #island-lesson dl div:last-child {
+    animation-delay: 110ms;
+  }
+}
+@keyframes chapter-star {
+  from {
+    transform: scale(0.25) rotate(-35deg);
+  }
+  60% {
+    transform: scale(1.2) rotate(15deg);
+  }
+}
+@keyframes lesson-phrase {
+  from {
+    transform: translateY(7px);
+    opacity: 0.4;
+  }
 }
 #island-lesson {
   display: grid;
@@ -164,6 +257,11 @@
   }
   .chapter-picker button {
     padding: 5px 8px;
+  }
+  .chapter-picker button::after {
+    width: 17px;
+    top: -4px;
+    right: 5px;
   }
 }
 @media (max-width: 780px) {

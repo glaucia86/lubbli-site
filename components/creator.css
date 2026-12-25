@@ -23,17 +23,9 @@
     600 18px Fredoka,
     sans-serif;
 }
-.story-home:hover {
-  text-decoration: underline;
-}
 .story-home .icon,
 .book-turn button:first-child svg {
   transform: rotate(180deg);
-}
-.story-head .lang {
-  font-weight: 900;
-  min-height: 44px;
-  background: white;
 }
 .creator {
   background: var(--cream);

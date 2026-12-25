@@ -2,7 +2,13 @@
 
 A lista é para **adultos que querem saber quando o aplicativo estará disponível**. A atividade em família funciona mesmo com a lista fechada. A publicação do site e o envio de uma campanha são ações separadas.
 
-**Estado inicial** — sem conta ou formulários verificados, deixe as três variáveis de formulário ausentes. O site mostra a disponibilidade de Android e iPhone, a brincadeira e o contato público. Não há campo de e-mail ou pedido à Brevo nesse estado.
+**Inscrições fechadas** — enquanto a conta e os três formulários estiverem em preparação, deixe as variáveis de formulário ausentes. O site explica que a lista ainda está fechada e permite falar com Glaucia pelo LinkedIn. Não há campo de e-mail nem requisição à Brevo na página pública.
+
+### Conferir o desenho do formulário sem abrir inscrições
+
+Depois de `npm run build` e `npm run preview`, confira a página para famílias em [português](http://127.0.0.1:4173/lubbli-site/familias.html?lang=pt-BR&preview=brevo#launch), [inglês](http://127.0.0.1:4173/lubbli-site/familias.html?lang=en&preview=brevo#launch) ou [espanhol](http://127.0.0.1:4173/lubbli-site/familias.html?lang=es&preview=brevo#launch). Use apenas dados fictícios, como `alex@example.com`.
+
+O parâmetro `preview=brevo` só funciona em `localhost`, `127.0.0.1` ou `[::1]`. A simulação mantém o envio desativado e não carrega a Brevo, mesmo com as três URLs configuradas. Trocar o idioma do aviso limpa os campos. No site publicado, a aparência dos campos depende do modelo criado na Brevo. Valide cada versão no painel antes da ativação.
 
 ## 1. Criar a conta gratuita
 
@@ -21,16 +27,16 @@ O nome que os responsáveis verão será **Lubbli**, inclusive nas confirmaçõe
 
 ## 3. Preparar uma única lista para os três idiomas
 
-Em **CRM → Contatos → Listas**, crie uma lista exclusiva para os avisos de lançamento, por exemplo **Lubbli — Lançamento**. Mantenha-a separada de perfis do app, contatos de suporte, pilotos, pagamentos e lembretes. Reserve a conta ou um espaço exclusivo para a lista se também usa a Brevo para outras finalidades. Excluir um contato na Brevo pode afetar todas as listas desse espaço.
+Em **CRM → Listas**, procure a lista **Lubbli — Lançamento** antes de criar outra. Mantenha-a separada de perfis do app, contatos de suporte, pilotos, pagamentos e lembretes. Reserve a conta ou um espaço exclusivo para a lista se também usa a Brevo para outras finalidades. Excluir um contato na Brevo pode afetar todas as listas desse espaço.
 
 Use os [atributos de contato personalizados](https://help.brevo.com/hc/pt/articles/10617359589906) para definir os seguintes dados. Os nomes abaixo são sugestões internas do painel.
 
 | Dado | Configuração |
 | --- | --- |
 | E-mail do responsável | Campo de e-mail obrigatório da Brevo. Somente uma inscrição ativa por endereço. |
-| Plataforma | Categoria obrigatória de escolha única, Android ou iPhone. |
-| Idioma do aviso | `en`, `pt-BR` ou `es`. A escolha do adulto no site abre o formulário correspondente. Grave esse idioma a partir do formulário confirmado. |
-| País | Opcional, com indicação de que pode ficar em branco. Use nomes de países e valores coerentes entre os três formulários. Nunca deduza o país pelo idioma. |
+| Plataforma | `LUBBLI_PLATAFORMA`, categoria obrigatória de escolha única entre Android e iPhone. |
+| Idioma do aviso | `LUBBLI_IDIOMA`, categoria com `en`, `pt-BR` ou `es`. A escolha do adulto no site abre o formulário correspondente. Configure e teste a atribuição do idioma após a confirmação. Criar o atributo sozinho não grava a escolha. |
+| País | `_COUNTRY`, lista suspensa opcional. Teste se pode ficar em branco. Use apenas a escolha explícita do adulto. |
 | Primeira confirmação | Data e hora da primeira confirmação válida, obtidas do evento da Brevo. Não as substitua em uma segunda confirmação. |
 | Situação do aviso | Diferencie em espera, enviado e cancelado durante o processamento. Só contatos ativos, confirmados e ainda não avisados entram em um lote. |
 
@@ -38,12 +44,25 @@ Não solicite nome da criança, idade, voz, histórico de brincadeiras, telefone
 
 ## 4. Criar três formulários incorporados
 
+Se já houver rascunhos em **Marketing → Formulários → Inscrição**, retome os três formulários **Lubbli — Lançamento** com sufixos **PT-BR**, **EN** e **ES**. Confira a lista e a confirmação dupla em cada um. O modelo padrão é provisório. Mantenha os rascunhos sem compartilhar até revisar o remetente, os modelos por idioma, a proteção contra spam, a retenção e o cancelamento.
+
 1. Em **Marketing → Formulários**, crie um [formulário de assinatura de página inteira/incorporado](https://help.brevo.com/hc/pt/articles/208771869). Comece em português e duplique para inglês e espanhol. Dê um nome diferente a cada formulário e selecione a mesma lista de destino nos três.
 2. Exiba o e-mail do adulto, a plataforma obrigatória e o país opcional. Use o bloco de escolha única para a plataforma. Configure um aceite explícito, desmarcado por padrão, com a finalidade e o prazo. Informe como cancelar. Revise também o texto de privacidade e o contato responsável pelo tratamento.
 3. No painel, ligue cada formulário ao idioma escolhido. Uma opção é usar o [gatilho de formulário enviado e a ação de atualização de atributo](https://help.brevo.com/hc/pt/articles/15445989568402). Verifique com inscrições de teste que o idioma só passa a valer na inscrição confirmada. O site não consegue ler ou preencher o conteúdo do formulário incorporado da Brevo.
 4. Selecione **E-mail de confirmação dupla**. Crie um modelo por idioma com o remetente Lubbli e o vínculo de confirmação próprio da Brevo. O link deve confirmar a inscrição, sem redirecionar diretamente para a loja. Desative mensagens ou campanhas adicionais que não façam parte desse aviso.
 5. Traduza as mensagens de sucesso, erro, pedido duplicado e o caminho para tentar novamente. Depois do preenchimento, oriente o adulto a verificar a caixa de entrada. Só informe que a inscrição foi confirmada depois de clicar no link. Segundo a [documentação de confirmação dupla](https://help.brevo.com/hc/pt/articles/208733449), o link expira em 30 dias. Os pedidos pendentes ficam fora da lista ativa.
 6. Em **Compartilhar → Incorporar → Iframe**, guarde o valor público de `src` de cada formulário. Finalize e salve cada um. O projeto aceita endereços HTTPS do tipo `https://<identificador>.sibforms.com/serve/<identificador-público>`. Não copie a tag inteira, a URL de administração, parâmetros de rastreamento, senhas ou chaves de API. Se o formato oficial mudar, revise o validador com a equipe antes de ativar a lista.
+
+### Mensagens do formulário para revisão
+
+Antes de compartilhar, adapte também as respostas do formulário. A primeira mensagem deve pedir a confirmação do endereço.
+
+| Mensagem | PT-BR | EN | ES |
+| --- | --- | --- | --- |
+| Pedido recebido | Falta um passo. Abra o e-mail do Lubbli e confirme sua inscrição pelo link. | One more step. Open the email from Lubbli and follow the link to confirm. | Falta un paso. Abre el correo de Lubbli y confirma tu inscripción con el enlace. |
+| Formato inválido | Confira o formato dos dados e tente outra vez. | Check the format of your details and try again. | Revisa el formato de los datos e inténtalo de nuevo. |
+| Falha no envio | Não conseguimos receber seu pedido agora. Tente mais tarde. | We couldn’t process your request. Please try again later. | No pudimos recibir tu solicitud. Inténtalo más tarde. |
+| Campo obrigatório | Preencha este campo para continuar. | Complete this field to continue. | Completa este campo para continuar. |
 
 ### Texto sugerido para o aceite
 
@@ -75,7 +94,7 @@ As variáveis são **públicas**. O Next.js incorpora os valores ao gerar o site
 O [validador](../components/launch-config.ts) exige três URLs distintas no domínio permitido. Ele só confere o formato, sem consultar a conta. O [componente de disponibilidade](../components/launch.tsx) só carrega o formulário quando o adulto escolhe receber avisos. A própria Brevo trata os dados e as respostas. O site não armazena e-mails.
 
 1. Faça uma prévia local com `npm run build` e `npm run preview`. Abra [a área adulta](http://127.0.0.1:4173/lubbli-site/familias.html?lang=pt-BR#launch). Confira também `?lang=en` e `?lang=es`. Depois de encerrar a prévia, execute `npm test -- tests/family.spec.ts`.
-2. No navegador, teste as telas pequena e grande. Abra a página, brinque e imprima antes de tocar no convite. Nenhuma requisição de cadastro deve sair. Verifique a troca de idioma do aviso, a abertura do formulário em outra aba e a alternativa de contato em caso de falha.
+2. No navegador, teste as telas pequena e grande sem o parâmetro de prévia. Abra a página e brinque antes de tocar no convite. Nenhuma requisição de cadastro deve sair. Com as três URLs de teste configuradas, verifique se o botão abre o formulário acima dos detalhes de privacidade. Confira a troca de idioma do aviso, a abertura do formulário em outra aba e a alternativa de contato em caso de falha.
 3. Com endereços de teste próprios e consentidos, confira confirmação nos três idiomas, plataforma, país em branco, link repetido ou vencido, reenvio, cancelamento antes do lançamento e exclusão pelo prazo. Não use dados de famílias reais nos testes. Confira os resultados na Brevo. Os testes locais não demonstram entrega de e-mail ou retenção no fornecedor.
 4. Só após validar a conta, a rotina de exclusão e o conteúdo, disponibilize as URLs de produção ao passo de build do [GitHub Actions](../.github/workflows/pages.yml). Em **Settings → Secrets and variables → Actions → Variables**, use os três nomes públicos acima. Verifique que o fluxo encaminha essas variáveis ao build. Gere e publique novamente, conferindo os três idiomas. Para fechar a lista, retire as variáveis, publique novamente e desative os formulários na Brevo. Continue respeitando as inscrições já confirmadas.
 

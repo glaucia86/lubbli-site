@@ -65,6 +65,8 @@ The [family activities](https://glaucia86.github.io/lubbli-site/familias.html?la
 
 The [creator’s story](https://glaucia86.github.io/lubbli-site/about.html) includes a three-page picture book and a look at the engineering behind the preview.
 
+**Listen together.** The language and music menus share the same controls. Use the arrow keys to explore and Escape to close. Choose *Hello Grove* for a 33-second instrumental loop. Music softens while Tess speaks. *Jump!* and *Dance!* use the Android app’s original recordings. The other English prompts use the same Tess voice from OpenAI Sound.
+
 ## On screen and on the table
 
 The public preview is available [on the website](https://glaucia86.github.io/lubbli-site/#demo). For AR, a grown-up should choose a clear, stable table in good light and keep the camera unobstructed.
@@ -155,6 +157,8 @@ The first badge shows the full workflow on `main`. The **Pages** badge reports t
 The preview keeps progress in memory. It never requests a microphone or records or uploads camera images. Families can listen to the words and repeat them together. Touch controls trigger the actions. Speech recognition is planned for a future version of the app. [Site privacy](https://glaucia86.github.io/lubbli-site/#site-privacy) explains the optional services.
 
 **Launch alerts are for adults.** With no configuration, signup stays closed and the activity remains available. To enable alerts, follow the [Brevo setup and verification guide in Portuguese](docs/brevo.md).
+
+To review the layout locally, open the [signup preview](http://127.0.0.1:4173/lubbli-site/familias.html?lang=pt-BR&preview=brevo#launch) after starting the preview server. Use sample data. This local mockup has no submit action or connection to Brevo.
 
 - Verify the **Lubbli** sender and configure three localized forms for one list. Use the adult’s email, language and platform, with country optional. Keep children’s information out of the forms.
 - Supply three distinct public embed URLs at build time through `NEXT_PUBLIC_BREVO_FORM_EN`, `NEXT_PUBLIC_BREVO_FORM_PT_BR` and `NEXT_PUBLIC_BREVO_FORM_ES`. The [URL validator](components/launch-config.ts) checks all three. These values are public. Keep API keys out of the build.
