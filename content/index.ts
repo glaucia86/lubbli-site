@@ -8,6 +8,11 @@ export type Copy = typeof en
 export const locales = Object.keys(copies) as Locale[]
 export const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '/lubbli-site'
 export const asset = (file: string) => basePath + '/assets/' + file
+const audioVersions: Record<string, string> = JSON.parse(process.env.NEXT_PUBLIC_AUDIO_VERSIONS ?? '{}')
+export function audioAsset(file: string) {
+  const version = audioVersions[file]
+  return asset(file) + (version ? '?v=' + version : '')
+}
 const extension = process.env.NODE_ENV === 'development' ? '' : '.html'
 export function home(locale: Locale) {
   return basePath + '/' + (locale === 'en' ? '' : locale.toLowerCase() + extension)

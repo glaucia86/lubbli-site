@@ -290,10 +290,10 @@ export function Launch({ locale, forFamily = false }: { locale: Locale; forFamil
   const t = launchCopy[locale]
   const [preview, setPreview] = useState(false)
   useEffect(() => {
-    if (forFamily && ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)) {
+    if (['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)) {
       setPreview(new URLSearchParams(location.search).get('preview') === 'brevo')
     }
-  }, [forFamily])
+  }, [])
   return (
     <section id="launch" className="release" aria-labelledby="releaseTitle">
       <div className="release-sky">
@@ -308,8 +308,12 @@ export function Launch({ locale, forFamily = false }: { locale: Locale; forFamil
           <StoreBadge locale={locale} platform="android" />
           <StoreBadge locale={locale} platform="iphone" />
         </ul>
-        {!forFamily && (
+        {!forFamily && !preview && (
           <div className="release-next">
+            <div className="release-email">
+              <h3>{t.mailHeading}</h3>
+              <p>{launchForms ? t.invitation : t.mailStatus}</p>
+            </div>
             <a className="btn release-action" id="join" href={activityUrl(locale) + '#launch'}>
               {launchForms ? t.notify : t.details} <span aria-hidden="true">→</span>
             </a>
@@ -318,7 +322,7 @@ export function Launch({ locale, forFamily = false }: { locale: Locale; forFamil
             </a>
           </div>
         )}
-        {forFamily && <Alerts key={locale} locale={locale} preview={preview} />}
+        {(forFamily || preview) && <Alerts key={locale} locale={locale} preview={preview} />}
       </div>
     </section>
   )

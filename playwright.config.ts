@@ -1,6 +1,6 @@
 import { defineConfig } from '@playwright/test'
 
-const baseURL = 'http://127.0.0.1:4173/lubbli-site/'
+const baseURL = `http://127.0.0.1:${process.env.PORT ?? 4173}/lubbli-site/`
 
 export default defineConfig({
   testDir: './tests',

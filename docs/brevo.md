@@ -6,7 +6,7 @@ A lista é para **adultos que querem saber quando o aplicativo estará disponív
 
 ### Conferir o desenho do formulário sem abrir inscrições
 
-Depois de `npm run build` e `npm run preview`, confira a página para famílias em [português](http://127.0.0.1:4173/lubbli-site/familias.html?lang=pt-BR&preview=brevo#launch), [inglês](http://127.0.0.1:4173/lubbli-site/familias.html?lang=en&preview=brevo#launch) ou [espanhol](http://127.0.0.1:4173/lubbli-site/familias.html?lang=es&preview=brevo#launch). Use apenas dados fictícios, como `alex@example.com`.
+Depois de `npm run build` e `npm run preview`, confira a [prévia na página inicial](http://127.0.0.1:4173/lubbli-site/pt-br.html?preview=brevo#launch) ou a página para famílias em [português](http://127.0.0.1:4173/lubbli-site/familias.html?lang=pt-BR&preview=brevo#launch), [inglês](http://127.0.0.1:4173/lubbli-site/familias.html?lang=en&preview=brevo#launch) ou [espanhol](http://127.0.0.1:4173/lubbli-site/familias.html?lang=es&preview=brevo#launch). Use apenas dados fictícios, como `alex@example.com`.
 
 O parâmetro `preview=brevo` só funciona em `localhost`, `127.0.0.1` ou `[::1]`. A simulação mantém o envio desativado e não carrega a Brevo, mesmo com as três URLs configuradas. Trocar o idioma do aviso limpa os campos. No site publicado, a aparência dos campos depende do modelo criado na Brevo. Valide cada versão no painel antes da ativação.
 
@@ -17,13 +17,26 @@ O parâmetro `preview=brevo` só funciona em `localhost`, `127.0.0.1` ou `[::1]`
 3. Se o cadastro pedir o site, informe [a página pública do Lubbli](https://glaucia86.github.io/lubbli-site/). Guarde senhas, códigos e dados da conta fora do repositório, do chat e das capturas compartilhadas.
 4. Consulte o [limite atual do plano gratuito](https://help.brevo.com/hc/pt/articles/208580669). O plano prevê 300 e-mails por dia, inclui a marca da Brevo e tem limites de automação. Reserve parte do saldo para os e-mails de confirmação.
 
-## 2. Identificar o remetente
+## 2. Receber mensagens e configurar o remetente
 
-O nome que os responsáveis verão será **Lubbli**, inclusive nas confirmações dos três idiomas. Escolha uma caixa profissional que você consiga consultar e que possa receber respostas das famílias.
+Use o domínio que você controla no lugar de `example.com`. Uma opção econômica é encaminhar as mensagens para uma caixa que você já consulta. A [Vercel gerencia o DNS](https://vercel.com/docs/domains/managing-dns-records), o [ImprovMX recebe e encaminha](https://improvmx.com/pricing/) e a Brevo envia as confirmações e o aviso. O encaminhamento sozinho não permite responder pela caixa pessoal usando o endereço da marca.
 
-- Em **Configurações → Remetentes, domínios e IPs → Remetentes**, escolha **Adicionar um remetente**. Informe o nome e o endereço. Conclua a [verificação do remetente](https://help.brevo.com/hc/pt/articles/208836149) dentro da conta.
-- Se usar domínio próprio, siga a [autenticação de domínio](https://help.brevo.com/hc/pt/articles/12163873383186). Use os registros fornecidos pela Brevo no serviço que administra o DNS desse domínio. A hospedagem do site no GitHub Pages não dá controle do domínio de e-mail do GitHub.
-- Confira o resultado na conta, inclusive o remetente usado pelo modelo de confirmação. Se a caixa profissional ou a verificação ainda estiver pendente, mantenha a lista fechada.
+1. Confirme que você controla `example.com`. Se precisar registrar, procure o nome em [Vercel Domains](https://vercel.com/domains), confira o preço inicial e a renovação antes de comprar e conclua a verificação de titularidade. O site pode continuar no GitHub Pages.
+2. No [ImprovMX](https://improvmx.com/), adicione o domínio, confirme o e-mail de destino e, em [Aliases](https://improvmx.com/guides/aliases/), cadastre apenas `hello` apontando para a sua caixa. Confira se há um curinga `*` e evite receber endereços que não pretende usar.
+3. Se o DNS do domínio estiver na Vercel, abra **Domains → example.com → DNS Records**. Para um domínio novo, adicione os dois registros MX indicados abaixo. Confira os valores no painel do ImprovMX. Se já existir serviço de e-mail no domínio, planeje a migração antes de alterar os MX existentes.
+
+| Tipo | Nome | Destino | Prioridade |
+| --- | --- | --- | --- |
+| MX | `@` | `mx1.improvmx.com` | 10 |
+| MX | `@` | `mx2.improvmx.com` | 20 |
+
+4. Confira a validação do DNS no ImprovMX e teste o recebimento em `hello@example.com` a partir de outra caixa antes de usar o endereço na Brevo. Não divulgue o destino pessoal.
+5. Na Brevo, entre em **Configurações → Remetentes, domínios e IPs → Domínios**. Adicione `example.com` e copie para o DNS os valores de autenticação exibidos na sua conta, incluindo código Brevo, DKIM e DMARC. Se já houver DMARC, revise o registro existente para manter somente um. Os registros de autenticação coexistem com os MX de recebimento. Confira o [guia de autenticação da Brevo](https://help.brevo.com/hc/pt/articles/12163873383186).
+6. Em **Remetentes**, [adicione o remetente](https://help.brevo.com/hc/pt/articles/208836149) **Lubbli** com o endereço `hello@example.com`. Caso a Brevo peça um código, consulte a caixa de destino e digite o código diretamente na Brevo. Confira o status do remetente e do domínio. Esta configuração não abre a lista.
+
+Use o nome **Lubbli** nas confirmações dos três idiomas. Para uma caixa profissional completa, use os MX do seu provedor de e-mail no lugar dos registros de encaminhamento e confirme que pode receber respostas das famílias.
+
+Confira se o remetente correto aparece no modelo de confirmação de cada idioma. Mantenha a lista fechada durante a configuração.
 
 ## 3. Preparar uma única lista para os três idiomas
 

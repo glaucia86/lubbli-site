@@ -46,7 +46,7 @@ test('direct links keep the game printable and language changes preserve the ret
   await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR')
   await page.locator('#listen').click()
   await expect(page.locator('#listen')).toContainText(familyCopy['pt-BR'].replay)
-  await expect(page.locator('audio')).toHaveAttribute('src', /\/jump\.wav$/)
+  await expect(page.locator('audio')).toHaveAttribute('src', /\/jump\.wav\?v=[a-f0-9]{12}$/)
 
   for (const lang of locales) {
     const copy = familyCopy[lang]
@@ -104,7 +104,10 @@ test('selected word carries through listening, family examples and the printable
     const button = page.getByRole('button', { name: word, exact: true })
     await button.press('Enter')
     await expect(button).toHaveAttribute('aria-pressed', 'true')
-    await expect(page.locator('audio')).toHaveAttribute('src', '/lubbli-site/assets/' + id + '.wav')
+    await expect(page.locator('audio')).toHaveAttribute(
+      'src',
+      new RegExp('/lubbli-site/assets/' + id + '\\.wav\\?v=[a-f0-9]{12}$'),
+    )
     await page.locator('#family-lang').click()
     await page.locator(`#languages button[lang="${lang}"]`).click()
     await page.locator('#listen').click()

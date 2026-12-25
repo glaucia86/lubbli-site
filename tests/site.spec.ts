@@ -1,4 +1,6 @@
 import { expect, test as base, type Page } from '@playwright/test'
+import { readFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
 
 const test = base.extend({
   page: async ({ page, baseURL }, use) => {
@@ -48,6 +50,8 @@ test('localized activity and creator URLs work without losing the parent’s pla
     )
     await expect(page.locator('body')).not.toContainText(/\bLubbli\b/, { useInnerText: true })
     await expectPageFits(page)
+    await expect(page.locator('.release-email h3')).toContainText(/e-?mail|correo/i)
+    await expect(page.locator('#launch input, #launch iframe')).toHaveCount(0)
     await page.locator('#join').click()
     await expect(page).toHaveURL('familias.html?lang=' + lang + '#launch')
     await expect(page.locator('.family .wordmark').first()).toBeVisible()
@@ -175,6 +179,19 @@ test('mobile store badges and adventure fit above a touch navigation bar', async
   await expect(dock).toBeHidden()
 })
 
+test('the Portuguese opening plays the current Tess recording at a content-versioned URL', async ({
+  page,
+}) => {
+  await page.goto('pt-br.html#top')
+  const wav = readFileSync('public/assets/hello.wav')
+  const version = createHash('sha256').update(wav).digest('hex').slice(0, 12)
+  const voice = page.waitForResponse('**/assets/hello.wav?v=' + version)
+  await page.locator('#hi').click()
+  const response = await voice
+  expect(response.ok()).toBe(true)
+  expect((await response.body()).equals(wav)).toBe(true)
+})
+
 test('Hello Grove loops after the extended section and softens until Tess finishes', async ({
   page,
   isMobile,
@@ -183,7 +200,7 @@ test('Hello Grove loops after the extended section and softens until Tess finish
   await page.addInitScript(() => {
     const play = HTMLMediaElement.prototype.play
     HTMLMediaElement.prototype.play = function () {
-      if (this.src.endsWith('/hello-grove.mp3')) {
+      if (this.src && new URL(this.src).pathname.endsWith('/hello-grove.mp3')) {
         this.id = 'test-music'
         document.body.append(this)
       }

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, useCallback } from 'react'
 import type { Word } from '../scene'
-import { asset } from '../content'
+import { audioAsset } from '../content'
 
 export const tracks = { grove: 'A Little Hello', song2: 'Hello Grove' }
 type Track = keyof typeof tracks
@@ -16,7 +16,7 @@ function clip(key: Clip) {
         : key === 'sprout'
           ? 'sprout.mp3'
           : key + '.wav'
-  const audio = new Audio(asset(source))
+  const audio = new Audio(audioAsset(source))
   audio.loop = key in tracks
   return audio
 }

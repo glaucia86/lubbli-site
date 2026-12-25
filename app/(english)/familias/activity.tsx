@@ -1,7 +1,15 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { activityUrl, asset, home, copies, requestedLocale, type Locale } from '../../../content'
+import {
+  activityUrl,
+  asset,
+  audioAsset,
+  home,
+  copies,
+  requestedLocale,
+  type Locale,
+} from '../../../content'
 import { Logo, branded } from '../../../components/brand'
 import { Icon } from '../../../components/art'
 import { Launch } from '../../../components/launch'
@@ -99,7 +107,7 @@ function WordCard({ locale, game }: { locale: Locale; game: Game }) {
       </button>
       <audio
         ref={player}
-        src={asset(game.id + '.wav')}
+        src={audioAsset(game.id + '.wav')}
         preload="none"
         onPlaying={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
