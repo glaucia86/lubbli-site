@@ -91,12 +91,13 @@
   "noCamera": "Play without camera",
   "arLoading": "Opening AR…",
   "activity": {
-    "head": "Where does this word belong?",
+    "head": "English for families",
+    "actions": "Act it out together",
     "contact": "Contact Glaucia on LinkedIn",
     "privacy": "For parents and caregivers. Please leave out any information about your child.",
     "back": "Back to Lubbli",
     "print": "Print this game",
-    "description": "Match words to pictures across six topics, try short English phrases and practice actions with your family."
+    "description": "Play a picnic game, take turns asking for fruit in English and explore sample activities in the Parent Hub."
   },
   "controls": ["Pause", "Sound", "Help", "Rest"],
   "effects": [
@@ -161,7 +162,8 @@
   "discover": "Explore",
   "contact": "Contact",
   "creditsLine": "An English app for ages 3–10",
-  "words": "Words by topic",
+  "words": "The fruit basket",
+  "playFruit": "Try the fruit basket",
   "lessons": "12 island adventures",
   "plansLabel": "Plans",
   "faqTopics": ["Learning", "Playing safely", "Plans and launch"],

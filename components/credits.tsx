@@ -4,7 +4,9 @@ export function Credits({ t }: { t: Copy }) {
     <details>
       <summary>{t.credits}</summary>
       <div className="credits">
-        <span lang="en">Hello! · Jump! · Dance! · Spin!</span> · {t.stop2} · Tess (OpenAI Sound)
+        <span lang="en">Hello! · Jump! · Dance! · Spin! · What would you like?</span> · Tess (OpenAI Sound)
+        <br />
+        {t.stop2} · {t.words} · Lubbli (Iris, Grok)
         <br />
         WAV · mono 24 kHz · {t.credits} ·{' '}
         <a href="https://github.com/glaucia86/lumi/tree/9b2818045c719827beb9345bfa2669cf8b8c36f7">

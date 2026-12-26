@@ -7,9 +7,14 @@ const chromium = {
 }
 
 // Cross-engine coverage for the responsive journey and the adult area.
-const crossBrowser = ['mobile-layout', 'learning-path', 'parent-hub', 'plans', 'family-guide'].map(
-  (file) => `**/${file}.spec.ts`,
-)
+const crossBrowser = [
+  'mobile-layout',
+  'learning-path',
+  'vocabulary',
+  'parent-hub',
+  'plans',
+  'family-guide',
+].map((file) => `**/${file}.spec.ts`)
 
 export default defineConfig({
   testDir: './tests',

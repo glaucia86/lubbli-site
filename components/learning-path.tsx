@@ -166,6 +166,12 @@ export function LearningPath({ locale }: { locale: Locale }) {
                 <Icon name="next" />
               </a>
             )}
+            {id === '04' && (
+              <a href="#words" className="forward">
+                {copies[locale].playFruit}
+                <Icon name="next" />
+              </a>
+            )}
             {id === '07' && (
               <a href="#demo" className="forward">
                 {t.demo}

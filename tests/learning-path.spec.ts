@@ -44,7 +44,13 @@ test('the proposed cycle spans twelve adventures and separates the pilot from th
     'Water, please.',
     'Can I have some water, please?',
   ])
-  await expect(page.locator('#words')).toContainText('atividades extras do site')
+  await parts.nth(1).click()
+  await picker.first().click()
+  const basket = path.locator('#island-lesson a[href="#words"]')
+  await basket.press('Enter')
+  await expect(page).toHaveURL(/#words$/)
+  await expect(page.locator('#words')).toBeInViewport()
+  await expect(page.locator('#words .fruit-game')).toHaveAttribute('data-stage', 'listen')
 })
 
 test('the eleven introductions cover 22 distinct targets before the party review', () => {

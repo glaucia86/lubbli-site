@@ -1,6 +1,5 @@
 'use client'
 
-import { useState } from 'react'
 import { activityUrl, home, type Locale } from '../content'
 import { Icon } from './art'
 import { chapters } from './lessons'
@@ -215,8 +214,18 @@ const samples = [
   { id: 'fruit', number: '04', lesson: chapters[1].lessons[0], prompt: 'Apple or banana?' },
 ] as const
 
-export function ParentHub({ locale }: { locale: Locale }) {
-  const [sample, select] = useState<(typeof samples)[number]>(samples[0])
+export function ParentHub({
+  locale,
+  selected,
+  onSelect,
+  fromBasket,
+}: {
+  locale: Locale
+  selected: 'cups' | 'fruit'
+  onSelect: (choice: 'cups' | 'fruit') => void
+  fromBasket: boolean
+}) {
+  const sample = samples[selected === 'cups' ? 0 : 1]
   const lang = { en: 0, 'pt-BR': 1, es: 2 }[locale]
   const t = copy[locale]
   const notes = t[sample.id]
@@ -234,7 +243,7 @@ export function ParentHub({ locale }: { locale: Locale }) {
               type="button"
               aria-pressed={sample.id === item.id}
               aria-controls="hub-week"
-              onClick={() => select(item)}
+              onClick={() => onSelect(item.id)}
             >
               <span>{item.number}</span>
               {item.lesson.title[lang]}
@@ -270,8 +279,8 @@ export function ParentHub({ locale }: { locale: Locale }) {
           </div>
         </div>
       </div>
-      <a className="hub-link" href={home(locale) + '#family'}>
-        <Icon name="replay" /> {t.back}
+      <a className="hub-link" href={fromBasket ? '#family-heading' : home(locale) + '#family'}>
+        <Icon name="replay" /> {fromBasket ? samples[1].lesson.title[lang] : t.back}
       </a>
     </section>
   )

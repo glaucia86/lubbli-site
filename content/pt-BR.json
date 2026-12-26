@@ -91,12 +91,13 @@
   "noCamera": "Brincar sem câmera",
   "arLoading": "Abrindo a RA…",
   "activity": {
-    "head": "De que grupo é a palavra?",
+    "head": "Inglês em família",
+    "actions": "Hora de se mexer",
     "contact": "Falar com Glaucia no LinkedIn",
     "privacy": "Para responsáveis. Não envie dados da criança.",
     "back": "Voltar ao Lubbli",
     "print": "Imprimir brincadeira",
-    "description": "Descubra seis temas em inglês, associe palavras a figuras e experimente frases e brincadeiras em família."
+    "description": "Brinquem de piquenique, façam pedidos em inglês e descubram como praticar juntos com os exemplos do Parent Hub."
   },
   "controls": ["Pausar", "Som", "Ajuda", "Descanso"],
   "effects": [
@@ -161,7 +162,8 @@
   "discover": "Explorar",
   "contact": "Contato",
   "creditsLine": "Um app de inglês dos 3 aos 10 anos",
-  "words": "Palavras por tema",
+  "words": "A cesta de frutas",
+  "playFruit": "Brincar com a cesta",
   "lessons": "12 aventuras na ilha",
   "plansLabel": "Planos",
   "faqTopics": ["Aprendizado", "Como brincar", "Planos e lançamento"],

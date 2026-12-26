@@ -18,7 +18,8 @@ function rememberMusic(enabled: boolean) {
 }
 
 type Drink = 'water' | 'juice'
-type Line = Word | `${Drink}-please` | `${Drink}-thanks` | `ask-${Drink}` | 'which-drink'
+export type PicnicLine = 'apple-please' | 'banana-please' | 'which-fruit' | 'fruit-thanks'
+type Line = Word | PicnicLine | `${Drink}-please` | `${Drink}-thanks` | `ask-${Drink}` | 'which-drink'
 type Clip = Track | Line | 'sprout'
 function clip(key: Clip) {
   const source =
@@ -157,7 +158,9 @@ export function useSound() {
         await audio.play()
         return true
       } catch (error) {
-        if (!(error instanceof DOMException && error.name === 'AbortError')) finish()
+        // Changing turns can interrupt playback while the clip is still loading.
+        if (error instanceof DOMException && error.name === 'AbortError') return
+        finish()
         return false
       }
     },

@@ -70,19 +70,6 @@
 .family-lessons:hover {
   text-decoration: underline;
 }
-.family-lead > span {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font:
-    580 20px Fredoka,
-    sans-serif;
-  color: #473191;
-}
-.family-lead #family-heading {
-  margin: 12px auto;
-  font-size: clamp(42px, 4.4cqw, 60px);
-}
 .family-lead p,
 .family-learning > p {
   font-size: clamp(17px, 1.45cqw, 21px);
@@ -436,13 +423,6 @@
   .family-lead {
     padding: 10px 0 18px;
   }
-  .family-lead #family-heading {
-    margin: 9px auto;
-    line-height: 1.02;
-  }
-  .family-lead > span {
-    font-size: 17px;
-  }
   .family-lead p {
     margin-top: 8px;
   }
@@ -542,9 +522,6 @@
   .family-bar #back {
     gap: 2px;
   }
-  .family-lead #family-heading {
-    font-size: 36px;
-  }
   .family-picks {
     grid-template-columns: 1fr;
   }
@@ -594,9 +571,6 @@
   }
   .family-lead {
     padding: 16px 0;
-  }
-  .family-lead #family-heading {
-    font-size: 28pt;
   }
   .family-instructions li {
     break-inside: avoid;

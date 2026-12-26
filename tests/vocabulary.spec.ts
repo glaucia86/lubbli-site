@@ -1,49 +1,187 @@
-import { test, expect } from '@playwright/test'
-import { topics } from '../components/topic-copy'
+import { expect, test, type Locator, type Page } from '@playwright/test'
+import { copies, type Locale } from '../content'
 
-test('six illustrated topics lead to English phrases and a game in the selected language', async ({
-  page,
-  isMobile,
-}) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' })
-  if (isMobile) await page.setViewportSize({ width: 320, height: 670 })
-  const words = Object.values(topics).flatMap((t) => t.words.map((w) => w[0]))
-  expect(new Set(words).size).toBe(36)
-  for (const [lang, route, i] of [
-    ['en', '', 0],
-    ['pt-BR', 'pt-br.html', 1],
-    ['es', 'es.html', 2],
-  ] as const) {
-    await page.goto('./' + route + '#words')
-    const area = page.locator('#words')
-    const groups = area.locator('.topic-list')
-    await expect(groups.getByRole('button')).toHaveCount(6)
-    for (const topic of Object.values(topics)) {
-      await groups.getByRole('button', { name: topic.label[i], exact: true }).press('Enter')
-      await expect(area.locator('.word-tip')).toContainText(topic.prompt[i])
-      await expect(area.locator('.word-buttons button')).toHaveText(topic.words.map((w) => w[0]))
-      const word = topic.words.at(-1)!
-      await area.locator('.word-buttons').getByRole('button', { name: word[0] }).click()
-      await expect(area.locator('mark')).toHaveText(new RegExp(word[0], 'i'))
-      await expect(area.locator('.example-line')).toContainText(word[3 + i])
-    }
-    await expect
-      .poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
-      .toBe(true)
-    await area.locator('a.forward').click()
-    await expect(page).toHaveURL('familias.html?lang=' + lang)
-    await expect(page.locator('html')).toHaveAttribute('lang', lang)
-    const game = page.locator('.topic-game')
-    await expect(game.locator('.word-prompt')).toContainText('dog')
-    await game.getByRole('button', { name: topics.family.label[i], exact: true }).click()
-    await expect(game.locator('[data-solved=false] .toy').first()).toBeVisible()
-    await game.getByRole('button', { name: topics.animals.label[i], exact: true }).press('Enter')
-    await expect(game.locator('[data-solved=true]')).toContainText(topics.animals.label[i])
-    await game.locator('.word-feedback button').click()
-    await expect(game.locator('.word-prompt')).toContainText('mom')
-    await expect(game.locator('[aria-pressed=true]')).toHaveCount(0)
-    await expect
-      .poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
-      .toBe(true)
+test.use({ reducedMotion: 'reduce' })
+
+async function changeLanguage(page: Page, locale: Locale) {
+  await page.locator('#lang, #family-lang').press('Enter')
+  await page.locator(`#languages button[lang="${locale}"]`).press('Enter')
+  await expect(page.locator('html')).toHaveAttribute('lang', locale)
+}
+
+async function expectBasket(game: Locator, stage: string, fruit: string) {
+  await expect(game).toHaveAttribute('data-stage', stage)
+  await expect(game).toHaveAttribute('data-basket', fruit)
+}
+
+async function expectLayout(game: Locator) {
+  await expect(game).toBeVisible()
+  const controls = game.locator('button:visible, a:visible')
+  await expect(controls.first()).toBeVisible()
+  for (const control of await controls.all()) {
+    await expect(control).toHaveAccessibleName(/\S/)
+    const size = await control.evaluate((el) => {
+      const { width, height } = el.getBoundingClientRect()
+      return Math.min(width, height)
+    })
+    expect(size, await control.innerText()).toBeGreaterThanOrEqual(44)
   }
+  await expect
+    .poll(() =>
+      game.evaluate(
+        (el) =>
+          el.scrollWidth <= el.clientWidth + 1 && document.documentElement.scrollWidth <= innerWidth + 1,
+      ),
+    )
+    .toBe(true)
+}
+
+test('the home picnic continues in Families by keyboard and opens example 04', async ({ page }) => {
+  await page.addInitScript(() => {
+    const play = HTMLMediaElement.prototype.play
+    HTMLMediaElement.prototype.play = async function () {
+      await play.call(this)
+      if (this.src.includes('.wav?v=')) document.documentElement.dataset.spoken = this.src
+    }
+  })
+  async function hear(phrase: string, file: string) {
+    const button = page.locator('button.fruit-say')
+    await expect(button).toHaveText(phrase)
+    await button.press('Enter')
+    const clip = new RegExp('/' + file + '[.]wav[?]v=')
+    await expect(page.locator('html')).toHaveAttribute('data-spoken', clip)
+  }
+
+  await page.goto('pt-br.html#words')
+  await expect(page.locator('#motion')).toHaveAttribute('aria-label', copies['pt-BR'].resumeScene)
+  const game = page.locator('.fruit-game')
+  const apple = game.locator('[data-fruit="apple"]')
+  const banana = game.locator('[data-fruit="banana"]')
+  await expect(page.locator('#words .topic-list')).toHaveCount(0)
+  await expectBasket(game, 'listen', '')
+  await expectLayout(game)
+  await hear('Apple, please!', 'apple-please')
+  await banana.press('Enter')
+  await expectBasket(game, 'hint', '')
+  await expect(game.locator('.fruit-prompt')).toBeFocused()
+  await page.keyboard.press('Tab')
+  await expect(apple).toBeFocused()
+  await changeLanguage(page, 'es')
+  await expect(page).toHaveURL('es.html#words')
+  await expectBasket(game, 'hint', '')
+  await apple.press('Space')
+  await expectBasket(game, 'ready', 'apple')
+  await changeLanguage(page, 'en')
+  await expect(page).toHaveURL('./#words')
+  await expectBasket(game, 'ready', 'apple')
+  await expectLayout(game)
+  await game.locator('.fruit-continue').press('Enter')
+
+  await expect(page).toHaveURL(
+    (url) => url.pathname.endsWith('/familias.html') && url.searchParams.get('lang') === 'en',
+  )
+  await expectBasket(game, 'choose', 'apple')
+  await hear('Apple or banana?', 'which-fruit')
+  await expect(game).toBeInViewport()
+  await expect(page.locator('#back')).toHaveAttribute('href', /#words$/)
+  const sharedUrl = page.url()
+
+  await changeLanguage(page, 'pt-BR')
+  await expectBasket(game, 'choose', 'apple')
+  await banana.press('Enter')
+  await expectBasket(game, 'give', 'apple')
+  const give = game.locator('.fruit-give')
+  await expect(give).toContainText(/banana/i)
+  const before = await give.innerText()
+  await changeLanguage(page, 'es')
+  await expectBasket(game, 'give', 'apple')
+  await expect(give).not.toHaveText(before)
+  await expect(give).toContainText(/banana/i)
+  await hear('Banana, please!', 'banana-please')
+  await give.press('Enter')
+  await expectBasket(game, 'done', 'apple,banana')
+  await hear('Thank you!', 'fruit-thanks')
+  await changeLanguage(page, 'en')
+  await expectBasket(game, 'done', 'apple,banana')
+  await expectLayout(game)
+  await game.locator('.fruit-hub').press('Enter')
+  const hub = page.locator('#parent-hub')
+  await expect(hub).toBeInViewport()
+  await expect(hub.getByRole('button', { pressed: true })).toContainText('04')
+  await expect(hub.locator('#hub-week')).toContainText('Apple or banana?')
+
+  // A shared link must not carry over the first family's turn.
+  const visitor = await page.context().newPage()
+  await visitor.goto(sharedUrl)
+  const firstRound = visitor.locator('.fruit-game')
+  await expectBasket(firstRound, 'listen', '')
+  await firstRound.locator('[data-fruit="banana"]').press('Enter')
+  await expectBasket(firstRound, 'hint', '')
+  await visitor.close()
+})
+
+test('a direct visit starts both rounds, even without audio or sensors', async ({ page, hasTouch }) => {
+  await page.addInitScript(() => {
+    let interrupted = false
+    HTMLMediaElement.prototype.play = async function () {
+      if (!interrupted && this.src.includes('apple-please.wav')) {
+        interrupted = true
+        throw new DOMException('Playback interrupted', 'AbortError')
+      }
+      throw new DOMException('Missing audio', 'NotSupportedError')
+    }
+    if (navigator.mediaDevices) {
+      Object.defineProperty(navigator.mediaDevices, 'getUserMedia', {
+        value() {
+          document.documentElement.dataset.sensor = 'requested'
+          throw new Error('The fruit basket does not need the microphone or camera')
+        },
+      })
+    }
+  })
+  await page.setViewportSize({ width: 320, height: 640 })
+  await page.goto('familias.html?lang=pt-BR#family-heading')
+  await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR')
+  await expect(page.locator('.topic-game')).toHaveCount(0)
+  const game = page.locator('#fruit-basket .fruit-game')
+  const apple = game.locator('[data-fruit="apple"]')
+  const activate = (locator: Locator) => (hasTouch ? locator.tap() : locator.click())
+  await expectBasket(game, 'listen', '')
+  await expectLayout(game)
+  const bubble = game.locator('button.fruit-say')
+  await bubble.press('Enter')
+  await expect(bubble).toBeVisible()
+  await activate(bubble)
+  await expect(game.locator('div.fruit-say')).toHaveText('Apple, please!')
+  // A double click on the request must not choose the child's snack as well.
+  await apple.dblclick()
+  await expectBasket(game, 'choose', 'apple')
+  await expectLayout(game)
+  await activate(apple)
+  await expectBasket(game, 'give', 'apple')
+  await changeLanguage(page, 'en')
+  for (const [width, height] of [
+    [390, 844],
+    [844, 390],
+    [800, 1280],
+    [1280, 800],
+    [820, 1180],
+    [1180, 820],
+  ]) {
+    await page.setViewportSize({ width, height })
+    await expectBasket(game, 'give', 'apple')
+    await expect(game.locator('.fruit-give')).toContainText(/apple/i)
+    await expectLayout(game)
+  }
+  await game.locator('.fruit-give').dblclick()
+  await expectBasket(game, 'done', 'apple,apple')
+  await expect(game).toBeInViewport()
+  await expect(page).not.toHaveURL(/#parent-hub$/)
+  await activate(game.locator('.fruit-repeat'))
+  await expectBasket(game, 'listen', '')
+  await expect(page.locator('html')).not.toHaveAttribute('data-sensor', 'requested')
+  await activate(apple)
+  await expectBasket(game, 'choose', 'apple')
+  await page.reload()
+  await expectBasket(game, 'listen', '')
 })

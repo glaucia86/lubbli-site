@@ -1,6 +1,5 @@
 export const familyCopy = {
   en: {
-    label: 'Extra game on this website',
     language: 'Site language',
     lead: 'Pick a word on your phone or tablet. Listen together, then bring it to life with a favorite toy.',
     pick: 'Choose a word to play with',
@@ -83,7 +82,6 @@ export const familyCopy = {
     contact: 'Have a question?',
   },
   'pt-BR': {
-    label: 'Jogo extra do site',
     language: 'Idioma do site',
     lead: 'Escolham uma palavra no celular ou tablet. Ouçam juntos e usem um brinquedo para mostrar o que ela significa.',
     pick: 'Escolher uma palavra para brincar',
@@ -179,7 +177,6 @@ export const familyCopy = {
     contact: 'Ficou com alguma dúvida?',
   },
   es: {
-    label: 'Juego extra de la web',
     language: 'Idioma del sitio',
     lead: 'Elijan una palabra en el móvil o la tableta. Escuchen juntos y usen un juguete para mostrar qué significa.',
     pick: 'Elegir una palabra para jugar',

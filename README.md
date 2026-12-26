@@ -26,7 +26,7 @@
 
 **From a first word to a conversation.** The [first cycle](#what-families-can-explore) introduces 22 English words and expressions in four chapters. The first 11 adventures each introduce a pair. The twelfth brings familiar colors, positions and movements together at an island party. In [Two cups](https://glaucia86.github.io/lubbli-site/#family), a child can point to a drink, say *Water!*, ask for *Water, please.* or use a longer request. Tap a speech bubble to hear the English, then take turns ordering and serving drinks. The first family pilot is planned around adventures 01, 02, 03 and 07 with a short visit inspired by 12.
 
-The [extra word games](https://glaucia86.github.io/lubbli-site/#words) offer 36 examples about family, animals, food, colors, home and actions. These are supplementary activities on the website. Explore the [12 proposed adventures](https://glaucia86.github.io/lubbli-site/#lessons) or try the [family activities](https://glaucia86.github.io/lubbli-site/#family) together.
+In [The fruit basket](https://glaucia86.github.io/lubbli-site/#words), your child helps the dinosaur pack an apple, then gets a turn to ask for fruit. This is a website preview of adventure 04, one of the [12 proposed adventures](https://glaucia86.github.io/lubbli-site/#lessons).
 
 **In the playable preview of adventure 07, a baby dinosaur needs help crossing a puddle.** Watch Lubbli jump on the bridge. When it’s your turn, tap the arrow to send the dinosaur over the water. On a phone or tablet, take turns choosing a word and acting it out with a favorite toy.
 
@@ -51,7 +51,7 @@ This is the website and playable preview for **Lubbli**, an English app in devel
 
 1. Open [the homepage](https://glaucia86.github.io/lubbli-site/) and select **Try the adventure**. Wait for the robot to demonstrate **Jump!**. Use the arrow by touch or keyboard.
 2. Open the star to pause, even in midair. Choose **Show me** for another example or **Keep playing** to continue. With reduced motion enabled, poses show the action. If WebGL is unavailable, pictures guide the same turns.
-3. After landing, choose **Play again** or [**Play at home**](https://glaucia86.github.io/lubbli-site/familias.html?lang=en#play-at-home). Listen to the same command, act it out with a toy, then switch roles. You can print the game or explore the picture vocabulary on that page.
+3. After landing, choose **Play again** or [**Play at home**](https://glaucia86.github.io/lubbli-site/familias.html?lang=en#play-at-home). Listen to the same command, act it out with a toy, then switch roles.
 
 [Inside the app](https://glaucia86.github.io/lubbli-site/#how) is an interactive simulation of the planned experience. Open the egg in the Magic Nest, choose a nickname, show the dinosaur how to jump and find a sticker in its book. The preview runs once when it comes into view. You can pause it or pick a step, and reduced motion starts in manual mode. Names come from three presets and stay in memory.
 
@@ -61,7 +61,7 @@ This is the website and playable preview for **Lubbli**, an English app in devel
 
 The [adventure map](https://glaucia86.github.io/lubbli-site/#journey) lets you switch between **Map** and **AR preview**. The preview shows the characters on an illustrated table without requesting camera access. Try **Jump!** and **Dance!**, then switch back to see the stickers you collected. [Two cups](https://glaucia86.github.io/lubbli-site/#family) is a playable, illustrated taste of adventure 03. Read a request together, serve the dinosaur and swap roles so your child can order a drink. AR for this scene is still in development. Stickers are temporary.
 
-The [family activities](https://glaucia86.github.io/lubbli-site/familias.html?lang=en) pair each word with examples of a child copying, recognizing a cue or leading the game. A single tap doesn’t tell you whether a child recognizes a word or can use it independently.
+The [movement games](https://glaucia86.github.io/lubbli-site/familias.html?lang=en#play-at-home) pair each command with examples of a child copying, recognizing a cue or leading the game. A single tap doesn’t tell you whether a child recognizes a word or can use it independently.
 
 **On phones and tablets**, families can start the adventure and check Google Play and App Store availability on the first screen. Each store button leads to launch details until its verified listing URL is configured. The bottom bar offers shortcuts to Home, App, Map, AR and Family. It hides during the game and AR session.
 
@@ -74,11 +74,11 @@ On tablets, turn the screen sideways to see the story and controls next to the c
 
 The [creator’s story](https://glaucia86.github.io/lubbli-site/about.html) includes a three-page picture book and a look at the engineering behind the preview.
 
-**Listen together.** *Hello Grove* is the first track on every page. The 1 minute 59 second instrumental loops, softens while Tess speaks and pauses in a hidden tab. Browsers that block autoplay wait for a tap, click or key press. Use the music button in any header to turn it off. When browser storage is available, the site remembers that choice on this device and keeps the track and playback position for the current tab session.
+**Listen together.** *Hello Grove* is the first track on every page. The 1 minute 59 second instrumental loops, softens while Tess or the dinosaur speaks and pauses in a hidden tab. Browsers that block autoplay wait for a tap, click or key press. Use the music button in any header to turn it off. When browser storage is available, the site remembers that choice on this device and keeps the track and playback position for the current tab session.
 
 On the home page, use the arrow keys to explore the language and music menus and Escape to close them.
 
-**Tess’s voice.** The [opening “Hello!”](public/assets/hello.wav) is the reference for every English cue. The picnic and *Spin!* come from that same OpenAI Sound recording. Each longer question reuses the short request, so children hear the same *Juice, please!* or *Water, please!* in both versions. The site uses edits of the Android recordings for *Jump!* and *Dance!* to match the opening more closely. Listen to all three commands alongside *Hello!* before replacing any of them.
+**Tess’s voice.** The [opening “Hello!”](public/assets/hello.wav) is the reference for Tess’s English cues. Tess asks *What would you like?* in *Two cups*. The *Spin!* command comes from the same OpenAI Sound recording as *Hello!*. The site uses edits of the Android recordings for *Jump!* and *Dance!* to match the opening more closely. Listen to all three commands alongside *Hello!* before replacing any of them.
 
 ## What families can explore
 
@@ -87,9 +87,15 @@ The [course map](components/learning-path.tsx) uses one [lesson sequence](compon
 | Chapter | Adventures | One way to play |
 | --- | --- | --- |
 | The first nest | 01–03 | Point to a drink, then swap roles in *Two cups*. |
-| The picnic | 04–06 | Offer an apple, ask for more and hand it over. |
+| The picnic | 04–06 | Pick the apple, then ask for an apple or a banana. |
 | Your child takes the lead | 07–09 | Let the child choose *Jump!* or *Dance!* and lead a turn. |
 | The garden and the party | 10–12 | Hide a leaf, then bring positions, colors and movement together. |
+
+**The fruit basket · 04.** Start on the [homepage](https://glaucia86.github.io/lubbli-site/#words). Tap the speech bubble to hear the dinosaur say *Apple, please!* Tap again to replay it, or use the pictures and text to play quietly. Pick the apple. Continue the picnic on the Families page with one apple in the basket.
+
+For *Apple or banana?*, your child can point, tap or say *Banana, please!* Either fruit works. A grown-up taps to hand it over and can say *Here you are!*
+
+To play both rounds on the Families page, open [English](https://glaucia86.github.io/lubbli-site/familias.html?lang=en#family-heading), [Português do Brasil](https://glaucia86.github.io/lubbli-site/familias.html?lang=pt-BR#family-heading) or [Español](https://glaucia86.github.io/lubbli-site/familias.html?lang=es#family-heading). Switching languages keeps the same turn, fruit and basket. Reloading starts a new game.
 
 **The hiding place · 11.** Choose **Explore “in” and “on”**. Put the leaf inside the box, move it onto the lid and change scenes. The illustrated table simulates AR without opening the camera. The [3D box](scene/hiding-place.ts) loads on demand, with a picture fallback. A grown-up can read the optional sentence clue. There is no new recording for these phrases. Six prompts cover listening, speaking, optional reading, grammar, lesson practice and taking turns. Writing is a possible future activity.
 
@@ -97,7 +103,7 @@ The [course map](components/learning-path.tsx) uses one [lesson sequence](compon
   <a href="docs/preview-hiding-place.png"><img src="docs/preview-hiding-place.png" alt="Adventure 11 with a leaf inside a box and a family listening prompt in Portuguese" width="95%"></a>
 </p>
 
-**From snack time to the Parent Hub.** Follow the example after *Two cups*, or open **For families** directly. The [Parent Hub preview](components/parent-hub.tsx) shows a fictional week of practice, a suggested next step and an activity to try together. Switch between drinks and fruit. No child profile, score or progress history is created.
+**Parent Hub.** After the picnic, open the [sample week](components/parent-hub.tsx) for adventure 04. Families can try the picnic again with drawings of an apple and a banana. *Two cups* opens the example for adventure 03. Both weeks are fictional. The site creates no child profile, score or progress history.
 
 **Planned Android launch in Brazil.** The [comparison](components/plans.tsx) is in the adult area, separate from the game. Choose **View Android plans for Brazil** to see the free start and the planned monthly family prices in BRL. The [benefits](components/plan-copy.ts) describe what stays free, the available 3D course and what Premium adds through full AR on compatible devices and the Parent Hub. There is no checkout. See the [local review guide](docs/family-preview.md) for routes, prices and release scenarios.
 
@@ -132,6 +138,8 @@ flowchart TD
     Course -->|"Two cups"| Teaser["Snack time example"]
     Browser --> Home["Family guide and activities"]
     Teaser --> Hub["Fictional Parent Hub week"]
+    Browser -->|"Home or Families"| Picnic["The fruit basket · 04"]
+    Picnic --> Hub
     Home --> Hub
     Home -->|"Choose Android in Brazil"| Plans["Plan comparison in BRL"]
     Home -.->|"Adult opens launch alerts"| Form["Brevo hosted form"]
@@ -151,6 +159,19 @@ The [phone preview](components/tour.tsx) loads the 3D crossing for the teaching 
 | [Playwright Test](playwright.config.ts) | 1.66.1 | Tests the export in Chromium, also checks layouts and the learning and family journeys in Firefox and WebKit, and exercises the scene logic in Node.js. |
 
 See [package.json](package.json) for scripts and [package-lock.json](package-lock.json) for resolved versions. Update the [English](content/en.json), [Brazilian Portuguese](content/pt-BR.json) and [Spanish](content/es.json) copy together. The [game controls](components/play-copy.ts), [family activity](app/%28english%29/familias/family-copy.ts) and [launch messages](components/launch-copy.ts) have their own translations.
+
+The [editorial archive](docs/vocabulario-futuro.md) preserves 36 words across six themes, with example sentences and family activities in all three languages. The material is available for future lesson planning and stays outside the site build.
+
+**The dinosaur’s voice.** The dinosaur uses Iris from Grok for the six drink requests and thank-you lines in *Two cups* and the four prompts in *The fruit basket*. The longer drink requests have their own recordings. Each tap plays just the phrase in the bubble. Rebuild after replacing a recording in `public/assets/`. The basket checks the audio manifest for each phrase. A missing or unplayable clip leaves the illustrated prompt available.
+
+| English phrase | Recording |
+| --- | --- |
+| Apple, please! | `apple-please.wav` |
+| Apple or banana? | `which-fruit.wav` |
+| Banana, please! | `banana-please.wav` |
+| Thank you! | `fruit-thanks.wav` |
+
+Check that the same clip plays in all three interface languages, music softens during speech, and replay leaves the basket and the current turn unchanged.
 
 ## Run locally
 

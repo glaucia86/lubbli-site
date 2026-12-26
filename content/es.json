@@ -91,12 +91,13 @@
   "noCamera": "Jugar sin cámara",
   "arLoading": "Abriendo la RA…",
   "activity": {
-    "head": "¿A qué grupo pertenece?",
+    "head": "Inglés en familia",
+    "actions": "Hora de moverse",
     "contact": "Hablar con Glaucia en LinkedIn",
     "privacy": "Para familias. No envíes datos de menores.",
     "back": "Volver a Lubbli",
     "print": "Imprimir el juego",
-    "description": "Explora seis temas en inglés, relaciona palabras con dibujos y prueba frases cortas y juegos en familia."
+    "description": "Jueguen al pícnic, pidan fruta en inglés y exploren las actividades de ejemplo del Parent Hub."
   },
   "controls": ["Pausa", "Sonido", "Ayuda", "Descanso"],
   "effects": [
@@ -161,7 +162,8 @@
   "discover": "Explorar",
   "contact": "Contacto",
   "creditsLine": "Una app de inglés de 3 a 10 años",
-  "words": "Palabras por tema",
+  "words": "La cesta de frutas",
+  "playFruit": "Probar la cesta de frutas",
   "lessons": "12 aventuras en la isla",
   "plansLabel": "Planes",
   "faqTopics": ["Aprendizaje", "Cómo jugar", "Planes y lanzamiento"],

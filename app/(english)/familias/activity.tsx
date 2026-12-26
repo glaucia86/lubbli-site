@@ -21,7 +21,7 @@ import { LanguageMenu } from '../../../components/header-menu'
 import { MusicToggle } from '../../../components/music-toggle'
 import { useSound, type Sound } from '../../../components/sound'
 import { familyCopy } from './family-copy'
-import { WordGame, ActionsHeading } from '../../../components/vocabulary'
+import { FruitBasket, continuePicnic } from '../../../components/fruit-basket'
 
 function Egg() {
   return (
@@ -161,6 +161,9 @@ export function Activity() {
   const sound = useSound()
   const [locale, setLocale] = useState<Locale>('en')
   const [origin, setOrigin] = useState('#family')
+  const [continued, setContinued] = useState(false)
+  const [sample, setSample] = useState<'fruit' | 'cups'>('cups')
+  const [fromBasket, setFromBasket] = useState(false)
   const [game, setGame] = useState<Game>(games[0])
   const t = copies[locale].activity
   const family = familyCopy[locale]
@@ -168,8 +171,23 @@ export function Activity() {
     const readLocation = () => {
       const lang = requestedLocale('en')
       setLocale(lang)
+      if (location.hash === continuePicnic) {
+        window.history.replaceState(window.history.state, '', activityUrl(lang) + '#family-heading')
+        setContinued(true)
+        requestAnimationFrame(() => {
+          const section = document.getElementById('fruit-basket')
+          section?.scrollIntoView({ block: 'start', behavior: 'instant' })
+          section?.querySelector<HTMLElement>('.fruit-prompt')?.focus({ preventScroll: true })
+        })
+      }
       setOrigin(
-        location.hash === '#launch' ? '#launch' : location.hash === '#play-at-home' ? '#top' : '#family',
+        location.hash === '#launch'
+          ? '#launch'
+          : location.hash === '#play-at-home'
+            ? '#top'
+            : location.hash === '#family-heading' || location.hash === '#fruit-basket'
+              ? '#words'
+              : '#family',
       )
       document.documentElement.lang = lang
     }
@@ -192,7 +210,7 @@ export function Activity() {
           <Logo />
         </a>
         <div>
-          <a id="back" href={home(locale) + origin} aria-label={t.back}>
+          <a id="back" href={home(locale) + (continued ? '#words' : origin)} aria-label={t.back}>
             <span aria-hidden="true">←</span> {branded(t.back)}
           </a>
           <MusicToggle sound={sound} t={copies[locale]} />
@@ -201,23 +219,29 @@ export function Activity() {
       </header>
       <main>
         <FamilyGuide locale={locale} />
-        <section className="family-words" aria-labelledby="family-heading">
-          <div className="family-lead">
-            <span>
-              <Icon name="star" />
-              {family.label}
-            </span>
-            <h2 id="family-heading">{t.head}</h2>
-            <WordGame locale={locale} />
-            <a className="family-lessons" href={home(locale) + '#lessons'}>
-              <Icon name="book" />
-              {copies[locale].lessons} <Icon name="next" />
-            </a>
-          </div>
-        </section>
+        <FruitBasket
+          locale={locale}
+          sound={sound}
+          key={continued ? 'continue' : 'start'}
+          continued={continued}
+          onHub={() => {
+            setSample('fruit')
+            setFromBasket(true)
+          }}
+        />
+        <div className="family-activities">
+          <a className="family-lessons" href="#actions">
+            <Icon name="volume" /> {t.actions}
+            <Icon name="down" />
+          </a>
+          <a className="family-lessons" href={home(locale) + '#lessons'}>
+            <Icon name="book" />
+            {copies[locale].lessons} <Icon name="next" />
+          </a>
+        </div>
         <section className="family-play" id="play-at-home" aria-labelledby="actions">
           <div className="family-lead">
-            <ActionsHeading locale={locale} />
+            <h2 id="actions">{t.actions}</h2>
             <p>{family.lead}</p>
             <a className="family-lessons" href={home(locale) + '#family'}>
               <Icon name="water" />
@@ -263,7 +287,7 @@ export function Activity() {
           </div>
         </section>
         <Moments locale={locale} game={game} />
-        <ParentHub locale={locale} />
+        <ParentHub locale={locale} selected={sample} onSelect={setSample} fromBasket={fromBasket} />
         <Plans locale={locale} />
         <Launch locale={locale} forFamily />
         <section className="family-contact">

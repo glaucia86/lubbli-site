@@ -318,7 +318,7 @@ test('blocked music waits for a gesture and stays off after a manual pause', asy
   await expect(music).toHaveJSProperty('paused', true)
 })
 
-test('Hello Grove loops after the extended section and softens until Tess finishes', async ({
+test('Hello Grove loops after the extended section and softens while the dinosaur speaks', async ({
   page,
   isMobile,
 }) => {
