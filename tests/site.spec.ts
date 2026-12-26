@@ -1,6 +1,7 @@
 import { expect, test as base, type Page } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
+import { activityUrl } from '../content'
 
 const test = base.extend({
   page: async ({ page, baseURL }, use) => {
@@ -40,12 +41,12 @@ async function expectPageFits(page: Page) {
 
 test('localized activity and creator URLs work without losing the parent’s place', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  await page.goto('./')
+  await page.goto('en/')
   for (const [lang, file, title, story] of [
-    ['pt-BR', 'pt-br.html', 'Inglês com Lubbli', 'pt-br/about.html'],
-    ['es', 'es.html', 'Inglés con Lubbli', 'es/about.html'],
-    ['en', '', 'English with Lubbli', 'about.html'],
-  ]) {
+    ['pt-BR', 'pt-br/', 'Inglês com Lubbli', 'pt-br/sobre/'],
+    ['es', 'es/', 'Inglés con Lubbli', 'es/sobre/'],
+    ['en', 'en/', 'English with Lubbli', 'en/about/'],
+  ] as const) {
     await page.locator('#lang').click()
     await page.locator(`#languages button[lang="${lang}"]`).click()
     await expect(page).toHaveTitle(title)
@@ -63,10 +64,10 @@ test('localized activity and creator URLs work without losing the parent’s pla
     await expect(page.locator('.release-email h3')).toContainText(/e-?mail|correo/i)
     await expect(page.locator('#launch input, #launch iframe')).toHaveCount(0)
     await page.locator('#join').click()
-    await expect(page).toHaveURL('familias.html?lang=' + lang + '#launch')
+    await expect(page).toHaveURL(activityUrl(lang) + '#launch')
     await expect(page.locator('.family .wordmark').first()).toBeVisible()
     await page.locator('#back').click()
-    await expect(page).toHaveURL(/#launch$/)
+    await expect(page).toHaveURL(file + '#launch')
     await expect(page.locator('#languages button[aria-pressed="true"]')).toHaveAttribute('lang', lang)
     await page.locator('#about .forward').click()
     await expect(page).toHaveURL((url) => url.pathname === '/lubbli-site/' + story)
@@ -81,16 +82,16 @@ test('localized activity and creator URLs work without losing the parent’s pla
     await page.locator('.creator .btn').click()
     await expect(page).toHaveURL((url) => url.hash === '#top' && url.pathname === '/lubbli-site/' + file)
   }
-  await page.goto('about.html')
+  await page.goto('en/about/')
   await page.locator('#lang').click()
   await page.getByRole('button', { name: 'Português', exact: true }).click()
-  await expect(page).toHaveURL(/pt-br\/about.html$/)
+  await expect(page).toHaveURL('pt-br/sobre/')
 })
 
 test('language, songs and mobile navigation open one panel at a time', async ({ page, isMobile }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   if (isMobile) await page.setViewportSize({ width: 320, height: 568 })
-  await page.goto('./')
+  await page.goto('en/')
   const lang = page.locator('#lang')
   const options = page.locator('#languages')
   const other = page.locator(isMobile ? '.hamb' : '#song-list')
@@ -126,16 +127,16 @@ test('families can read the privacy notice in three languages without loading th
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  await page.goto('./pt-br.html')
+  await page.goto('pt-br/')
   const footerLink = page.locator('footer .privacy-link')
   await expect(footerLink).toHaveText('Privacidade e LGPD')
   await footerLink.click()
-  await expect(page).toHaveURL('pt-br/privacy.html')
+  await expect(page).toHaveURL('pt-br/privacidade/')
   await page.locator('.privacy-body nav [href="#camera"]').click()
   for (const [lang, file, title] of [
-    ['pt-BR', 'pt-br/privacy.html', 'Privacidade e LGPD'],
-    ['es', 'es/privacy.html', 'Privacidad y LGPD'],
-    ['en', 'privacy.html', 'Privacy and the LGPD'],
+    ['pt-BR', 'pt-br/privacidade/', 'Privacidade e LGPD'],
+    ['es', 'es/privacidad/', 'Privacidad y LGPD'],
+    ['en', 'en/privacy/', 'Privacy and the LGPD'],
   ]) {
     if (lang !== 'pt-BR') {
       await page.locator('#lang').click()
@@ -159,7 +160,7 @@ test('mobile store badges and adventure fit above a touch navigation bar', async
 }) => {
   test.skip(!isMobile)
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  await page.goto('./pt-br.html')
+  await page.goto('pt-br/')
   const dock = page.locator('.mobile-dock')
   const badges = page.locator('.hero-stores a')
   await expect(badges).toHaveCount(2)
@@ -199,7 +200,7 @@ test('a tall touch screen with a wide layout viewport keeps phone controls and a
   test.skip(!isMobile)
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.setViewportSize({ width: 980, height: 1768 })
-  await page.goto('./')
+  await page.goto('en/')
   const dock = page.locator('.mobile-dock')
   const preview = page.locator('.handset')
   const title = page.locator('.tour-title')
@@ -242,7 +243,7 @@ test('a tall touch screen with a wide layout viewport keeps phone controls and a
 test('the Portuguese opening plays the current Tess recording at a content-versioned URL', async ({
   page,
 }) => {
-  await page.goto('pt-br.html#top')
+  await page.goto('pt-br/#top')
   const wav = readFileSync('public/assets/hello.wav')
   const version = createHash('sha256').update(wav).digest('hex').slice(0, 12)
   const voice = page.waitForResponse('**/assets/hello.wav?v=' + version)
@@ -277,11 +278,11 @@ test('Hello Grove starts by default and remembers the music switch across pages'
   const music = await observeHelloGrove(page)
   const toggle = page.locator('#sound')
   let pausedAt = 0
-  for (const path of ['pt-br.html', 'familias.html?lang=pt-BR', 'about.html', 'pt-br/privacy.html']) {
+  for (const path of ['pt-br/', 'pt-br/familias/', 'en/about/', 'pt-br/privacidade/']) {
     await page.goto(path)
     await expect(toggle).toBeInViewport({ ratio: 1 })
     await expectPageFits(page)
-    if (path.startsWith('familias')) {
+    if (path === 'pt-br/familias/') {
       await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR')
       await page.locator('#listen').click()
       await expect(toggle).toHaveAttribute('aria-pressed', 'false')
@@ -291,7 +292,7 @@ test('Hello Grove starts by default and remembers the music switch across pages'
     await expect(toggle).toHaveAttribute('aria-pressed', 'true')
     await expect(music).toHaveJSProperty('paused', false)
     const time = () => music.evaluate((el: HTMLAudioElement) => el.currentTime)
-    if (path === 'pt-br.html') {
+    if (path === 'pt-br/') {
       await expect.poll(time).toBeGreaterThan(1)
       await toggle.click()
       await expect(music).toHaveJSProperty('paused', true)
@@ -305,7 +306,7 @@ test('Hello Grove starts by default and remembers the music switch across pages'
 test('blocked music waits for a gesture and stays off after a manual pause', async ({ page }) => {
   const music = await observeHelloGrove(page, true)
   const toggle = page.locator('#sound')
-  await page.goto('./')
+  await page.goto('en/')
   await expect(music).toHaveJSProperty('paused', true)
   await expect(toggle).toHaveAttribute('aria-pressed', 'false')
   await page.locator('#hi').click()
@@ -323,7 +324,7 @@ test('Hello Grove loops after the extended section and softens while the dinosau
   isMobile,
 }) => {
   const music = await observeHelloGrove(page)
-  await page.goto('./')
+  await page.goto('en/')
   await expect(page.locator('#sound')).toHaveAttribute('aria-pressed', 'true')
   await expect(music).toHaveJSProperty('loop', true)
   await expect(music).toHaveJSProperty('paused', false)
@@ -360,7 +361,7 @@ test('island exploration, family activity, menu and privacy work with a keyboard
   isMobile,
 }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  await page.goto('./')
+  await page.goto('en/')
   if (isMobile) {
     await page.locator('.hamb').click()
     await expectPageFits(page)
@@ -390,11 +391,11 @@ test('island exploration, family activity, menu and privacy work with a keyboard
 
 test('a direct family link needs no 3D engine or sign-in', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  await page.goto('index.html#family', { waitUntil: 'networkidle' })
+  await page.goto('en/#family', { waitUntil: 'networkidle' })
   await expect(page.locator('#family-activity')).toBeInViewport()
   await expect(page.locator('#cinema')).toBeHidden()
   await page.locator('#family-activity').click()
-  await expect(page).toHaveURL('familias.html?lang=en')
+  await expect(page).toHaveURL('en/families/')
   await expect(page.locator('#print')).toBeVisible()
   await page.locator('#back').click()
   await expect(page).toHaveURL(/#family$/)
@@ -407,7 +408,7 @@ test('opening fits compact, landscape, phone and tablet widths, even without Web
     HTMLCanvasElement.prototype.getContext = () => null
   })
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  await page.goto('pt-br.html')
+  await page.goto('pt-br/')
   for (const [width, height] of [
     [320, 568],
     [740, 360],
@@ -433,7 +434,7 @@ test('opening fits compact, landscape, phone and tablet widths, even without Web
 })
 test('parents can try the app on the phone, teach a word and take it home', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  await page.goto('pt-br.html#how')
+  await page.goto('pt-br/#how')
   const phone = page.locator('#sample-screen')
   await expect(phone).toHaveAttribute('data-scene', '0')
   await phone.locator('.nest').click()
@@ -442,7 +443,7 @@ test('parents can try the app on the phone, teach a word and take it home', asyn
   await phone.locator('.tutor button').click()
   await expect(phone).toHaveAttribute('data-scene', '3')
   await expect(phone.locator('.memory')).toContainText('Mimi')
-  await expect(phone.locator('a')).toHaveAttribute('href', '/lubbli-site/familias.html?lang=pt-BR')
+  await expect(phone.locator('a')).toHaveAttribute('href', '/lubbli-site/pt-br/familias/')
   await phone.locator('.tour-toggle').click()
   await expect(phone).toHaveAttribute('data-scene', '0')
   await phone.locator('.tour-toggle').click()

@@ -6,9 +6,9 @@ const { en } = copies
 test.use({ reducedMotion: 'reduce' })
 
 for (const [lang, path, sizeGesture, moveGesture, speech] of [
-  ['en', './', 'two fingers', 'one finger', 'Speech recognition'],
-  ['pt-BR', 'pt-br.html', 'dois dedos', 'um dedo', 'reconhecimento de fala'],
-  ['es', 'es.html', 'dos dedos', 'un dedo', 'reconocimiento de voz'],
+  ['en', 'en/', 'two fingers', 'one finger', 'Speech recognition'],
+  ['pt-BR', 'pt-br/', 'dois dedos', 'um dedo', 'reconhecimento de fala'],
+  ['es', 'es/', 'dos dedos', 'un dedo', 'reconocimiento de voz'],
 ] as const) {
   test(`the Android test update is separate from the web controls in ${lang}`, async ({ page }) => {
     const t = copies[lang]
@@ -67,7 +67,7 @@ test('AR starts only on request and a denied session leaves the 3D demo availabl
       },
     })
   })
-  await page.goto('./')
+  await page.goto('en/')
   const requests = () => page.evaluate(() => Reflect.get(window, 'arRequests'))
   const start = page.locator('#start-ar')
   await expect(start).toBeVisible()
@@ -94,7 +94,7 @@ test('AR starts only on request and a denied session leaves the 3D demo availabl
 
 test('a browser without AR can open the ordinary 3D demo', async ({ page }) => {
   await page.addInitScript(() => Object.defineProperty(navigator, 'xr', { value: undefined }))
-  await page.goto('./#demo')
+  await page.goto('en/#demo')
   await expect(page.locator('#webar')).toContainText(en.arFallback)
   await expect(page.locator('#start-ar')).toBeHidden()
   const play = page.locator('#webar .open')
@@ -116,7 +116,7 @@ test('Quick Look links an image to a local USDZ served with its model type', asy
       return token === 'ar' || supports.call(this, token)
     }
   })
-  await page.goto('./')
+  await page.goto('en/')
   const link = page.locator('#webar a[rel="ar"]')
   await expect(page.locator('#webar .table-tip')).toContainText('Quick Look')
   await expect(page.locator('#webar .open')).toBeVisible()

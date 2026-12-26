@@ -1,17 +1,8 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import {
-  asset,
-  home,
-  copies,
-  locales,
-  activityUrl,
-  privacyUrl,
-  requestedLocale,
-  type Copy,
-  type Locale,
-} from '../content'
+import { asset, copies, activityUrl, privacyUrl, type Copy, type Locale } from '../content'
+import { usePageLanguage } from './use-page-language'
 import { Icon } from './art'
 import { branded } from './brand'
 import { stores, launchForms } from './launch-config'
@@ -211,60 +202,12 @@ function Questions({ t, locale }: { t: Copy; locale: Locale }) {
   )
 }
 
-function updateHomeMetadata(locale: Locale) {
-  // Use the published origin in the export, even when previewing on localhost.
-  const canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]')
-  const url = new URL(home(locale), canonical?.href ?? location.href)
-  const image = new URL(asset('lumi-' + locale.toLowerCase() + '.jpg'), url)
-  const t = copies[locale]
-  document.documentElement.lang = locale
-  document.title = t.h1 + ' ' + t.end
-  if (canonical) canonical.href = url.href
-
-  function meta(selector: string, value: string) {
-    document.head.querySelectorAll<HTMLMetaElement>(selector).forEach((tag) => {
-      tag.content = value
-    })
-  }
-  meta('meta[name="description"]', t.meta)
-  meta('meta[property="og:title"], meta[name="twitter:title"]', document.title)
-  meta('meta[property="og:description"], meta[name="twitter:description"]', t.meta)
-  meta('meta[property="og:image"], meta[name="twitter:image"]', image.href)
-  meta('meta[property="og:url"]', url.href)
-  meta('meta[property="og:locale"]', { en: 'en_US', 'pt-BR': 'pt_BR', es: 'es_ES' }[locale])
-}
-
-function replaceHomeLanguage(locale: Locale) {
-  const url = new URL(location.href)
-  url.pathname = home(locale)
-  url.searchParams.delete('lang')
-  window.history.replaceState(window.history.state, '', url)
-}
-
 export function Home({ initialLocale }: { initialLocale: Locale }) {
-  const [locale, setLocale] = useState(initialLocale)
+  const { locale, change } = usePageLanguage(initialLocale, 'home')
   const [demo, setDemo] = useState<'puddle' | 'stage' | null>(null)
   const [ar, setAR] = useState(false)
   const sound = useSound()
   const t = copies[locale]
-  useEffect(() => {
-    function restoreLanguage() {
-      const current = locales.find((lang) => home(lang) === location.pathname) ?? initialLocale
-      const requested = requestedLocale(current)
-      if (requested !== current) replaceHomeLanguage(requested)
-      setLocale(requested)
-    }
-    restoreLanguage()
-    window.addEventListener('popstate', restoreLanguage)
-    return () => window.removeEventListener('popstate', restoreLanguage)
-  }, [initialLocale])
-  useEffect(() => updateHomeMetadata(locale), [locale])
-
-  function change(lang: Locale) {
-    // Keep the adventure mounted so a change of language never resets a turn.
-    replaceHomeLanguage(lang)
-    setLocale(lang)
-  }
   const play = () => setDemo('puddle')
   return (
     <>

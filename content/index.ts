@@ -1,12 +1,13 @@
 import en from './en.json'
 import pt from './pt-BR.json'
 import es from './es.json'
+import { basePath, home, activityUrl, storyUrl, privacyUrl, type Locale, type Section } from './routes'
+
+export * from './routes'
 
 export const copies = { en, 'pt-BR': pt, es }
-export type Locale = keyof typeof copies
 export type Copy = typeof en
 export const locales = Object.keys(copies) as Locale[]
-export const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '/lubbli-site'
 export const asset = (file: string) => basePath + '/assets/' + file
 const audioVersions: Record<string, string> = JSON.parse(process.env.NEXT_PUBLIC_AUDIO_VERSIONS ?? '{}')
 export function hasAudioAsset(file: string) {
@@ -16,16 +17,17 @@ export function audioAsset(file: string) {
   const version = audioVersions[file]
   return asset(file) + (version ? '?v=' + version : '')
 }
-const extension = process.env.NODE_ENV === 'development' ? '' : '.html'
-export function home(locale: Locale) {
-  return basePath + '/' + (locale === 'en' ? '' : locale.toLowerCase() + extension)
+
+export function pageInfo(locale: Locale, page: 'home' | Section) {
+  const t = copies[locale]
+  return {
+    home: { title: t.h1 + ' ' + t.end, description: t.meta, path: home },
+    family: {
+      title: 'Lubbli · ' + t.activity.head,
+      description: t.activity.description,
+      path: activityUrl,
+    },
+    story: { title: t.origin + ' · Glaucia Lemos', description: t.story.meta, path: storyUrl },
+    privacy: { title: t.privacyTitle + ' · Lubbli', description: t.pSite, path: privacyUrl },
+  }[page]
 }
-export const activityUrl = (locale: Locale) => basePath + '/familias' + extension + '?lang=' + locale
-export function requestedLocale(defaultLocale: Locale) {
-  const lang = new URLSearchParams(location.search).get('lang')
-  return locales.find((locale) => locale === lang) ?? defaultLocale
-}
-export const storyUrl = (locale: Locale) =>
-  basePath + (locale === 'en' ? '' : '/' + locale.toLowerCase()) + '/about' + extension
-export const privacyUrl = (locale: Locale) =>
-  basePath + (locale === 'en' ? '' : '/' + locale.toLowerCase()) + '/privacy' + extension

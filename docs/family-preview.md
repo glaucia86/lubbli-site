@@ -8,13 +8,13 @@ Com as dependências instaladas, execute `npm run typecheck`, `npm run build` e 
 
 | Experiência | English | Português | Español |
 | --- | --- | --- | --- |
-| Ementa | [Island](http://127.0.0.1:4173/lubbli-site/#lessons) | [Ilha](http://127.0.0.1:4173/lubbli-site/pt-br.html#lessons) | [Isla](http://127.0.0.1:4173/lubbli-site/es.html#lessons) |
-| Aventura 03 | [Two cups](http://127.0.0.1:4173/lubbli-site/#family) | [Dois copos](http://127.0.0.1:4173/lubbli-site/pt-br.html#family) | [Dos vasos](http://127.0.0.1:4173/lubbli-site/es.html#family) |
-| Aventura 04 · Início | [The fruit basket](http://127.0.0.1:4173/lubbli-site/#words) | [A cesta de frutas](http://127.0.0.1:4173/lubbli-site/pt-br.html#words) | [La cesta de frutas](http://127.0.0.1:4173/lubbli-site/es.html#words) |
-| Aventura 04 · Famílias | [Both rounds](http://127.0.0.1:4173/lubbli-site/familias.html?lang=en#family-heading) | [As duas rodadas](http://127.0.0.1:4173/lubbli-site/familias.html?lang=pt-BR#family-heading) | [Las dos rondas](http://127.0.0.1:4173/lubbli-site/familias.html?lang=es#family-heading) |
-| Área de responsáveis | [Families](http://127.0.0.1:4173/lubbli-site/familias.html?lang=en#family-guide) | [Famílias](http://127.0.0.1:4173/lubbli-site/familias.html?lang=pt-BR#family-guide) | [Familias](http://127.0.0.1:4173/lubbli-site/familias.html?lang=es#family-guide) |
-| Parent Hub | [Week](http://127.0.0.1:4173/lubbli-site/familias.html?lang=en#parent-hub) | [Semana](http://127.0.0.1:4173/lubbli-site/familias.html?lang=pt-BR#parent-hub) | [Semana](http://127.0.0.1:4173/lubbli-site/familias.html?lang=es#parent-hub) |
-| Android no Brasil | [Plans](http://127.0.0.1:4173/lubbli-site/familias.html?lang=en#plans) | [Planos](http://127.0.0.1:4173/lubbli-site/familias.html?lang=pt-BR#plans) | [Planes](http://127.0.0.1:4173/lubbli-site/familias.html?lang=es#plans) |
+| Ementa | [Island](http://127.0.0.1:4173/lubbli-site/en/#lessons) | [Ilha](http://127.0.0.1:4173/lubbli-site/pt-br/#lessons) | [Isla](http://127.0.0.1:4173/lubbli-site/es/#lessons) |
+| Aventura 03 | [Two cups](http://127.0.0.1:4173/lubbli-site/en/#family) | [Dois copos](http://127.0.0.1:4173/lubbli-site/pt-br/#family) | [Dos vasos](http://127.0.0.1:4173/lubbli-site/es/#family) |
+| Aventura 04 · Início | [The fruit basket](http://127.0.0.1:4173/lubbli-site/en/#words) | [A cesta de frutas](http://127.0.0.1:4173/lubbli-site/pt-br/#words) | [La cesta de frutas](http://127.0.0.1:4173/lubbli-site/es/#words) |
+| Aventura 04 · Famílias | [Both rounds](http://127.0.0.1:4173/lubbli-site/en/families/#family-heading) | [As duas rodadas](http://127.0.0.1:4173/lubbli-site/pt-br/familias/#family-heading) | [Las dos rondas](http://127.0.0.1:4173/lubbli-site/es/familias/#family-heading) |
+| Área de responsáveis | [Families](http://127.0.0.1:4173/lubbli-site/en/families/#family-guide) | [Famílias](http://127.0.0.1:4173/lubbli-site/pt-br/familias/#family-guide) | [Familias](http://127.0.0.1:4173/lubbli-site/es/familias/#family-guide) |
+| Parent Hub | [Week](http://127.0.0.1:4173/lubbli-site/en/families/#parent-hub) | [Semana](http://127.0.0.1:4173/lubbli-site/pt-br/familias/#parent-hub) | [Semana](http://127.0.0.1:4173/lubbli-site/es/familias/#parent-hub) |
+| Android no Brasil | [Plans](http://127.0.0.1:4173/lubbli-site/en/families/#plans) | [Planos](http://127.0.0.1:4173/lubbli-site/pt-br/familias/#plans) | [Planes](http://127.0.0.1:4173/lubbli-site/es/familias/#plans) |
 
 ## A cesta de frutas · 04
 
@@ -59,7 +59,7 @@ Os dois planos pagos incluem até três perfis por instalação e Together no me
 | Três formulários válidos e distintos | Ir ao aviso de lançamento. O formulário só carrega quando um adulto escolhe abri-lo. |
 | Google Play verificada | Experimentar grátis no aplicativo. O convite leva à página da loja para Android no Brasil. |
 
-Para revisar o [modelo da Brevo sem envio](http://127.0.0.1:4173/lubbli-site/familias.html?lang=pt-BR&preview=brevo#launch), use dados fictícios. Os parâmetros de simulação só funcionam em ambiente local. Para verificar as transições, use builds locais separados com links fictícios e intercepte todas as requisições externas. Mantenha a exportação de revisão sem esses links. O [roteiro da Brevo](brevo.md) descreve o que validar antes de abrir a lista.
+Para revisar o [modelo da Brevo sem envio](http://127.0.0.1:4173/lubbli-site/pt-br/familias/?preview=brevo#launch), use dados fictícios. Os parâmetros de simulação só funcionam em ambiente local. Para verificar as transições, use builds locais separados com links fictícios e intercepte todas as requisições externas. Mantenha a exportação de revisão sem esses links. O [roteiro da Brevo](brevo.md) descreve o que validar antes de abrir a lista.
 
 ## Verificações
 

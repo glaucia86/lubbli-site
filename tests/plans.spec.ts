@@ -1,11 +1,12 @@
 import { expect, test } from '@playwright/test'
+import { activityUrl } from '../content'
 
 test('parents explicitly open Brazilian Android prices in any language without choosing a plan', async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.setViewportSize({ width: 320, height: 700 })
-  await page.goto('./familias.html?lang=en#plans')
+  await page.goto('en/families/#plans')
   const plans = page.locator('#plans')
   const control = plans.getByRole('button', { name: 'View Android plans for Brazil' })
   await expect(control).toHaveAttribute('aria-expanded', 'false')
@@ -42,12 +43,12 @@ test('parents explicitly open Brazilian Android prices in any language without c
       'terminar el acceso de pago',
       'Ver planes para Android en Brasil',
     ],
-  ]) {
+  ] as const) {
     if (lang !== 'en') {
       await page.locator('#family-lang').click()
       await page.locator('#languages button[lang="' + lang + '"]').click()
     }
-    await expect(page).toHaveURL('familias.html?lang=' + lang + '#android-brasil')
+    await expect(page).toHaveURL(activityUrl(lang) + '#android-brasil')
     await expect(plans.getByRole('button')).toHaveAttribute('aria-expanded', 'true')
     await expect(comparison).toContainText(market)
     await expect(cards).toHaveCount(3)
@@ -70,7 +71,7 @@ test('parents explicitly open Brazilian Android prices in any language without c
     await expect(page.locator('iframe')).toHaveCount(0)
     expect(await plans.evaluate((section) => section.scrollWidth <= section.clientWidth)).toBe(true)
     await plans.getByRole('button').click()
-    await expect(page).toHaveURL('familias.html?lang=' + lang + '#plans')
+    await expect(page).toHaveURL(activityUrl(lang) + '#plans')
     await expect(plans).not.toContainText('R$')
     await plans.getByRole('button', { name: show }).click()
   }
@@ -79,7 +80,7 @@ test('parents explicitly open Brazilian Android prices in any language without c
 test('a Brazilian Android comparison link keeps the family game printable and fits tablet rotation', async ({
   page,
 }) => {
-  await page.goto('./familias.html?lang=pt-BR#android-brasil')
+  await page.goto('pt-br/familias/#android-brasil')
   const plans = page.locator('#plans')
   await expect(plans.getByRole('article')).toHaveCount(3)
   for (const [width, height] of [

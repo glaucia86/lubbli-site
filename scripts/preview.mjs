@@ -21,7 +21,7 @@ createServer(async (req, res) => {
   try {
     const path = decodeURIComponent(new URL(req.url, 'http://localhost').pathname)
     if (!path.startsWith(base)) throw new Error('missing prefix')
-    const file = resolve(root, path.slice(base.length) || 'index.html')
+    const file = resolve(root, path.slice(base.length) + (path.endsWith('/') ? 'index.html' : ''))
     if (!file.startsWith(root + sep)) throw new Error('outside preview')
     const body = await readFile(file)
     const type = types[file.split('.').pop()] ?? 'application/octet-stream'

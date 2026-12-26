@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { activityUrl } from '../content'
 
 test('families can explore a fictional week, switch languages and get back to Two cups', async ({
   page,
@@ -6,7 +7,7 @@ test('families can explore a fictional week, switch languages and get back to Tw
 }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   if (isMobile) await page.setViewportSize({ width: 320, height: 670 })
-  await page.goto('pt-br.html#family')
+  await page.goto('pt-br/#family')
   const teaser = page.locator('#parent-teaser')
   await expect(teaser).toContainText('Premium')
   await expect(teaser.locator('strong[lang="en"]')).toHaveText(['Water, please!', 'Juice, please!'])
@@ -27,7 +28,7 @@ test('families can explore a fictional week, switch languages and get back to Tw
 
   const hub = page.locator('#parent-hub')
   const week = hub.locator('#hub-week')
-  await expect(page).toHaveURL('familias.html?lang=pt-BR#parent-hub')
+  await expect(page).toHaveURL('pt-br/familias/#parent-hub')
   await expect(hub).toBeInViewport()
   await expect(hub).toContainText('dados fictícios')
   await expect(hub.getByRole('button', { pressed: true })).toContainText('Dois copos')
@@ -44,25 +45,19 @@ test('families can explore a fictional week, switch languages and get back to Tw
   ])
 
   for (const [lang, sample, game, idea, back] of [
-    ['en', 'Fictional examples', 'fruit basket', 'Draw both fruits', '/lubbli-site/#family'],
-    [
-      'es',
-      'datos ficticios',
-      'cesta de frutas',
-      'Dibujen las dos frutas',
-      '/lubbli-site/es.html#family',
-    ],
+    ['en', 'Fictional examples', 'fruit basket', 'Draw both fruits', '/lubbli-site/en/#family'],
+    ['es', 'datos ficticios', 'cesta de frutas', 'Dibujen las dos frutas', '/lubbli-site/es/#family'],
     [
       'pt-BR',
       'dados fictícios',
       'cesta de frutas',
       'Desenhem as duas frutas',
-      '/lubbli-site/pt-br.html#family',
+      '/lubbli-site/pt-br/#family',
     ],
-  ]) {
+  ] as const) {
     await page.locator('#family-lang').click()
     await page.locator(`#languages button[lang="${lang}"]`).click()
-    await expect(page).toHaveURL('familias.html?lang=' + lang + '#parent-hub')
+    await expect(page).toHaveURL(activityUrl(lang) + '#parent-hub')
     await expect(hub).toContainText(sample)
     await expect(hub.getByRole('button', { pressed: true })).toContainText(game)
     await expect(week).toContainText(idea)
@@ -76,6 +71,6 @@ test('families can explore a fictional week, switch languages and get back to Tw
   await expect(hub).toBeHidden()
   await page.emulateMedia({ media: 'screen' })
   await hub.getByRole('link').click()
-  await expect(page).toHaveURL('pt-br.html#family')
+  await expect(page).toHaveURL('pt-br/#family')
   await expect(page.locator('#family')).toBeInViewport()
 })

@@ -24,7 +24,7 @@ export function InnerHeader({ locale, page }: { locale: Locale; page: 'story' | 
       <LanguageMenu
         locale={locale}
         label={t.lang}
-        change={(lang) => location.assign(path(lang) + location.hash)}
+        change={(lang) => location.assign(path(lang) + location.search + location.hash)}
       />
     </header>
   )

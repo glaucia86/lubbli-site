@@ -52,7 +52,7 @@ test('the home picnic continues in Families by keyboard and opens example 04', a
     await expect(page.locator('html')).toHaveAttribute('data-spoken', clip)
   }
 
-  await page.goto('pt-br.html#words')
+  await page.goto('pt-br/#words')
   await expect(page.locator('#motion')).toHaveAttribute('aria-label', copies['pt-BR'].resumeScene)
   const game = page.locator('.fruit-game')
   const apple = game.locator('[data-fruit="apple"]')
@@ -67,23 +67,21 @@ test('the home picnic continues in Families by keyboard and opens example 04', a
   await page.keyboard.press('Tab')
   await expect(apple).toBeFocused()
   await changeLanguage(page, 'es')
-  await expect(page).toHaveURL('es.html#words')
+  await expect(page).toHaveURL('es/#words')
   await expectBasket(game, 'hint', '')
   await apple.press('Space')
   await expectBasket(game, 'ready', 'apple')
   await changeLanguage(page, 'en')
-  await expect(page).toHaveURL('./#words')
+  await expect(page).toHaveURL('en/#words')
   await expectBasket(game, 'ready', 'apple')
   await expectLayout(game)
   await game.locator('.fruit-continue').press('Enter')
 
-  await expect(page).toHaveURL(
-    (url) => url.pathname.endsWith('/familias.html') && url.searchParams.get('lang') === 'en',
-  )
+  await expect(page).toHaveURL('en/families/#family-heading')
   await expectBasket(game, 'choose', 'apple')
   await hear('Apple or banana?', 'which-fruit')
   await expect(game).toBeInViewport()
-  await expect(page.locator('#back')).toHaveAttribute('href', /#words$/)
+  await expect(page.locator('#back')).toHaveAttribute('href', '/lubbli-site/en/#words')
   const sharedUrl = page.url()
 
   await changeLanguage(page, 'pt-BR')
@@ -140,7 +138,7 @@ test('a direct visit starts both rounds, even without audio or sensors', async (
     }
   })
   await page.setViewportSize({ width: 320, height: 640 })
-  await page.goto('familias.html?lang=pt-BR#family-heading')
+  await page.goto('pt-br/familias/#family-heading')
   await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR')
   await expect(page.locator('.topic-game')).toHaveCount(0)
   const game = page.locator('#fruit-basket .fruit-game')

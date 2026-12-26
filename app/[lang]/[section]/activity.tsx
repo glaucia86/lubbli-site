@@ -1,15 +1,8 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import {
-  activityUrl,
-  asset,
-  audioAsset,
-  home,
-  copies,
-  requestedLocale,
-  type Locale,
-} from '../../../content'
+import { asset, audioAsset, home, copies, type Locale } from '../../../content'
+import { usePageLanguage } from '../../../components/use-page-language'
 import { Logo, branded } from '../../../components/brand'
 import { Icon } from '../../../components/art'
 import { ParentHub } from '../../../components/parent-hub'
@@ -157,9 +150,9 @@ function Moments({ locale, game }: { locale: Locale; game: Game }) {
   )
 }
 
-export function Activity() {
+export function Activity({ initialLocale }: { initialLocale: Locale }) {
   const sound = useSound()
-  const [locale, setLocale] = useState<Locale>('en')
+  const { locale, change } = usePageLanguage(initialLocale, 'family')
   const [origin, setOrigin] = useState('#family')
   const [continued, setContinued] = useState(false)
   const [sample, setSample] = useState<'fruit' | 'cups'>('cups')
@@ -169,10 +162,8 @@ export function Activity() {
   const family = familyCopy[locale]
   useEffect(() => {
     const readLocation = () => {
-      const lang = requestedLocale('en')
-      setLocale(lang)
       if (location.hash === continuePicnic) {
-        window.history.replaceState(window.history.state, '', activityUrl(lang) + '#family-heading')
+        window.history.replaceState(window.history.state, '', '#family-heading')
         setContinued(true)
         requestAnimationFrame(() => {
           const section = document.getElementById('fruit-basket')
@@ -189,22 +180,14 @@ export function Activity() {
               ? '#words'
               : '#family',
       )
-      document.documentElement.lang = lang
     }
     readLocation()
     window.addEventListener('pageshow', readLocation)
     return () => window.removeEventListener('pageshow', readLocation)
   }, [])
-  function change(lang: Locale) {
-    window.history.replaceState(window.history.state, '', activityUrl(lang) + location.hash)
-    document.documentElement.lang = lang
-    setLocale(lang)
-  }
 
   return (
     <div className="family">
-      <title>{'Lubbli · ' + t.head}</title>
-      <meta name="description" content={t.description} />
       <header className="family-bar" id="top">
         <a className="brand" id="logo" href={home(locale)}>
           <Logo />

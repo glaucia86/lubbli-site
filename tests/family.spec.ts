@@ -1,9 +1,8 @@
 import { expect, test } from '@playwright/test'
 import { approvedForms, publishedStores } from '../components/launch-config'
-import { familyCopy } from '../app/(english)/familias/family-copy'
+import { familyCopy } from '../app/[lang]/[section]/family-copy'
 import { launchCopy } from '../components/launch-copy'
-
-const locales = ['en', 'pt-BR', 'es'] as const
+import { activityUrl, home, locales } from '../content'
 
 test('a missing or untrusted URL never enables a signup or a fake store badge', () => {
   const base = 'https://example.sibforms.com/serve/' + 'a'.repeat(44)
@@ -42,7 +41,7 @@ test('direct links keep the game printable and language changes preserve the ret
     external.push(url.hostname)
     return route.abort()
   })
-  await page.goto('./familias.html?lang=pt-BR')
+  await page.goto('pt-br/familias/')
   await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR')
   await page.locator('#listen').click()
   await expect(page.locator('#listen')).toContainText(familyCopy['pt-BR'].replay)
@@ -53,8 +52,12 @@ test('direct links keep the game printable and language changes preserve the ret
     await page.locator('#family-lang').click()
     await page.locator(`#languages button[lang="${lang}"]`).click()
     await expect(page.locator('html')).toHaveAttribute('lang', lang)
-    await expect(page).toHaveURL('familias.html?lang=' + lang)
-    await expect(page.locator('#back')).toHaveAttribute('href', /#family$/)
+    await expect(page).toHaveURL(activityUrl(lang))
+    await expect(page.locator('#back')).toHaveAttribute('href', home(lang) + '#family')
+    await expect(page.locator('link[rel=canonical]')).toHaveAttribute(
+      'href',
+      'https://glaucia86.github.io' + activityUrl(lang),
+    )
     await expect(page.locator('.family-instructions li')).toHaveCount(3)
     await expect(page.locator('.family-instructions')).toContainText('Jump!')
     for (const [label, heading] of copy.moments) {
@@ -97,14 +100,14 @@ test('selected word carries through listening, family examples and the printable
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  await page.goto('./familias.html?lang=en')
+  await page.goto('en/families/')
   const footer = page.getByRole('contentinfo')
   await expect(footer).toBeVisible()
   await expect(footer.locator('a[href="#launch"]')).toBeVisible()
   for (const [id, word, lang, story] of [
-    ['dance', 'Dance!', 'pt-BR', 'pt-br/about.html'],
-    ['spin', 'Spin!', 'es', 'es/about.html'],
-    ['jump', 'Jump!', 'en', 'about.html'],
+    ['dance', 'Dance!', 'pt-BR', 'pt-br/sobre/'],
+    ['spin', 'Spin!', 'es', 'es/sobre/'],
+    ['jump', 'Jump!', 'en', 'en/about/'],
   ] as const) {
     const button = page.getByRole('button', { name: word, exact: true })
     await button.press('Enter')
@@ -145,17 +148,17 @@ test('launch links preserve context and only an explicit adult action can load a
     calls.push(route.request().url())
     return route.fulfill({ contentType: 'text/html', body: '<p>Local fixture</p>' })
   })
-  await page.goto('./familias.html?lang=es#launch')
-  await expect(page.locator('#back')).toHaveAttribute('href', '/lubbli-site/es.html#launch')
+  await page.goto('es/familias/#launch')
+  await expect(page.locator('#back')).toHaveAttribute('href', '/lubbli-site/es/#launch')
   await page.locator('#family-lang').click()
   await page.locator('#languages button[lang="pt-BR"]').click()
-  await expect(page.locator('#back')).toHaveAttribute('href', '/lubbli-site/pt-br.html#launch')
-  await expect(page).toHaveURL('familias.html?lang=pt-BR#launch')
+  await expect(page.locator('#back')).toHaveAttribute('href', '/lubbli-site/pt-br/#launch')
+  await expect(page).toHaveURL('pt-br/familias/#launch')
   const letter = page.locator('.release-alerts')
   const privacy = letter.locator('summary')
   await expect(letter.locator('.release-privacy')).toHaveAttribute(
     'href',
-    '/lubbli-site/pt-br/privacy.html#email',
+    '/lubbli-site/pt-br/privacidade/#email',
   )
   const steps = letter.locator('ol')
   const copy = launchCopy['pt-BR']
@@ -190,7 +193,7 @@ test('launch links preserve context and only an explicit adult action can load a
     await expect(page.locator('.release-pending')).toHaveText(launchCopy['pt-BR'].pending)
     await expect(letter.locator('a.btn')).toHaveAttribute(
       'href',
-      /(?:pt-br\.html#family|^https:\/\/play\.google\.com\/store\/apps\/details)/,
+      /(?:pt-br\/#family|^https:\/\/play\.google\.com\/store\/apps\/details)/,
     )
     await expect(page.locator('input,form,iframe')).toHaveCount(0)
     await page.locator('.release-alerts summary').click()
@@ -219,7 +222,7 @@ test('local launch preview accepts sample input but cannot submit it or load Bre
     return route.abort()
   })
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  await page.goto('./familias.html?lang=pt-BR&preview=brevo#launch')
+  await page.goto('pt-br/familias/?preview=brevo#launch')
   const panel = page.locator('#release-notify')
   const draft = panel.locator('.release-draft')
   await expect(draft).toHaveAttribute('lang', 'pt-BR')
@@ -243,7 +246,7 @@ test('local launch preview accepts sample input but cannot submit it or load Bre
     await expect(consent).not.toBeChecked()
     await consent.check()
     await expect(draft.getByRole('button', { name: t.send })).toBeDisabled()
-    await expect(page).toHaveURL('familias.html?lang=pt-BR&preview=brevo#launch')
+    await expect(page).toHaveURL('pt-br/familias/?preview=brevo#launch')
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
   }
   await page.reload()

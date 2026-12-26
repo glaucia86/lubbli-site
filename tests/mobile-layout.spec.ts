@@ -29,7 +29,7 @@ async function checkOpening(page: Page, width: number, height: number) {
 }
 
 test('the opening wave keeps a centered, usable link to the app preview', async ({ page }) => {
-  await page.goto('pt-br.html')
+  await page.goto('pt-br/')
   await page.evaluate(() => document.fonts.ready)
   const arrow = page.locator('.hero .more')
   await expect(arrow).toHaveAccessibleName('Como funciona')
@@ -58,7 +58,7 @@ test('the opening wave keeps a centered, usable link to the app preview', async 
 })
 
 test('curved section edges stay clear of content on phones, tablets and desktop', async ({ page }) => {
-  await page.goto('pt-br.html')
+  await page.goto('pt-br/')
   await page.evaluate(() => document.fonts.ready)
   for (const [width, height] of [
     [390, 844],
@@ -104,7 +104,7 @@ test('curved section edges stay clear of content on phones, tablets and desktop'
 test('phone controls stay readable when browser bars or the reported pointer change', async ({
   page,
 }) => {
-  await page.goto('./')
+  await page.goto('en/')
   await page.evaluate(() => document.fonts.ready)
   for (const [w, h] of [
     [384, 694],
@@ -125,7 +125,7 @@ test('tablets keep store links, navigation and the playable preview when rotated
   page,
   hasTouch,
 }) => {
-  await page.goto('pt-br.html')
+  await page.goto('pt-br/')
   await page.evaluate(() => document.fonts.ready)
   if (!hasTouch) {
     for (const [width, height] of [

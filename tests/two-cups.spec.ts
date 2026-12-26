@@ -25,7 +25,7 @@ test('families take turns serving drinks and can play with just the keyboard', a
       .slice(0, 12)
     await expect.poll(() => clips.at(-1)).toBe(name + '.wav?v=' + version)
   }
-  await page.goto('pt-br.html#lessons')
+  await page.goto('pt-br/#lessons')
   // The reduced-motion preference takes effect once React has attached the controls.
   await expect(page.locator('#motion')).toHaveAttribute('aria-label', copies['pt-BR'].resumeScene)
   const cupsLesson = page.locator('.lesson-picker button').last()

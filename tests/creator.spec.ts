@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { copies } from '../content'
+import { activityUrl, copies, locales, storyUrl } from '../content'
 
 test('the creator’s story connects games, engineering and play on a device in each language', async ({
   page,
@@ -7,13 +7,9 @@ test('the creator’s story connects games, engineering and play on a device in 
 }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   if (isMobile) await page.setViewportSize({ width: 320, height: 670 })
-  for (const [lang, prefix] of [
-    ['en', ''],
-    ['pt-BR', 'pt-br/'],
-    ['es', 'es/'],
-  ] as const) {
+  for (const lang of locales) {
     const t = copies[lang]
-    await page.goto(prefix + 'about.html')
+    await page.goto(storyUrl(lang))
     await expect(page.locator('.creator-start')).toContainText('Carmen Sandiego')
     await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', t.story.meta)
     await expect(page.locator('.creator-engineering')).toContainText('Microsoft')
@@ -40,9 +36,6 @@ test('the creator’s story connects games, engineering and play on a device in 
     await next.press('Enter')
     await prev.press('Enter')
     await expect(page.locator('#book-text h3')).toHaveText(t.story.pages[0][0])
-    await expect(page.locator('.story-actions .forward')).toHaveAttribute(
-      'href',
-      '/lubbli-site/familias.html?lang=' + lang,
-    )
+    await expect(page.locator('.story-actions .forward')).toHaveAttribute('href', activityUrl(lang))
   }
 })

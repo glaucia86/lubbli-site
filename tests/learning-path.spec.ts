@@ -8,7 +8,7 @@ test('the proposed cycle spans twelve adventures and separates the pilot from th
 }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   if (isMobile) await page.setViewportSize({ width: 320, height: 670 })
-  await page.goto('pt-br.html#lessons')
+  await page.goto('pt-br/#lessons')
   await expect(page.locator('#motion')).toHaveAttribute('aria-label', copies['pt-BR'].resumeScene)
   const path = page.locator('#lessons')
   const parts = path.locator('.chapter-picker button')
@@ -84,9 +84,9 @@ test('the eleven introductions cover 22 distinct targets before the party review
 })
 
 for (const [url, locale, inside, above] of [
-  ['./#lessons', 'en', 'inside the box', 'on the lid'],
-  ['pt-br.html#lessons', 'pt-BR', 'dentro da caixa', 'em cima da tampa'],
-  ['es.html#lessons', 'es', 'dentro de la caja', 'sobre la tapa'],
+  ['en/#lessons', 'en', 'inside the box', 'on the lid'],
+  ['pt-br/#lessons', 'pt-BR', 'dentro da caixa', 'em cima da tampa'],
+  ['es/#lessons', 'es', 'dentro de la caja', 'sobre la tapa'],
 ] as const) {
   test(
     'the hiding place keeps the leaf in place without sensors · ' + locale,

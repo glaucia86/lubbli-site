@@ -6,7 +6,7 @@ A lista é para **adultos que querem saber quando o aplicativo estará disponív
 
 ### Conferir o desenho do formulário sem abrir inscrições
 
-Depois de `npm run build` e `npm run preview`, confira a [prévia na página inicial](http://127.0.0.1:4173/lubbli-site/pt-br.html?preview=brevo#launch) ou a página para famílias em [português](http://127.0.0.1:4173/lubbli-site/familias.html?lang=pt-BR&preview=brevo#launch), [inglês](http://127.0.0.1:4173/lubbli-site/familias.html?lang=en&preview=brevo#launch) ou [espanhol](http://127.0.0.1:4173/lubbli-site/familias.html?lang=es&preview=brevo#launch). Use apenas dados fictícios, como `alex@example.com`.
+Depois de `npm run build` e `npm run preview`, confira a [prévia na página inicial](http://127.0.0.1:4173/lubbli-site/pt-br/?preview=brevo#launch) ou a página para famílias em [português](http://127.0.0.1:4173/lubbli-site/pt-br/familias/?preview=brevo#launch), [inglês](http://127.0.0.1:4173/lubbli-site/en/families/?preview=brevo#launch) ou [espanhol](http://127.0.0.1:4173/lubbli-site/es/familias/?preview=brevo#launch). Use apenas dados fictícios, como `alex@example.com`.
 
 O parâmetro `preview=brevo` só funciona em `localhost`, `127.0.0.1` ou `[::1]`. A simulação mantém o envio desativado e não carrega a Brevo, mesmo com as três URLs configuradas. Trocar o idioma do aviso limpa os campos. No site publicado, a aparência dos campos depende do modelo criado na Brevo. Valide cada versão no painel antes da ativação.
 
@@ -14,7 +14,7 @@ O parâmetro `preview=brevo` só funciona em `localhost`, `127.0.0.1` ou `[::1]`
 
 1. Abra o [cadastro oficial da Brevo](https://onboarding.brevo.com/account/register). Escolha o plano **Grátis**. Use um e-mail profissional sob seu controle.
 2. Confirme o endereço pelo link recebido. Complete o perfil da organização com dados verdadeiros e faça as verificações que a Brevo solicitar. Confira o endereço que aparecerá no rodapé das mensagens antes de qualquer envio.
-3. Se o cadastro pedir o site, informe [a página pública do Lubbli](https://glaucia86.github.io/lubbli-site/). Guarde senhas, códigos e dados da conta fora do repositório, do chat e das capturas compartilhadas.
+3. Se o cadastro pedir o site, informe [a página pública do Lubbli](https://glaucia86.github.io/lubbli-site/en/). Guarde senhas, códigos e dados da conta fora do repositório, do chat e das capturas compartilhadas.
 4. Consulte o [limite atual do plano gratuito](https://help.brevo.com/hc/pt/articles/208580669). O plano prevê 300 e-mails por dia, inclui a marca da Brevo e tem limites de automação. Reserve parte do saldo para os e-mails de confirmação.
 
 ## 2. Receber mensagens e configurar o remetente
@@ -108,7 +108,7 @@ As variáveis são **públicas**. O Next.js incorpora os valores ao gerar o site
 
 O [validador](../components/launch-config.ts) exige três URLs distintas no domínio permitido. Ele só confere o formato, sem consultar a conta. O [componente de disponibilidade](../components/launch.tsx) só carrega o formulário quando o adulto escolhe receber avisos. A própria Brevo trata os dados e as respostas. O site não armazena e-mails.
 
-1. Faça uma prévia local com `npm run build` e `npm run preview`. Abra [a área adulta](http://127.0.0.1:4173/lubbli-site/familias.html?lang=pt-BR#launch). Confira também `?lang=en` e `?lang=es`. Depois de encerrar a prévia, execute `npm test -- tests/family.spec.ts`.
+1. Faça uma prévia local com `npm run build` e `npm run preview`. Abra [a área adulta](http://127.0.0.1:4173/lubbli-site/pt-br/familias/#launch). Confira também as versões em [inglês](http://127.0.0.1:4173/lubbli-site/en/families/#launch) e [espanhol](http://127.0.0.1:4173/lubbli-site/es/familias/#launch). Depois de encerrar a prévia, execute `npm test -- tests/family.spec.ts`.
 2. No navegador, teste as telas pequena e grande sem o parâmetro de prévia. Abra a página e brinque antes de tocar no convite. Nenhuma requisição de cadastro deve sair. Com as três URLs de teste configuradas, verifique se o botão abre o formulário acima dos detalhes de privacidade. Confira a troca de idioma do aviso, a abertura do formulário em outra aba e a alternativa de contato em caso de falha.
 3. Com endereços de teste próprios e consentidos, confira confirmação nos três idiomas, plataforma, país em branco, link repetido ou vencido, reenvio, cancelamento antes do lançamento e exclusão pelo prazo. Não use dados de famílias reais nos testes. Confira os resultados na Brevo. Os testes locais não demonstram entrega de e-mail ou retenção no fornecedor.
 4. Só após validar a conta, a rotina de exclusão e o conteúdo, disponibilize as URLs de produção ao passo de build do [GitHub Actions](../.github/workflows/pages.yml). Em **Settings → Secrets and variables → Actions → Variables**, use os três nomes públicos acima. Verifique que o fluxo encaminha essas variáveis ao build. Gere e publique novamente, conferindo os três idiomas. Para fechar a lista, retire as variáveis, publique novamente e desative os formulários na Brevo. Continue respeitando as inscrições já confirmadas.

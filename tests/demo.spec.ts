@@ -4,7 +4,7 @@ test('pause freezes the jump, rest and sound are independent, and replay starts 
   page,
 }) => {
   await page.clock.install()
-  await page.goto('./')
+  await page.goto('en/')
   await expect(page.locator('#motion')).toBeVisible()
   const launch = page.locator('#play-puddle')
   const scene = page.locator('#stage')
@@ -28,7 +28,7 @@ test('pause freezes the jump, rest and sound are independent, and replay starts 
   await expect(scene).toHaveAttribute('data-step', 'finish')
   await expect(scene.locator('#at-home')).toHaveAttribute(
     'href',
-    '/lubbli-site/familias.html?lang=en#play-at-home',
+    '/lubbli-site/en/families/#play-at-home',
   )
   await scene.locator('#repeat').click()
   await expect(scene).toHaveAttribute('data-step', 'intro')
@@ -50,7 +50,7 @@ test('illustrated help repeats the example and hands play back in the selected l
       },
     })
   })
-  await page.goto('pt-br.html')
+  await page.goto('pt-br/')
   await expect(page.locator('#webar .table-tip')).toBeVisible()
   await page.locator('#play-puddle').click()
   const scene = page.locator('#stage')
@@ -63,7 +63,7 @@ test('illustrated help repeats the example and hands play back in the selected l
   await expect(scene).toHaveAttribute('data-step', 'turn')
   await scene.locator('[data-cmd=jump]').click()
   await scene.locator('#at-home').click()
-  await expect(page).toHaveURL('familias.html?lang=pt-BR#play-at-home')
+  await expect(page).toHaveURL('pt-br/familias/#play-at-home')
   await expect(page.locator('#play-at-home')).toBeInViewport()
   await expect(page.locator('.family-instructions')).toContainText('Jump!')
   await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR')

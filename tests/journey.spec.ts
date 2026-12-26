@@ -19,7 +19,7 @@ test('map and camera-free table share the selected mission and its sticker', asy
       },
     })
   })
-  await page.goto('./#journey')
+  await page.goto('en/#journey')
   const map = page.locator('#journey')
   await map.locator('.place').nth(2).press('Enter')
   await map.getByRole('button', { name: 'AR preview' }).press('Enter')
@@ -40,7 +40,7 @@ test('small-screen illustrated preview distinguishes future missions', async ({ 
   await page.addInitScript(() => {
     HTMLCanvasElement.prototype.getContext = () => null
   })
-  await page.goto('pt-br.html#journey')
+  await page.goto('pt-br/#journey')
   const map = page.locator('#journey')
   await map.locator('.place').nth(1).click()
   await map.getByRole('button', { name: 'Prévia em RA' }).click()

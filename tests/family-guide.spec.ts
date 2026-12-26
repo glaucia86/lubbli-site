@@ -6,16 +6,16 @@ test.use({ reducedMotion: 'reduce' })
 test('the family shortcut works before playing and keeps the app invitation separate from prices', async ({
   page,
 }) => {
-  await page.goto('pt-br.html')
+  await page.goto('pt-br/')
   await expect(page.locator('#motion')).toHaveAttribute('aria-label', copies['pt-BR'].resumeScene)
   await page.locator('header a[href$="#family-guide"]:visible').first().press('Enter')
-  await expect(page).toHaveURL('familias.html?lang=pt-BR#family-guide')
+  await expect(page).toHaveURL('pt-br/familias/#family-guide')
   const guide = page.locator('#family-guide')
   await expect(guide.getByRole('heading', { level: 1 })).toHaveText('Inglês em família')
   await expect(guide).toBeInViewport()
   await expect(guide.locator('a.btn')).toHaveAttribute(
     'href',
-    /(?:pt-br\.html#family|#launch|^https:\/\/play\.google\.com\/store\/apps\/details\?id=.+)$/,
+    /(?:pt-br\/#family|#launch|^https:\/\/play\.google\.com\/store\/apps\/details\?id=.+)$/,
   )
   await expect(guide.locator('nav a')).toHaveCount(3)
   for (const area of ['play-at-home', 'parent-hub', 'plans']) {
