@@ -2,7 +2,7 @@
 
 A lista é para **adultos que querem saber quando o aplicativo estará disponível**. A atividade em família funciona mesmo com a lista fechada. A publicação do site e o envio de uma campanha são ações separadas.
 
-**Inscrições fechadas** — enquanto a conta e os três formulários estiverem em preparação, deixe as variáveis de formulário ausentes. O convite principal leva à brincadeira de Dois copos no navegador. O contato pelo LinkedIn fica em uma área separada. Não há campo de e-mail nem requisição à Brevo na página pública.
+**Inscrições fechadas** — enquanto a conta e os três formulários estiverem em preparação, deixe as variáveis de formulário ausentes. O convite principal leva à atividade *Água ou suco?* no navegador. O contato pelo LinkedIn fica em uma área separada. Não há campo de e-mail nem requisição à Brevo na página pública.
 
 ### Conferir o desenho do formulário sem abrir inscrições
 

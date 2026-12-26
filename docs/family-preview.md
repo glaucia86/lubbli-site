@@ -9,7 +9,7 @@ Com as dependências instaladas, execute `npm run typecheck`, `npm run build` e 
 | Experiência | English | Português | Español |
 | --- | --- | --- | --- |
 | Ementa | [Island](http://127.0.0.1:4173/lubbli-site/en/#lessons) | [Ilha](http://127.0.0.1:4173/lubbli-site/pt-br/#lessons) | [Isla](http://127.0.0.1:4173/lubbli-site/es/#lessons) |
-| Aventura 03 | [Two cups](http://127.0.0.1:4173/lubbli-site/en/#family) | [Dois copos](http://127.0.0.1:4173/lubbli-site/pt-br/#family) | [Dos vasos](http://127.0.0.1:4173/lubbli-site/es/#family) |
+| Aventura 03 | [Water or juice?](http://127.0.0.1:4173/lubbli-site/en/#family) | [Água ou suco?](http://127.0.0.1:4173/lubbli-site/pt-br/#family) | [¿Agua o zumo?](http://127.0.0.1:4173/lubbli-site/es/#family) |
 | Aventura 04 · Início | [The fruit basket](http://127.0.0.1:4173/lubbli-site/en/#words) | [A cesta de frutas](http://127.0.0.1:4173/lubbli-site/pt-br/#words) | [La cesta de frutas](http://127.0.0.1:4173/lubbli-site/es/#words) |
 | Aventura 04 · Famílias | [Both rounds](http://127.0.0.1:4173/lubbli-site/en/families/#family-heading) | [As duas rodadas](http://127.0.0.1:4173/lubbli-site/pt-br/familias/#family-heading) | [Las dos rondas](http://127.0.0.1:4173/lubbli-site/es/familias/#family-heading) |
 | Área de responsáveis | [Families](http://127.0.0.1:4173/lubbli-site/en/families/#family-guide) | [Famílias](http://127.0.0.1:4173/lubbli-site/pt-br/familias/#family-guide) | [Familias](http://127.0.0.1:4173/lubbli-site/es/familias/#family-guide) |
@@ -32,8 +32,8 @@ O [acervo editorial](vocabulario-futuro.md) reúne as 36 palavras do antigo jogo
 ## Da palavra à brincadeira
 
 1. **O esconderijo.** Use o atalho da ilha ou abra o quarto capítulo e escolha a aventura 11. Com uma caixa e uma folha, peça *Put it in the box.* A criança pode apontar. Escolha *on* e mude para a mesa ilustrada. A folha continua sobre a tampa. Abra a pista e volte para *in*. Troquem de papel. A pista fica disponível sem áudio, câmera ou microfone. A WebAR com câmera opcional é uma experiência separada em `#demo`.
-2. **No lanche.** Na aventura 03, abra *Dois copos*. Sirvam a bebida do filhote e invertam os papéis. A sugestão abaixo da atividade liga o pedido à próxima refeição. Na aventura 07, o atalho leva à demonstração de movimentos. Ao atravessar a poça na abertura, *Brincar em casa* leva à proposta com um brinquedo em `#play-at-home`.
-3. **Para os responsáveis.** Em *Dois copos*, abra a semana de exemplo e confira se ela começa na aventura 03. Alterne entre as aventuras 03 e 04 e mude de idioma. Os exemplos do Parent Hub ilustram um benefício planejado do Premium. São fictícios, sem pontuação, cadastro, gravação de voz ou vínculo com uma criança.
+2. **No lanche.** Na aventura 03, abram *Água ou suco?*, sirvam a bebida do filhote e invertam os papéis. A sugestão abaixo da atividade liga o pedido à próxima refeição. Na aventura 07, o atalho leva à demonstração de movimentos. Ao atravessar a poça na abertura, *Brincar em casa* leva à proposta com um brinquedo em `#play-at-home`.
+3. **Para os responsáveis.** Em *Água ou suco?*, abra a semana de exemplo e confira se ela começa na aventura 03. Alterne entre as aventuras 03 e 04 e mude de idioma. Os exemplos do Parent Hub ilustram um benefício planejado do Premium. São fictícios, sem pontuação, cadastro, gravação de voz ou vínculo com uma criança.
 4. **Perguntas frequentes.** Em `#faq`, confira aprendizagem, segurança e planos. O site funciona por toque e teclado. Somente o protótipo Android reconhece *Jump!* e *Dance!* localmente, na aventura 07, em 3D e RA. *Hello!* é uma gravação que pode ser repetida.
 
 <p align="center">

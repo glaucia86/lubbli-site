@@ -1,3 +1,5 @@
+import { copies } from '../content'
+
 export const chapters = [
   {
     title: ['The first nest', 'O primeiro ninho', 'El primer nido'],
@@ -23,12 +25,12 @@ export const chapters = [
         examples: ['Leaf!', 'A flower, please.', 'Can you find a leaf for the nest?'],
       },
       {
-        title: ['Two cups', 'Dois copos', 'Dos vasos'],
+        title: [copies.en.prompt, copies['pt-BR'].prompt, copies.es.prompt],
         terms: 'water · juice',
         scene: [
-          'Two cups sit on the table. Your child listens for water or juice, serves the dinosaur and gets a turn to order.',
-          'Dois copos surgem na mesa. A criança ouve se o filhote quer água ou suco, serve a bebida e depois faz seu pedido.',
-          'Hay dos vasos en la mesa. Tu peque escucha si el dinosaurio pide agua o jugo, le sirve y luego hace su propio pedido.',
+          'Your child listens to the dinosaur’s order, serves water or juice and then gets a turn to ask for a drink.',
+          'A criança ouve o pedido do filhote, serve água ou suco e depois escolhe o que quer pedir em inglês.',
+          'Tu peque escucha al dinosaurio, le sirve agua o zumo y luego pide su bebida en inglés.',
         ],
         examples: ['Water!', 'Water, please.', 'Can I have some water, please?'],
       },

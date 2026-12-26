@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test'
 import { activityUrl, copies, locales, storyUrl } from '../content'
 
-test('the creator’s story connects games, engineering and play on a device in each language', async ({
+test('the creator’s story connects language learning and applied AI in each language', async ({
   page,
   isMobile,
 }) => {
@@ -11,9 +11,33 @@ test('the creator’s story connects games, engineering and play on a device in 
     const t = copies[lang]
     await page.goto(storyUrl(lang))
     await expect(page.locator('.creator-start')).toContainText('Carmen Sandiego')
+    await expect(page.locator('.creator-start')).toContainText(/gamifi/i)
     await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', t.story.meta)
-    await expect(page.locator('.creator-engineering')).toContainText('Microsoft')
-    await expect(page.locator('.creator-engineering')).toContainText('WebXR')
+    await page.getByRole('link', { name: t.story.projects }).press('Enter')
+    await expect(page).toHaveURL(/#engineering$/)
+    const profile = page.getByRole('region', { name: 'Applied AI Engineer' })
+    await expect(profile.locator('h2')).toBeInViewport()
+    await expect(profile).not.toContainText('Principal Software Engineer')
+    await expect(profile).toContainText('Microsoft')
+    await expect(profile).toContainText(t.story.leadership)
+    await expect(profile).toContainText('Model Context Protocol (MCP)')
+    await expect(profile.getByTitle(/WebXR/)).toHaveAttribute(
+      'href',
+      'https://github.com/glaucia86/lubbli-site',
+    )
+    await expect(profile.getByRole('link', { name: /Sabor da Maria/ })).toHaveAttribute(
+      'href',
+      'https://github.com/glaucia86/sabor-da-maria-hermes-agent',
+    )
+    await expect(profile.getByRole('link', { name: t.story.search })).toHaveAttribute(
+      'href',
+      'https://github.com/glaucia86/rag-search-ingestion-langchainjs-gemini',
+    )
+    await expect(profile).toContainText('Salim Laimeche')
+    await expect(profile.getByTitle(/Building Agentic AI Apps/)).toHaveAttribute(
+      'href',
+      /^https:\/\/www\.packtpub\.com\/.*9781806700936$/,
+    )
     await expect(page.locator('.note-quote')).toContainText(t.quote)
     await expect(page.locator('body')).not.toContainText(/\bLubbli\b/, { useInnerText: true })
     await page.locator('.story-open').press('Enter')

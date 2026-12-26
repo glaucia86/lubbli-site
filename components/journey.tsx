@@ -18,7 +18,7 @@ const journeyCopy = {
     jump: 'Watch the dinosaur jump on the table. At home, say “Jump!” and make a toy hop, too.',
     dance: 'Try “Dance!” and “Jump!” in a different order. Can you and your child follow along?',
     planned:
-      'AR for Two cups is in development. Play the illustrated version together here on the site.',
+      'AR for this adventure is in development. Play the illustrated version together here on the site.',
     try: 'Explore AR with a grown-up',
   },
   'pt-BR': {
@@ -30,7 +30,7 @@ const journeyCopy = {
     jump: 'Veja o dinossaurinho pular na mesa. Em casa, diga “Jump!” e faça um brinquedo pular também.',
     dance: 'Alterne entre “Dance!” e “Jump!”. Vocês conseguem acompanhar os movimentos juntos?',
     planned:
-      'A versão de Dois copos em RA está em desenvolvimento. Já dá para brincar juntos na prévia ilustrada.',
+      'A versão desta aventura em RA está em desenvolvimento. Já dá para brincar juntos na prévia ilustrada.',
     try: 'Explorar a RA com um adulto',
   },
   es: {
@@ -42,7 +42,7 @@ const journeyCopy = {
     jump: 'Mira cómo salta el dinosaurio en la mesa. En casa, di “Jump!” y haz saltar un juguete.',
     dance: 'Combina “Dance!” y “Jump!” en distinto orden. ¿Pueden seguir juntos los movimientos?',
     planned:
-      'La versión de Dos vasos en RA está en desarrollo. Ya pueden jugar juntos en la vista ilustrada.',
+      'La versión de esta aventura en RA está en desarrollo. Ya pueden jugar juntos en la vista ilustrada.',
     try: 'Explorar la RA con un adulto',
   },
 }
@@ -389,7 +389,7 @@ export function Journey({
               <Icon name={preview ? 'table' : 'play'} />
               {preview ? (stop === 1 ? t.planned : copy.preview) : t.available}
             </span>
-            <h3>{[t.stop1, t.stop2, t.stop3][stop]}</h3>
+            <h3>{[t.stop1, t.prompt, t.stop3][stop]}</h3>
             <p>
               {preview
                 ? [copy.jump, copy.planned, copy.dance][stop]

@@ -29,11 +29,13 @@ test('families take turns serving drinks and can play with just the keyboard', a
   // The reduced-motion preference takes effect once React has attached the controls.
   await expect(page.locator('#motion')).toHaveAttribute('aria-label', copies['pt-BR'].resumeScene)
   const cupsLesson = page.locator('.lesson-picker button').last()
+  await expect(cupsLesson).toContainText('Água ou suco?')
   await cupsLesson.press('Enter')
   await expect(cupsLesson).toHaveAttribute('aria-pressed', 'true')
   await page.locator('#island-lesson a').press('Enter')
   await expect(page).toHaveURL(/#family$/)
   const preview = page.locator('.picnic')
+  await expect(preview).toHaveAccessibleName('Água ou suco?')
   async function checkFamilySpacing() {
     const gap = await page.locator('#family .wrap').evaluate((grid) => {
       const bottom = Math.max(

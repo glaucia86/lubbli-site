@@ -104,42 +104,73 @@ function Storybook({ locale }: { locale: Locale }) {
 function Engineering({ locale }: { locale: Locale }) {
   const t = copies[locale].story
   return (
-    <section className="creator-engineering">
+    <section className="creator-engineering" id="engineering" aria-labelledby="engineering-title">
       <div className="wrap">
         <div className="career-lead">
           <p className="story-kicker">
             <span aria-hidden="true">&lt;/&gt;</span> Glaucia Lemos
           </p>
-          <h2>{t.career}</h2>
+          <h2 id="engineering-title" lang="en">
+            <span>Applied AI</span> Engineer
+          </h2>
           <p>{t.bio}</p>
-          <p className="career-community" lang="en">
-            Microsoft MVP · OpenAI Codex Ambassador · Devin Ambassador
-          </p>
-          <a href="https://glaucialemos.dev/en/sobre">{t.profile} ↗</a>
+          <p>{t.leadership}</p>
+          <a href="https://glaucialemos.dev/en/projetos">{t.profile} ↗</a>
+        </div>
+        <div className="career-projects">
+          <a href="https://github.com/glaucia86/sabor-da-maria-hermes-agent">
+            <svg viewBox="0 0 72 72" aria-hidden="true">
+              <path fill="#ffcb54" d="M7 43a29 29 0 0 1 58 0Z" />
+              <path d="M17 34q3-9 13-11" stroke="white" strokeWidth="5" strokeLinecap="round" />
+              <circle cx="36" cy="9" r="5" fill="#ff977b" />
+              <path fill="#ff977b" d="M2 47h68l-9 9H11Z" />
+              <path fill="#fff1cf" d="M21 60h30v5H21Z" />
+            </svg>
+            <h3 lang="pt-BR">Sabor da Maria ↗</h3>
+            <p>{t.kitchen}</p>
+          </a>
+          <a href="https://github.com/glaucia86/rag-search-ingestion-langchainjs-gemini">
+            <svg viewBox="0 0 72 72" aria-hidden="true">
+              <path fill="#ecf8ff" d="M10 5h32l14 14v46H10Z" />
+              <path fill="#90efff" d="M42 5v14h14Z" />
+              <path
+                d="M19 23h15M19 33h19M19 43h9"
+                stroke="#6140a8"
+                strokeWidth="4"
+                strokeLinecap="round"
+              />
+              <path d="m55 51 10 12" stroke="#92edd1" strokeWidth="8" strokeLinecap="round" />
+              <circle cx="47" cy="42" r="14" fill="#31265b" stroke="#92edd1" strokeWidth="6" />
+            </svg>
+            <h3>{t.search} ↗</h3>
+            <p>{t.rag}</p>
+          </a>
         </div>
         <div className="career-details">
-          <div>
-            <Icon name="globe" />
-            <h3>{t.teaching}</h3>
+          <a href="https://github.com/Azure-Samples/serverless-chat-langchainjs/commit/0af3f35c9e6e378229867d62c248fa2a1645de0b">
+            <h3>
+              <Icon name="globe" />
+              {t.microsoft} ↗
+            </h3>
             <p>{t.advocacy}</p>
-          </div>
-          <div>
-            <Icon name="book" />
-            <h3>{t.writing}</h3>
+          </a>
+          <a
+            href="https://www.packtpub.com/en-us/product/building-agentic-ai-apps-with-nextjs-and-typescript-9781806700936"
+            title="Building Agentic AI Apps with Next.js and TypeScript"
+          >
+            <h3>
+              <Icon name="book" />
+              {t.writing} ↗
+            </h3>
             <p>{t.book}</p>
-            <a
-              lang="en"
-              href="https://www.packtpub.com/en-us/product/building-agentic-ai-apps-with-nextjs-and-typescript-9781806700936"
-            >
-              Building Agentic AI Apps with Next.js and TypeScript ↗
-            </a>
-          </div>
-          <div>
-            <Icon name="table" />
-            <h3>{t.tech}</h3>
+          </a>
+          <a href="https://github.com/glaucia86/lubbli-site" title="Next.js · Three.js · WebXR">
+            <h3>
+              <Icon name="table" />
+              {t.tech} ↗
+            </h3>
             <p>{t.stack}</p>
-            <a href="https://github.com/glaucia86/lubbli-site">{t.code} ↗</a>
-          </div>
+          </a>
         </div>
       </div>
     </section>
@@ -166,6 +197,10 @@ export function Story({ locale }: { locale: Locale }) {
               <a className="story-open" href="#storybook">
                 <Icon name="book" />
                 {t.story.read}
+                <Icon name="arrow" />
+              </a>
+              <a className="forward" href="#engineering">
+                {t.story.projects}
                 <Icon name="arrow" />
               </a>
             </div>

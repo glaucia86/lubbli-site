@@ -377,7 +377,7 @@ test('island exploration, family activity, menu and privacy work with a keyboard
     await page.locator('.place').nth(i).press('Enter')
     await expect(page.locator('.place').nth(i)).toHaveAttribute('aria-pressed', 'true')
     await expect(page.locator('.mission h3')).toHaveText(
-      ['Puddle crossing', 'Two cups', 'Dance clearing'][i],
+      ['Puddle crossing', 'Water or juice?', 'Dance clearing'][i],
     )
   }
   await expect(page.locator('#moment')).toContainText('3/3')

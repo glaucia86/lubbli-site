@@ -22,7 +22,7 @@ const copy = {
     example: 'Planned feature · Fictional examples',
     activities: 'This week’s adventures',
     idea: 'At your next snack',
-    back: 'Back to Two cups',
+    back: 'Back to “Water or juice?”',
     cups: {
       first: 'Monday · Listening',
       heard: (
@@ -69,7 +69,7 @@ const copy = {
     example: 'Recurso planejado · Demonstração com dados fictícios',
     activities: 'Aventuras da semana',
     idea: 'Para o próximo lanche',
-    back: 'Voltar a Dois copos',
+    back: 'Voltar para “Água ou suco?”',
     cups: {
       first: 'Segunda · Ouvir',
       heard: (
@@ -118,7 +118,7 @@ const copy = {
     example: 'Función prevista · Demostración con datos ficticios',
     activities: 'Aventuras de la semana',
     idea: 'Para la próxima merienda',
-    back: 'Volver a Dos vasos',
+    back: 'Volver a «¿Agua o zumo?»',
     cups: {
       first: 'Lunes · Escucha',
       heard: (
@@ -129,7 +129,7 @@ const copy = {
       next: 'Jueves · Hacer un pedido',
       tried: (
         <>
-          Cuando le tocó elegir, señaló el vaso de jugo y escuchó{' '}
+          Cuando le tocó elegir, señaló el vaso de zumo y escuchó{' '}
           <strong lang="en">Juice, please!</strong>
         </>
       ),

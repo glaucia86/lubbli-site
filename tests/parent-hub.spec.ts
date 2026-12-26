@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 import { activityUrl } from '../content'
 
-test('families can explore a fictional week, switch languages and get back to Two cups', async ({
+test('families can explore a fictional week, switch languages and return to the drinks activity', async ({
   page,
   isMobile,
 }) => {
@@ -31,7 +31,7 @@ test('families can explore a fictional week, switch languages and get back to Tw
   await expect(page).toHaveURL('pt-br/familias/#parent-hub')
   await expect(hub).toBeInViewport()
   await expect(hub).toContainText('dados fictícios')
-  await expect(hub.getByRole('button', { pressed: true })).toContainText('Dois copos')
+  await expect(hub.getByRole('button', { pressed: true })).toContainText('Água ou suco?')
   await expect(week.locator('strong[lang="en"]')).toHaveText([
     'water',
     'Juice, please!',

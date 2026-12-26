@@ -24,13 +24,15 @@
 
 # English with Lubbli
 
-**From a first word to a conversation.** The [first cycle](#what-families-can-explore) introduces 22 English words and expressions in four chapters. The first 11 adventures each introduce a pair. The twelfth brings familiar colors, positions and movements together at an island party. In [Two cups](https://glaucia86.github.io/lubbli-site/en/#family), a child can point to a drink, say *Water!*, ask for *Water, please.* or use a longer request. Tap a speech bubble to hear the English, then take turns ordering and serving drinks. The first family pilot is planned around adventures 01, 02, 03 and 07 with a short visit inspired by 12.
+**Lubbli is a gamified language learning app in development for children ages 3–10.** The first language is English. Children follow an adventure map, use new words to help a baby dinosaur and collect stickers along the way.
+
+**From a first word to a conversation.** The [first cycle](#what-families-can-explore) introduces 22 English words and expressions in four chapters. The first 11 adventures each introduce a pair. The twelfth brings familiar colors, positions and movements together at an island party. In [Water or juice?](https://glaucia86.github.io/lubbli-site/en/#family), a child can point to a drink, say *Water!*, ask for *Water, please.* or use a longer request. Tap a speech bubble to hear the English, then take turns ordering and serving drinks. The first family pilot is planned around adventures 01, 02, 03 and 07 with a short visit inspired by 12.
 
 In [The fruit basket](https://glaucia86.github.io/lubbli-site/en/#words), your child helps the dinosaur pack an apple, then gets a turn to ask for fruit. This is a website preview of adventure 04, one of the [12 proposed adventures](https://glaucia86.github.io/lubbli-site/en/#lessons).
 
 **In the playable preview of adventure 07, a baby dinosaur needs help crossing a puddle.** Watch Lubbli jump on the bridge. When it’s your turn, tap the arrow to send the dinosaur over the water. On a phone or tablet, take turns choosing a word and acting it out with a favorite toy.
 
-This is the website and playable preview for **Lubbli**, an English app in development for children ages 3–10. The adventure works with sound off, without a camera, microphone or account. Family instructions are available in three languages. The words children practice stay in English.
+The interactive website preview works with sound off and requires no camera, microphone or account. Family instructions are available in three languages. The words children practice stay in English.
 
 <p align="center">
   <a href="docs/preview-desktop.png"><img src="docs/preview-desktop.png" alt="Lubbli and the baby dinosaur on the desktop homepage" width="74%"></a>
@@ -59,11 +61,11 @@ This is the website and playable preview for **Lubbli**, an English app in devel
   <a href="https://glaucia86.github.io/lubbli-site/en/#how"><img src="docs/preview-app.png" alt="Interactive phone preview of the Magic Nest and the four steps of the journey" width="85%"></a>
 </p>
 
-The [adventure map](https://glaucia86.github.io/lubbli-site/en/#journey) lets you switch between **Map** and **AR preview**. The preview shows the characters on an illustrated table without requesting camera access. Try **Jump!** and **Dance!**, then switch back to see the stickers you collected. [Two cups](https://glaucia86.github.io/lubbli-site/en/#family) is a playable, illustrated taste of adventure 03. Read a request together, serve the dinosaur and swap roles so your child can order a drink. AR for this scene is still in development. Stickers are temporary.
+The [adventure map](https://glaucia86.github.io/lubbli-site/en/#journey) lets you switch between **Map** and **AR preview**. The preview shows the characters on an illustrated table without requesting camera access. Try **Jump!** and **Dance!**, then switch back to see the stickers you collected. [Water or juice?](https://glaucia86.github.io/lubbli-site/en/#family) is a playable, illustrated taste of adventure 03. Read a request together, serve the dinosaur and swap roles so your child can order a drink. AR for this scene is still in development. Stickers are temporary.
 
-The [movement games](https://glaucia86.github.io/lubbli-site/en/families/#play-at-home) pair each command with examples of a child copying, recognizing a cue or leading the game. A single tap doesn’t tell you whether a child recognizes a word or can use it independently.
+The [movement activities](https://glaucia86.github.io/lubbli-site/en/families/#play-at-home) pair each command with examples of a child copying, recognizing a cue or leading the activity. A single tap doesn’t tell you whether a child recognizes a word or can use it independently.
 
-**On phones and tablets**, families can start the adventure and check Google Play and App Store availability on the first screen. Each store button leads to launch details until its verified listing URL is configured. The bottom bar offers shortcuts to Home, App, Map, AR and Family. It hides during the game and AR session.
+**On phones and tablets**, families can start the adventure and check Google Play and App Store availability on the first screen. Each store button leads to launch details until its verified listing URL is configured. The bottom bar offers shortcuts to Home, App, Map, AR and Family. It hides during the activity and AR session.
 
 On tablets, turn the screen sideways to see the story and controls next to the characters. In portrait, the controls sit below the scene. These screenshots show the website in simulated Android tablet and iPad layouts.
 
@@ -78,7 +80,7 @@ The [creator’s story](https://glaucia86.github.io/lubbli-site/en/about/) inclu
 
 On the home page, use the arrow keys to explore the language and music menus and Escape to close them.
 
-**Tess’s voice.** The [opening “Hello!”](public/assets/hello.wav) is the reference for Tess’s English cues. Tess asks *What would you like?* in *Two cups*. The *Spin!* command comes from the same OpenAI Sound recording as *Hello!*. The site uses edits of the Android recordings for *Jump!* and *Dance!* to match the opening more closely. Listen to all three commands alongside *Hello!* before replacing any of them.
+**Tess’s voice.** The [opening “Hello!”](public/assets/hello.wav) is the reference for Tess’s English cues. In *Water or juice?*, Tess asks “What would you like?” The *Spin!* command comes from the same OpenAI Sound recording as *Hello!*. The site uses edits of the Android recordings for *Jump!* and *Dance!* to match the opening more closely. Listen to all three commands alongside *Hello!* before replacing any of them.
 
 ## What families can explore
 
@@ -86,7 +88,7 @@ The [course map](components/learning-path.tsx) uses one [lesson sequence](compon
 
 | Chapter | Adventures | One way to play |
 | --- | --- | --- |
-| The first nest | 01–03 | Point to a drink, then swap roles in *Two cups*. |
+| The first nest | 01–03 | In *Water or juice?*, point to a drink and swap roles. |
 | The picnic | 04–06 | Pick the apple, then ask for an apple or a banana. |
 | Your child takes the lead | 07–09 | Let the child choose *Jump!* or *Dance!* and lead a turn. |
 | The garden and the party | 10–12 | Hide a leaf, then bring positions, colors and movement together. |
@@ -95,7 +97,7 @@ The [course map](components/learning-path.tsx) uses one [lesson sequence](compon
 
 For *Apple or banana?*, your child can point, tap or say *Banana, please!* Either fruit works. A grown-up taps to hand it over and can say *Here you are!*
 
-To play both rounds on the Families page, open [English](https://glaucia86.github.io/lubbli-site/en/families/#family-heading), [Português do Brasil](https://glaucia86.github.io/lubbli-site/pt-br/familias/#family-heading) or [Español](https://glaucia86.github.io/lubbli-site/es/familias/#family-heading). Switching languages keeps the same turn, fruit and basket. Reloading starts a new game.
+To play both rounds on the Families page, open [English](https://glaucia86.github.io/lubbli-site/en/families/#family-heading), [Português do Brasil](https://glaucia86.github.io/lubbli-site/pt-br/familias/#family-heading) or [Español](https://glaucia86.github.io/lubbli-site/es/familias/#family-heading). Switching languages keeps the same turn, fruit and basket. Reloading restarts the activity.
 
 **The hiding place · 11.** Choose **Explore “in” and “on”**. Put the leaf inside the box, move it onto the lid and change scenes. The illustrated table simulates AR without opening the camera. The [3D box](scene/hiding-place.ts) loads on demand, with a picture fallback. A grown-up can read the optional sentence clue. There is no new recording for these phrases. Six prompts cover listening, speaking, optional reading, grammar, lesson practice and taking turns. Writing is a possible future activity.
 
@@ -103,9 +105,9 @@ To play both rounds on the Families page, open [English](https://glaucia86.githu
   <a href="docs/preview-hiding-place.png"><img src="docs/preview-hiding-place.png" alt="Adventure 11 with a leaf inside a box and a family listening prompt in Portuguese" width="95%"></a>
 </p>
 
-**Parent Hub.** After the picnic, open the [sample week](components/parent-hub.tsx) for adventure 04. Families can try the picnic again with drawings of an apple and a banana. *Two cups* opens the example for adventure 03. Both weeks are fictional. The site creates no child profile, score or progress history.
+**Parent Hub.** After the picnic, open the [sample week](components/parent-hub.tsx) for adventure 04. Families can try the picnic again with drawings of an apple and a banana. *Water or juice?* opens the example for adventure 03. Both weeks are fictional. The site creates no child profile, score or progress history.
 
-**Planned Android launch in Brazil.** The [comparison](components/plans.tsx) is in the adult area, separate from the game. Choose **View Android plans for Brazil** to see the free start and the planned monthly family prices in BRL. The [benefits](components/plan-copy.ts) describe what stays free, the available 3D course and what Premium adds through full AR on compatible devices and the Parent Hub. There is no checkout. See the [local review guide](docs/family-preview.md) for routes, prices and release scenarios.
+**Planned Android launch in Brazil.** The [comparison](components/plans.tsx) is in the adult area, separate from the children’s activities. Choose **View Android plans for Brazil** to see the free start and the planned monthly family prices in BRL. The [benefits](components/plan-copy.ts) describe what stays free, the available 3D course and what Premium adds through full AR on compatible devices and the Parent Hub. There is no checkout. See the [local review guide](docs/family-preview.md) for routes, prices and release scenarios.
 
 ## On screen and on the table
 
@@ -135,7 +137,7 @@ flowchart TD
     Browser -->|"Optional USDZ"| Apple["Apple Quick Look"]
     Browser --> Course["Four chapters and twelve adventures"]
     Course -->|"Open adventure 11"| Box["Three.js box or picture"]
-    Course -->|"Two cups"| Teaser["Snack time example"]
+    Course -->|"Water or juice?"| Teaser["Snack time example"]
     Browser --> Home["Family guide and activities"]
     Teaser --> Hub["Fictional Parent Hub week"]
     Browser -->|"Home or Families"| Picnic["The fruit basket · 04"]
@@ -158,11 +160,11 @@ The [phone preview](components/tour.tsx) loads the 3D crossing for the teaching 
 | [Three.js](scene/) | 0.188.0 | Renders the characters, bridge, clearing and hiding place in WebGL 2. |
 | [Playwright Test](playwright.config.ts) | 1.66.1 | Tests the export in Chromium, also checks layouts and the learning and family journeys in Firefox and WebKit, and exercises the scene logic in Node.js. |
 
-See [package.json](package.json) for scripts and [package-lock.json](package-lock.json) for resolved versions. Update the [English](content/en.json), [Brazilian Portuguese](content/pt-BR.json) and [Spanish](content/es.json) copy together. The [game controls](components/play-copy.ts), [family activity](app/%5Blang%5D/%5Bsection%5D/family-copy.ts) and [launch messages](components/launch-copy.ts) have their own translations.
+See [package.json](package.json) for scripts and [package-lock.json](package-lock.json) for resolved versions. Update the [English](content/en.json), [Brazilian Portuguese](content/pt-BR.json) and [Spanish](content/es.json) copy together. The [activity controls](components/play-copy.ts), [family activity](app/%5Blang%5D/%5Bsection%5D/family-copy.ts) and [launch messages](components/launch-copy.ts) have their own translations.
 
 The [editorial archive](docs/vocabulario-futuro.md) preserves 36 words across six themes, with example sentences and family activities in all three languages. The material is available for future lesson planning and stays outside the site build.
 
-**The dinosaur’s voice.** The dinosaur uses Iris from Grok for the six drink requests and thank-you lines in *Two cups* and the four prompts in *The fruit basket*. The longer drink requests have their own recordings. Each tap plays just the phrase in the bubble. Rebuild after replacing a recording in `public/assets/`. The basket checks the audio manifest for each phrase. A missing or unplayable clip leaves the illustrated prompt available.
+**The dinosaur’s voice.** The dinosaur uses Iris from Grok for the six drink requests and thank-you lines in *Water or juice?* and the four prompts in *The fruit basket*. The longer drink requests have their own recordings. Each tap plays just the phrase in the bubble. Rebuild after replacing a recording in `public/assets/`. The basket checks the audio manifest for each phrase. A missing or unplayable clip leaves the illustrated prompt available.
 
 | English phrase | Recording |
 | --- | --- |
@@ -242,10 +244,10 @@ Set `NEXT_PUBLIC_GOOGLE_PLAY_URL` or `NEXT_PUBLIC_APP_STORE_URL` only after veri
 <div align="center">
   <a href="https://github.com/glaucia86"><img src="docs/images/glaucia-lemos.png" width="156" height="156" alt="Glaucia Lemos, creator of Lubbli"></a>
   <h3>Glaucia Lemos</h3>
-  <p><strong>Principal Software Engineer · Applied AI &amp; Agentic Systems</strong></p>
-  <p><strong>Microsoft MVP · Codex Ambassador · Devin Ambassador</strong></p>
-  <p>I build and evaluate AI applications that use retrieval, agents and the Model Context Protocol. I teach developers how to design and test those systems through open-source projects and workshops.</p>
-  <p>Co-author of <a href="https://www.packtpub.com/en-us/product/building-agentic-ai-apps-with-nextjs-and-typescript-9781806700936"><em>Building Agentic AI Apps with Next.js and TypeScript</em></a> with Salim Laimeche.</p>
+  <p><strong>Senior Software Engineer · Applied AI</strong></p>
+  <p>I build agentic applications that connect AI to tools through the Model Context Protocol (MCP). For a year, I led AI transformation at one of Latin America’s largest banks.</p>
+  <p>In <a href="https://github.com/glaucia86/sabor-da-maria-hermes-agent">Sabor da Maria</a>, I connected Hermes Agent to Python tools through MCP to help a cook price dishes. In <a href="https://github.com/glaucia86/rag-search-ingestion-langchainjs-gemini">RAG Search Ingestion</a>, I used LangChain.js and pgvector to retrieve PDF passages that Gemini uses to answer questions.</p>
+  <p>My open source contributions include <a href="https://github.com/Azure-Samples/serverless-chat-langchainjs/pull/19">document search</a> and <a href="https://github.com/Azure-Samples/microblog-ai-remix/pull/36">automated deployments</a>. I also co-wrote <a href="https://www.packtpub.com/en-us/product/building-agentic-ai-apps-with-nextjs-and-typescript-9781806700936"><em>Building Agentic AI Apps with Next.js and TypeScript</em></a> with Salim Laimeche.</p>
   <p>“I want children to learn their first English words and phrases by playing with their parents. And I want it to be so much fun that they ask to play again!”<br><a href="https://glaucia86.github.io/lubbli-site/en/about/">Why I created Lubbli</a></p>
   <p><a href="https://glaucialemos.dev">Website</a> · <a href="https://glaucialemos.hashnode.dev/">Blog</a> · <a href="https://dev.to/glaucia86">DEV Community</a></p>
   <p>
