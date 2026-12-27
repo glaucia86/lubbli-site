@@ -160,10 +160,10 @@ test('the adventure, AR link and app status fit above a touch navigation bar', a
   await page.goto('pt-br/')
   const dock = page.locator('.mobile-dock')
   const ar = page.locator('#see-ar')
-  const status = page.locator('.hero-status')
-  // Store badges wait for a verified listing.
-  await expect(page.locator('.hero-stores')).toHaveCount(0)
-  await expect(status).toContainText(/em desenvolvimento.*Android.*Brasil/)
+  // The build decides between the status, the signup invitation and a verified store.
+  const status = page.locator('.hero-status, .hero-stores a').first()
+  const target = (await status.getAttribute('href'))!
+  await expect(status).toContainText(target.startsWith('http') ? /Play|App Store/ : /em desenvolvimento/)
   for (const [width, height] of [
     [320, 568],
     [412, 915],
@@ -177,8 +177,10 @@ test('the adventure, AR link and app status fit above a touch navigation bar', a
       expect(box.y + box.height).toBeLessThanOrEqual((await dock.boundingBox())!.y)
     }
   }
-  await status.tap()
-  await expect(page.locator('#launch')).toBeInViewport()
+  if (!target.startsWith('http')) {
+    await status.tap()
+    await expect(page.locator('#launch')).toBeInViewport()
+  }
   await page.goto('pt-br/')
   await ar.tap()
   await expect(page.locator('#webar')).toBeInViewport()
@@ -204,7 +206,7 @@ test('a tall touch screen with a wide layout viewport keeps phone controls and a
   const preview = page.locator('.handset')
   const title = page.locator('.tour-title')
   const play = page.locator('#play-puddle')
-  const links = page.locator('#see-ar, .hero-status')
+  const links = page.locator('#see-ar, .hero-status, .hero-stores')
   await expect(dock).toBeInViewport({ ratio: 1 })
   await expectPageFits(page)
   const bar = (await dock.boundingBox())!

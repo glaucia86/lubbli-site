@@ -65,7 +65,7 @@ The [adventure map](https://lubbli.com/en/#journey) lets you switch between **Ma
 
 The [movement activities](https://lubbli.com/en/families/#play-at-home) pair each command with examples of a child copying, recognizing a cue or leading the activity. A single tap doesn’t tell you whether a child recognizes a word or can use it independently.
 
-**The first screen** shows the pair on a table through a phone, labeled as an illustration. Tap the characters to hear *Jump!* and see the dinosaur jump. **See it in augmented reality** leads to the camera options without opening the camera. The app status links to launch details. Store badges replace it once a verified listing URL is configured. On phones and tablets, the bottom bar offers shortcuts to Home, App, Map, AR and Family. It hides during the activity and AR session.
+**The first screen** shows the pair on a table through a phone, labeled as an illustration. Tap the characters to hear *Jump!* and see the dinosaur jump. **See it in augmented reality** leads to the camera options without opening the camera. The app status links to launch details. With all three signup forms configured, it becomes an invitation to the launch alert. Store badges replace it once a verified listing URL is configured. On phones and tablets, the bottom bar offers shortcuts to Home, App, Map, AR and Family. It hides during the activity and AR session.
 
 On tablets, turn the screen sideways to see the story and controls next to the characters. In portrait, the controls sit below the scene. These screenshots show the website in simulated Android tablet and iPad layouts.
 

@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import type { View } from '../scene/view'
-import { asset, type Copy, type Locale } from '../content'
+import { activityUrl, asset, type Copy, type Locale } from '../content'
 import { Icon, wave } from './art'
 import { Logo } from './brand'
-import { stores } from './launch-config'
+import { launchForms, stores } from './launch-config'
+import { launchCopy } from './launch-copy'
 import { StoreLinks } from './launch'
 import type { Sound } from './sound'
 import './hero.css'
@@ -240,6 +241,11 @@ export function Hero({
           <div className="hero-stores">
             <StoreLinks locale={locale} showStores />
           </div>
+        ) : launchForms ? (
+          <a className="hero-status hero-notify" href={activityUrl(locale) + '#launch'}>
+            <small>{t.appStage}</small>
+            {launchCopy[locale].notify}
+          </a>
         ) : (
           <a className="hero-status" href="#launch">
             {t.appStatus}
