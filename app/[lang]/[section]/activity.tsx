@@ -295,12 +295,13 @@ export function Activity({ initialLocale }: { initialLocale: Locale }) {
             <h2>{family.contact}</h2>
             <div className="contact-links">
               <a id="contact" href={'mailto:' + contactEmail}>
-                {t.contact}
+                {t.email}
               </a>
               <a
                 target="_blank"
                 rel="noopener noreferrer"
                 href="https://www.linkedin.com/in/glaucialemos/"
+                aria-label={t.contact}
               >
                 LinkedIn ↗
               </a>

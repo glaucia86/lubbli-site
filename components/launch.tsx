@@ -1,7 +1,17 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { activityUrl, asset, copies, home, locales, privacyUrl, type Locale } from '../content'
+import {
+  activityUrl,
+  asset,
+  cancelUrl,
+  copies,
+  home,
+  locales,
+  privacyUrl,
+  type Locale,
+} from '../content'
+import cancel from '../content/cancel.json'
 import { Icon } from './art'
 import { launchForms, stores } from './launch-config'
 import { launchCopy } from './launch-copy'
@@ -289,6 +299,10 @@ function Alerts({ locale, preview }: { locale: Locale; preview: boolean }) {
           {src || preview ? t.invitation : <span className="release-pending">{t.pending}</span>}{' '}
           <a className="release-privacy" href={privacyUrl(locale) + '#email'}>
             {copies[locale].privacyTitle}
+          </a>
+          {' · '}
+          <a className="release-privacy" href={cancelUrl(locale)}>
+            {cancel[locale].link}
           </a>
         </p>
         {src && (

@@ -7,9 +7,11 @@ import {
   home,
   storyUrl,
   activityUrl,
+  cancelUrl,
   privacyUrl,
   type Locale,
 } from '../content'
+import cancel from '../content/cancel.json'
 import { Logo, branded } from './brand'
 import { Icon } from './art'
 import { Credits } from './credits'
@@ -74,6 +76,7 @@ export function Footer({
             <a href={(family ? '' : activityUrl(locale)) + '#parent-hub'}>Parent Hub</a>
             <a href={(family ? '' : activityUrl(locale)) + '#plans'}>{t.plansLabel}</a>
             <a href={family ? '#launch' : root + '#launch'}>{t.availability}</a>
+            <a href={cancelUrl(locale)}>{cancel[locale].link}</a>
           </div>
           <div>
             <h3>{t.about}</h3>

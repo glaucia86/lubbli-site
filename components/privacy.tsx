@@ -1,4 +1,5 @@
-import { asset, contactEmail, copies, type Locale } from '../content'
+import cancel from '../content/cancel.json'
+import { asset, cancelUrl, contactEmail, copies, type Locale } from '../content'
 import { Icon, wave } from './art'
 import { InnerHeader } from './inner-header'
 import { launchForms } from './launch-config'
@@ -72,6 +73,7 @@ export function Privacy({ locale }: { locale: Locale }) {
                   <p>{second}</p>
                   {id === 'email' && (
                     <div className="privacy-help">
+                      <a href={cancelUrl(locale)}>{cancel[locale].link}</a>
                       <a href={'mailto:' + contactEmail}>{contactEmail}</a>
                       <a href="https://www.brevo.com/legal/privacypolicy/">Brevo ↗</a>
                     </div>

@@ -91,6 +91,8 @@ Antes de compartilhar, adapte também as respostas do formulário. A primeira me
 
 ## 5. Validar cancelamento e exclusão antes de abrir
 
+O [serviço de cancelamento](../cancellation/README.md) recebe os pedidos das três páginas. O código enviado por e-mail vale por dez minutos. Após a validação, o serviço retira o contato da lista de lançamento. A automação de saída limpa os atributos específicos do Lubbli. Mantenha o e-mail de suporte para solicitações manuais.
+
 A exportação estática do site não administra contatos. **Os controles de prazo e de exclusão precisam funcionar na conta antes da ativação pública.**
 
 - Disponibilize um [link de cancelamento](https://help.brevo.com/hc/pt/articles/209553645) na campanha e um caminho para desistir antes de recebê-la, inclusive na confirmação da inscrição. Configure uma página pública de cancelamento ou um endereço de resposta monitorado. Confirme que um cancelamento bloqueia novos envios imediatamente, inclusive os já programados.

@@ -1,6 +1,6 @@
 'use client'
 
-import { copies, home, privacyUrl, storyUrl, type Locale } from '../content'
+import { cancelUrl, copies, home, privacyUrl, storyUrl, type Locale } from '../content'
 import { Icon } from './art'
 import { Logo } from './brand'
 import { LanguageMenu } from './header-menu'
@@ -8,10 +8,10 @@ import { MusicToggle } from './music-toggle'
 import { useSound } from './sound'
 import './inner-header.css'
 
-export function InnerHeader({ locale, page }: { locale: Locale; page: 'story' | 'privacy' }) {
+export function InnerHeader({ locale, page }: { locale: Locale; page: 'story' | 'privacy' | 'cancel' }) {
   const sound = useSound()
   const t = copies[locale]
-  const path = page === 'privacy' ? privacyUrl : storyUrl
+  const path = { privacy: privacyUrl, story: storyUrl, cancel: cancelUrl }[page]
   return (
     <header className="story-head wrap" id="top">
       <a className="brand" href={home(locale)}>

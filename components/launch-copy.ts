@@ -48,7 +48,7 @@ export const launchCopy = {
     policy:
       'We’ll use your email, language, platform and optional country only for the launch alert. Please leave out your child’s information.',
     retention:
-      'We’ll delete your signup details after the alert or six months after confirmation, whichever comes first. If the app isn’t out by then, you won’t get the alert and can sign up again. There’s no date for iPhone yet. To cancel, email hello@lubbli.com.',
+      'We’ll delete your signup details after the alert or six months after confirmation, whichever comes first. If the app isn’t out by then, you won’t get the alert and can sign up again. There’s no date for iPhone yet.',
     confirm:
       'Brevo will email you a link to confirm your request. Signing up is free and won’t create an app account.',
   },
@@ -102,7 +102,7 @@ export const launchCopy = {
     policy:
       'Usaremos seu e-mail, idioma, plataforma e país, se informado, só para o aviso de lançamento. Não envie dados da criança.',
     retention:
-      'Excluiremos seus dados após o aviso ou seis meses depois da confirmação, o que ocorrer primeiro. Se o app não chegar nesse prazo, você não receberá o aviso e poderá se inscrever de novo. O iPhone ainda não tem data. Para cancelar, escreva para hello@lubbli.com.',
+      'Excluiremos seus dados após o aviso ou seis meses depois da confirmação, o que ocorrer primeiro. Se o app não chegar nesse prazo, você não receberá o aviso e poderá se inscrever de novo. O iPhone ainda não tem data.',
     confirm:
       'A Brevo enviará um link para confirmar seu e-mail. A inscrição é gratuita e não cria uma conta no app.',
   },
@@ -156,7 +156,7 @@ export const launchCopy = {
     policy:
       'Usaremos tu correo, idioma, plataforma y país, si lo indicas, solo para el aviso de lanzamiento. No envíes datos de menores.',
     retention:
-      'Eliminaremos tus datos tras el aviso o seis meses después de la confirmación, lo que ocurra primero. Si la app no llega en ese plazo, no recibirás el aviso y podrás inscribirte de nuevo. Aún no hay fecha para iPhone. Para cancelar, escribe a hello@lubbli.com.',
+      'Eliminaremos tus datos tras el aviso o seis meses después de la confirmación, lo que ocurra primero. Si la app no llega en ese plazo, no recibirás el aviso y podrás inscribirte de nuevo. Aún no hay fecha para iPhone.',
     confirm:
       'Brevo te enviará un enlace para confirmar tu correo. La inscripción es gratuita y no crea una cuenta en la app.',
   },

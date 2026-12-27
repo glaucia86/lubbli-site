@@ -37,7 +37,7 @@ export const notices: Record<Locale, Notice> = {
       email: [
         'Aviso de lançamento',
         'A inscrição é opcional e só para adultos. Só ao enviar o formulário, seu navegador transmite os dados diretamente à Brevo. Com sua autorização, a Brevo usa seu e-mail, idioma, plataforma e país, se informado, para confirmar a inscrição e enviar um único aviso. Não inclua dados da criança.',
-        'Você pode retirar sua autorização a qualquer momento. O prazo previsto para excluir os dados da lista é logo após o aviso ou seis meses depois da confirmação, o que ocorrer primeiro. Se o app não chegar nesse prazo, você poderá se inscrever de novo. Para cancelar ou pedir a exclusão antes, use o contato abaixo.',
+        'Você pode retirar sua autorização a qualquer momento. O prazo previsto para excluir os dados da lista é logo após o aviso ou seis meses depois da confirmação, o que ocorrer primeiro. Se o app não chegar nesse prazo, você poderá se inscrever de novo. Para cancelar o aviso, confirme o código enviado por e-mail. A Vercel processa o pedido com a Brevo. Por até 10 minutos, usamos identificadores protegidos na Upstash para validar o código e limitar tentativas. Para excluir seus dados, escreva para nós.',
       ],
       hosting: [
         'Hospedagem e serviços externos',
@@ -82,7 +82,7 @@ export const notices: Record<Locale, Notice> = {
       email: [
         'Launch alert',
         'Signup is optional and for adults only. Your browser sends your details directly to Brevo only when you submit the form. With your permission, Brevo uses your email, language, platform and optional country to confirm your request and send one launch alert. Leave out your child’s details.',
-        'You can withdraw consent at any time. We plan to remove signup details after the alert or six months after confirmation, whichever comes first. If the app isn’t out by then, you can sign up again. To cancel or request earlier deletion, contact us below.',
+        'You can withdraw consent at any time. We plan to remove signup details after the alert or six months after confirmation, whichever comes first. If the app isn’t out by then, you can sign up again. To cancel the alert, enter the code we send by email. Vercel processes the request with Brevo. We use protected identifiers in Upstash for up to 10 minutes to verify the code and limit attempts. To request data deletion, email us.',
       ],
       hosting: [
         'Hosting and external services',
@@ -127,7 +127,7 @@ export const notices: Record<Locale, Notice> = {
       email: [
         'Aviso de lanzamiento',
         'La inscripción es opcional y solo para adultos. Tu navegador envía los datos directamente a Brevo solo cuando envías el formulario. Con tu permiso, Brevo usa tu correo, idioma, plataforma y país, si lo indicas, para confirmar tu solicitud y enviar un único aviso. No incluyas datos de menores.',
-        'Puedes retirar tu consentimiento cuando quieras. Está previsto borrar los datos de la lista tras el aviso o seis meses después de la confirmación, lo que ocurra primero. Si la app no llega en ese plazo, podrás inscribirte de nuevo. Para cancelar o solicitar la eliminación antes, usa el contacto que aparece más abajo.',
+        'Puedes retirar tu consentimiento cuando quieras. Está previsto borrar los datos de la lista tras el aviso o seis meses después de la confirmación, lo que ocurra primero. Si la app no llega en ese plazo, podrás inscribirte de nuevo. Para cancelar el aviso, introduce el código que te enviaremos por correo. Vercel procesa la solicitud con Brevo. Usamos identificadores protegidos en Upstash durante un máximo de 10 minutos para verificar el código y limitar los intentos. Para eliminar tus datos, escríbenos.',
       ],
       hosting: [
         'Alojamiento y servicios externos',

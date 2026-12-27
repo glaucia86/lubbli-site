@@ -25,9 +25,12 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - run: npm ci --prefix cancellation --ignore-scripts
+      - run: npm test --prefix cancellation
       - run: npm run typecheck
       - run: npm run build
         env:
+          NEXT_PUBLIC_CANCEL_ENABLED: ${{ vars.NEXT_PUBLIC_CANCEL_ENABLED }}
           NEXT_PUBLIC_BREVO_FORM_EN: ${{ vars.NEXT_PUBLIC_BREVO_FORM_EN }}
           NEXT_PUBLIC_BREVO_FORM_PT_BR: ${{ vars.NEXT_PUBLIC_BREVO_FORM_PT_BR }}
           NEXT_PUBLIC_BREVO_FORM_ES: ${{ vars.NEXT_PUBLIC_BREVO_FORM_ES }}

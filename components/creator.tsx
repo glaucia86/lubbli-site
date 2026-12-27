@@ -115,7 +115,15 @@ function Engineering({ locale }: { locale: Locale }) {
           </h2>
           <p>{t.bio}</p>
           <p>{t.leadership}</p>
-          <a href="https://glaucialemos.dev/en/projetos">{t.profile} ↗</a>
+          <div className="career-links">
+            <a href="https://glaucialemos.dev/en/projetos">{t.profile} ↗</a>
+            <a
+              href="https://www.linkedin.com/in/glaucialemos/"
+              aria-label={copies[locale].activity.contact}
+            >
+              LinkedIn ↗
+            </a>
+          </div>
         </div>
         <div className="career-projects">
           <a href="https://github.com/glaucia86/sabor-da-maria-hermes-agent">
