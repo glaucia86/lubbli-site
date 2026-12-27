@@ -508,7 +508,14 @@ test('parents can try the app on the phone, teach a word and take it home', asyn
   await page.goto('pt-br/#how')
   const phone = page.locator('#sample-screen')
   await expect(phone).toHaveAttribute('data-scene', '0')
-  await phone.locator('.nest').click()
+  const egg = phone.locator('.nest')
+  for (const label of ['Toque no ovo', 'Toque de novo', 'Só mais um!']) {
+    await expect(egg).toContainText(label)
+    await egg.press('Enter')
+  }
+  await expect(phone.getByRole('status')).toHaveText('O filhote nasceu!')
+  await expect(phone).toHaveAttribute('data-scene', '1')
+  await expect(phone.getByRole('button', { name: 'Pip' })).toBeFocused()
   await phone.getByRole('button', { name: 'Mimi' }).click()
   await expect(phone.locator('.tutor')).toContainText('Jump!')
   await phone.locator('.tutor button').click()

@@ -125,6 +125,47 @@
   border-radius: 13% / 7%;
   background: linear-gradient(#7fdefe, #b1eeff 65%, #fff3d3);
 }
+#sample-screen:is([data-scene='0'], [data-scene='1']) {
+  background: none;
+}
+.hatch-sky {
+  position: absolute;
+  inset: 7px;
+  overflow: hidden;
+  border-radius: 13% / 7%;
+  background: #b1eeff;
+}
+.hatch-sky img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hatch-sky img:first-child {
+  inset: auto auto 0 -92%;
+  width: auto;
+  max-width: none;
+  height: 158%;
+}
+.hatch-stage {
+  position: absolute;
+  bottom: 0;
+  left: -20.4%;
+  width: 140.8%;
+  height: 107.9%;
+  pointer-events: none;
+}
+.hatch-stage[data-ready='false'] {
+  visibility: hidden;
+}
+.hatch-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
 .tour-chrome {
   z-index: 2;
   position: absolute;
@@ -172,15 +213,10 @@
   justify-content: space-between;
   isolation: isolate;
   position: relative;
-  padding: 30% 0 22%;
+  padding: 30% 0 13%;
 }
-.nest img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  z-index: -1;
+.nest[data-hatch='3'] > * {
+  visibility: hidden;
 }
 .nest:focus-visible {
   outline-offset: -6px;
@@ -243,13 +279,14 @@
 .glass > div p {
   font: 600 calc(7 * var(--phone-unit))/1.2 Fredoka;
 }
-.adopt {
-  background: linear-gradient(transparent 45%, #d4f3a9 68%, #fff1c6 69%);
+.glass > .adopt {
+  padding-bottom: 13%;
 }
-.adopt img {
-  height: 60%;
-  width: 100%;
-  object-fit: contain;
+.adopt p {
+  margin-top: auto;
+  padding: 4px 14px;
+  border-radius: 20px;
+  background: #fffc;
 }
 .adopt div {
   display: flex;
