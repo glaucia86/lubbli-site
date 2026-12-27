@@ -8,6 +8,7 @@ import { HeaderPicker, LanguageMenu, useHeaderMenu } from './header-menu'
 
 const hints = [
   ['pt-BR', 'Ver em português'],
+  ['en', 'View in English'],
   ['es', 'Ver en español'],
 ] as const
 

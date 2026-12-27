@@ -128,7 +128,7 @@ export function HeaderPicker<T extends string>({
   )
 }
 
-const languages = { en: 'English', 'pt-BR': 'Português', es: 'Español' }
+const languages = { 'pt-BR': 'Português', en: 'English', es: 'Español' }
 
 export function LanguageMenu({
   locale,

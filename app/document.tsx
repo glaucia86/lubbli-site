@@ -43,17 +43,30 @@ export function pageMetadata(locale: Locale, page: 'home' | Section = 'home'): M
   }
 }
 
-// The site opens in English. Mark the family's language before the first paint, so nothing moves.
-const hint = `for (const tag of navigator.languages || [navigator.language]) {
-  const lang = { pt: 'pt-BR', es: 'es', en: 'en' }[tag.slice(0, 2).toLowerCase()]
-  if (lang) { document.documentElement.dataset.hint = lang; break }
+// The site root opens in Portuguese. Mark the family's language before the first paint, so nothing
+// moves. English is the invitation at the root for any language the site doesn't have.
+const hint = (locale: Locale, fallback: string) => `{
+  const codes = { pt: 'pt-BR', es: 'es', en: 'en' }
+  const tags = navigator.languages || [navigator.language]
+  const lang = tags.map((tag) => codes[tag.slice(0, 2).toLowerCase()]).find(Boolean) || '${fallback}'
+  if (lang && lang !== '${locale}') document.documentElement.dataset.hint = lang
 }`
 
-export function Document({ locale, children }: { locale: Locale; children: ReactNode }) {
+export function Document({
+  locale,
+  root = false,
+  children,
+}: {
+  locale: Locale
+  root?: boolean
+  children: ReactNode
+}) {
   return (
     <html lang={locale} suppressHydrationWarning>
       <head>
-        {locale === 'en' && <script dangerouslySetInnerHTML={{ __html: hint }} />}
+        {(root || locale === 'en') && (
+          <script dangerouslySetInnerHTML={{ __html: hint(locale, root ? 'en' : '') }} />
+        )}
         {['fredoka', 'nunito'].map((name) => (
           <link
             key={name}

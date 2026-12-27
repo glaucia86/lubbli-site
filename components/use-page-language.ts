@@ -13,6 +13,8 @@ export function usePageLanguage(initial: Locale, page: Page) {
     url.pathname = path(next)
     url.searchParams.delete('lang')
     if (url.href !== location.href) history.replaceState(history.state, '', url)
+    // Once someone picks a language, stop suggesting another one.
+    if (document.documentElement.lang !== next) delete document.documentElement.dataset.hint
     setLocale(next)
   }
 

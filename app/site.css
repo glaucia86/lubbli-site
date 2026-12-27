@@ -204,11 +204,12 @@ svg {
 .language-hint {
   display: none;
 }
-html[lang='en']:has(.language-hint):is([data-hint='pt-BR'], [data-hint='es']) {
+html[data-hint]:has(.language-hint) {
   --hint: 44px;
 }
-html[lang='en'][data-hint='pt-BR'] .language-hint[lang='pt-BR'],
-html[lang='en'][data-hint='es'] .language-hint[lang='es'] {
+html[data-hint='pt-BR'] .language-hint[lang='pt-BR'],
+html[data-hint='en'] .language-hint[lang='en'],
+html[data-hint='es'] .language-hint[lang='es'] {
   position: absolute;
   top: calc(-1 * var(--hint));
   left: 50%;
