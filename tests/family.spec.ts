@@ -108,6 +108,8 @@ test('selected word carries through listening, family examples and the printable
   await page.goto('en/families/')
   const footer = page.getByRole('contentinfo')
   await expect(footer).toBeVisible()
+  await expect(footer.locator('a[href$="/cancelar/"], a[href$="/cancel/"]')).toBeVisible()
+  await expect(footer.locator('a[href="mailto:hello@lubbli.com"]')).toBeVisible()
   await expect(footer.locator('a[href="#launch"]')).toBeVisible()
   for (const [id, word, lang, story] of [
     ['dance', 'Dance!', 'pt-BR', 'pt-br/sobre/'],
@@ -165,7 +167,11 @@ test('launch links preserve context and opening the signup makes no Brevo reques
   await expect(page).toHaveURL('pt-br/familias/#launch')
   const letter = page.locator('.release-alerts')
   const privacy = letter.locator('summary')
-  await expect(letter.locator('.release-privacy')).toHaveAttribute('href', '/pt-br/privacidade/#email')
+  await expect(letter.locator('.release-privacy[href*="privacidade"]')).toHaveAttribute(
+    'href',
+    '/pt-br/privacidade/#email',
+  )
+  await expect(letter.locator('a[href="/pt-br/cancelar/"]')).toBeVisible()
   const steps = letter.locator('ol')
   const copy = launchCopy['pt-BR']
   await expect(steps).toBeHidden()

@@ -38,7 +38,7 @@ export const launchCopy = {
     policy:
       'We’ll use your email, language, platform and optional country only for the launch alert. Please leave out your child’s information.',
     retention:
-      'To cancel, email hello@lubbli.com. We’ll delete your signup details after the alert or six months after confirmation, whichever comes first.',
+      'We’ll delete your signup details after the alert or six months after confirmation, whichever comes first.',
     confirm:
       'Brevo will email you a link to confirm your request. Signing up is free and won’t create an app account.',
   },
@@ -81,7 +81,7 @@ export const launchCopy = {
     policy:
       'Usaremos seu e-mail, idioma, plataforma e país, se informado, só para o aviso de lançamento. Não envie dados da criança.',
     retention:
-      'Para cancelar, escreva para hello@lubbli.com. Excluiremos os dados da inscrição após o aviso ou seis meses depois da confirmação, o que ocorrer primeiro.',
+      'Excluiremos os dados da inscrição após o aviso ou seis meses depois da confirmação, o que ocorrer primeiro.',
     confirm:
       'A Brevo enviará um link para confirmar seu e-mail. A inscrição é gratuita e não cria uma conta no app.',
   },
@@ -125,7 +125,7 @@ export const launchCopy = {
     policy:
       'Usaremos tu correo, idioma, plataforma y país, si lo indicas, solo para el aviso de lanzamiento. No envíes datos de menores.',
     retention:
-      'Para cancelar, escribe a hello@lubbli.com. Eliminaremos los datos de tu inscripción tras el aviso o seis meses después de la confirmación, lo que ocurra primero.',
+      'Eliminaremos los datos de tu inscripción tras el aviso o seis meses después de la confirmación, lo que ocurra primero.',
     confirm:
       'Brevo te enviará un enlace para confirmar tu correo. La inscripción es gratuita y no crea una cuenta en la app.',
   },

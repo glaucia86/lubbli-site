@@ -1,7 +1,7 @@
 export const sections = {
-  en: { family: 'families', story: 'about', privacy: 'privacy' },
-  'pt-BR': { family: 'familias', story: 'sobre', privacy: 'privacidade' },
-  es: { family: 'familias', story: 'sobre', privacy: 'privacidad' },
+  en: { family: 'families', story: 'about', privacy: 'privacy', cancel: 'cancel' },
+  'pt-BR': { family: 'familias', story: 'sobre', privacy: 'privacidade', cancel: 'cancelar' },
+  es: { family: 'familias', story: 'sobre', privacy: 'privacidad', cancel: 'cancelar' },
 } as const
 
 export type Locale = keyof typeof sections
@@ -12,3 +12,5 @@ export const home = (locale: Locale) => basePath + '/' + locale.toLowerCase() + 
 export const activityUrl = (locale: Locale) => home(locale) + sections[locale].family + '/'
 export const storyUrl = (locale: Locale) => home(locale) + sections[locale].story + '/'
 export const privacyUrl = (locale: Locale) => home(locale) + sections[locale].privacy + '/'
+
+export const cancelUrl = (locale: Locale) => home(locale) + sections[locale].cancel + '/'

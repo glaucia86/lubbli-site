@@ -1,3 +1,4 @@
+import { Cancel } from '../../../components/cancel'
 import { notFound } from 'next/navigation'
 import { Story } from '../../../components/creator'
 import { Privacy } from '../../../components/privacy'
@@ -32,5 +33,6 @@ export default async function LocalizedPage(route: Route) {
   const { locale, page } = await resolvePage(route)
   if (page === 'family') return <Activity initialLocale={locale} />
   if (page === 'story') return <Story locale={locale} />
+  if (page === 'cancel') return <Cancel locale={locale} />
   return <Privacy locale={locale} />
 }

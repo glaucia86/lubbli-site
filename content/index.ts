@@ -1,7 +1,17 @@
+import cancel from './cancel.json'
 import en from './en.json'
 import pt from './pt-BR.json'
 import es from './es.json'
-import { basePath, home, activityUrl, storyUrl, privacyUrl, type Locale, type Section } from './routes'
+import {
+  basePath,
+  home,
+  activityUrl,
+  storyUrl,
+  privacyUrl,
+  cancelUrl,
+  type Locale,
+  type Section,
+} from './routes'
 
 export * from './routes'
 
@@ -28,6 +38,11 @@ export function pageInfo(locale: Locale, page: 'home' | Section) {
       path: activityUrl,
     },
     story: { title: t.origin + ' · Glaucia Lemos', description: t.story.meta, path: storyUrl },
+    cancel: {
+      title: cancel[locale].title + ' · Lubbli',
+      description: cancel[locale].intro,
+      path: cancelUrl,
+    },
     privacy: { title: t.privacyTitle + ' · Lubbli', description: t.pSite, path: privacyUrl },
   }[page]
 }

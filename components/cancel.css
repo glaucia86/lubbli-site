@@ -1,0 +1,145 @@
+.cancel-page {
+  min-height: var(--page-height);
+  background: linear-gradient(160deg, #a6e8ff, #dcf7ff 80%);
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+.cancel-page:before {
+  content: '';
+  position: absolute;
+  inset: 68% -25% 0;
+  background: var(--cream);
+  border-radius: 50% 50% 0 0/35% 35% 0 0;
+  z-index: -1;
+}
+.cancel-page main {
+  width: min(92%, 930px);
+  margin: clamp(24px, 7vh, 88px) auto 26px;
+}
+.cancel-page section {
+  display: grid;
+  grid-template-columns: 42% 58%;
+  align-items: center;
+}
+.cancel-mascot {
+  width: 103%;
+  height: auto;
+  transform: rotate(-6deg);
+  filter: drop-shadow(0 12px 10px #234d9221);
+}
+.cancel-card {
+  position: relative;
+  display: grid;
+  gap: 18px;
+  background: white;
+  padding: clamp(24px, 3.5cqw, 46px);
+  border-radius: 36px;
+  box-shadow:
+    0 8px 0 #19245112,
+    0 16px 44px #19245112;
+}
+.cancel-card h1 {
+  font-size: clamp(33px, 3.6cqw, 46px);
+  outline: none;
+}
+.cancel-card p {
+  text-wrap: pretty;
+  line-height: 1.45;
+}
+.cancel-card form,
+.cancel-card label {
+  display: grid;
+  gap: 15px;
+}
+.cancel-card label {
+  font-weight: 850;
+  gap: 6px;
+}
+.cancel-card input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 12px 16px;
+  border-radius: 16px;
+  border: 2px solid #a5aac5;
+  color: var(--ink);
+  font: inherit;
+  background: #fafaff;
+}
+.cancel-card input:focus {
+  outline: 3px solid var(--purple);
+  outline-offset: 2px;
+}
+.cancel-card input[name='code'] {
+  letter-spacing: 0.22em;
+  font-size: 22px;
+}
+.cancel-card [role='alert'] {
+  color: #992542;
+}
+.cancel-card small {
+  color: #555079;
+  font-weight: 800;
+}
+.cancel-card .btn {
+  margin-block: 2px 6px;
+  min-height: 54px;
+}
+.cancel-card .btn:disabled {
+  opacity: 0.75;
+  cursor: wait;
+}
+.cancel-card p a,
+.cancel-policy,
+.cancel-again {
+  color: var(--purple);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.cancel-again,
+.cancel-policy {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 44px;
+}
+.cancel-policy {
+  margin: 18px auto 0;
+  width: fit-content;
+}
+.cancel-card .cancel-note {
+  text-wrap: balance;
+}
+.cancel-card .cancel-note,
+.cancel-again,
+.cancel-policy {
+  font-size: 16px;
+}
+@container page (max-width:760px) {
+  .cancel-page main {
+    margin-top: 0;
+    max-width: 495px;
+  }
+  .cancel-page section {
+    display: flex;
+    flex-direction: column;
+  }
+  .cancel-mascot {
+    width: 144px;
+    margin: -7px auto -36px;
+  }
+  .cancel-card {
+    width: 100%;
+    border-radius: 26px;
+    gap: 14px;
+    font-size: 16px;
+  }
+  .cancel-card .btn {
+    font-size: 18px;
+    padding-inline: 14px;
+  }
+  .cancel-policy {
+    margin-top: 12px;
+  }
+}
