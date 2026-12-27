@@ -150,13 +150,22 @@ function AdventureDialog({ t, locale, mode, sound, support, openCamera, onClose 
                   : step === 'cheer'
                     ? copy.cheer
                     : copy.watch
-  const airborne =
-    step === 'cross' ||
-    step === 'example' ||
-    step === 'jump' ||
-    (step === 'hint' && word === 'jump') ||
-    step === 'cheer' ||
-    step === 'again'
+  const airborne = step === 'jump' || (step === 'hint' && word === 'jump')
+  // Without 3D, stills of the same crossing tell the same story.
+  const picture =
+    mode === 'stage'
+      ? airborne
+        ? 'jump.webp'
+        : 'pair.webp'
+      : step === 'example'
+        ? 'crossing-robot.webp'
+        : step === 'cross'
+          ? 'crossing-leap.webp'
+          : step === 'again'
+            ? 'crossing-again.webp'
+            : finish || step === 'cheer'
+              ? 'crossing-landed.webp'
+              : 'crossing-turn.webp'
 
   return (
     <dialog
@@ -193,15 +202,14 @@ function AdventureDialog({ t, locale, mode, sound, support, openCamera, onClose 
           {mode === 'puddle' && (
             <div className="play-table" aria-hidden="true">
               <img src={asset('table.webp')} width="1600" height="800" alt="" />
-              {fallback && <img src={asset('table-pair.webp')} width="1728" height="808" alt="" />}
             </div>
           )}
           <canvas ref={canvas} role="img" aria-label={copy.picture} aria-hidden={fallback} />
           {fallback && (
             <div id="static">
-              <img src={asset(airborne ? 'jump.webp' : 'pair.webp')} alt={copy.picture} />
+              <img src={asset(picture)} alt={copy.picture} />
               {(step === 'dance' || (step === 'hint' && word === 'dance')) && <Icon name="music" />}
-              <small>{copy.illustrated}</small>
+              {!finish && <small>{copy.illustrated}</small>}
             </div>
           )}
           {finish && <small className="play-note">{t.illustration}</small>}

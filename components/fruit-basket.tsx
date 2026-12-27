@@ -1,5 +1,5 @@
-import { useLayoutEffect, useRef, useState, type MouseEvent } from 'react'
-import { activityUrl, asset, copies, hasAudioAsset, type Locale } from '../content'
+import { useLayoutEffect, useRef, useState } from 'react'
+import { asset, copies, hasAudioAsset, type Locale } from '../content'
 import type { PicnicLine, Sound } from './sound'
 import { Icon } from './art'
 import { Banana, Basket } from './picnic-art'
@@ -13,11 +13,9 @@ const labels = {
     listenAudio: 'Toque no balão para ouvir o pedido. A criança escolhe a fruta.',
     listen: 'Leia o pedido em inglês e deixe a criança escolher a fruta.',
     hint: 'Procure a fruta vermelha e redonda.',
-    ready: 'A maçã chegou à cesta! Agora a criança pode fazer o pedido.',
     choose: 'Agora é a sua vez. Aponte para a fruta ou faça o pedido em inglês.',
     give: 'É a vez do adulto. Entregue a fruta e diga',
     done: 'Vocês trocaram de papel! Veja como repetir a brincadeira no próximo lanche.',
-    next: 'Continuar o piquenique',
     deliver: { apple: 'Entregar a maçã', banana: 'Entregar a banana' },
     repeat: 'Brincar de novo',
     hub: 'Ver no Parent Hub',
@@ -35,11 +33,9 @@ const labels = {
     listenAudio: 'Tap the speech bubble to hear the request. Let your child pick the fruit.',
     listen: 'Read the request aloud and let your child pick the fruit.',
     hint: 'Look for the round, red fruit.',
-    ready: 'The apple is in the basket! Now your child gets to ask for a fruit.',
     choose: 'Your turn! Point to a fruit or ask for it in English.',
     give: 'Grown-ups, hand over the fruit and say',
     done: 'You switched roles! See how to play again at snack time.',
-    next: 'Continue the picnic',
     deliver: { apple: 'Give the apple', banana: 'Give the banana' },
     repeat: 'Play again',
     hub: 'See the Parent Hub',
@@ -57,11 +53,9 @@ const labels = {
     listenAudio: 'Toca el globo para oír el pedido. Deja que tu peque elija la fruta.',
     listen: 'Lee el pedido en inglés y deja que tu peque elija la fruta.',
     hint: 'Busca la fruta roja y redonda.',
-    ready: '¡La manzana está en la cesta! Ahora tu peque puede pedir una fruta.',
     choose: 'Te toca. Señala una fruta o pídela en inglés.',
     give: 'Le toca al adulto. Entrega la fruta y di',
     done: '¡Cambiaron de papel! Descubran cómo volver a jugar en la merienda.',
-    next: 'Continuar el pícnic',
     deliver: { apple: 'Entregar la manzana', banana: 'Entregar la banana' },
     repeat: 'Volver a jugar',
     hub: 'Ver el Parent Hub',
@@ -76,8 +70,8 @@ const labels = {
 }
 
 type Fruit = 'apple' | 'banana'
-type Turn = { stage: 'listen' | 'hint' | 'ready' | 'choose' } | { stage: 'give' | 'done'; fruit: Fruit }
-type Props = { locale: Locale; sound: Sound; onHub?: () => void; continued?: boolean }
+type Turn = { stage: 'listen' | 'hint' | 'choose' } | { stage: 'give' | 'done'; fruit: Fruit }
+type Props = { locale: Locale; sound: Sound; onHub: () => void }
 const speech: Record<PicnicLine, string> = {
   'apple-please': 'Apple, please!',
   'banana-please': 'Banana, please!',
@@ -89,20 +83,9 @@ function Piece({ fruit }: { fruit: Fruit }) {
   return fruit === 'apple' ? <TopicArt topic="food" /> : <Banana />
 }
 
-// The normal, shareable link always starts at the beginning. Only an intentional
-// same-tab continuation uses the transient destination, consumed on arrival.
-export const continuePicnic = '#continue-picnic'
-function carryBasket(event: MouseEvent<HTMLAnchorElement>) {
-  if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
-  event.preventDefault()
-  const url = new URL(event.currentTarget.href)
-  url.hash = continuePicnic
-  location.assign(url)
-}
-
-export function FruitBasket({ locale, sound, onHub, continued }: Props) {
+export function FruitBasket({ locale, sound, onHub }: Props) {
   const t = labels[locale]
-  const [turn, setTurn] = useState<Turn>({ stage: continued ? 'choose' : 'listen' })
+  const [turn, setTurn] = useState<Turn>({ stage: 'listen' })
   const prompt = useRef<HTMLDivElement>(null)
   const focusAfterTurn = useRef(false)
   const [unavailable, setUnavailable] = useState<PicnicLine[]>([])
@@ -123,7 +106,6 @@ export function FruitBasket({ locale, sound, onHub, continued }: Props) {
   const basket: Fruit[] = first ? [] : stage === 'done' ? ['apple', request] : ['apple']
   const contents = stage === 'done' ? t.basket[request === 'banana' ? 3 : 2] : t.basket[basket.length]
   const heading = t.turns[first ? 0 : stage === 'give' ? 2 : stage === 'done' ? 3 : 1]
-  const titleId = onHub ? 'family-heading' : 'words-title'
 
   useLayoutEffect(() => {
     if (!focusAfterTurn.current) return
@@ -138,18 +120,18 @@ export function FruitBasket({ locale, sound, onHub, continued }: Props) {
   }
 
   function pick(fruit: Fruit) {
-    if (first) move({ stage: fruit === 'banana' ? 'hint' : onHub ? 'choose' : 'ready' })
+    if (first) move({ stage: fruit === 'banana' ? 'hint' : 'choose' })
     else move({ stage: 'give', fruit })
   }
 
   return (
-    <section className="fruit-section" id={onHub ? 'fruit-basket' : 'words'} aria-labelledby={titleId}>
+    <section className="fruit-section" id="fruit-basket" aria-labelledby="family-heading">
       <div className="fruit-heading">
         <span className="toy">
           <Icon name="star" />
           {t.preview}
         </span>
-        <h2 id={titleId}>{copies[locale].words}</h2>
+        <h2 id="family-heading">{copies[locale].words}</h2>
       </div>
       <div
         className="fruit-game"
@@ -240,15 +222,6 @@ export function FruitBasket({ locale, sound, onHub, continued }: Props) {
                 </button>
               ))}
             </div>
-          )}
-          {stage === 'ready' && (
-            <a
-              className="btn fruit-continue"
-              href={activityUrl(locale) + '#family-heading'}
-              onClick={carryBasket}
-            >
-              {t.next} <Icon name="next" />
-            </a>
           )}
           {stage === 'give' && (
             <button

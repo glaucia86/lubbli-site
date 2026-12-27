@@ -64,10 +64,10 @@ export function Footer({
           <div>
             <h3>{t.discover}</h3>
             <a href={root + '#how'}>{t.how}</a>
-            <a href={root + '#lessons'}>{t.lessons}</a>
-            <a href={root + '#words'}>{t.words}</a>
-            <a href={root + '#journey'}>{t.mapTitle}</a>
             <a href={root + '#demo'}>{t.ar}</a>
+            <a href={root + '#journey'}>{t.mapTitle}</a>
+            <a href={root + '#lessons'}>{t.lessons}</a>
+            <a href={(family ? '' : activityUrl(locale)) + '#family-heading'}>{t.words}</a>
           </div>
           <div>
             <h3>{t.family}</h3>

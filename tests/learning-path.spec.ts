@@ -11,6 +11,11 @@ test('the proposed cycle spans twelve adventures and separates the pilot from th
   await page.goto('pt-br/#lessons')
   await expect(page.locator('#motion')).toHaveAttribute('aria-label', copies['pt-BR'].resumeScene)
   const path = page.locator('#lessons')
+  const catalog = path.locator('.lesson-toggle')
+  await expect(catalog).toHaveAttribute('aria-expanded', 'true')
+  await catalog.press('Enter')
+  await expect(path.locator('.chapter-picker')).toBeHidden()
+  await catalog.press('Enter')
   const parts = path.locator('.chapter-picker button')
   const picker = path.locator('.lesson-picker button')
   await expect(parts).toHaveText([
@@ -46,11 +51,10 @@ test('the proposed cycle spans twelve adventures and separates the pilot from th
   ])
   await parts.nth(1).click()
   await picker.first().click()
-  const basket = path.locator('#island-lesson a[href="#words"]')
-  await basket.press('Enter')
-  await expect(page).toHaveURL(/#words$/)
-  await expect(page.locator('#words')).toBeInViewport()
-  await expect(page.locator('#words .fruit-game')).toHaveAttribute('data-stage', 'listen')
+  await path.locator('#island-lesson a').press('Enter')
+  await expect(page).toHaveURL('pt-br/familias/#family-heading')
+  await expect(page.locator('#family-heading')).toBeInViewport()
+  await expect(page.locator('.fruit-game')).toHaveAttribute('data-stage', 'listen')
 })
 
 test('the eleven introductions cover 22 distinct targets before the party review', () => {

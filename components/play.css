@@ -242,15 +242,9 @@ html:has(.play-dialog[open]) {
   width: 100%;
   height: 100%;
 }
-.play-table img + img {
-  top: 0.64%;
-  left: 1.13%;
-  width: 97.42%;
-  height: auto;
-}
 .play-scene canvas,
-.play-table,
-.play-table img + img {
+.play-scene #static,
+.play-table {
   transition:
     transform 1s cubic-bezier(0.3, 0.7, 0.2, 1),
     opacity 600ms ease;
@@ -260,15 +254,9 @@ html:has(.play-dialog[open]) {
     opacity: 1;
     transform: translate(-50%, -50%);
   }
-  .play-scene canvas {
+  .play-scene :is(canvas, #static) {
     transform: scale(0.8);
   }
-  #static {
-    visibility: hidden;
-  }
-}
-.play-dialog[data-step='again'] .play-table img + img {
-  transform: translateY(-5%);
 }
 .play-note {
   position: absolute;
@@ -304,6 +292,16 @@ html:has(.play-dialog[open]) {
   height: 100%;
   object-fit: cover;
   object-position: 50% 54%;
+}
+/* The stills share the 3D camera's frame, so both versions line up with the table. */
+.play-dialog[data-mode='puddle'] .play-scene #static {
+  max-width: none;
+  height: 100%;
+  border-radius: 0;
+}
+.play-dialog[data-mode='puddle'] .play-scene #static img {
+  object-fit: contain;
+  object-position: center;
 }
 #static .icon {
   position: absolute;

@@ -449,8 +449,11 @@ test('island exploration, family activity, menu and privacy work with a keyboard
     )
   }
   await expect(page.locator('#moment')).toContainText('3/3')
-  await page.locator('.control-preview button').last().press('Enter')
-  await expect(page.locator('#control-tip')).toContainText('quiet break')
+  const catalog = page.locator('.lesson-toggle')
+  await expect(catalog).toHaveAttribute('aria-expanded', 'false')
+  await page.locator('footer a[href="#lessons"]').press('Enter')
+  await expect(catalog).toHaveAttribute('aria-expanded', 'true')
+  await expect(page.locator('.chapter-picker')).toBeVisible()
   await page.locator('.privacy-btn').click()
   await expect(page.locator('#site-privacy')).toHaveAttribute('open', '')
   await page.locator('footer .back-up').press('Enter')

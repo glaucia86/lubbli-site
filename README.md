@@ -28,7 +28,7 @@
 
 **From a first word to a conversation.** The [first cycle](#what-families-can-explore) introduces 22 English words and expressions in four chapters. The first 11 adventures each introduce a pair. The twelfth brings familiar colors, positions and movements together at an island party. In [Water or juice?](https://lubbli.com/en/#family), a child can point to a drink, say *Water!*, ask for *Water, please.* or use a longer request. Tap a speech bubble to hear the English, then take turns ordering and serving drinks. The first family pilot is planned around adventures 01, 02, 03 and 07 with a short visit inspired by 12.
 
-In [The fruit basket](https://lubbli.com/en/#words), your child helps the dinosaur pack an apple, then gets a turn to ask for fruit. This is a website preview of adventure 04, one of the [12 proposed adventures](https://lubbli.com/en/#lessons).
+In [The fruit basket](https://lubbli.com/en/families/#family-heading), your child helps the dinosaur pack an apple, then gets a turn to ask for fruit. This is a website preview of adventure 04, one of the [12 proposed adventures](https://lubbli.com/en/#lessons).
 
 **In the playable preview of adventure 07, a baby dinosaur needs help crossing a puddle.** Watch Lubbli jump on the bridge. When it’s your turn, tap the arrow to send the dinosaur over the water. On a phone or tablet, take turns choosing a word and acting it out with a favorite toy.
 
@@ -65,7 +65,7 @@ The [adventure map](https://lubbli.com/en/#journey) lets you switch between **Ma
 
 The [movement activities](https://lubbli.com/en/families/#play-at-home) pair each command with examples of a child copying, recognizing a cue or leading the activity. A single tap doesn’t tell you whether a child recognizes a word or can use it independently.
 
-**The first screen** shows the pair on a table through a phone, labeled as an illustration. Tap the characters to hear *Jump!* and see the dinosaur jump. **See it in augmented reality** leads to the camera options without opening the camera. On a computer without AR, that section offers a QR code for opening the page on a phone. The app status links to launch details. With all three signup forms configured, it becomes an invitation to the launch alert. Store badges replace it once a verified listing URL is configured. On phones and tablets, the bottom bar offers shortcuts to Home, App, Map, AR and Family. It hides during the activity and AR session.
+**The first screen** shows the pair on a table through a phone, labeled as an illustration. Tap the characters to hear *Jump!* and see the dinosaur jump. **See it in augmented reality** leads to the camera options without opening the camera. On a computer without AR, that section offers a QR code for opening the page on a phone. The app status links to launch details. With all three signup forms configured, it becomes an invitation to the launch alert. Store badges replace it once a verified listing URL is configured. On phones and tablets, the bottom bar offers shortcuts to Home, App, AR, Map and Family. It hides during the activity and AR session.
 
 On tablets, turn the screen sideways to see the story and controls next to the characters. In portrait, the controls sit below the scene. These screenshots show the website in simulated Android tablet and iPad layouts.
 
@@ -93,7 +93,7 @@ The [course map](components/learning-path.tsx) uses one [lesson sequence](compon
 | Your child takes the lead | 07–09 | Let the child choose *Jump!* or *Dance!* and lead a turn. |
 | The garden and the party | 10–12 | Hide a leaf, then bring positions, colors and movement together. |
 
-**The fruit basket · 04.** Start on the [homepage](https://lubbli.com/en/#words). Tap the speech bubble to hear the dinosaur say *Apple, please!* Tap again to replay it, or use the pictures and text to play quietly. Pick the apple. Continue the picnic on the Families page with one apple in the basket.
+**The fruit basket · 04.** Open it on the [Families page](https://lubbli.com/en/families/#family-heading). Tap the speech bubble to hear the dinosaur say *Apple, please!* Tap again to replay it, or use the pictures and text to play quietly. Pick the apple. The second round starts with one apple in the basket.
 
 For *Apple or banana?*, your child can point, tap or say *Banana, please!* Either fruit works. A grown-up taps to hand it over and can say *Here you are!*
 
@@ -140,7 +140,7 @@ flowchart TD
     Course -->|"Water or juice?"| Teaser["Snack time example"]
     Browser --> Home["Family guide and activities"]
     Teaser --> Hub["Fictional Parent Hub week"]
-    Browser -->|"Home or Families"| Picnic["The fruit basket · 04"]
+    Browser -->|"Families"| Picnic["The fruit basket · 04"]
     Picnic --> Hub
     Home --> Hub
     Home -->|"Choose Android in Brazil"| Plans["Plan comparison in BRL"]

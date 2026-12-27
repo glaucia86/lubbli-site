@@ -619,13 +619,13 @@ html[lang='en'][data-hint='es'] .language-hint[lang='es'] {
   border-radius: 68% 32% 0 0 / var(--section-rise) var(--section-rise) 0 0;
 }
 /* At a color change, let the previous surface show through the two corners. */
-:where(#demo, .creator-note, .horizon) {
+:where(.sea, .creator-engineering, .horizon) {
   position: relative;
   margin-block-start: calc(-1 * var(--section-rise));
   padding-block-start: calc(var(--section-rise) / 2);
 }
 /* Where the following section has a narrow wrapper, draw the cream edge here. */
-:where(#demo, #family, .creator-note)::after {
+:where(.sea, #family, .creator-engineering)::after {
   content: '';
   display: block;
   height: var(--section-rise);
@@ -636,7 +636,7 @@ html[lang='en'][data-hint='es'] .language-hint[lang='es'] {
 }
 /* A shallow S-curve, with the cream arc above as the fallback. */
 @supports (clip-path: shape(from 0 0, line to 100% 100%, close)) {
-  :where(#demo, .creator-note)::after {
+  :where(.sea, .creator-engineering)::after {
     border-radius: 0;
     clip-path: shape(
       from 0 55%,
@@ -687,8 +687,7 @@ body {
 .forward svg {
   width: 20px;
 }
-.theater,
-#controls {
+.theater {
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-items: center;
@@ -709,10 +708,11 @@ body {
 /* Island */
 .sea {
   background: linear-gradient(#bcf2ff, #70dbf2);
-  padding-block: var(--air);
+  padding-block: var(--air) 0;
   overflow: clip;
 }
 .sea .wrap {
+  padding-bottom: calc(var(--air) + var(--section-rise) / 2);
   display: grid;
   grid-template-columns: 52% 42%;
   column-gap: 6%;
@@ -871,7 +871,7 @@ body {
 .theater {
   grid-template-columns: 49% 45%;
   gap: 6%;
-  padding-block: clamp(52px, 5cqw, 80px);
+  padding-block: clamp(52px, 5cqw, 80px) calc(clamp(52px, 5cqw, 80px) + var(--section-rise));
 }
 .ar-illustration figcaption {
   margin-top: clamp(32px, 3.2cqw, 48px);
@@ -883,12 +883,29 @@ body {
 .projector {
   position: relative;
 }
-.projector img {
+.projector-screen > div {
+  position: absolute;
+  left: 50%;
+  height: 100%;
+  aspect-ratio: 2;
+  transform: translateX(-50%);
+}
+.projector-screen img {
   display: block;
   width: 100%;
+  height: 100%;
+}
+.projector-screen img + img {
+  position: absolute;
+  top: 0.64%;
+  left: 1.13%;
+  width: 97.42%;
   height: auto;
+}
+.projector-screen {
+  position: relative;
   aspect-ratio: 1.42;
-  object-fit: cover;
+  overflow: hidden;
   border-radius: 42px;
   box-shadow:
     0 9px #291353,
@@ -1004,85 +1021,6 @@ body {
 #demo #ar-overlay {
   color: var(--ink);
 }
-#controls {
-  grid-template-columns: 40% 54%;
-  gap: 6%;
-}
-.control-preview {
-  background: linear-gradient(#ede6ff, #dfd2fc);
-  padding: clamp(21px, 3cqw, 44px) 4% 22px;
-  border-radius: 36px;
-  box-shadow: 0 6px #c5adee;
-}
-.control-preview > div {
-  display: flex;
-  justify-content: space-evenly;
-  gap: 3px;
-}
-.control-preview button {
-  font-size: clamp(16px, 1.35cqw, 20px);
-  display: grid;
-  justify-items: center;
-  gap: 15px;
-  padding: 0;
-  border-radius: 20px;
-  flex: 1;
-  min-width: 0;
-}
-.control-preview i {
-  width: clamp(54px, 7cqw, 91px);
-  aspect-ratio: 1;
-  display: grid;
-  place-items: center;
-  background: linear-gradient(#81e7ff, #28a9f2);
-  box-shadow:
-    inset 0 5px 3px #ffffff77,
-    0 7px var(--shadow),
-    0 10px 10px #46207733;
-  border-radius: 33%;
-  --shadow: #2473cb;
-  transition: transform 0.2s;
-}
-.control-preview i svg {
-  width: 51%;
-  height: 51%;
-  filter: drop-shadow(0 2px 0 #fff6);
-}
-.control-preview button:nth-child(2) i {
-  background: linear-gradient(#9ff9cf, #36d6a2);
-  --shadow: #17997e;
-}
-.control-preview button:nth-child(3) i {
-  background: linear-gradient(#ffe892, #ffa643);
-  --shadow: #dc722c;
-}
-.control-preview button:nth-child(4) i {
-  background: linear-gradient(#e3cbff, #ae85ff);
-  --shadow: #8650de;
-}
-.control-preview button:hover i {
-  transform: translateY(-4px);
-}
-.control-preview [aria-pressed='true'] i {
-  outline: 5px solid white;
-  transform: translateY(-4px) rotate(-6deg);
-}
-.control-preview [aria-pressed='true'] {
-  color: #4919b0;
-}
-#control-tip {
-  margin: 22px 0 0;
-  background: white;
-  padding: 14px 16px;
-  border-radius: 20px;
-  font-weight: 800;
-  text-align: center;
-  text-wrap: balance;
-  min-height: 5em;
-  display: grid;
-  place-items: center;
-}
-
 /* Take the lesson home */
 #family {
   background: #d1f6e8;
@@ -1345,16 +1283,14 @@ body {
   .wrap {
     width: 91%;
   }
-  .theater,
-  #controls {
+  .theater {
     gap: clamp(20px, 4cqw, 48px);
   }
   .sea .wrap {
     grid-template-columns: 48% 48%;
     column-gap: 4%;
   }
-  .theater,
-  #controls {
+  .theater {
     grid-template-columns: 1fr 1fr;
   }
   .footer-nav {
@@ -1366,7 +1302,6 @@ body {
     width: min(89%, 540px);
   }
   .theater,
-  #controls,
   .sea .wrap {
     grid-template-columns: 100%;
     gap: 32px;
@@ -1434,15 +1369,6 @@ body {
     font-size: 18px;
     padding-inline: 18px;
   }
-  .control-preview button {
-    font-size: clamp(14px, 3.8cqw, 17px);
-  }
-  .control-preview i {
-    width: clamp(46px, 15cqw, 74px);
-  }
-  #control-tip {
-    font-size: 16px;
-  }
   .notebook {
     margin-block: 16px 8px;
     transform: none;
@@ -1495,12 +1421,6 @@ body {
     font-size: 15px;
   }
 
-  .control-preview button {
-    font-size: 14px;
-  }
-  .control-preview {
-    padding-inline: 8px;
-  }
   .souvenirs {
     font-size: 14px;
   }

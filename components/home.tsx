@@ -1,7 +1,16 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { asset, copies, activityUrl, privacyUrl, type Copy, type Locale } from '../content'
+import {
+  activityUrl,
+  asset,
+  copies,
+  home,
+  locales,
+  privacyUrl,
+  type Copy,
+  type Locale,
+} from '../content'
 import { usePageLanguage } from './use-page-language'
 import { Icon } from './art'
 import { branded } from './brand'
@@ -19,46 +28,8 @@ import { useARSupport, WebAR, type Camera } from './web-ar'
 import { useSound, type Sound } from './sound'
 
 import { Tour, Benefits } from './tour'
-import { FruitBasket } from './fruit-basket'
 import { LearningPath } from './learning-path'
 import { TwoCups } from './two-cups'
-
-function Controls({ t }: { t: Copy }) {
-  const [current, setCurrent] = useState(0)
-  return (
-    <section id="controls" className="wrap">
-      <div>
-        <span className="tag">
-          <Icon name="star" />
-          {branded(t.starMode)}
-        </span>
-        <h2>{t.starHeading}</h2>
-        <p>{t.starStory}</p>
-      </div>
-      <div className="control-preview">
-        <div role="group" aria-label={t.starHeading}>
-          {(['pause', 'volume', 'help', 'rest'] as const).map((icon, i) => (
-            <button
-              className="toy"
-              key={icon}
-              aria-pressed={current === i}
-              aria-controls="control-tip"
-              onClick={() => setCurrent(i)}
-            >
-              <i>
-                <Icon name={icon} />
-              </i>
-              {t.controls[i]}
-            </button>
-          ))}
-        </div>
-        <p id="control-tip" aria-live="polite">
-          {t.effects[current]}
-        </p>
-      </div>
-    </section>
-  )
-}
 
 function Family({ t, locale, sound }: { t: Copy; locale: Locale; sound: Sound }) {
   return (
@@ -214,11 +185,16 @@ export function Home({ initialLocale }: { initialLocale: Locale }) {
   const play = () => setDemo('puddle')
   useEffect(() => rest(demo !== null || ar), [rest, demo, ar])
   useEffect(() => {
+    // The fruit basket moved to the family page. Saved links still find it.
+    if (location.hash === '#words') {
+      const current = locales.find((lang) => home(lang) === location.pathname) ?? initialLocale
+      location.replace(activityUrl(current) + '#family-heading')
+    }
     if (location.hash !== '#play') return
     history.replaceState(history.state, '', location.pathname + location.search)
     document.getElementById('play-puddle')?.focus({ preventScroll: true })
     setDemo('puddle')
-  }, [])
+  }, [initialLocale])
   function changeAR(active: boolean) {
     setAR(active)
     if (active) setDemo(null)
@@ -231,13 +207,22 @@ export function Home({ initialLocale }: { initialLocale: Locale }) {
       <main>
         <Hero locale={locale} t={t} sound={sound} openDemo={play} blocked={demo !== null || ar} />
         <Tour locale={locale} sound={sound} blocked={demo !== null || ar} />
-        <LearningPath locale={locale} />
-        <Journey t={t} locale={locale} play={play} sound={sound} />
         <section id="demo">
           <div className="wrap theater">
             <figure className="ar-illustration">
               <div className="projector">
-                <img width="1774" height="887" loading="lazy" src={asset('ar.webp')} alt={t.arAlt} />
+                <div className="projector-screen">
+                  <div>
+                    <img width="1600" height="800" loading="lazy" src={asset('table.webp')} alt="" />
+                    <img
+                      width="1728"
+                      height="808"
+                      loading="lazy"
+                      src={asset('table-pair.webp')}
+                      alt={t.arAlt}
+                    />
+                  </div>
+                </div>
                 <span lang="en" className="toy">
                   <Icon name="jump" /> Jump!
                 </span>
@@ -279,9 +264,9 @@ export function Home({ initialLocale }: { initialLocale: Locale }) {
             </div>
           </div>
         </section>
-        <Controls t={t} />
+        <Journey t={t} locale={locale} play={play} sound={sound} />
+        <LearningPath locale={locale} />
         <Benefits locale={locale} />
-        <FruitBasket locale={locale} sound={sound} />
         <Family t={t} locale={locale} sound={sound} />
         <Launch locale={locale} />
         <Questions t={t} locale={locale} />

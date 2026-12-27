@@ -216,7 +216,6 @@ export function Story({ locale }: { locale: Locale }) {
           {wave}
         </section>
         <Storybook locale={locale} />
-        <Engineering locale={locale} />
         <section className="creator-note">
           <div className="wrap">
             <div className="note-quote">
@@ -238,6 +237,7 @@ export function Story({ locale }: { locale: Locale }) {
             </div>
           </div>
         </section>
+        <Engineering locale={locale} />
         <div className="story-actions wrap">
           <a className="btn" href={home(locale) + '#play'}>
             <Icon name="play" />

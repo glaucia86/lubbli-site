@@ -74,7 +74,7 @@ test('curved section edges stay clear of content on phones, tablets and desktop'
       const tips = document.querySelector('.picnic-tips')!
       tips.scrollIntoView({ block: 'start', behavior: 'instant' })
       const bands = Array.from(document.querySelectorAll('.sea, #demo, #family, #about, .horizon'))
-      const edges = Array.from(document.querySelectorAll('#demo, #family')).map((band) => {
+      const edges = Array.from(document.querySelectorAll('.sea, #family')).map((band) => {
         const edge = getComputedStyle(band, '::after')
         const content = band.lastElementChild!
         const contentEnd =
@@ -101,6 +101,31 @@ test('curved section edges stay clear of content on phones, tablets and desktop'
     expect(geometry.edges).toEqual([true, true])
     expect(geometry.gameBottom).toBeLessThanOrEqual(geometry.tipsTop)
     expect(geometry.overflow).toBeLessThanOrEqual(1)
+  }
+})
+
+test('a computer at 200% and 400% zoom shows the whole opening', async ({ page, isMobile }) => {
+  test.skip(isMobile)
+  for (const lang of ['pt-br/', 'en/', 'es/']) {
+    await page.goto(lang)
+    await page.evaluate(() => document.fonts.ready)
+    for (const [width, height] of [
+      [720, 450],
+      [640, 360],
+      [320, 256],
+    ]) {
+      await page.setViewportSize({ width, height })
+      const cut = await page.evaluate(() => {
+        const hero = document.querySelector('.hero')!.getBoundingClientRect()
+        return [...document.querySelectorAll('.headline, .entry > *')]
+          .filter((el) => el.getBoundingClientRect().bottom > hero.bottom + 1)
+          .map((el) => el.className)
+      })
+      expect(cut, `${lang} ${width}×${height}`).toEqual([])
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth - innerWidth),
+      ).toBeLessThanOrEqual(1)
+    }
   }
 })
 

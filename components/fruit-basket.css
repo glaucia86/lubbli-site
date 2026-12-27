@@ -4,9 +4,6 @@
   margin-inline: auto;
   scroll-margin-top: 24px;
 }
-#words.fruit-section {
-  padding-bottom: var(--air);
-}
 .fruit-heading > span {
   display: inline-flex;
   align-items: center;

@@ -24,7 +24,7 @@ import { LanguageMenu } from '../../../components/header-menu'
 import { MusicToggle } from '../../../components/music-toggle'
 import { useSound, type Sound } from '../../../components/sound'
 import { familyCopy } from './family-copy'
-import { FruitBasket, continuePicnic } from '../../../components/fruit-basket'
+import { FruitBasket } from '../../../components/fruit-basket'
 
 function Egg() {
   return (
@@ -164,7 +164,6 @@ export function Activity({ initialLocale }: { initialLocale: Locale }) {
   const sound = useSound()
   const { locale, change } = usePageLanguage(initialLocale, 'family')
   const [origin, setOrigin] = useState('#family')
-  const [continued, setContinued] = useState(false)
   const [sample, setSample] = useState<'fruit' | 'cups'>('cups')
   const [fromBasket, setFromBasket] = useState(false)
   const [game, setGame] = useState<Game>(games[0])
@@ -172,23 +171,8 @@ export function Activity({ initialLocale }: { initialLocale: Locale }) {
   const family = familyCopy[locale]
   useEffect(() => {
     const readLocation = () => {
-      if (location.hash === continuePicnic) {
-        window.history.replaceState(window.history.state, '', '#family-heading')
-        setContinued(true)
-        requestAnimationFrame(() => {
-          const section = document.getElementById('fruit-basket')
-          section?.scrollIntoView({ block: 'start', behavior: 'instant' })
-          section?.querySelector<HTMLElement>('.fruit-prompt')?.focus({ preventScroll: true })
-        })
-      }
       setOrigin(
-        location.hash === '#launch'
-          ? '#launch'
-          : location.hash === '#play-at-home'
-            ? '#top'
-            : location.hash === '#family-heading' || location.hash === '#fruit-basket'
-              ? '#words'
-              : '#family',
+        location.hash === '#launch' ? '#launch' : location.hash === '#play-at-home' ? '#top' : '#family',
       )
     }
     readLocation()
@@ -203,7 +187,7 @@ export function Activity({ initialLocale }: { initialLocale: Locale }) {
           <Logo />
         </a>
         <div>
-          <a id="back" href={home(locale) + (continued ? '#words' : origin)} aria-label={t.back}>
+          <a id="back" href={home(locale) + origin} aria-label={t.back}>
             <span aria-hidden="true">←</span> {branded(t.back)}
           </a>
           <MusicToggle sound={sound} t={copies[locale]} />
@@ -215,8 +199,6 @@ export function Activity({ initialLocale }: { initialLocale: Locale }) {
         <FruitBasket
           locale={locale}
           sound={sound}
-          key={continued ? 'continue' : 'start'}
-          continued={continued}
           onHub={() => {
             setSample('fruit')
             setFromBasket(true)

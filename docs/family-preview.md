@@ -10,8 +10,7 @@ Com as dependências instaladas, execute `npm run typecheck`, `npm run build` e 
 | --- | --- | --- | --- |
 | Ementa | [Island](http://127.0.0.1:4173/en/#lessons) | [Ilha](http://127.0.0.1:4173/pt-br/#lessons) | [Isla](http://127.0.0.1:4173/es/#lessons) |
 | Aventura 03 | [Water or juice?](http://127.0.0.1:4173/en/#family) | [Água ou suco?](http://127.0.0.1:4173/pt-br/#family) | [¿Agua o zumo?](http://127.0.0.1:4173/es/#family) |
-| Aventura 04 · Início | [The fruit basket](http://127.0.0.1:4173/en/#words) | [A cesta de frutas](http://127.0.0.1:4173/pt-br/#words) | [La cesta de frutas](http://127.0.0.1:4173/es/#words) |
-| Aventura 04 · Famílias | [Both rounds](http://127.0.0.1:4173/en/families/#family-heading) | [As duas rodadas](http://127.0.0.1:4173/pt-br/familias/#family-heading) | [Las dos rondas](http://127.0.0.1:4173/es/familias/#family-heading) |
+| Aventura 04 | [Both rounds](http://127.0.0.1:4173/en/families/#family-heading) | [As duas rodadas](http://127.0.0.1:4173/pt-br/familias/#family-heading) | [Las dos rondas](http://127.0.0.1:4173/es/familias/#family-heading) |
 | Área de responsáveis | [Families](http://127.0.0.1:4173/en/families/#family-guide) | [Famílias](http://127.0.0.1:4173/pt-br/familias/#family-guide) | [Familias](http://127.0.0.1:4173/es/familias/#family-guide) |
 | Parent Hub | [Week](http://127.0.0.1:4173/en/families/#parent-hub) | [Semana](http://127.0.0.1:4173/pt-br/familias/#parent-hub) | [Semana](http://127.0.0.1:4173/es/familias/#parent-hub) |
 | Android no Brasil | [Plans](http://127.0.0.1:4173/en/families/#plans) | [Planos](http://127.0.0.1:4173/pt-br/familias/#plans) | [Planes](http://127.0.0.1:4173/es/familias/#plans) |
@@ -20,8 +19,8 @@ Com as dependências instaladas, execute `npm run typecheck`, `npm run build` e 
 
 Toque no balão para ouvir o filhote em inglês. Toque de novo para repetir a frase sem mudar a vez ou as frutas na cesta. A música deve baixar durante a fala e voltar ao volume anterior ao terminar. Se o áudio não carregar, o texto e as ilustrações continuam disponíveis. A criança pode participar apontando.
 
-1. **Atender ao pedido.** Na página inicial, abra `#words`. Para *Apple, please!*, toque na banana e confira se a pista permite tentar de novo. Escolha a maçã. O filhote leva uma maçã até a cesta.
-2. **Continuar em Famílias.** Toque em *Continuar o piquenique*. Confira se a segunda rodada começa com a maçã na cesta. Em outra aba, abra diretamente o link de Famílias da tabela. A cesta deve começar vazia e as duas rodadas devem acontecer ali.
+1. **Atender ao pedido.** Em Famílias, abra `#family-heading`. Para *Apple, please!*, toque na banana e confira se a pista permite tentar de novo. Escolha a maçã. O filhote leva uma maçã até a cesta.
+2. **Trocar de vez.** Confira se a segunda rodada começa com a maçã na cesta. Em outra aba, abra o mesmo link. A cesta deve começar vazia. O endereço antigo da página inicial, com `#words`, deve levar a Famílias no mesmo idioma.
 3. **Fazer o pedido.** Para *Apple or banana?*, a criança pode tocar, apontar ou dizer *Banana, please!* As duas frutas valem. Escolham a banana. O adulto toca para entregá-la e pode dizer *Here you are!* Toque no balão para ouvir *Thank you!* Mesmo com dois toques rápidos, a cesta deve terminar com uma maçã e uma banana.
 4. **Repetir ou ver o exemplo.** Ao repetir, confira se a cesta começa vazia. Escolha a maçã nas duas rodadas e confira se há duas maçãs no final. Abra a semana de exemplo no Parent Hub. A aventura 04 sugere desenhar as frutas para brincar de novo em casa.
 

@@ -18,7 +18,7 @@
   max-width: 25ch;
   margin-inline: auto;
 }
-.learning-path .lesson-sample {
+.learning-path :is(.lesson-sample, .lesson-toggle) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -32,8 +32,17 @@
   border-radius: 24px;
   font-size: clamp(17px, 1.5cqw, 21px);
 }
-.lesson-sample:hover {
+:is(.lesson-sample, .lesson-toggle):hover {
   background: #e1d4ff;
+}
+.learning-path .lesson-toggle {
+  margin-bottom: 0;
+}
+.lesson-toggle[aria-expanded='true'] .icon {
+  transform: rotate(180deg);
+}
+#lesson-catalog {
+  margin-top: 32px;
 }
 .lesson-review {
   display: inline-block;
