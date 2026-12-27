@@ -5,6 +5,7 @@ import { activityUrl, copies, home, locales, privacyUrl, type Locale } from '../
 import { Icon } from './art'
 import { launchForms, stores } from './launch-config'
 import { launchCopy } from './launch-copy'
+import { Share } from './share'
 import './launch.css'
 
 function SparkleMail() {
@@ -221,10 +222,17 @@ function Alerts({ locale, preview }: { locale: Locale; preview: boolean }) {
           </button>
         )}
         {!preview && (stores.android || !src) && (
-          <a className="btn" href={stores.android ?? home(locale) + '#family'}>
-            <Icon name={stores.android ? 'phone' : 'play'} />
-            {stores.android ? t.tryFree : t.play}
+          <a className="btn" href={stores.android ?? '#play-at-home'}>
+            <Icon name={stores.android ? 'phone' : 'heart'} />
+            {stores.android ? t.tryFree : t.keep}
           </a>
+        )}
+        {!preview && (
+          <Share
+            locale={locale}
+            path={home(locale)}
+            text={stores.android || stores.iphone ? t.shareLive : t.shareText}
+          />
         )}
       </div>
       {(src || preview) && (
@@ -313,13 +321,23 @@ export function Launch({ locale, forFamily = false }: { locale: Locale; forFamil
             <div className="release-email">
               <h3>{t.mailHeading}</h3>
               <p>{launchForms ? t.invitation : t.mailStatus}</p>
+              {!stores.android && !launchForms && <p>{t.keepIntro}</p>}
             </div>
             {(stores.android || !launchForms) && (
-              <a className="btn release-action" href={stores.android ?? '#family'}>
-                <Icon name={stores.android ? 'phone' : 'play'} />
-                {stores.android ? t.tryFree : t.play}
+              <a
+                className="btn release-action"
+                href={stores.android ?? activityUrl(locale) + '#play-at-home'}
+              >
+                <Icon name={stores.android ? 'phone' : 'heart'} />
+                {stores.android ? t.tryFree : t.keep}
               </a>
             )}
+            <Share
+              key={locale}
+              locale={locale}
+              path={home(locale)}
+              text={stores.android || stores.iphone ? t.shareLive : t.shareText}
+            />
             <a
               className={!stores.android && launchForms ? 'btn release-action' : 'release-info'}
               id="join"
@@ -327,6 +345,11 @@ export function Launch({ locale, forFamily = false }: { locale: Locale; forFamil
             >
               {launchForms ? t.notify : t.details} <span aria-hidden="true">→</span>
             </a>
+            {(stores.android || launchForms) && (
+              <a className="release-info" href={activityUrl(locale) + '#play-at-home'}>
+                {t.keep}
+              </a>
+            )}
             <a href="#site-privacy" className="privacy-btn">
               {copies[locale].privacyLink}
             </a>

@@ -546,6 +546,7 @@
   .family main > section:not(.family-play),
   .family .family-lessons,
   .family #print,
+  .family .share,
   .family #listen,
   .family-scene p {
     display: none;

@@ -1,12 +1,15 @@
 import { useEffect, useRef, useState } from 'react'
-import type { Opening } from '../scene'
+import type { View } from '../scene/view'
 import { asset, type Copy, type Locale } from '../content'
-import { tourCopy } from './tour-copy'
 import { Icon, wave } from './art'
 import { Logo } from './brand'
+import { stores } from './launch-config'
 import { StoreLinks } from './launch'
 import type { Sound } from './sound'
-import './hero-stores.css'
+import './hero.css'
+
+const jumpTime = 1300
+const restTime = 4200
 
 export function Hero({
   t,
@@ -23,131 +26,144 @@ export function Hero({
 }) {
   const root = useRef<HTMLElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
-  const opening = useRef<Opening | null>(null)
-  const [ready, setReady] = useState(false)
+  const tapped = useRef(false)
+  const started = useRef(false)
+  const [view, setView] = useState<View | null>(null)
   const [paused, setPaused] = useState(false)
   const [visible, setVisible] = useState(true)
+  const [taps, setTaps] = useState(0)
   const [pop, setPop] = useState(false)
-  const timer = useRef<number>(undefined)
-  const { ping, say } = sound
+
   useEffect(() => {
     const el = canvas.current!
     const reduce = matchMedia('(prefers-reduced-motion: reduce)')
     let mounted = true
     let inFrame = false
-    let started = false
+    let loading = false
+    let scene: View | undefined
     const sync = () => setVisible(inFrame && !document.hidden)
     const observer = new IntersectionObserver(([item]) => {
       inFrame = item.isIntersecting
-      if (inFrame && !started) {
-        started = true
-        loadOpening()
+      if (inFrame && !loading) {
+        loading = true
+        load()
       }
       sync()
     })
     observer.observe(root.current!)
-    const resize = () => opening.current?.resize()
     const motion = () => setPaused(reduce.matches)
     motion()
     const offline = () => {
-      opening.current?.dispose()
-      opening.current = null
-      setReady(false)
+      scene?.dispose()
+      scene = undefined
+      setView(null)
     }
-    el.addEventListener('webglcontextlost', offline)
-    reduce.addEventListener('change', motion)
-    document.addEventListener('visibilitychange', sync)
-    window.addEventListener('resize', resize)
-    const loadOpening = () =>
-      import('../scene')
-        .then(({ makeOpening }) => {
+    const load = () =>
+      import('../scene/view')
+        .then(({ createView }) => {
           if (
             !mounted ||
             !el.getContext('webgl2', { alpha: true, antialias: true, powerPreference: 'low-power' })
           )
             return
-          opening.current = makeOpening(el, ping)
-          setReady(true)
+          scene = createView(el, 'stage')
+          scene.pause()
+          setView(scene)
         })
         .catch(() => {
           if (mounted) offline()
         })
+    el.addEventListener('webglcontextlost', offline)
+    reduce.addEventListener('change', motion)
+    document.addEventListener('visibilitychange', sync)
     return () => {
       mounted = false
-      window.clearTimeout(timer.current)
       observer.disconnect()
+      el.removeEventListener('webglcontextlost', offline)
       reduce.removeEventListener('change', motion)
       document.removeEventListener('visibilitychange', sync)
-      window.removeEventListener('resize', resize)
-      el.removeEventListener('webglcontextlost', offline)
-      opening.current?.dispose()
-      opening.current = null
+      scene?.dispose()
     }
-  }, [ping])
+  }, [])
+
   useEffect(() => {
-    if (!ready) return
-    opening.current?.resize()
-    opening.current?.show(visible && !blocked && !paused, paused)
-  }, [ready, visible, paused, blocked])
+    if (!pop) return
+    const timer = window.setTimeout(() => setPop(false), 750)
+    return () => window.clearTimeout(timer)
+  }, [pop, taps])
+
+  const playing = visible && !blocked
+  useEffect(() => {
+    if (!view) return
+    const byTap = tapped.current
+    tapped.current = false
+    let timer: number | undefined
+    let still = performance.now()
+    const calm = paused && matchMedia('(prefers-reduced-motion: reduce)').matches
+    const pose = (name: 'jump' | 'wait', lead = 0) =>
+      view.motion({
+        pose: name,
+        actor: 'dino',
+        start: performance.now() - lead,
+        duration: jumpTime,
+        reduced: calm,
+        talking: false,
+      })
+    const hold = () => {
+      still = performance.now()
+      view.pause()
+      view.renderAt(still)
+    }
+    const rest = () => {
+      pose('wait')
+      timer = window.setTimeout(() => {
+        pose('jump')
+        setPop(true)
+        timer = window.setTimeout(rest, jumpTime)
+      }, restTime)
+    }
+    if (calm) {
+      // Poses stand in for the movement: feet on the grass, then back in the air.
+      pose(byTap ? 'wait' : 'jump')
+      hold()
+      if (byTap)
+        timer = window.setTimeout(() => {
+          pose('jump')
+          hold()
+        }, 450)
+    } else if (playing && (!paused || byTap)) {
+      // The picture shows the top of the jump. Land from there when the scene takes over.
+      const lead = started.current ? 0 : jumpTime / 2
+      if (byTap || lead) pose('jump', lead)
+      view.resume()
+      if (paused) timer = window.setTimeout(hold, jumpTime)
+      else if (byTap || lead) timer = window.setTimeout(rest, jumpTime - lead)
+      else rest()
+    } else hold()
+    started.current = true
+    const resize = new ResizeObserver(() => {
+      view.resize()
+      view.renderAt(paused || !playing ? still : performance.now())
+    })
+    resize.observe(canvas.current!)
+    return () => {
+      resize.disconnect()
+      window.clearTimeout(timer)
+      view.pause()
+    }
+  }, [view, playing, paused, taps])
+
   const label = paused ? t.resumeScene : t.pauseScene
   return (
     <section
       id="top"
-      className="hero center"
+      className="hero"
       ref={root}
       onPointerMove={(e) => {
-        if (!paused) opening.current?.point((e.clientX / window.innerWidth - 0.5) * 2)
+        if (!paused && e.pointerType === 'mouse')
+          view?.orient(1, (e.clientX / window.innerWidth - 0.5) * 0.9)
       }}
     >
-      <div hidden={!ready} className="land">
-        <img id="valley" width="1586" height="992" src={asset('set.webp')} alt="" fetchPriority="high" />
-      </div>
-      <div hidden={ready} className="land offline">
-        <img id="art" width="1585" height="992" src={asset('pair.webp')} alt={t.scene} />
-      </div>
-      <div className="action-frame">
-        <canvas
-          ref={canvas}
-          id="cinema"
-          style={{ visibility: ready ? 'visible' : 'hidden' }}
-          role="img"
-          aria-label={t.scene}
-        />
-        <button
-          id="hi"
-          aria-label={t.say}
-          className={'bubble toy' + (pop ? ' pop' : '')}
-          lang="en"
-          onClick={() => {
-            opening.current?.wave()
-            say('hello')
-            window.clearTimeout(timer.current)
-            setPop(true)
-            timer.current = window.setTimeout(() => setPop(false), 750)
-          }}
-        >
-          <Icon name="volume" /> Hello!
-        </button>
-        <div className="motion-controls" hidden={!ready}>
-          <button
-            id="replay"
-            title={t.replay}
-            aria-label={t.replay}
-            onClick={() => {
-              opening.current?.rewind()
-              setPaused(false)
-              ping()
-            }}
-          >
-            <Icon name="replay" />
-          </button>
-          <button id="motion" title={label} aria-label={label} onClick={() => setPaused(!paused)}>
-            <span>
-              <Icon name={paused ? 'play' : 'pause'} />
-            </span>
-          </button>
-        </div>
-      </div>
       <div className="headline">
         <h1>
           <span>{t.h1}</span>{' '}
@@ -155,28 +171,80 @@ export function Hero({
             <Logo />
           </span>
         </h1>
-        <p>
-          <span>{t.subtitle}</span>
-        </p>
+        <p>{t.subtitle}</p>
+      </div>
+      <div className="hero-scene">
+        <div className="hero-table">
+          <img
+            id="table"
+            width="1600"
+            height="800"
+            src={asset('table.webp')}
+            alt=""
+            fetchPriority="high"
+          />
+          <img
+            id="art"
+            width="1728"
+            height="808"
+            src={asset('table-pair.webp')}
+            alt={t.scene}
+            fetchPriority="high"
+            hidden={!!view}
+          />
+          <canvas
+            ref={canvas}
+            id="cinema"
+            style={{ visibility: view ? 'visible' : 'hidden' }}
+            role="img"
+            aria-label={t.scene}
+          />
+          <button
+            id="hi"
+            type="button"
+            aria-label={'Jump! ' + t.say}
+            onClick={() => {
+              tapped.current = true
+              setTaps(taps + 1)
+              setPop(true)
+              sound.say('jump')
+            }}
+          >
+            <span lang="en" className={'bubble toy' + (pop ? ' pop' : '')}>
+              <Icon name="volume" /> Jump!
+            </span>
+          </button>
+        </div>
+        <small className="hero-note">{t.illustration}</small>
+        <button
+          id="motion"
+          type="button"
+          title={label}
+          aria-label={label}
+          hidden={!view}
+          onClick={() => setPaused(!paused)}
+        >
+          <Icon name={paused ? 'play' : 'pause'} />
+        </button>
       </div>
       <div className="entry">
         <button id="play-puddle" className="btn open" onClick={openDemo}>
           <Icon name="play" />
           <span>{t.cta}</span>
         </button>
-        <div className="hero-stores">
-          <StoreLinks locale={locale} showStores />
-        </div>
-        <div className="hero-links">
-          <a className="release-jump" href="#journey">
-            <Icon name="map" />
-            <span>{t.mapTitle}</span>
+        <a id="see-ar" className="hero-ar" href="#webar">
+          <Icon name="table" />
+          {t.arSee}
+        </a>
+        {stores.android || stores.iphone ? (
+          <div className="hero-stores">
+            <StoreLinks locale={locale} showStores />
+          </div>
+        ) : (
+          <a className="hero-status" href="#launch">
+            {t.appStatus}
           </a>
-          <a className="release-jump" href="#how">
-            <span>{tourCopy[locale].inside}</span>
-            <Icon name="down" />
-          </a>
-        </div>
+        )}
       </div>
       {wave}
       <a className="more" href="#how" aria-label={t.how}>

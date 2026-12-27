@@ -45,8 +45,10 @@ export function makeCast(
     const landing = jumping ? pulse(u, 0.802, 0.055) : 0
     const preparation = jumping ? pulse(u, 0.132, 0.068) : 0
     const crouch = preparation + 0.84 * landing
-    const lift = flight * (crossing ? 1.42 : 1.04)
-    const travel = jumping ? progress : arrived ? 1 : 0
+    // Once across, the baby jumps on the spot instead of starting from the other bank.
+    const leap = crossing && !state.landed
+    const lift = flight * (leap ? 1.42 : 1.04)
+    const travel = jumping && leap ? progress : arrived ? 1 : 0
     const side = (state.variant ?? 0) % 2 === 0 ? 1 : -1
     const groove = babyMoves && pose === 'dance' ? sin(PI * u) : 0
     const beat = groove * sin(6 * PI * u + 0.46) * side
@@ -55,8 +57,8 @@ export function makeCast(
     const inviting = pose === 'hello' || pose === 'listen'
     const wave = inviting ? 0.84 : cheer
     const stride = crossing ? 3.56 * travel - 2.92 : 1.53
-    const z = crossing ? 0.81 + 0.37 * flight : 0.23
-    const turn = crossing ? 0.44 - 0.36 * ease(travel) + 0.73 * flight : -0.27
+    const z = crossing ? 0.81 + (leap ? 0.37 * flight : 0) : 0.23
+    const turn = crossing ? 0.44 - 0.36 * ease(travel) + (leap ? 0.73 * flight : 0) : -0.27
     const bob = 0.047 * cheer * (1 - cos(PI * 6 * u))
 
     dino.root.position.set(stride, lift + bob, z)

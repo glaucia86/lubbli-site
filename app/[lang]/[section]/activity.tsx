@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { asset, audioAsset, home, copies, type Locale } from '../../../content'
+import { activityUrl, asset, audioAsset, home, copies, type Locale } from '../../../content'
 import { usePageLanguage } from '../../../components/use-page-language'
 import { Logo, branded } from '../../../components/brand'
 import { Icon } from '../../../components/art'
@@ -9,6 +9,8 @@ import { ParentHub } from '../../../components/parent-hub'
 import { Plans } from '../../../components/plans'
 import { FamilyGuide } from '../../../components/family-guide'
 import { Launch } from '../../../components/launch'
+import { launchCopy } from '../../../components/launch-copy'
+import { Share } from '../../../components/share'
 import { Footer } from '../../../components/story'
 import { LanguageMenu } from '../../../components/header-menu'
 import { MusicToggle } from '../../../components/music-toggle'
@@ -266,6 +268,12 @@ export function Activity({ initialLocale }: { initialLocale: Locale }) {
                 </svg>
                 {t.print}
               </button>
+              <Share
+                key={locale}
+                locale={locale}
+                path={activityUrl(locale) + '#play-at-home'}
+                text={launchCopy[locale].shareGame}
+              />
             </div>
           </div>
         </section>

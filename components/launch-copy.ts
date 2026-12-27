@@ -2,6 +2,16 @@ export const launchCopy = {
   en: {
     market: 'Android in Brazil',
     play: 'Play the preview',
+    keep: 'Keep this game',
+    keepIntro: 'The app isn’t out yet. For now, play “Jump!” at home with a toy.',
+    share: 'Send it to someone',
+    shareText:
+      'Look at this English app: a little dinosaur shows up on your table through the camera and jumps when you say “Jump!” It isn’t out yet, but you can try part of it on the site.',
+    shareLive:
+      'Look at this English app: a little dinosaur shows up on your table through the camera and jumps when you say “Jump!” You can try part of it on the site.',
+    shareGame: 'An English game to play at home with a toy.',
+    copied: 'Link copied',
+    copyLink: 'Copy this link:',
     tryFree: 'Try the app for free',
     title: 'App availability',
     intro: 'Android will launch in Brazil first.',
@@ -40,6 +50,17 @@ export const launchCopy = {
   'pt-BR': {
     market: 'Android no Brasil',
     play: 'Brincar na prévia',
+    keep: 'Guardar esta brincadeira',
+    keepIntro:
+      'O app ainda não foi lançado. Enquanto isso, brinquem de “Jump!” em casa com um brinquedo.',
+    share: 'Enviar para alguém',
+    shareText:
+      'Olha esse app de inglês: um dinossaurinho aparece na mesa pela câmera e pula com “Jump!”. Ainda vai lançar, mas já dá para testar uma parte no site.',
+    shareLive:
+      'Olha esse app de inglês: um dinossaurinho aparece na mesa pela câmera e pula com “Jump!”. Dá para testar uma parte no site.',
+    shareGame: 'Uma brincadeira em inglês para fazer em casa com um brinquedo.',
+    copied: 'Link copiado',
+    copyLink: 'Copie este link:',
     tryFree: 'Experimentar grátis no aplicativo',
     title: 'Disponibilidade do app',
     intro: 'A estreia será no Android, primeiro no Brasil.',
@@ -78,6 +99,16 @@ export const launchCopy = {
   es: {
     market: 'Android en Brasil',
     play: 'Probar la aventura',
+    keep: 'Guardar este juego',
+    keepIntro: 'La app aún no se ha lanzado. Mientras tanto, jueguen a «Jump!» en casa con un juguete.',
+    share: 'Enviar a alguien',
+    shareText:
+      'Mira esta app de inglés: un pequeño dinosaurio aparece en la mesa con la cámara y salta con «Jump!». Aún no se ha lanzado, pero ya se puede probar una parte en la web.',
+    shareLive:
+      'Mira esta app de inglés: un pequeño dinosaurio aparece en la mesa con la cámara y salta con «Jump!». Se puede probar una parte en la web.',
+    shareGame: 'Un juego en inglés para hacer en casa con un juguete.',
+    copied: 'Enlace copiado',
+    copyLink: 'Copia este enlace:',
     tryFree: 'Probar la app gratis',
     title: 'Disponibilidad de la app',
     intro: 'La app llegará primero a Android en Brasil.',

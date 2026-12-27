@@ -154,7 +154,7 @@ test('families can read the privacy notice in three languages without loading th
   }
 })
 
-test('mobile store badges and adventure fit above a touch navigation bar', async ({
+test('the adventure, AR link and app status fit above a touch navigation bar', async ({
   page,
   isMobile,
 }) => {
@@ -162,10 +162,11 @@ test('mobile store badges and adventure fit above a touch navigation bar', async
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('pt-br/')
   const dock = page.locator('.mobile-dock')
-  const badges = page.locator('.hero-stores a')
-  await expect(badges).toHaveCount(2)
-  await expect(badges.first()).toContainText('Google Play')
-  await expect(badges.last()).toContainText('App Store')
+  const ar = page.locator('#see-ar')
+  const status = page.locator('.hero-status')
+  // Store badges wait for a verified listing.
+  await expect(page.locator('.hero-stores')).toHaveCount(0)
+  await expect(status).toContainText(/em desenvolvimento.*Android.*Brasil/)
   for (const [width, height] of [
     [320, 568],
     [412, 915],
@@ -173,16 +174,17 @@ test('mobile store badges and adventure fit above a touch navigation bar', async
     await page.setViewportSize({ width, height })
     await expectPageFits(page)
     await expect(dock).toBeInViewport({ ratio: 1 })
-    for (const target of [page.locator('#play-puddle'), badges.first(), badges.last()]) {
+    for (const target of [page.locator('#play-puddle'), ar, status]) {
       await expect(target).toBeInViewport({ ratio: 1 })
       const box = (await target.boundingBox())!
       expect(box.y + box.height).toBeLessThanOrEqual((await dock.boundingBox())!.y)
     }
   }
-  if ((await badges.first().getAttribute('href')) === '#launch') {
-    await badges.first().tap()
-    await expect(page.locator('#launch')).toBeInViewport()
-  }
+  await status.tap()
+  await expect(page.locator('#launch')).toBeInViewport()
+  await page.goto('pt-br/')
+  await ar.tap()
+  await expect(page.locator('#webar')).toBeInViewport()
   for (const id of ['how', 'journey', 'demo', 'family', 'top']) {
     const link = dock.locator('[href="#' + id + '"]')
     await link.tap()
@@ -205,17 +207,17 @@ test('a tall touch screen with a wide layout viewport keeps phone controls and a
   const preview = page.locator('.handset')
   const title = page.locator('.tour-title')
   const play = page.locator('#play-puddle')
-  const badges = page.locator('.hero-stores a')
+  const links = page.locator('#see-ar, .hero-status')
   await expect(dock).toBeInViewport({ ratio: 1 })
   await expectPageFits(page)
   const bar = (await dock.boundingBox())!
   expect(bar.height).toBeGreaterThan(0.15 * bar.width)
   expect((await play.boundingBox())!.width).toBeGreaterThan(0.8 * bar.width)
   expect((await page.locator('.hamb').boundingBox())!.width).toBeGreaterThan(0.1 * bar.width)
-  await expect(badges).toHaveCount(2)
-  for (const badge of await badges.all()) {
-    await expect(badge).toBeInViewport({ ratio: 1 })
-    const box = (await badge.boundingBox())!
+  await expect(links).toHaveCount(2)
+  for (const link of await links.all()) {
+    await expect(link).toBeInViewport({ ratio: 1 })
+    const box = (await link.boundingBox())!
     expect(box.y + box.height).toBeLessThanOrEqual(bar.y)
   }
   const app = dock.locator('[href="#how"]')
@@ -229,7 +231,7 @@ test('a tall touch screen with a wide layout viewport keeps phone controls and a
   // A portrait 16:10 tablet has room for the side-by-side tour.
   await page.setViewportSize({ width: 800, height: 1280 })
   await expect(dock).toBeInViewport({ ratio: 1 })
-  await expect(badges.first()).toBeInViewport({ ratio: 1 })
+  await expect(links.first()).toBeInViewport({ ratio: 1 })
   await expectPageFits(page)
   const tabletTitle = (await title.boundingBox())!
   expect((await preview.boundingBox())!.x).toBeGreaterThan(tabletTitle.x + tabletTitle.width)
@@ -244,9 +246,9 @@ test('the Portuguese opening plays the current Tess recording at a content-versi
   page,
 }) => {
   await page.goto('pt-br/#top')
-  const wav = readFileSync('public/assets/hello.wav')
+  const wav = readFileSync('public/assets/jump.wav')
   const version = createHash('sha256').update(wav).digest('hex').slice(0, 12)
-  const voice = page.waitForResponse('**/assets/hello.wav?v=' + version)
+  const voice = page.waitForResponse('**/assets/jump.wav?v=' + version)
   await page.locator('#hi').click()
   const response = await voice
   expect(response.ok()).toBe(true)
@@ -370,7 +372,7 @@ test('island exploration, family activity, menu and privacy work with a keyboard
     await page.keyboard.press('Escape')
     await expect(page.locator('.hamb')).toBeFocused()
   }
-  const shortcuts = page.locator(isMobile ? '.mobile-dock' : '.hero-links')
+  const shortcuts = page.locator(isMobile ? '.mobile-dock' : 'footer')
   await shortcuts.locator('[href="#journey"]').click()
   await expect(page.locator('#moment')).toContainText('0/3')
   for (const i of [1, 2, 0, 0]) {

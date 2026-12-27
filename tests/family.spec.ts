@@ -193,7 +193,7 @@ test('launch links preserve context and only an explicit adult action can load a
     await expect(page.locator('.release-pending')).toHaveText(launchCopy['pt-BR'].pending)
     await expect(letter.locator('a.btn')).toHaveAttribute(
       'href',
-      /(?:pt-br\/#family|^https:\/\/play\.google\.com\/store\/apps\/details)/,
+      /(?:^#play-at-home$|^https:\/\/play\.google\.com\/store\/apps\/details)/,
     )
     await expect(page.locator('input,form,iframe')).toHaveCount(0)
     await page.locator('.release-alerts summary').click()

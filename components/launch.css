@@ -177,6 +177,38 @@ a.release-store:hover {
   font-size: 16px;
   text-underline-offset: 4px;
 }
+.share button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 48px;
+  color: var(--purple);
+  font-size: 17px;
+  font-weight: 900;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.family-instructions .share {
+  margin-top: 10px;
+}
+@container page (max-width: 760px) {
+  .family-instructions .share {
+    margin-top: 0;
+    text-align: center;
+  }
+}
+.share .icon {
+  width: 21px;
+}
+.share p {
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.release-next .share button,
+.release-next .share a {
+  color: #fff;
+}
 .release-action.btn {
   background: var(--yellow);
   box-shadow: 0 5px 0 #e59319;

@@ -32,7 +32,7 @@ O [acervo editorial](vocabulario-futuro.md) reúne as 36 palavras do antigo jogo
 ## Da palavra à brincadeira
 
 1. **O esconderijo.** Use o atalho da ilha ou abra o quarto capítulo e escolha a aventura 11. Com uma caixa e uma folha, peça *Put it in the box.* A criança pode apontar. Escolha *on* e mude para a mesa ilustrada. A folha continua sobre a tampa. Abra a pista e volte para *in*. Troquem de papel. A pista fica disponível sem áudio, câmera ou microfone. A WebAR com câmera opcional é uma experiência separada em `#demo`.
-2. **No lanche.** Na aventura 03, abram *Água ou suco?*, sirvam a bebida do filhote e invertam os papéis. A sugestão abaixo da atividade liga o pedido à próxima refeição. Na aventura 07, o atalho leva à demonstração de movimentos. Ao atravessar a poça na abertura, *Brincar em casa* leva à proposta com um brinquedo em `#play-at-home`.
+2. **No lanche.** Na aventura 03, abram *Água ou suco?*, sirvam a bebida do filhote e invertam os papéis. A sugestão abaixo da atividade liga o pedido à próxima refeição. Na aventura 07, o atalho leva à demonstração de movimentos. Ao atravessar a poça na abertura, *Jump!* continua disponível. Em aparelho com RA, um adulto pode abrir a câmera. Nos demais, *Brincar em casa* leva à proposta com um brinquedo em `#play-at-home`.
 3. **Para os responsáveis.** Em *Água ou suco?*, abra a semana de exemplo e confira se ela começa na aventura 03. Alterne entre as aventuras 03 e 04 e mude de idioma. Os exemplos do Parent Hub ilustram um benefício planejado do Premium. São fictícios, sem pontuação, cadastro, gravação de voz ou vínculo com uma criança.
 4. **Perguntas frequentes.** Em `#faq`, confira aprendizagem, segurança e planos. O site funciona por toque e teclado. Somente o protótipo Android reconhece *Jump!* e *Dance!* localmente, na aventura 07, em 3D e RA. *Hello!* é uma gravação que pode ser repetida.
 
@@ -55,7 +55,7 @@ Os dois planos pagos incluem até três perfis por instalação e Together no me
 
 | Configuração do build | Ação principal na área de responsáveis |
 | --- | --- |
-| Sem loja e sem três formulários válidos | Brincar no navegador. Nenhum campo recebe e-mail. |
+| Sem loja e sem três formulários válidos | Guardar a brincadeira ou enviar o link. Nenhum campo recebe e-mail. |
 | Três formulários válidos e distintos | Ir ao aviso de lançamento. O formulário só carrega quando um adulto escolhe abri-lo. |
 | Google Play verificada | Experimentar grátis no aplicativo. O convite leva à página da loja para Android no Brasil. |
 

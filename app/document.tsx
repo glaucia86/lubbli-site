@@ -36,10 +36,17 @@ export function pageMetadata(locale: Locale, page: 'home' | Section = 'home'): M
   }
 }
 
+// The site opens in English. Mark the family's language before the first paint, so nothing moves.
+const hint = `for (const tag of navigator.languages || [navigator.language]) {
+  const lang = { pt: 'pt-BR', es: 'es', en: 'en' }[tag.slice(0, 2).toLowerCase()]
+  if (lang) { document.documentElement.dataset.hint = lang; break }
+}`
+
 export function Document({ locale, children }: { locale: Locale; children: ReactNode }) {
   return (
-    <html lang={locale}>
+    <html lang={locale} suppressHydrationWarning>
       <head>
+        {locale === 'en' && <script dangerouslySetInnerHTML={{ __html: hint }} />}
         {['fredoka', 'nunito'].map((name) => (
           <link
             key={name}

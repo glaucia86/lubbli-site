@@ -12,6 +12,7 @@ export type Step =
   | 'cross'
   | 'cheer'
   | 'finish'
+  | 'again'
   | 'hello'
   | 'idle'
   | 'jump'
@@ -22,6 +23,7 @@ type Cue = {
   actor?: 'teacher' | 'dino' | 'both'
   word?: Word
   duration?: number
+  landed?: boolean
   next?: Step
 }
 const cues: Record<Step, Cue> = {
@@ -32,6 +34,7 @@ const cues: Record<Step, Cue> = {
   cross: { pose: 'jump', actor: 'dino', word: 'jump', duration: 1500, next: 'cheer' },
   cheer: { pose: 'cheer', duration: 1300, next: 'finish' },
   finish: { pose: 'wait' },
+  again: { pose: 'jump', actor: 'dino', word: 'jump', duration: 1300, landed: true, next: 'finish' },
   hello: { pose: 'hello', word: 'hello', duration: 950, next: 'idle' },
   idle: { pose: 'wait' },
   jump: { pose: 'jump', actor: 'dino', word: 'jump', duration: 1300, next: 'idle' },
@@ -66,7 +69,7 @@ function createPlayer(sound: Sound, update: (step: Step) => void, caption: (word
       return
     }
     if (step === 'cross') sound.ping()
-    const target = next === 'idle' && pending ? pending : next
+    const target = !pending ? next : step === 'again' ? 'again' : pending
     pending = undefined
     play(target)
   }
@@ -81,6 +84,7 @@ function createPlayer(sound: Sound, update: (step: Step) => void, caption: (word
       actor: cue.actor ?? 'both',
       start: now(),
       duration: cue.duration,
+      landed: cue.landed,
       reduced: matchMedia('(prefers-reduced-motion: reduce)').matches,
       talking: !!cue.word,
     }
@@ -142,6 +146,8 @@ function createPlayer(sound: Sound, update: (step: Step) => void, caption: (word
       if (pausedAt !== undefined) return
       if (mode === 'puddle') {
         if (step === 'turn') play('cross')
+        else if (step === 'finish') play('again')
+        else if (step === 'again') pending = action
       } else if (step === 'idle' || step === 'hello') play(action)
       else if (step === 'jump' || step === 'dance' || step === 'hint') pending = action
     },
