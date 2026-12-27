@@ -46,8 +46,8 @@ export function Hatching({ stage, running, settled, onBorn }: Props) {
       }
     }
     const near = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return
+      (entries) => {
+        if (!entries.at(-1)!.isIntersecting) return
         near.disconnect()
         load()
       },

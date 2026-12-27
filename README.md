@@ -82,6 +82,8 @@ On the home page, use the arrow keys to explore the language and music menus and
 
 **Tess’s voice.** The [opening “Hello!”](public/assets/hello.wav) is the reference for Tess’s English cues. In *Water or juice?*, Tess asks “What would you like?” The *Spin!* command comes from the same OpenAI Sound recording as *Hello!*. The site uses edits of the Android recordings for *Jump!* and *Dance!* to match the opening more closely. Listen to all three commands alongside *Hello!* before replacing any of them.
 
+**The eggshell.** The shell sounds in the Magic Nest were generated for this site. The [hatching clip](public/assets/egg-hatch.wav) also contains *Hello!*, so replace both files together.
+
 ## What families can explore
 
 The [course map](components/learning-path.tsx) uses one [lesson sequence](components/lessons.ts) for all three languages. Try pointing, a single word or a short exchange. Children can skip reading and speaking. The first island covers Pre-A1 and early A1 interactions. Later cycles might extend to A2, longer stories at B1 and workshops at B2 or C1. The examples illustrate participation, without assigning levels by age or promising certification.

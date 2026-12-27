@@ -20,7 +20,10 @@ function remember(key: string, on: boolean) {
 
 type Drink = 'water' | 'juice'
 export type PicnicLine = 'apple-please' | 'banana-please' | 'which-fruit' | 'fruit-thanks'
-type Line = Word | PicnicLine | `${Drink}-please` | `${Drink}-thanks` | `ask-${Drink}` | 'which-drink'
+// The hatching clip carries both the shell and “Hello!”, so one tap starts them together.
+export type EggSound = 'egg-crack' | 'egg-peek' | 'egg-hatch'
+type Line =
+  Word | PicnicLine | EggSound | `${Drink}-please` | `${Drink}-thanks` | `ask-${Drink}` | 'which-drink'
 type Clip = Track | Line | 'sprout'
 function clip(key: Clip) {
   const source =
@@ -160,6 +163,7 @@ export function useSound() {
     fx.currentTime = 0
     fx.play().catch(() => {})
   }, [get])
+  const load = useCallback((keys: Line[]) => keys.forEach(get), [get])
   const stopMusic = useCallback(() => {
     enabled.current = false
     blocked.current = false
@@ -295,6 +299,7 @@ export function useSound() {
     active: active && !muted,
     ping,
     say,
+    load,
     playMusic,
     stopMusic,
     stopWord,

@@ -36,6 +36,36 @@ test('the egg waits for the child, hatches on the third tap and ignores extra ta
   await expect(phone).toHaveAttribute('data-scene', '1')
 })
 
+test('each tap has its own shell sound and “Hello!” waits for the baby', async ({ page }) => {
+  await page.addInitScript(() => {
+    HTMLMediaElement.prototype.play = function () {
+      const { dataset } = document.documentElement
+      const file = this.src
+        .split('/')
+        .pop()!
+        .replace(/.wav.*/, '')
+      dataset.played = [dataset.played, file + (this.muted ? ' (muted)' : '')].filter(Boolean).join(' ')
+      return Promise.resolve()
+    }
+  })
+  await page.goto('pt-br/#how')
+  const phone = page.locator('#sample-screen')
+  const played = page.locator('html')
+  await expect(phone).toBeInViewport()
+  await expect(played).not.toHaveAttribute('data-played', /./)
+  for (const heard of ['egg-crack', 'egg-crack egg-peek', 'egg-crack egg-peek egg-hatch']) {
+    await phone.locator('.nest').click()
+    await expect(played).toHaveAttribute('data-played', heard)
+  }
+  await expect(phone).toHaveAttribute('data-scene', '1')
+  await expect(played).toHaveAttribute('data-played', 'egg-crack egg-peek egg-hatch')
+  // The game's mute choice also silences the egg.
+  await page.evaluate(() => localStorage.setItem('lubbli-site:muted', '1'))
+  await page.reload()
+  await phone.locator('.nest').click()
+  await expect(played).toHaveAttribute('data-played', 'egg-crack (muted)')
+})
+
 test('the tour hatches the egg in silence and a pause holds the hatching', async ({ page }) => {
   await page.addInitScript(() => {
     HTMLMediaElement.prototype.play = function () {
@@ -55,6 +85,30 @@ test('the tour hatches the egg in silence and a pause holds the hatching', async
   await toggle.click()
   await expect(phone).toHaveAttribute('data-scene', '1')
   await expect(page.locator('html')).not.toHaveAttribute('data-played', /./)
+})
+
+test('a fast scroll that reports two positions at once still starts the tour', async ({ page }) => {
+  await page.addInitScript(() => {
+    const Native = window.IntersectionObserver
+    window.IntersectionObserver = class extends Native {
+      constructor(callback: IntersectionObserverCallback, options?: IntersectionObserverInit) {
+        super((entries, observer) => {
+          const { target } = entries[0]
+          const before = {
+            target,
+            isIntersecting: false,
+            intersectionRatio: 0,
+          } as IntersectionObserverEntry
+          callback([before, ...entries], observer)
+        }, options)
+      }
+    }
+  })
+  await page.goto('en/#how')
+  const phone = page.locator('#sample-screen')
+  await expect(page.locator('.hatch-stage')).toHaveAttribute('data-ready', 'true')
+  for (let i = 0; i < 3; i++) await phone.locator('.nest').click()
+  await expect(phone).toHaveAttribute('data-scene', '1')
 })
 
 test('stills tell the same story without WebGL', async ({ page }) => {

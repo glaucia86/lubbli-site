@@ -43,8 +43,8 @@ export function Hero({
     let loading = false
     let scene: View | undefined
     const sync = () => setVisible(inFrame && !document.hidden)
-    const observer = new IntersectionObserver(([item]) => {
-      inFrame = item.isIntersecting
+    const observer = new IntersectionObserver((entries) => {
+      inFrame = entries.at(-1)!.isIntersecting
       if (inFrame && !loading) {
         loading = true
         load()

@@ -4,7 +4,7 @@ import { Icon } from './art'
 import { Logo } from './brand'
 import { Hatching } from './hatching'
 import type { HatchStage } from '../scene/hatch-pose'
-import type { Sound } from './sound'
+import type { EggSound, Sound } from './sound'
 import { StoreLinks } from './launch'
 import { tourCopy } from './tour-copy'
 import './tour.css'
@@ -71,6 +71,7 @@ function JumpPreview({ crossing, running }: { crossing: boolean; running: boolea
 }
 
 const names = ['Pip', 'Mimi', 'Toto']
+const eggSounds: EggSound[] = ['egg-crack', 'egg-peek', 'egg-hatch']
 const icons = ['star', 'heart', 'jump', 'book'] as const
 
 export function Tour({ locale, sound, blocked }: { locale: Locale; sound: Sound; blocked: boolean }) {
@@ -94,8 +95,9 @@ export function Tour({ locale, sound, blocked }: { locale: Locale; sound: Sound;
       setVisible(seen && !document.hidden)
     }
     const observe = new IntersectionObserver(
-      ([entry]) => {
-        seen = entry.intersectionRatio >= 0.45
+      (entries) => {
+        // A fast scroll can report several positions at once. Only the last one is current.
+        seen = entries.at(-1)!.intersectionRatio >= 0.45
         sync()
       },
       { threshold: [0, 0.45] },
@@ -148,6 +150,7 @@ export function Tour({ locale, sound, blocked }: { locale: Locale; sound: Sound;
       picks.current?.querySelector('button')?.focus({ preventScroll: true })
   }, [open])
   function visit(i: number) {
+    sound.stopWord()
     setAuto(false)
     setFrozen(false)
     setJumping(false)
@@ -159,9 +162,11 @@ export function Tour({ locale, sound, blocked }: { locale: Locale; sound: Sound;
     setAuto(false)
     setFrozen(false)
     setHatch((hatch + 1) as HatchStage)
-    if (hatch !== 1) sound.say('hello')
+    sound.say(eggSounds[hatch])
+    sound.load(eggSounds)
   }
   function toggle() {
+    sound.stopWord()
     if (step === 3) {
       visit(0)
       setAuto(true)
