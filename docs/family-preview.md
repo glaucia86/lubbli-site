@@ -8,13 +8,13 @@ Com as dependências instaladas, execute `npm run typecheck`, `npm run build` e 
 
 | Experiência | English | Português | Español |
 | --- | --- | --- | --- |
-| Ementa | [Island](http://127.0.0.1:4173/lubbli-site/en/#lessons) | [Ilha](http://127.0.0.1:4173/lubbli-site/pt-br/#lessons) | [Isla](http://127.0.0.1:4173/lubbli-site/es/#lessons) |
-| Aventura 03 | [Water or juice?](http://127.0.0.1:4173/lubbli-site/en/#family) | [Água ou suco?](http://127.0.0.1:4173/lubbli-site/pt-br/#family) | [¿Agua o zumo?](http://127.0.0.1:4173/lubbli-site/es/#family) |
-| Aventura 04 · Início | [The fruit basket](http://127.0.0.1:4173/lubbli-site/en/#words) | [A cesta de frutas](http://127.0.0.1:4173/lubbli-site/pt-br/#words) | [La cesta de frutas](http://127.0.0.1:4173/lubbli-site/es/#words) |
-| Aventura 04 · Famílias | [Both rounds](http://127.0.0.1:4173/lubbli-site/en/families/#family-heading) | [As duas rodadas](http://127.0.0.1:4173/lubbli-site/pt-br/familias/#family-heading) | [Las dos rondas](http://127.0.0.1:4173/lubbli-site/es/familias/#family-heading) |
-| Área de responsáveis | [Families](http://127.0.0.1:4173/lubbli-site/en/families/#family-guide) | [Famílias](http://127.0.0.1:4173/lubbli-site/pt-br/familias/#family-guide) | [Familias](http://127.0.0.1:4173/lubbli-site/es/familias/#family-guide) |
-| Parent Hub | [Week](http://127.0.0.1:4173/lubbli-site/en/families/#parent-hub) | [Semana](http://127.0.0.1:4173/lubbli-site/pt-br/familias/#parent-hub) | [Semana](http://127.0.0.1:4173/lubbli-site/es/familias/#parent-hub) |
-| Android no Brasil | [Plans](http://127.0.0.1:4173/lubbli-site/en/families/#plans) | [Planos](http://127.0.0.1:4173/lubbli-site/pt-br/familias/#plans) | [Planes](http://127.0.0.1:4173/lubbli-site/es/familias/#plans) |
+| Ementa | [Island](http://127.0.0.1:4173/en/#lessons) | [Ilha](http://127.0.0.1:4173/pt-br/#lessons) | [Isla](http://127.0.0.1:4173/es/#lessons) |
+| Aventura 03 | [Water or juice?](http://127.0.0.1:4173/en/#family) | [Água ou suco?](http://127.0.0.1:4173/pt-br/#family) | [¿Agua o zumo?](http://127.0.0.1:4173/es/#family) |
+| Aventura 04 · Início | [The fruit basket](http://127.0.0.1:4173/en/#words) | [A cesta de frutas](http://127.0.0.1:4173/pt-br/#words) | [La cesta de frutas](http://127.0.0.1:4173/es/#words) |
+| Aventura 04 · Famílias | [Both rounds](http://127.0.0.1:4173/en/families/#family-heading) | [As duas rodadas](http://127.0.0.1:4173/pt-br/familias/#family-heading) | [Las dos rondas](http://127.0.0.1:4173/es/familias/#family-heading) |
+| Área de responsáveis | [Families](http://127.0.0.1:4173/en/families/#family-guide) | [Famílias](http://127.0.0.1:4173/pt-br/familias/#family-guide) | [Familias](http://127.0.0.1:4173/es/familias/#family-guide) |
+| Parent Hub | [Week](http://127.0.0.1:4173/en/families/#parent-hub) | [Semana](http://127.0.0.1:4173/pt-br/familias/#parent-hub) | [Semana](http://127.0.0.1:4173/es/familias/#parent-hub) |
+| Android no Brasil | [Plans](http://127.0.0.1:4173/en/families/#plans) | [Planos](http://127.0.0.1:4173/pt-br/familias/#plans) | [Planes](http://127.0.0.1:4173/es/familias/#plans) |
 
 ## A cesta de frutas · 04
 
@@ -59,7 +59,7 @@ Os dois planos pagos incluem até três perfis por instalação e Together no me
 | Três formulários válidos e distintos | Ir ao aviso de lançamento. O formulário só carrega quando um adulto escolhe abri-lo. |
 | Google Play verificada | Experimentar grátis no aplicativo. O convite leva à página da loja para Android no Brasil. |
 
-Para revisar o [modelo da Brevo sem envio](http://127.0.0.1:4173/lubbli-site/pt-br/familias/?preview=brevo#launch), use dados fictícios. Os parâmetros de simulação só funcionam em ambiente local. Para verificar as transições, use builds locais separados com links fictícios e intercepte todas as requisições externas. Mantenha a exportação de revisão sem esses links. O [roteiro da Brevo](brevo.md) descreve o que validar antes de abrir a lista.
+Para revisar o [modelo da Brevo sem envio](http://127.0.0.1:4173/pt-br/familias/?preview=brevo#launch), use dados fictícios. Os parâmetros de simulação só funcionam em ambiente local. Para verificar as transições, use builds locais separados com links fictícios e intercepte todas as requisições externas. Mantenha a exportação de revisão sem esses links. O [roteiro da Brevo](brevo.md) descreve o que validar antes de abrir a lista.
 
 ## Verificações
 

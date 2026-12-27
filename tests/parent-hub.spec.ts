@@ -45,15 +45,9 @@ test('families can explore a fictional week, switch languages and return to the 
   ])
 
   for (const [lang, sample, game, idea, back] of [
-    ['en', 'Fictional examples', 'fruit basket', 'Draw both fruits', '/lubbli-site/en/#family'],
-    ['es', 'datos ficticios', 'cesta de frutas', 'Dibujen las dos frutas', '/lubbli-site/es/#family'],
-    [
-      'pt-BR',
-      'dados fictícios',
-      'cesta de frutas',
-      'Desenhem as duas frutas',
-      '/lubbli-site/pt-br/#family',
-    ],
+    ['en', 'Fictional examples', 'fruit basket', 'Draw both fruits', '/en/#family'],
+    ['es', 'datos ficticios', 'cesta de frutas', 'Dibujen las dos frutas', '/es/#family'],
+    ['pt-BR', 'dados fictícios', 'cesta de frutas', 'Desenhem as duas frutas', '/pt-br/#family'],
   ] as const) {
     await page.locator('#family-lang').click()
     await page.locator(`#languages button[lang="${lang}"]`).click()

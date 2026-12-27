@@ -26,10 +26,7 @@ test('pause freezes the jump, rest and sound are independent, and replay starts 
   await expect(scene).toHaveAttribute('data-step', 'cross')
   await scene.locator('#resume-play').click()
   await expect(scene).toHaveAttribute('data-step', 'finish')
-  await expect(scene.locator('#at-home')).toHaveAttribute(
-    'href',
-    '/lubbli-site/en/families/#play-at-home',
-  )
+  await expect(scene.locator('#at-home')).toHaveAttribute('href', '/en/families/#play-at-home')
   await scene.locator('#repeat').click()
   await expect(scene).toHaveAttribute('data-step', 'intro')
   await expect(volume).toHaveAttribute('aria-pressed', 'false')

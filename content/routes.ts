@@ -6,7 +6,8 @@ export const sections = {
 
 export type Locale = keyof typeof sections
 export type Section = keyof typeof sections.en
-export const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '/lubbli-site'
+export const siteOrigin = 'https://lubbli.com'
+export const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? ''
 export const home = (locale: Locale) => basePath + '/' + locale.toLowerCase() + '/'
 export const activityUrl = (locale: Locale) => home(locale) + sections[locale].family + '/'
 export const storyUrl = (locale: Locale) => home(locale) + sections[locale].story + '/'

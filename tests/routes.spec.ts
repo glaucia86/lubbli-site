@@ -23,7 +23,11 @@ for (const [locale, start, family, story, privacy] of [
       await expect(page.locator(hash)).toBeVisible()
       await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
         'href',
-        'https://glaucia86.github.io/lubbli-site/' + path,
+        'https://lubbli.com/' + path,
+      )
+      await expect(page.locator('meta[property="og:url"]')).toHaveAttribute(
+        'content',
+        'https://lubbli.com/' + path,
       )
       await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(4)
     }

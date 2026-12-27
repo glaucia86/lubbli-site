@@ -1,11 +1,11 @@
 <p align="center">
-  <a href="https://glaucia86.github.io/lubbli-site/en/"><img src="public/assets/lubbli.svg" alt="Lubbli" width="245"></a>
+  <a href="https://lubbli.com/en/"><img src="public/assets/lubbli.svg" alt="Lubbli" width="245"></a>
 </p>
 
 <p align="center">
   <a href="https://github.com/glaucia86/lubbli-site/actions/workflows/pages.yml"><img alt="Build, tests and deployment on main" src="https://img.shields.io/github/actions/workflow/status/glaucia86/lubbli-site/pages.yml?branch=main&amp;label=Build%20%2B%20tests%20%2B%20deploy&amp;logo=githubactions&amp;style=for-the-badge&amp;labelColor=242044&amp;logoColor=white"></a>
   <a href="https://github.com/glaucia86/lubbli-site/deployments/github-pages"><img alt="Latest GitHub Pages deployment" src="https://img.shields.io/github/deployments/glaucia86/lubbli-site/github-pages?label=Pages&amp;logo=githubpages&amp;style=for-the-badge&amp;labelColor=242044&amp;logoColor=white"></a>
-  <a href="https://glaucia86.github.io/lubbli-site/en/"><img alt="Live site availability" src="https://img.shields.io/website?url=https%3A%2F%2Fglaucia86.github.io%2Flubbli-site%2Fen%2F&amp;up_message=online&amp;down_message=offline&amp;label=Site&amp;style=for-the-badge&amp;labelColor=242044"></a>
+  <a href="https://lubbli.com/en/"><img alt="Live site availability" src="https://img.shields.io/website?url=https%3A%2F%2Flubbli.com%2Fen%2F&amp;up_message=online&amp;down_message=offline&amp;label=Site&amp;style=for-the-badge&amp;labelColor=242044"></a>
 </p>
 
 <p align="center">
@@ -17,18 +17,18 @@
 </p>
 
 <p align="center">
-  <strong><a href="https://glaucia86.github.io/lubbli-site/en/">Play in English</a></strong> ·
-  <a href="https://glaucia86.github.io/lubbli-site/pt-br/">Português do Brasil</a> ·
-  <a href="https://glaucia86.github.io/lubbli-site/es/">Español</a>
+  <strong><a href="https://lubbli.com/en/">Play in English</a></strong> ·
+  <a href="https://lubbli.com/pt-br/">Português do Brasil</a> ·
+  <a href="https://lubbli.com/es/">Español</a>
 </p>
 
 # English with Lubbli
 
 **Lubbli is a gamified language learning app in development for children ages 3–10.** The first language is English. Children follow an adventure map, use new words to help a baby dinosaur and collect stickers along the way.
 
-**From a first word to a conversation.** The [first cycle](#what-families-can-explore) introduces 22 English words and expressions in four chapters. The first 11 adventures each introduce a pair. The twelfth brings familiar colors, positions and movements together at an island party. In [Water or juice?](https://glaucia86.github.io/lubbli-site/en/#family), a child can point to a drink, say *Water!*, ask for *Water, please.* or use a longer request. Tap a speech bubble to hear the English, then take turns ordering and serving drinks. The first family pilot is planned around adventures 01, 02, 03 and 07 with a short visit inspired by 12.
+**From a first word to a conversation.** The [first cycle](#what-families-can-explore) introduces 22 English words and expressions in four chapters. The first 11 adventures each introduce a pair. The twelfth brings familiar colors, positions and movements together at an island party. In [Water or juice?](https://lubbli.com/en/#family), a child can point to a drink, say *Water!*, ask for *Water, please.* or use a longer request. Tap a speech bubble to hear the English, then take turns ordering and serving drinks. The first family pilot is planned around adventures 01, 02, 03 and 07 with a short visit inspired by 12.
 
-In [The fruit basket](https://glaucia86.github.io/lubbli-site/en/#words), your child helps the dinosaur pack an apple, then gets a turn to ask for fruit. This is a website preview of adventure 04, one of the [12 proposed adventures](https://glaucia86.github.io/lubbli-site/en/#lessons).
+In [The fruit basket](https://lubbli.com/en/#words), your child helps the dinosaur pack an apple, then gets a turn to ask for fruit. This is a website preview of adventure 04, one of the [12 proposed adventures](https://lubbli.com/en/#lessons).
 
 **In the playable preview of adventure 07, a baby dinosaur needs help crossing a puddle.** Watch Lubbli jump on the bridge. When it’s your turn, tap the arrow to send the dinosaur over the water. On a phone or tablet, take turns choosing a word and acting it out with a favorite toy.
 
@@ -51,19 +51,19 @@ The interactive website preview works with sound off and requires no camera, mic
 
 ## Try the adventure
 
-1. Open [the homepage](https://glaucia86.github.io/lubbli-site/en/) and select **Try the adventure**. Wait for the robot to demonstrate **Jump!**. Use the arrow by touch or keyboard.
+1. Open [the homepage](https://lubbli.com/en/) and select **Try the adventure**. Wait for the robot to demonstrate **Jump!**. Use the arrow by touch or keyboard.
 2. Open the star to pause, even in midair. Choose **Show me** for another example or **Keep playing** to continue. With reduced motion enabled, poses show the action. If WebGL is unavailable, pictures guide the same turns.
-3. After landing, keep tapping **Jump!**. On a device with AR, a grown-up can choose **Open the camera** to continue on the table. On other devices, [**Play at home**](https://glaucia86.github.io/lubbli-site/en/families/#play-at-home) continues the game with a toy. **Play again** restarts the crossing.
+3. After landing, choose **Play again** or [**Play at home**](https://lubbli.com/en/families/#play-at-home). Listen to the same command, act it out with a toy, then switch roles.
 
-[Inside the app](https://glaucia86.github.io/lubbli-site/en/#how) is an interactive simulation of the planned experience. Open the egg in the Magic Nest, choose a nickname, show the dinosaur how to jump and find a sticker in its book. The preview runs once when it comes into view. You can pause it or pick a step, and reduced motion starts in manual mode. Names come from three presets and stay in memory.
+[Inside the app](https://lubbli.com/en/#how) is an interactive simulation of the planned experience. Open the egg in the Magic Nest, choose a nickname, show the dinosaur how to jump and find a sticker in its book. The preview runs once when it comes into view. You can pause it or pick a step, and reduced motion starts in manual mode. Names come from three presets and stay in memory.
 
 <p align="center">
-  <a href="https://glaucia86.github.io/lubbli-site/en/#how"><img src="docs/preview-app.png" alt="Interactive phone preview of the Magic Nest and the four steps of the journey" width="85%"></a>
+  <a href="https://lubbli.com/en/#how"><img src="docs/preview-app.png" alt="Interactive phone preview of the Magic Nest and the four steps of the journey" width="85%"></a>
 </p>
 
-The [adventure map](https://glaucia86.github.io/lubbli-site/en/#journey) lets you switch between **Map** and **AR preview**. The preview shows the characters on an illustrated table without requesting camera access. Try **Jump!** and **Dance!**, then switch back to see the stickers you collected. [Water or juice?](https://glaucia86.github.io/lubbli-site/en/#family) is a playable, illustrated taste of adventure 03. Read a request together, serve the dinosaur and swap roles so your child can order a drink. AR for this scene is still in development. Stickers are temporary.
+The [adventure map](https://lubbli.com/en/#journey) lets you switch between **Map** and **AR preview**. The preview shows the characters on an illustrated table without requesting camera access. Try **Jump!** and **Dance!**, then switch back to see the stickers you collected. [Water or juice?](https://lubbli.com/en/#family) is a playable, illustrated taste of adventure 03. Read a request together, serve the dinosaur and swap roles so your child can order a drink. AR for this scene is still in development. Stickers are temporary.
 
-The [movement activities](https://glaucia86.github.io/lubbli-site/en/families/#play-at-home) pair each command with examples of a child copying, recognizing a cue or leading the activity. A single tap doesn’t tell you whether a child recognizes a word or can use it independently.
+The [movement activities](https://lubbli.com/en/families/#play-at-home) pair each command with examples of a child copying, recognizing a cue or leading the activity. A single tap doesn’t tell you whether a child recognizes a word or can use it independently.
 
 **The first screen** shows the pair on a table through a phone, labeled as an illustration. Tap the characters to hear *Jump!* and see the dinosaur jump. **See it in augmented reality** leads to the camera options without opening the camera. The app status links to launch details. Store badges replace it once a verified listing URL is configured. On phones and tablets, the bottom bar offers shortcuts to Home, App, Map, AR and Family. It hides during the activity and AR session.
 
@@ -74,7 +74,7 @@ On tablets, turn the screen sideways to see the story and controls next to the c
   <a href="docs/tablet-landscape.png"><img src="docs/tablet-landscape.png" alt="Landscape tablet with the controls and the animated scene side by side" width="65%"></a>
 </p>
 
-The [creator’s story](https://glaucia86.github.io/lubbli-site/en/about/) includes a three-page picture book and a look at the engineering behind the preview.
+The [creator’s story](https://lubbli.com/en/about/) includes a three-page picture book and a look at the engineering behind the preview.
 
 **Listen together.** *Hello Grove* is the first track on every page. The 1 minute 59 second instrumental loops, softens while Tess or the dinosaur speaks and pauses in a hidden tab. Browsers that block autoplay wait for a tap, click or key press. Use the music button in any header to turn it off. When browser storage is available, the site remembers that choice on this device and keeps the track and playback position for the current tab session.
 
@@ -93,11 +93,11 @@ The [course map](components/learning-path.tsx) uses one [lesson sequence](compon
 | Your child takes the lead | 07–09 | Let the child choose *Jump!* or *Dance!* and lead a turn. |
 | The garden and the party | 10–12 | Hide a leaf, then bring positions, colors and movement together. |
 
-**The fruit basket · 04.** Start on the [homepage](https://glaucia86.github.io/lubbli-site/en/#words). Tap the speech bubble to hear the dinosaur say *Apple, please!* Tap again to replay it, or use the pictures and text to play quietly. Pick the apple. Continue the picnic on the Families page with one apple in the basket.
+**The fruit basket · 04.** Start on the [homepage](https://lubbli.com/en/#words). Tap the speech bubble to hear the dinosaur say *Apple, please!* Tap again to replay it, or use the pictures and text to play quietly. Pick the apple. Continue the picnic on the Families page with one apple in the basket.
 
 For *Apple or banana?*, your child can point, tap or say *Banana, please!* Either fruit works. A grown-up taps to hand it over and can say *Here you are!*
 
-To play both rounds on the Families page, open [English](https://glaucia86.github.io/lubbli-site/en/families/#family-heading), [Português do Brasil](https://glaucia86.github.io/lubbli-site/pt-br/familias/#family-heading) or [Español](https://glaucia86.github.io/lubbli-site/es/familias/#family-heading). Switching languages keeps the same turn, fruit and basket. Reloading restarts the activity.
+To play both rounds on the Families page, open [English](https://lubbli.com/en/families/#family-heading), [Português do Brasil](https://lubbli.com/pt-br/familias/#family-heading) or [Español](https://lubbli.com/es/familias/#family-heading). Switching languages keeps the same turn, fruit and basket. Reloading restarts the activity.
 
 **The hiding place · 11.** Choose **Explore “in” and “on”**. Put the leaf inside the box, move it onto the lid and change scenes. The illustrated table simulates AR without opening the camera. The [3D box](scene/hiding-place.ts) loads on demand, with a picture fallback. A grown-up can read the optional sentence clue. There is no new recording for these phrases. Six prompts cover listening, speaking, optional reading, grammar, lesson practice and taking turns. Writing is a possible future activity.
 
@@ -111,13 +111,13 @@ To play both rounds on the Families page, open [English](https://glaucia86.githu
 
 ## On screen and on the table
 
-The public preview is available [on the website](https://glaucia86.github.io/lubbli-site/en/#demo). For AR, a grown-up should choose a clear, stable table in good light and keep the camera unobstructed.
+The public preview is available [on the website](https://lubbli.com/en/#demo). For AR, a grown-up should choose a clear, stable table in good light and keep the camera unobstructed.
 
 | Mode | What to try | Limit |
 | --- | --- | --- |
 | **Play without camera** | Choose **Jump!** or **Dance!** for the dinosaur. | Works on screen even if AR permission is denied. |
 | **WebXR** | A grown-up selects **Open AR camera**, grants permission and places the pair when the ring appears. Try both commands, choose **Move** to place the scene again, then exit AR. | Requires a compatible browser and device with immersive AR, hit testing and a DOM overlay in a secure context. |
-| **Apple Quick Look** | Select **Open in Apple Quick Look** on a supported Apple device. In the [animated model](https://glaucia86.github.io/lubbli-site/assets/lubbli.usdz), the robot jumps, the dinosaur follows and the pair dance together. | The system viewer plays a sequence. Return to the browser to choose each move. |
+| **Apple Quick Look** | Select **Open in Apple Quick Look** on a supported Apple device. In the [animated model](https://lubbli.com/assets/lubbli.usdz), the robot jumps, the dinosaur follows and the pair dance together. | The system viewer plays a sequence. Return to the browser to choose each move. |
 
 **In the Android app we’re testing** · In adventure 07, *Who’s in charge now?*, a grown-up placed the robot and baby dinosaur together on a real table. Pinching resized the clearing. Dragging with one finger moved both characters and the clearing together at the chosen size. The adult can check the area, confirm placement or undo it. Touch works throughout. With separate adult permission, the Android prototype recognizes *Jump!* and *Dance!* on the device in 3D and AR. *Hello!* is a recorded greeting that can be replayed. The web controls use touch or a keyboard and never request microphone access.
 
@@ -186,13 +186,13 @@ npm ci
 npm run dev
 ```
 
-Open [localhost:3000/lubbli-site/en/](http://localhost:3000/lubbli-site/en/). The default base path is `/lubbli-site`. Use the same language paths locally and on GitHub Pages.
+Open [localhost:3000/en/](http://localhost:3000/en/). The site runs at the domain root on [lubbli.com](https://lubbli.com/). Use the same language paths locally and on GitHub Pages.
 
 | Language | Local homepage | Published family activity |
 | --- | --- | --- |
-| English | [Home](http://localhost:3000/lubbli-site/en/) | [Play at home](https://glaucia86.github.io/lubbli-site/en/families/) |
-| Português do Brasil | [pt-br](http://localhost:3000/lubbli-site/pt-br/) | [Brincar em casa](https://glaucia86.github.io/lubbli-site/pt-br/familias/) |
-| Español | [es](http://localhost:3000/lubbli-site/es/) | [Jugar en casa](https://glaucia86.github.io/lubbli-site/es/familias/) |
+| English | [Home](http://localhost:3000/en/) | [Play at home](https://lubbli.com/en/families/) |
+| Português do Brasil | [pt-br](http://localhost:3000/pt-br/) | [Brincar em casa](https://lubbli.com/pt-br/familias/) |
+| Español | [es](http://localhost:3000/es/) | [Jugar en casa](https://lubbli.com/es/familias/) |
 
 ## Build, test and deploy
 
@@ -203,9 +203,9 @@ npx playwright install chromium firefox webkit --no-shell
 npm test
 ```
 
-Playwright starts the [preview server](scripts/preview.mjs) on port 4173. Rebuild after editing the site. For a manual check, run `npm run preview`, open [the exported site](http://127.0.0.1:4173/lubbli-site/en/). Local tests reuse an existing preview on this port.
+Playwright starts the [preview server](scripts/preview.mjs) on port 4173. Rebuild after editing the site. For a manual check, run `npm run preview`, open [the exported site](http://127.0.0.1:4173/en/). Local tests reuse an existing preview on this port.
 
-**Shared links.** The site root opens `/lubbli-site/en/` by default. On the English homepage, a browser set to Portuguese or Spanish gets a link to that language. The static export includes compatibility pages for old `.html` links. The browser uses the original language and keeps the section and any extra query parameters. For example, `familias.html?lang=pt-BR#family-heading` opens `pt-br/familias/#family-heading` under the same base path. To test these links, run `npm run build` and `npm run preview`.
+**Shared links.** The site root opens `/en/` by default. The static export includes compatibility pages for old `.html` links. The browser uses the original language and keeps the section and any extra query parameters. For example, `familias.html?lang=pt-BR#family-heading` opens `pt-br/familias/#family-heading` under the same base path. To test these links, run `npm run build` and `npm run preview`.
 
 | Check | What it covers |
 | --- | --- |
@@ -222,17 +222,17 @@ The first badge shows the full workflow on `main`. The **Pages** badge reports t
 
 ## Privacy and launch alerts
 
-Every footer links to the family privacy notice in [English](https://glaucia86.github.io/lubbli-site/en/privacy/), [Portuguese](https://glaucia86.github.io/lubbli-site/pt-br/privacidade/) and [Spanish](https://glaucia86.github.io/lubbli-site/es/privacidad/). It explains camera permissions, GitHub Pages IP logging, adult launch alerts and how to request help. Review [the notice](components/privacy-copy.ts) and the contact channel before opening signups. The Android release needs its own review of runtime permissions, SDKs and data practices.
+Every footer links to the family privacy notice in [English](https://lubbli.com/en/privacy/), [Portuguese](https://lubbli.com/pt-br/privacidade/) and [Spanish](https://lubbli.com/es/privacidad/). It explains camera permissions, GitHub Pages IP logging, adult launch alerts and how to request help. Review [the notice](components/privacy-copy.ts) and the contact channel before opening signups. The Android release needs its own review of runtime permissions, SDKs and data practices.
 
-The preview keeps progress in memory. It never requests a microphone or records or uploads camera images. Families can listen to the words and repeat them together. Touch controls trigger the actions. On-device voice commands are limited to the Android prototype. [Site privacy](https://glaucia86.github.io/lubbli-site/en/#site-privacy) explains the optional services.
+The preview keeps progress in memory. It never requests a microphone or records or uploads camera images. Families can listen to the words and repeat them together. Touch controls trigger the actions. On-device voice commands are limited to the Android prototype. [Site privacy](https://lubbli.com/en/#site-privacy) explains the optional services.
 
 **Launch alerts are for adults.** With no configuration, signup stays closed. The launch section offers a game to keep and a link to send, and the family guide points back to the playable preview. A complete set of approved form links enables the alert invitation. A verified Google Play listing takes priority in the family guide for the Brazilian Android launch. To enable alerts, follow the [Brevo setup and verification guide in Portuguese](docs/brevo.md).
 
-To review the layout locally, open the [signup preview](http://127.0.0.1:4173/lubbli-site/pt-br/familias/?preview=brevo#launch) after starting the preview server. Use sample data. This local mockup has no submit action or connection to Brevo.
+To review the layout locally, open the [signup preview](http://127.0.0.1:4173/pt-br/familias/?preview=brevo#launch) after starting the preview server. Use sample data. This local mockup has no submit action or connection to Brevo.
 
 - Verify the **Lubbli** sender and configure three localized forms for one list. Use the adult’s email, language and platform, with country optional. Keep children’s information out of the forms.
 - Supply three distinct public embed URLs at build time through `NEXT_PUBLIC_BREVO_FORM_EN`, `NEXT_PUBLIC_BREVO_FORM_PT_BR` and `NEXT_PUBLIC_BREVO_FORM_ES`. The [URL validator](components/launch-config.ts) checks all three. These values are public. Keep API keys out of the build.
-- The [family page](https://glaucia86.github.io/lubbli-site/en/families/#launch) loads the form only when an adult opens it. Brevo handles submission and email confirmation. Verify delivery, duplicate handling, immediate unsubscribe and deletion with test addresses before enabling production forms.
+- The [family page](https://lubbli.com/en/families/#launch) loads the form only when an adult opens it. Brevo handles submission and email confirmation. Verify delivery, duplicate handling, immediate unsubscribe and deletion with test addresses before enabling production forms.
 - Delete signup data after the alert or six months after first confirmation, whichever comes first. The static site cannot enforce this policy. Configure and verify it in Brevo.
 
 Set `NEXT_PUBLIC_GOOGLE_PLAY_URL` or `NEXT_PUBLIC_APP_STORE_URL` only after verifying the corresponding public listing. Each platform can become available independently.
@@ -248,7 +248,7 @@ Set `NEXT_PUBLIC_GOOGLE_PLAY_URL` or `NEXT_PUBLIC_APP_STORE_URL` only after veri
   <p>I build agentic applications that connect AI to tools through the Model Context Protocol (MCP). For a year, I led AI transformation at one of Latin America’s largest banks.</p>
   <p>In <a href="https://github.com/glaucia86/sabor-da-maria-hermes-agent">Sabor da Maria</a>, I connected Hermes Agent to Python tools through MCP to help a cook price dishes. In <a href="https://github.com/glaucia86/rag-search-ingestion-langchainjs-gemini">RAG Search Ingestion</a>, I used LangChain.js and pgvector to retrieve PDF passages that Gemini uses to answer questions.</p>
   <p>My open source contributions include <a href="https://github.com/Azure-Samples/serverless-chat-langchainjs/pull/19">document search</a> and <a href="https://github.com/Azure-Samples/microblog-ai-remix/pull/36">automated deployments</a>. I also co-wrote <a href="https://www.packtpub.com/en-us/product/building-agentic-ai-apps-with-nextjs-and-typescript-9781806700936"><em>Building Agentic AI Apps with Next.js and TypeScript</em></a> with Salim Laimeche.</p>
-  <p>“I want children to learn their first English words and phrases by playing with their parents. And I want it to be so much fun that they ask to play again!”<br><a href="https://glaucia86.github.io/lubbli-site/en/about/">Why I created Lubbli</a></p>
+  <p>“I want children to learn their first English words and phrases by playing with their parents. And I want it to be so much fun that they ask to play again!”<br><a href="https://lubbli.com/en/about/">Why I created Lubbli</a></p>
   <p><a href="https://glaucialemos.dev">Website</a> · <a href="https://glaucialemos.hashnode.dev/">Blog</a> · <a href="https://dev.to/glaucia86">DEV Community</a></p>
   <p>
     <a href="https://github.com/glaucia86"><img alt="Glaucia Lemos on GitHub" src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&amp;logo=github&amp;logoColor=white"></a>

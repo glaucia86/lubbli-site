@@ -56,7 +56,7 @@ test('direct links keep the game printable and language changes preserve the ret
     await expect(page.locator('#back')).toHaveAttribute('href', home(lang) + '#family')
     await expect(page.locator('link[rel=canonical]')).toHaveAttribute(
       'href',
-      'https://glaucia86.github.io' + activityUrl(lang),
+      'https://lubbli.com' + activityUrl(lang),
     )
     await expect(page.locator('.family-instructions li')).toHaveCount(3)
     await expect(page.locator('.family-instructions')).toContainText('Jump!')
@@ -114,7 +114,7 @@ test('selected word carries through listening, family examples and the printable
     await expect(button).toHaveAttribute('aria-pressed', 'true')
     await expect(page.locator('audio')).toHaveAttribute(
       'src',
-      new RegExp('/lubbli-site/assets/' + id + '\\.wav\\?v=[a-f0-9]{12}$'),
+      new RegExp('/assets/' + id + '\\.wav\\?v=[a-f0-9]{12}$'),
     )
     await page.locator('#family-lang').click()
     await page.locator(`#languages button[lang="${lang}"]`).click()
@@ -122,7 +122,7 @@ test('selected word carries through listening, family examples and the printable
     await expect(page.locator('#listen')).toContainText(familyCopy[lang].replay)
     await expect(footer.getByRole('link', { name: 'Glaucia Lemos', exact: true })).toHaveAttribute(
       'href',
-      '/lubbli-site/' + story,
+      '/' + story,
     )
     await expect(page.locator('.family-instructions')).toContainText(familyCopy[lang][id].steps[0][1])
     for (const [label] of familyCopy[lang].moments) {
@@ -149,17 +149,14 @@ test('launch links preserve context and only an explicit adult action can load a
     return route.fulfill({ contentType: 'text/html', body: '<p>Local fixture</p>' })
   })
   await page.goto('es/familias/#launch')
-  await expect(page.locator('#back')).toHaveAttribute('href', '/lubbli-site/es/#launch')
+  await expect(page.locator('#back')).toHaveAttribute('href', '/es/#launch')
   await page.locator('#family-lang').click()
   await page.locator('#languages button[lang="pt-BR"]').click()
-  await expect(page.locator('#back')).toHaveAttribute('href', '/lubbli-site/pt-br/#launch')
+  await expect(page.locator('#back')).toHaveAttribute('href', '/pt-br/#launch')
   await expect(page).toHaveURL('pt-br/familias/#launch')
   const letter = page.locator('.release-alerts')
   const privacy = letter.locator('summary')
-  await expect(letter.locator('.release-privacy')).toHaveAttribute(
-    'href',
-    '/lubbli-site/pt-br/privacidade/#email',
-  )
+  await expect(letter.locator('.release-privacy')).toHaveAttribute('href', '/pt-br/privacidade/#email')
   const steps = letter.locator('ol')
   const copy = launchCopy['pt-BR']
   await expect(steps).toBeHidden()
