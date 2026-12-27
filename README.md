@@ -186,7 +186,7 @@ npm ci
 npm run dev
 ```
 
-Open [localhost:3000/en/](http://localhost:3000/en/). The site runs at the domain root on [lubbli.com](https://lubbli.com/). Use the same language paths locally and on GitHub Pages.
+Open [localhost:3000/en/](http://localhost:3000/en/). The site runs at the domain root on [lubbli.com](https://lubbli.com/), which opens in Brazilian Portuguese. Use the same language paths locally and on GitHub Pages.
 
 | Language | Local homepage | Published family activity |
 | --- | --- | --- |
@@ -205,7 +205,9 @@ npm test
 
 Playwright starts the [preview server](scripts/preview.mjs) on port 4173. Rebuild after editing the site. For a manual check, run `npm run preview`, open [the exported site](http://127.0.0.1:4173/en/). Local tests reuse an existing preview on this port.
 
-**Shared links.** The site root opens `/en/` by default. The static export includes compatibility pages for old `.html` links. The browser uses the original language and keeps the section and any extra query parameters. For example, `familias.html?lang=pt-BR#family-heading` opens `pt-br/familias/#family-heading` under the same base path. To test these links, run `npm run build` and `npm run preview`.
+**Languages.** The site root opens in Brazilian Portuguese, including the preview that messaging apps show. Families whose browser uses another language see an invitation to switch. Links to `/en/`, `/es/` and `/pt-br/` always open that language, and search engines use English for languages the site doesn’t have.
+
+**Shared links.** An old `familias.html` link without a language opens in Portuguese. The static export includes compatibility pages for old `.html` links. The browser uses the original language and keeps the section and any extra query parameters. For example, `familias.html?lang=pt-BR#family-heading` opens `pt-br/familias/#family-heading` under the same base path. To test these links, run `npm run build` and `npm run preview`.
 
 | Check | What it covers |
 | --- | --- |

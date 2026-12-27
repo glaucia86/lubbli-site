@@ -4,7 +4,7 @@ A primeira ilha apresenta 22 palavras e expressões em quatro capítulos. As ave
 
 ## Abrir a exportação
 
-Com as dependências instaladas, execute `npm run typecheck`, `npm run build` e `npm run preview`. Use as páginas abaixo para conferir o conteúdo. Na página inicial em inglês, use a raiz em vez de acrescentar uma extensão.
+Com as dependências instaladas, execute `npm run typecheck`, `npm run build` e `npm run preview`. Use as páginas abaixo para conferir o conteúdo. A raiz abre em português. Para as outras versões, use `/en/` e `/es/`.
 
 | Experiência | English | Português | Español |
 | --- | --- | --- | --- |

@@ -2,5 +2,9 @@ import type { ReactNode } from 'react'
 import { Document } from '../document'
 export { viewport } from '../document'
 export default function Layout({ children }: { children: ReactNode }) {
-  return <Document locale="en">{children}</Document>
+  return (
+    <Document locale="pt-BR" root>
+      {children}
+    </Document>
+  )
 }

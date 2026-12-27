@@ -27,7 +27,7 @@ function alias(file, path, fallback) {
   )
 }
 
-alias('familias.html', activityUrl, 'en')
+alias('familias.html', activityUrl, 'pt-BR')
 for (const locale of locales) {
   const prefix = locale === 'en' ? '' : locale.toLowerCase() + '/'
   if (prefix) alias(locale.toLowerCase() + '.html', home, locale)

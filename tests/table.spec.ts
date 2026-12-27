@@ -253,10 +253,15 @@ test('a browser without a share sheet copies the link or shows it', async ({ pag
 })
 
 for (const [browser, path, label, target] of [
-  ['pt-BR', './', 'Ver em português', 'pt-br/'],
+  ['pt-BR', './', null, 'pt-br/'],
+  ['pt-PT', './', null, 'pt-br/'],
+  ['en-US', './', 'View in English', 'en/'],
+  ['fr-FR', './', 'View in English', 'en/'],
+  ['es-AR', './', 'Ver en español', 'es/'],
+  ['pt-BR', 'en/', 'Ver em português', 'pt-br/'],
   ['es-AR', 'en/', 'Ver en español', 'es/'],
-  ['en-US', 'en/', null, null],
-  ['pt-BR', 'pt-br/', null, null],
+  ['en-US', 'en/', null, 'en/'],
+  ['en-US', 'pt-br/', null, 'pt-br/'],
 ] as const) {
   test.describe('browser in ' + browser, () => {
     test.use({ locale: browser })
@@ -273,12 +278,19 @@ for (const [browser, path, label, target] of [
       const hint = page.locator('.language-hint:visible')
       await expect(hint).toHaveCount(label ? 1 : 0)
       expect(await page.evaluate(() => Reflect.get(window, 'shift'))).toBeLessThanOrEqual(0.01)
-      if (!label) return
+      if (path === './') await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR')
+      if (!label) {
+        await expect(page).toHaveURL(target)
+        return
+      }
       await expect(hint).toHaveText(label)
       expect((await hint.boundingBox())!.height).toBeGreaterThanOrEqual(44)
       await hint.press('Enter')
       await expect(page).toHaveURL(target)
-      await expect(page.locator('html')).toHaveAttribute('lang', target === 'es/' ? 'es' : 'pt-BR')
+      await expect(page.locator('html')).toHaveAttribute(
+        'lang',
+        { 'en/': 'en', 'es/': 'es', 'pt-br/': 'pt-BR' }[target],
+      )
       await expect(hint).toHaveCount(0)
       await expect(page.locator('#lang')).toBeFocused()
     })

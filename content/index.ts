@@ -16,7 +16,7 @@ import {
 
 export * from './routes'
 
-export const copies = { en, 'pt-BR': pt, es }
+export const copies = { 'pt-BR': pt, en, es }
 export type Copy = typeof en
 export const locales = Object.keys(copies) as Locale[]
 export const asset = (file: string) => basePath + '/assets/' + file

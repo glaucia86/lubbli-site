@@ -9,7 +9,7 @@ for (const [locale, start, family, story, privacy] of [
 ]) {
   test('bookmarks still open the right language and section in ' + locale, async ({ page }) => {
     const old = locale === 'en' ? '' : start
-    const oldHome = old ? old.slice(0, -1) + '.html' : 'index.html'
+    const oldHome = old ? old.slice(0, -1) + '.html' : 'en/index.html'
     const pages = [
       [oldHome, start, '#family'],
       [old + 'about.html', start + story, '#storybook'],
@@ -35,6 +35,23 @@ for (const [locale, start, family, story, privacy] of [
     await expect(page.locator('.fruit-game')).toHaveAttribute('data-stage', 'listen')
   })
 }
+
+test('the root and old links without a language open in Portuguese', async ({ page, request }) => {
+  // Messaging apps read this HTML without running scripts.
+  const html = await (await request.get('./')).text()
+  expect(html).toContain('<html lang="pt-BR"')
+  expect(html).toContain('<title>Lubbli · App de inglês')
+  expect(html).toContain('https://lubbli.com/assets/share-pt-br.jpg')
+  expect(html).toMatch(/<link rel="canonical" href="https:\/\/lubbli\.com\/pt-br\/"/)
+  for (const [old, now] of [
+    ['index.html#family', 'pt-br/#family'],
+    ['familias.html#family-heading', 'pt-br/familias/#family-heading'],
+  ]) {
+    await page.goto(old, { waitUntil: 'commit' })
+    await expect(page).toHaveURL(now)
+    await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR')
+  }
+})
 
 test('links retain other parameters and fragments when changing languages', async ({ page }) => {
   await page.goto('./?lang=pt-BR#words')
