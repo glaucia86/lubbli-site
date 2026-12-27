@@ -21,7 +21,7 @@ const config: NextConfig = {
   output: 'export',
   trailingSlash: true,
   env: { NEXT_PUBLIC_AUDIO_VERSIONS: JSON.stringify(audioVersions) },
-  basePath: process.env.NEXT_PUBLIC_BASE_PATH ?? '/lubbli-site',
+  basePath: process.env.NEXT_PUBLIC_BASE_PATH ?? '',
   devIndicators: false,
 }
 

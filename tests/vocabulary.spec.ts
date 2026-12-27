@@ -81,7 +81,7 @@ test('the home picnic continues in Families by keyboard and opens example 04', a
   await expectBasket(game, 'choose', 'apple')
   await hear('Apple or banana?', 'which-fruit')
   await expect(game).toBeInViewport()
-  await expect(page.locator('#back')).toHaveAttribute('href', '/lubbli-site/en/#words')
+  await expect(page.locator('#back')).toHaveAttribute('href', '/en/#words')
   const sharedUrl = page.url()
 
   await changeLanguage(page, 'pt-BR')

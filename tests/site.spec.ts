@@ -53,12 +53,9 @@ test('localized activity and creator URLs work without losing the parent’s pla
     await expect(page.locator('html')).toHaveAttribute('lang', lang)
     await expect(page.locator('head link[rel="canonical"]')).toHaveAttribute(
       'href',
-      'https://glaucia86.github.io/lubbli-site/' + file,
+      'https://lubbli.com/' + file,
     )
-    await expect(page.locator('h1 img[alt="Lubbli"]')).toHaveAttribute(
-      'src',
-      '/lubbli-site/assets/lubbli.svg',
-    )
+    await expect(page.locator('h1 img[alt="Lubbli"]')).toHaveAttribute('src', '/assets/lubbli.svg')
     await expect(page.locator('body')).not.toContainText(/\bLubbli\b/, { useInnerText: true })
     await expectPageFits(page)
     await expect(page.locator('.release-email h3')).toContainText(/e-?mail|correo/i)
@@ -70,17 +67,17 @@ test('localized activity and creator URLs work without losing the parent’s pla
     await expect(page).toHaveURL(file + '#launch')
     await expect(page.locator('#languages button[aria-pressed="true"]')).toHaveAttribute('lang', lang)
     await page.locator('#about .forward').click()
-    await expect(page).toHaveURL((url) => url.pathname === '/lubbli-site/' + story)
+    await expect(page).toHaveURL((url) => url.pathname === '/' + story)
     await expect(page.locator('html')).toHaveAttribute('lang', lang)
     await expect(page.locator('link[rel=canonical]')).toHaveAttribute(
       'href',
-      'https://glaucia86.github.io/lubbli-site/' + story,
+      'https://lubbli.com/' + story,
     )
     await expect(page.locator('h1 .wordmark')).toBeVisible()
     await expect(page).toHaveTitle(/Glaucia Lemos/)
     await expectPageFits(page)
     await page.locator('.creator .btn').click()
-    await expect(page).toHaveURL((url) => url.hash === '#top' && url.pathname === '/lubbli-site/' + file)
+    await expect(page).toHaveURL((url) => url.hash === '#top' && url.pathname === '/' + file)
   }
   await page.goto('en/about/')
   await page.locator('#lang').click()
@@ -443,7 +440,7 @@ test('parents can try the app on the phone, teach a word and take it home', asyn
   await phone.locator('.tutor button').click()
   await expect(phone).toHaveAttribute('data-scene', '3')
   await expect(phone.locator('.memory')).toContainText('Mimi')
-  await expect(phone.locator('a')).toHaveAttribute('href', '/lubbli-site/pt-br/familias/')
+  await expect(phone.locator('a')).toHaveAttribute('href', '/pt-br/familias/')
   await phone.locator('.tour-toggle').click()
   await expect(phone).toHaveAttribute('data-scene', '0')
   await phone.locator('.tour-toggle').click()

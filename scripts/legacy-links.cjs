@@ -1,6 +1,6 @@
 // GitHub Pages serves files without a Next.js server. Fragments are only available in the browser.
 const { writeFileSync } = require('node:fs')
-const { activityUrl, home, privacyUrl, sections, storyUrl } = require('../content/routes.ts')
+const { activityUrl, home, privacyUrl, sections, siteOrigin, storyUrl } = require('../content/routes.ts')
 
 const locales = Object.keys(sections)
 function alias(file, path, fallback) {
@@ -13,7 +13,7 @@ function alias(file, path, fallback) {
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>Lubbli</title>
-<link rel="canonical" href="https://glaucia86.github.io${path(fallback)}">
+<link rel="canonical" href="${siteOrigin}${path(fallback)}">
 <script>
   const paths = ${JSON.stringify(targets)}
   const url = new URL(location.href)

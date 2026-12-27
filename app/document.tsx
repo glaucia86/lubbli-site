@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import type { ReactNode } from 'react'
-import { asset, pageInfo, type Locale, type Section } from '../content'
+import { asset, pageInfo, siteOrigin, type Locale, type Section } from '../content'
 import './site.css'
 import './ar.css'
 
@@ -8,8 +8,7 @@ export const viewport: Viewport = { themeColor: '#8ae1ff', colorScheme: 'light' 
 
 export function pageMetadata(locale: Locale, page: 'home' | Section = 'home'): Metadata {
   const { title, description, path } = pageInfo(locale, page)
-  const origin = new URL('https://glaucia86.github.io')
-  const url = (path: string) => new URL(path, origin).href
+  const url = (path: string) => new URL(path, siteOrigin).href
   return {
     title,
     description,

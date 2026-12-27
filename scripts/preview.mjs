@@ -2,7 +2,7 @@ import { createServer } from 'node:http'
 import { readFile } from 'node:fs/promises'
 import { resolve, sep } from 'node:path'
 const root = resolve('out')
-const base = (process.env.NEXT_PUBLIC_BASE_PATH ?? '/lubbli-site') + '/'
+const base = (process.env.NEXT_PUBLIC_BASE_PATH ?? '') + '/'
 const types = {
   html: 'text/html; charset=utf-8',
   css: 'text/css',
