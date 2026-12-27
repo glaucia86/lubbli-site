@@ -4,9 +4,11 @@ type Forms = Record<Locale, string | undefined>
 type Stores = { android?: string; iphone?: string }
 
 // Public embed URLs only. Reject lookalike hosts, credentials and URL parameters.
-// The site never receives an email address or a Brevo API key.
+// The server never receives an email address or a Brevo API key.
 export function approvedForms(candidates: Forms) {
-  const values = [candidates.en, candidates['pt-BR'], candidates.es]
+  const values = [candidates.en, candidates['pt-BR'], candidates.es].map((url) =>
+    url?.replace('/v2/serve/', '/serve/'),
+  )
   if (
     new Set(values).size !== 3 ||
     !values.every(
@@ -14,7 +16,7 @@ export function approvedForms(candidates: Forms) {
     )
   )
     return null
-  return candidates as Record<Locale, string>
+  return { en: values[0]!, 'pt-BR': values[1]!, es: values[2]! }
 }
 
 export const launchForms = approvedForms({

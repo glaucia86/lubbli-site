@@ -144,6 +144,8 @@ test('families can read the privacy notice in three languages without loading th
     await expect(page.locator('h1')).toHaveText(title)
     await expect(page.locator('#camera')).toBeInViewport()
     await expect(page.locator('#email')).toContainText('Brevo')
+    await expect(page.locator('#email a[href="mailto:hello@lubbli.com"]')).toBeVisible()
+    await expect(page.locator('#email strong')).not.toHaveText(/fechadas|closed|cerradas/i)
     await expect(page.locator('#rights')).toContainText('ANPD')
     await expect(page.locator('#hosting')).toContainText('IP')
     await expect(page.locator('form, iframe, input')).toHaveCount(0)

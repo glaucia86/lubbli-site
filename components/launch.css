@@ -330,6 +330,7 @@ a.release-store:hover {
   line-height: 1.45;
 }
 #release-notify {
+  container-type: inline-size;
   margin: 18px auto;
   background: white;
   padding: clamp(14px, 3cqw, 28px);
@@ -342,14 +343,51 @@ a.release-store:hover {
   box-shadow: 0 4px 0 #ebdec5;
 }
 #release-notify:focus-visible,
-.release-draft input:focus-visible {
+.release-fields :focus-visible,
+.release-language button:focus-visible {
   outline: 3px solid var(--purple);
   outline-offset: 3px;
 }
+.signup-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background:
+    radial-gradient(circle at 82% 35%, #fff 0 4px, transparent 5px),
+    linear-gradient(115deg, #ecfaff, #b9efff 68%, #bff9e2);
+  border-radius: 20px;
+  overflow: hidden;
+  padding: 0 3cqw;
+}
+.signup-banner div {
+  padding: 18px 0 18px 1cqw;
+}
+.signup-banner h4 {
+  font:
+    600 clamp(23px, 5cqw, 32px)/1.1 Fredoka,
+    sans-serif;
+  color: #422297;
+  margin-bottom: 6px;
+  text-wrap: balance;
+}
+.signup-banner p {
+  font-size: 15px;
+  line-height: 1.35;
+  font-weight: 700;
+  max-width: 46ch;
+}
+.signup-banner img {
+  width: 26%;
+  height: auto;
+  align-self: end;
+  margin-bottom: -3%;
+  flex: none;
+}
 .release-language,
 .release-language span,
-.release-draft fieldset,
-.release-draft fieldset label,
+.release-fields fieldset,
+.release-fields fieldset label,
 .draft-notice {
   display: flex;
   align-items: center;
@@ -357,19 +395,20 @@ a.release-store:hover {
 }
 .release-language {
   flex-wrap: wrap;
-  margin-bottom: 16px;
+  margin: 18px 0;
   font-weight: 900;
 }
 .release-language span {
   margin-right: auto;
 }
 .release-language button {
-  flex-grow: 1;
+  flex: 1;
   min-height: 44px;
   background: #f5f1ff;
-  border-radius: 14px;
+  border-radius: 24px;
   color: #4a25b0;
-  padding-inline: 12px;
+  padding: 4px 8px;
+  font-size: 15px;
 }
 .release-language button:hover {
   background: #e7deff;
@@ -379,135 +418,151 @@ a.release-store:hover {
   background: var(--purple);
   box-shadow: 0 3px #351a8b;
 }
-#release-notify a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: var(--purple);
-  text-decoration: underline;
+.release-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 16px;
+}
+.release-fields > :not(label),
+.release-fields .draft-consent {
+  grid-column: 1/-1;
+}
+.release-fields label,
+.release-fields legend {
   font-weight: 900;
+  min-width: 0;
 }
-.signup-frame {
-  position: relative;
-}
-.signup-placeholder {
-  pointer-events: none;
-  position: absolute;
-  inset: 0;
-  background: var(--cream);
-  padding: 24px 6%;
-  display: grid;
-  align-content: start;
-  gap: 42px;
-}
-.signup-placeholder span {
-  display: grid;
-  gap: 10px;
-}
-.signup-placeholder span::before,
-.signup-placeholder span::after {
-  content: '';
-  background: #e6e2ef;
-  border-radius: 10px;
-  height: 48px;
-}
-.signup-placeholder span::before {
-  width: 38%;
-  height: 18px;
-}
-.signup-placeholder span:nth-child(3)::after {
-  height: 108px;
-}
-.signup-placeholder span:last-child {
-  width: min(100%, 240px);
-}
-.signup-placeholder span:last-child::before {
-  width: 100%;
-}
-#release-notify iframe {
-  width: 100%;
-  height: 800px;
-  display: block;
-  border: 0;
-}
-.release-draft {
-  display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-  gap: 14px;
-}
-.release-draft > :not(label),
-.release-draft .draft-consent {
-  grid-column: 1 / -1;
-}
-.draft-notice {
-  background: #fff1bc;
-  color: #583d12;
-  padding: 12px;
-  border-radius: 14px;
-}
-.release-draft label,
-.release-draft legend {
-  font-weight: 900;
-}
-.release-draft input {
+.release-fields input {
   accent-color: var(--purple);
   margin: 0;
   flex: none;
   width: 20px;
   height: 20px;
 }
-.release-draft input:is([type='email'], [type='text']) {
+.release-fields input[type='email'],
+.release-fields select {
   display: block;
   width: 100%;
-  height: 48px;
-  margin-top: 5px;
+  height: 50px;
+  margin-top: 6px;
   padding-inline: 12px;
   font:
     700 16px Nunito,
     sans-serif;
-  border: 2px solid #bcb3e0;
-  border-radius: 12px;
+  background: white;
+  border: 2px solid #c9c4e4;
+  border-radius: 14px;
   color: var(--ink);
 }
-.release-draft fieldset {
+.release-fields select {
+  cursor: pointer;
+}
+.release-fields p {
+  color: #50557a;
+  font-size: 14px;
+  font-weight: 700;
+}
+#launch-help,
+#launch-retention {
+  margin-top: -9px;
+}
+.release-fields fieldset {
   min-width: 0;
   flex-wrap: wrap;
   margin: 0;
   border: 0;
-  padding: 6px 0 0;
+  padding: 7px 0 0;
 }
-.release-draft legend {
+.release-fields legend {
   padding: 0;
 }
-.release-draft fieldset label {
-  flex: 1 1 135px;
-  min-height: 50px;
-  padding: 6px 10px;
+.release-fields fieldset label {
+  flex: 1 1 127px;
+  min-height: 56px;
+  padding: 8px 10px;
   border-radius: 14px;
   border: 2px solid #e3dcfa;
   cursor: pointer;
 }
-.release-draft fieldset label:has(:checked) {
+.release-fields fieldset label:hover {
+  border-color: #aa95ea;
+}
+.release-fields fieldset label:has(:checked) {
   border-color: var(--purple);
   background: #f3edff;
 }
-.release-draft fieldset svg {
+.release-fields fieldset svg {
   width: 25px;
   height: 25px;
 }
 .draft-consent {
+  background: #e4fbf3;
+  border-radius: 14px;
+  padding: 14px;
   display: flex;
-  gap: 10px;
+  gap: 12px;
   cursor: pointer;
+  font-size: 15px;
 }
-.release-draft .btn:disabled {
+.signup-result {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px;
+  border-radius: 16px;
+  background: #e4fbf3;
+  font-weight: 800;
+}
+.release-fields [role='alert'] {
+  background: #fff2de;
+  color: #7b331a;
+}
+.release-fields .btn {
+  padding: 12px 14px;
+  min-height: 50px;
+  font-size: 18px;
+  text-align: center;
+}
+.release-fields .btn:disabled {
   cursor: not-allowed;
-  background: #6d6499;
-  box-shadow: 0 3px #463871;
   transform: none;
-  justify-self: start;
-  font-size: 17px;
-  padding: 10px 16px;
+  box-shadow: 0 3px #482496;
+}
+.draft-notice {
+  justify-content: center;
+  text-align: center;
+}
+@container (max-width:520px) {
+  .release-language span {
+    width: 100%;
+  }
+  .release-language {
+    gap: 6px;
+  }
+  .release-language button {
+    padding-inline: 4px;
+    font-size: 14px;
+  }
+  .release-fields {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 13px;
+  }
+  #launch-help {
+    grid-row: 2;
+  }
+  .release-fields .btn {
+    font-size: 16px;
+    padding-inline: 8px;
+  }
+  .signup-banner div {
+    padding: 14px 0 14px 6px;
+  }
+  .signup-banner img {
+    width: 29%;
+  }
+  .signup-banner p {
+    font-size: 14px;
+  }
 }
 @container page (max-width: 960px) {
   .release-sky {
@@ -536,18 +591,6 @@ a.release-store:hover {
   }
 }
 @container page (max-width: 620px) {
-  .release-language span {
-    width: 100%;
-  }
-  .release-language button {
-    padding: 4px 7px;
-  }
-  .release-draft {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .release-draft .btn:disabled {
-    width: 100%;
-  }
   .release-alerts {
     padding: 22px 18px 8px;
     border-radius: 20px;

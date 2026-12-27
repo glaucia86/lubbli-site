@@ -144,7 +144,7 @@ flowchart TD
     Picnic --> Hub
     Home --> Hub
     Home -->|"Choose Android in Brazil"| Plans["Plan comparison in BRL"]
-    Home -.->|"Adult opens launch alerts"| Form["Brevo hosted form"]
+    Home -.->|"Adult opens launch alerts"| Form["Lubbli form with direct submission to Brevo"]
     Form --> Confirm["Email confirmation"]
 ```
 
@@ -231,8 +231,8 @@ The preview keeps progress in memory. It never requests a microphone or records 
 To review the layout locally, open the [signup preview](http://127.0.0.1:4173/pt-br/familias/?preview=brevo#launch) after starting the preview server. Use sample data. This local mockup has no submit action or connection to Brevo.
 
 - Verify the **Lubbli** sender and configure three localized forms for one list. Use the adult’s email, language and platform, with country optional. Keep children’s information out of the forms.
-- Supply three distinct public embed URLs at build time through `NEXT_PUBLIC_BREVO_FORM_EN`, `NEXT_PUBLIC_BREVO_FORM_PT_BR` and `NEXT_PUBLIC_BREVO_FORM_ES`. The [URL validator](components/launch-config.ts) checks all three. These values are public. Keep API keys out of the build.
-- The [family page](https://lubbli.com/en/families/#launch) loads the form only when an adult opens it. Brevo handles submission and email confirmation. Verify delivery, duplicate handling, immediate unsubscribe and deletion with test addresses before enabling production forms.
+- Supply three distinct public Brevo Simple HTML form actions at build time through `NEXT_PUBLIC_BREVO_FORM_EN`, `NEXT_PUBLIC_BREVO_FORM_PT_BR` and `NEXT_PUBLIC_BREVO_FORM_ES`. The [URL validator](components/launch-config.ts) checks all three. These values are public. Keep API keys out of the build.
+- The [family page](https://lubbli.com/en/families/#launch) loads the form only when an adult opens it. The country list follows the selected email language. Only submission connects to Brevo, which handles confirmation. Verify delivery, duplicate handling, immediate unsubscribe and deletion with test addresses before enabling production forms.
 - Delete signup data after the alert or six months after first confirmation, whichever comes first. The static site cannot enforce this policy. Configure and verify it in Brevo.
 
 Set `NEXT_PUBLIC_GOOGLE_PLAY_URL` or `NEXT_PUBLIC_APP_STORE_URL` only after verifying the corresponding public listing. Each platform can become available independently.

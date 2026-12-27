@@ -8,13 +8,18 @@ test('a missing or untrusted URL never enables a signup or a fake store badge', 
   const base = 'https://example.sibforms.com/serve/' + 'a'.repeat(44)
   const forms = { en: base, es: base + 'b', 'pt-BR': base + 'c' }
   expect(approvedForms(forms)).toEqual(forms)
+  const embedded = { ...forms, en: base.replace('/serve/', '/v2/serve/') + '==' }
+  expect(approvedForms(embedded)).toEqual({ ...forms, en: base + '==' })
   for (const url of [
     undefined,
     '',
     forms.es,
+    forms.es.replace('/serve/', '/v2/serve/'),
     'https://brevo.example/',
     base.replace('https:', 'http:'),
     base.replace('.com/', '.com.example/'),
+    base.replace('/serve/', '/v3/serve/'),
+    embedded.en + '#ref',
     base + '?key=abc',
   ]) {
     expect(approvedForms({ ...forms, en: url })).toBeNull()
@@ -140,16 +145,18 @@ test('selected word carries through listening, family examples and the printable
   }
 })
 
-test('launch links preserve context and only an explicit adult action can load a Brevo form', async ({
+test('launch links preserve context and opening the signup makes no Brevo requests', async ({
   page,
 }) => {
   const calls: string[] = []
   await page.route('https://*.sibforms.com/**', (route) => {
     calls.push(route.request().url())
-    return route.fulfill({ contentType: 'text/html', body: '<p>Local fixture</p>' })
+    expect(route.request().method()).toBe('POST')
+    return route.fulfill({
+      headers: { 'Access-Control-Allow-Origin': '*' },
+      json: { success: calls.length > 1 },
+    })
   })
-  // Chromium can deliver a click made right after a scroll to the form's iframe.
-  await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('es/familias/#launch')
   await expect(page.locator('#back')).toHaveAttribute('href', '/es/#launch')
   await page.locator('#family-lang').click()
@@ -181,14 +188,48 @@ test('launch links preserve context and only an explicit adult action can load a
     await expect(languages.locator('[aria-pressed="true"]')).toHaveAttribute('lang', 'pt-BR')
     for (const lang of ['pt-BR', 'en', 'es'] as const) {
       await languages.locator(`button[lang="${lang}"]`).click()
-      await expect(page.locator('#release-notify iframe')).toHaveAttribute(
-        'title',
-        launchCopy[lang].formTitle,
+      const t = launchCopy[lang]
+      const panel = page.locator('#release-notify')
+      const country = panel.getByRole('combobox', { name: t.country })
+      await expect(country.locator('option')).toHaveCount(253)
+      await expect(country.locator('option:checked')).toHaveText(t.chooseCountry)
+      await country.selectOption('us')
+      await expect(country.locator('option:checked')).toHaveText(
+        lang === 'en' ? 'United States' : 'Estados Unidos',
       )
-      await expect(page.frameLocator('#release-notify iframe').getByText('Local fixture')).toBeVisible()
+      if (process.env.NEXT_PUBLIC_BREVO_REVIEW === '1') {
+        await expect(panel.locator('form')).toHaveCount(0)
+        await expect(panel.getByRole('button', { name: t.send })).toBeDisabled()
+      } else {
+        const form = panel.locator('form')
+        await expect(form).toHaveAttribute('action', /^https:\/\/[a-z0-9-]+\.sibforms\.com\/serve\//)
+        await form.getByLabel(t.email).fill('alex@example.com')
+        await form.getByRole('radio', { name: 'Android' }).check()
+        await form.getByRole('checkbox').check()
+        expect(
+          await form.evaluate((el) => Object.fromEntries(new FormData(el as HTMLFormElement))),
+        ).toEqual({
+          EMAIL: 'alex@example.com',
+          _COUNTRY: 'us',
+          OPT_IN: '1',
+          LUBBLI_PLATAFORMA: '1',
+          locale: lang === 'pt-BR' ? 'pt' : lang,
+          html_type: 'simple',
+          email_address_check: '',
+        })
+        const send = form.getByRole('button', { name: t.send })
+        if (lang === 'pt-BR') {
+          expect(calls).toHaveLength(0)
+          await send.click()
+          await expect(form.getByRole('alert')).toHaveText(t.failed)
+          await expect(form.getByLabel(t.email)).toHaveValue('alex@example.com')
+        }
+        await send.click()
+        await expect(panel.getByRole('status')).toHaveText(t.sent)
+        await expect(panel.locator('form')).toHaveCount(0)
+      }
     }
-    expect(new Set(calls).size).toBe(3)
-    await expect(toggle).toBeInViewport({ ratio: 0.99 })
+    expect(calls).toHaveLength(process.env.NEXT_PUBLIC_BREVO_REVIEW === '1' ? 0 : 4)
     await toggle.click()
     await expect(page.locator('iframe')).toHaveCount(0)
   } else {
@@ -240,7 +281,11 @@ test('local launch preview accepts sample input but cannot submit it or load Bre
     await expect(email).toHaveValue('')
     await email.fill('alex@example.com')
     await email.press('Enter')
-    await draft.getByLabel(t.country).fill('Brasil')
+    const select = draft.getByRole('combobox', { name: t.country })
+    await expect(select).toHaveValue('')
+    await expect(select.locator('option:checked')).toHaveText(t.chooseCountry)
+    await select.selectOption('br')
+    await expect(select.locator('option:checked')).toHaveText(lang === 'en' ? 'Brazil' : 'Brasil')
     await draft.getByRole('radio', { name: 'Android' }).check()
     await draft.getByRole('radio', { name: 'iPhone' }).check()
     await expect(draft.getByRole('radio', { name: 'Android' })).not.toBeChecked()
