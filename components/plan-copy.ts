@@ -30,7 +30,7 @@ export const planCopy = {
       'Look back at what your child practiced with a weekly summary.',
     ],
     difference: 'Premium adds',
-    extra: 'to the monthly 3D price for full AR and learning insights in the Parent Hub.',
+    extra: 'to the monthly 3D price for full AR and a Parent Hub summary of what your child practiced.',
     profiles:
       'Both paid plans include up to three child profiles per installation at no extra cost. Play side by side on one device with Together.',
     shared:
@@ -68,7 +68,8 @@ export const planCopy = {
       'Veja o que a criança praticou no resumo semanal.',
     ],
     difference: 'O Premium custa',
-    extra: 'a mais por mês que o 3D e inclui RA completa e acompanhamento pedagógico no Parent Hub.',
+    extra:
+      'a mais por mês que o 3D e inclui RA completa e o resumo do que a criança praticou, no Parent Hub.',
     profiles:
       'Os dois planos pagos incluem até três perfis infantis por instalação, sem cobrança por perfil. Com o Together, vocês brincam em dupla no mesmo aparelho.',
     shared:
@@ -106,7 +107,8 @@ export const planCopy = {
       'Descubre lo que practicó tu hijo en el resumen semanal.',
     ],
     difference: 'El plan Premium cuesta',
-    extra: 'más al mes que el plan 3D e incluye RA completa y seguimiento educativo en el Parent Hub.',
+    extra:
+      'más al mes que el plan 3D e incluye RA completa y el resumen de lo que practicó tu peque, en el Parent Hub.',
     profiles:
       'Los dos planes de pago incluyen hasta tres perfiles infantiles por instalación, sin cargos por perfil. Con Together pueden jugar en pareja en el mismo dispositivo.',
     shared:

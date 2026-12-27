@@ -382,11 +382,6 @@
 .family-contact a {
   margin: 6px 0;
 }
-.contact-links {
-  display: flex;
-  flex-wrap: wrap;
-  column-gap: 24px;
-}
 
 @container page (max-width: 760px) {
   .family-bar {
@@ -496,9 +491,6 @@
   }
   .family-contact a {
     font-size: 16px;
-  }
-  .contact-links {
-    justify-content: center;
   }
 }
 @container page (max-width: 460px) {

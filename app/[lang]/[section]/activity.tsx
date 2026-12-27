@@ -275,19 +275,9 @@ export function Activity({ initialLocale }: { initialLocale: Locale }) {
           <img src={asset('glaucia.webp')} width="460" height="460" alt="Glaucia Lemos" loading="lazy" />
           <div>
             <h2>{family.contact}</h2>
-            <div className="contact-links">
-              <a id="contact" href={'mailto:' + contactEmail}>
-                {t.email}
-              </a>
-              <a
-                target="_blank"
-                rel="noopener noreferrer"
-                href="https://www.linkedin.com/in/glaucialemos/"
-                aria-label={t.contact}
-              >
-                LinkedIn ↗
-              </a>
-            </div>
+            <a id="contact" href={'mailto:' + contactEmail}>
+              {t.email}
+            </a>
             <small>{t.privacy}</small>
           </div>
         </section>

@@ -35,7 +35,7 @@ export function Author({ locale }: Props) {
           <h2>“{t.quote}”</h2>
           <p>{branded(t.by)}</p>
           <a className="forward" href={storyUrl(locale)}>
-            {t.details}
+            {branded(t.details)}
             <Icon name="next" />
           </a>
         </div>
@@ -79,14 +79,14 @@ export function Footer({
             <a href={cancelUrl(locale)}>{cancel[locale].link}</a>
           </div>
           <div>
-            <h3>{t.about}</h3>
-            <a href={storyUrl(locale)}>Glaucia Lemos</a>
+            <h3>{branded(t.about)}</h3>
+            <a href={storyUrl(locale)}>{t.story.link}</a>
             <a href={root + '#faq'}>{t.faq}</a>
             <a href={'mailto:' + contactEmail}>{t.contact}</a>
           </div>
         </div>
         <div className="attribution">
-          <p>© {new Date().getFullYear()} Glaucia Lemos</p>
+          <p>{branded('© ' + new Date().getFullYear() + ' Lubbli · Glaucia Lemos')}</p>
           <a className="privacy-link" href={privacyUrl(locale)}>
             <Icon name="shield" /> {t.privacyTitle}
           </a>

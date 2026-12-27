@@ -40,8 +40,7 @@
   "credits": "Créditos",
   "jump": "Pular",
   "dance": "Dançar",
-  "about": "Nossa história",
-  "authorText": "Jogar Carmen Sandiego na adolescência despertou minha curiosidade pela programação. Hoje, crio um app que usa gamificação para ensinar idiomas a crianças de 3 a 10 anos, começando pelo inglês.",
+  "about": "Sobre o Lubbli",
   "ar": "Realidade aumentada",
   "arHeading": "Sua mesa vira um palco",
   "arWebTitle": "Brinque aqui no site",
@@ -60,7 +59,7 @@
   "fx": "Efeito sonoro",
   "by": "Glaucia Lemos, criadora do Lubbli",
   "track": "Escolher música",
-  "details": "Conheça minha trajetória",
+  "details": "Conheça o Lubbli",
   "mapTitle": "Mapa de aventuras",
   "mapSub": "Explore dois movimentos da aventura 07 e conheça as bebidas da aventura 03. Cada parada tem um adesivo.",
   "stop1": "Travessia da poça",
@@ -69,7 +68,7 @@
   "story2": "É hora de servir o filhote. Escolham o copo que ele pediu e depois façam um pedido em inglês.",
   "story3": "Faça a dupla dançar! Escute a diferença entre “Jump!” e “Dance!”",
   "q6": "Qual é a diferença entre os planos?",
-  "a6": "O Lubbli 3D inclui todo o curso disponível em 3D, reconhecimento de voz opcional e uma demonstração de RA. O Premium acrescenta todas as aventuras disponíveis em RA nos aparelhos compatíveis e o acompanhamento pedagógico no Parent Hub. A câmera continua opcional.",
+  "a6": "O Lubbli 3D inclui todo o curso disponível em 3D, reconhecimento de voz opcional e uma demonstração de RA. O Premium acrescenta todas as aventuras disponíveis em RA nos aparelhos compatíveis e o resumo do que a criança praticou, no Parent Hub. A câmera continua opcional.",
   "q7": "Como brincar em família com segurança?",
   "a7": "Um adulto escolhe uma mesa livre, estável e bem iluminada e mantém a câmera desobstruída. No app Android em testes, o adulto pode conferir a área e confirmar ou desfazer o posicionamento da clareira.",
   "meta": "Um dinossaurinho aparece na sua mesa pela câmera do celular e pula com “Jump!”. App em desenvolvimento, dos 3 aos 10 anos. Teste uma prévia no site.",
@@ -96,7 +95,6 @@
   "activity": {
     "head": "Inglês em família",
     "actions": "Hora de se mexer",
-    "contact": "Falar com Glaucia no LinkedIn",
     "email": "Escrever para hello@lubbli.com",
     "privacy": "Para responsáveis. Não envie dados da criança.",
     "back": "Voltar ao Lubbli",
@@ -113,19 +111,16 @@
     "Troquem de papel. A criança pode fazer um gesto, dizer “Water!” ou pedir com uma frase."
   ],
   "nextTime": "Um jeito de fazer o pedido",
-  "origin": "Por que criei o Lubbli",
   "quote": "Quero que cada criança aprenda suas primeiras palavras e frases em inglês brincando com os pais. E que seja tão divertido que ela peça pra brincar de novo!",
   "story": {
-    "meta": "Conheça Glaucia Lemos, engenheira de software e criadora do Lubbli, app de idiomas para crianças de 3 a 10 anos. Veja seus projetos de IA aplicada.",
-    "hello": "Oi, eu sou a Glaucia!",
+    "meta": "Conheça o Lubbli, app de inglês em desenvolvimento para crianças de 3 a 10 anos, e veja como as aventuras são criadas.",
     "read": "Abrir o livro da história",
-    "projects": "Meus projetos de IA",
     "chapter": "Uma missão em inglês",
     "title": "E se uma palavra ajudasse um amigo?",
     "pages": [
       [
         "Uma poça no caminho",
-        "Eu queria dar às crianças um motivo para usar o inglês. Foi assim que imaginei um dinossaurinho diante de uma poça. Ele precisa de ajuda para chegar ao outro lado.",
+        "Um dinossaurinho chega a uma poça e precisa de ajuda para atravessar. É um motivo para a criança usar uma palavra em inglês.",
         "Um robô conhece um dinossaurinho que acaba de sair do ovo."
       ],
       [
@@ -144,20 +139,29 @@
     "again": "Ler de novo",
     "page": "Página",
     "heading": "Um recado para as famílias",
-    "bio": "Desenvolvo software há mais de 13 anos. Crio aplicações agênticas que usam o Model Context Protocol (MCP) para conectar a IA a ferramentas.",
-    "leadership": "Por um ano, liderei a transformação com IA em um dos maiores bancos da América Latina.",
-    "kitchen": "Adaptei o Hermes Agent para consultar custos via MCP e ajudar uma cozinheira a definir o preço de cada prato.",
-    "search": "Busca em PDFs com RAG",
-    "rag": "Usei LangChain.js para localizar trechos de um PDF e o Gemini para responder com base neles.",
-    "microsoft": "Na Microsoft",
-    "advocacy": "Mais de seis anos como Developer Advocate, com código aberto e oficinas em três idiomas.",
-    "writing": "Livro sobre agentes de IA",
-    "book": "Em coautoria com Salim Laimeche, pela Packt.",
-    "tech": "Por trás da aventura",
-    "stack": "Pistas visuais acompanham as falas gravadas. A criança pode escolher a fruta mesmo sem som.",
+    "bio": "Glaucia Lemos criou o Lubbli. Ela desenvolve software há mais de 13 anos e trabalhou por mais de seis na Microsoft.",
     "letter": "Já imaginou um dinossaurinho pedindo água na mesa da sua cozinha? É essa surpresa que quero levar ao celular ou tablet de vocês. Experimentem juntos agora. Você faz o pedido do filhote e a criança escolhe o copo. Depois, troquem de papel!",
-    "profile": "Outros projetos",
-    "back": "Início"
+    "profile": "Portfólio",
+    "back": "Início",
+    "linkedin": "Falar com Glaucia no LinkedIn",
+    "lead": "O Lubbli é um app de inglês em desenvolvimento para crianças de 3 a 10 anos. Elas usam palavras em inglês para ajudar um dinossaurinho, com um adulto por perto.",
+    "link": "A história",
+    "method": "Como as aventuras são criadas",
+    "facts": [
+      [
+        "Cada palavra tem uma ação",
+        "“Jump!” ajuda o filhote a pular a poça. “Water, please!” é o pedido de uma bebida."
+      ],
+      [
+        "Referências usadas",
+        "O Quadro Europeu Comum de Referência (CEFR) e os materiais da Cambridge English para crianças ajudam a definir os objetivos das atividades. O Lubbli não tem parceria com essas instituições nem certifica níveis de inglês."
+      ],
+      [
+        "O que ainda falta",
+        "Um professor de inglês ainda vai revisar as 12 aventuras, e famílias ainda vão testá-las."
+      ]
+    ],
+    "creator": "Quem criou"
   },
   "discover": "Explorar",
   "contact": "Contato",
