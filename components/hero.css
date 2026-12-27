@@ -112,7 +112,7 @@
   text-decoration: none;
 }
 .hero-notify small {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 750;
 }
 .hero .hero-notify:hover {
@@ -207,7 +207,7 @@
   padding: 5px 11px;
   border-radius: 20px;
   background: #fff9ebeb;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 750;
   line-height: 1.25;
 }
@@ -315,7 +315,7 @@
   .hero-note {
     right: auto;
     left: 10px;
-    font-size: 12px;
+    font-size: 14px;
   }
   #motion {
     width: 44px;
@@ -342,7 +342,7 @@
     justify-content: center;
     width: calc(100% + 2 * var(--side) - 14px);
     margin: -9px calc(7px - var(--side)) 0;
-    font-size: clamp(13px, 3.55 * var(--page-vw), 17px);
+    font-size: clamp(14px, 3.55 * var(--page-vw), 17px);
   }
   .hero .hero-notify {
     width: min(100%, 440px);
@@ -457,7 +457,7 @@
   }
   .hero-status {
     margin-top: -4px;
-    font-size: 13px;
+    font-size: 14px;
   }
   .hero-table {
     --table: min(76cqw, 200cqh - 176px);
@@ -472,7 +472,7 @@
     bottom: 34px;
   }
   .hero-note {
-    font-size: 12px;
+    font-size: 14px;
   }
 }
 
@@ -491,7 +491,7 @@
   color: #ffda73;
   background: linear-gradient(135deg, #253360, #141836);
   box-shadow: 0 3px 0 #111738;
-  font-size: 12px;
+  font-size: 14px;
   text-align: left;
   white-space: normal;
 }

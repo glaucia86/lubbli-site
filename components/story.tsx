@@ -1,6 +1,15 @@
 'use client'
 
-import { asset, copies, home, storyUrl, activityUrl, privacyUrl, type Locale } from '../content'
+import {
+  asset,
+  contactEmail,
+  copies,
+  home,
+  storyUrl,
+  activityUrl,
+  privacyUrl,
+  type Locale,
+} from '../content'
 import { Logo, branded } from './brand'
 import { Icon } from './art'
 import { Credits } from './credits'
@@ -70,7 +79,7 @@ export function Footer({
             <h3>{t.about}</h3>
             <a href={storyUrl(locale)}>Glaucia Lemos</a>
             <a href={root + '#faq'}>{t.faq}</a>
-            <a href="https://www.linkedin.com/in/glaucialemos/">{t.contact} ↗</a>
+            <a href={'mailto:' + contactEmail}>{t.contact}</a>
           </div>
         </div>
         <div className="attribution">

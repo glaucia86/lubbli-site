@@ -6,6 +6,7 @@
     "build": "next build && node scripts/legacy-links.cjs",
     "preview": "node scripts/preview.mjs",
     "typecheck": "tsc --noEmit",
+    "check": "npm run typecheck && npm run build && playwright test --project=desktop --project=mobile",
     "test": "playwright test"
   },
   "engines": {

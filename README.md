@@ -53,7 +53,7 @@ The interactive website preview works with sound off and requires no camera, mic
 
 1. Open [the homepage](https://lubbli.com/en/) and select **Try the adventure**. Wait for the robot to demonstrate **Jump!**. Use the arrow by touch or keyboard.
 2. Open the star to pause, even in midair. Choose **Show me** for another example or **Keep playing** to continue. With reduced motion enabled, poses show the action. If WebGL is unavailable, pictures guide the same turns.
-3. After landing, choose **Play again** or [**Play at home**](https://lubbli.com/en/families/#play-at-home). Listen to the same command, act it out with a toy, then switch roles.
+3. After landing, the view pulls back to show the island on a phone, on a family table. The picture is labeled as an illustration. Choose **Play again** or [**Play at home**](https://lubbli.com/en/families/#play-at-home). While signups are open, adults can also go to the launch alert. Listen to the same command, act it out with a toy, then switch roles.
 
 [Inside the app](https://lubbli.com/en/#how) is an interactive simulation of the planned experience. Open the egg in the Magic Nest, choose a nickname, show the dinosaur how to jump and find a sticker in its book. The preview runs once when it comes into view. You can pause it or pick a step, and reduced motion starts in manual mode. Names come from three presets and stay in memory.
 
@@ -65,7 +65,7 @@ The [adventure map](https://lubbli.com/en/#journey) lets you switch between **Ma
 
 The [movement activities](https://lubbli.com/en/families/#play-at-home) pair each command with examples of a child copying, recognizing a cue or leading the activity. A single tap doesn’t tell you whether a child recognizes a word or can use it independently.
 
-**The first screen** shows the pair on a table through a phone, labeled as an illustration. Tap the characters to hear *Jump!* and see the dinosaur jump. **See it in augmented reality** leads to the camera options without opening the camera. The app status links to launch details. With all three signup forms configured, it becomes an invitation to the launch alert. Store badges replace it once a verified listing URL is configured. On phones and tablets, the bottom bar offers shortcuts to Home, App, Map, AR and Family. It hides during the activity and AR session.
+**The first screen** shows the pair on a table through a phone, labeled as an illustration. Tap the characters to hear *Jump!* and see the dinosaur jump. **See it in augmented reality** leads to the camera options without opening the camera. On a computer without AR, that section offers a QR code for opening the page on a phone. The app status links to launch details. With all three signup forms configured, it becomes an invitation to the launch alert. Store badges replace it once a verified listing URL is configured. On phones and tablets, the bottom bar offers shortcuts to Home, App, Map, AR and Family. It hides during the activity and AR session.
 
 On tablets, turn the screen sideways to see the story and controls next to the characters. In portrait, the controls sit below the scene. These screenshots show the website in simulated Android tablet and iPad layouts.
 
@@ -76,7 +76,7 @@ On tablets, turn the screen sideways to see the story and controls next to the c
 
 The [creator’s story](https://lubbli.com/en/about/) includes a three-page picture book and a look at the engineering behind the preview.
 
-**Listen together.** *Hello Grove* is the first track on every page. The 1 minute 59 second instrumental loops, softens while Tess or the dinosaur speaks and pauses in a hidden tab. Browsers that block autoplay wait for a tap, click or key press. Use the music button in any header to turn it off. When browser storage is available, the site remembers that choice on this device and keeps the track and playback position for the current tab session.
+**Listen together.** Music starts only when you turn it on with the music button in any header. *Hello Grove* is the first track. The 1 minute 59 second instrumental loops, softens while Tess or the dinosaur speaks and pauses during the adventure, in AR and in a hidden tab. If a browser blocks autoplay on your next visit, the music waits for a tap, click or key press. When browser storage is available, the site remembers whether you turned on the music or muted the game on this device and keeps the track and playback position for the current tab session.
 
 On the home page, use the arrow keys to explore the language and music menus and Escape to close them.
 

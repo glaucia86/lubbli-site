@@ -149,6 +149,18 @@ export function WebAR({
   return (
     <div id="webar">
       {support === 'none' && <p className="table-tip">{t.arFallback}</p>}
+      {support === 'none' && (
+        <div className="ar-phone">
+          <img
+            src={asset('qr-' + locale.toLowerCase() + '.svg')}
+            width="132"
+            height="132"
+            alt="QR Code"
+            loading="lazy"
+          />
+          <p>{t.arPhone}</p>
+        </div>
+      )}
       {support === 'quick-look' && <p className="table-tip">{copy.apple}</p>}
       {state === 'error' && (
         <p role="status" className="table-tip">

@@ -101,6 +101,62 @@ test('after the crossing the dinosaur keeps jumping and a toy continues the game
   await expect(page).toHaveURL('pt-br/familias/#play-at-home')
 })
 
+test('landing reveals the family table and shows adults the next step towards the app', async ({
+  page,
+}) => {
+  await device(page, 'none')
+  await page.goto('es/')
+  await page.locator('#play-puddle').click()
+  const table = page.locator('.play-table')
+  await expect(table).toHaveCSS('opacity', '0')
+  await page.goBack()
+  await expect(page.locator('#stage')).toBeHidden()
+  const { stage, jump } = await cross(page)
+  await expect(table).toHaveCSS('opacity', '1')
+  await expect(stage.locator('.play-note')).toHaveText(copies.es.illustration)
+  await jump.press('Enter')
+  await expect(table).toHaveCSS('opacity', '1')
+  const app = stage.locator('#get-app')
+  if (await page.locator('.hero-notify').count()) {
+    await expect(app).toHaveText(launchCopy.es.notify)
+    await app.press('Enter')
+    await expect(page).toHaveURL('es/familias/#launch')
+    await page.goBack()
+    await expect(page).not.toHaveURL(/#launch/)
+  } else if (await page.locator('.hero-status').count()) {
+    await expect(app).toHaveCount(0)
+  }
+})
+
+test('the creator’s story opens the game directly and Back returns to the home page', async ({
+  page,
+}) => {
+  await page.goto('pt-br/sobre/')
+  await page.locator('.story-actions .btn').click()
+  const stage = page.locator('#stage')
+  await expect(stage).toHaveAttribute('data-mode', 'puddle')
+  await expect(stage).toHaveAttribute('data-step', 'turn')
+  await page.goBack()
+  await expect(stage).toBeHidden()
+  await expect(page).toHaveURL('pt-br/')
+  await expect(page.locator('#play-puddle')).toBeFocused()
+})
+
+test('a computer without AR offers a code for the phone, and a phone does not', async ({
+  page,
+  isMobile,
+}) => {
+  await device(page, 'none')
+  await page.goto('en/#webar')
+  const phone = page.locator('.ar-phone')
+  if (isMobile) return expect(phone).toBeHidden()
+  await expect(phone).toContainText(copies.en.arPhone)
+  await expect(phone.locator('img')).toHaveJSProperty('complete', true)
+  expect(
+    await phone.locator('img').evaluate((img: HTMLImageElement) => img.naturalWidth),
+  ).toBeGreaterThan(0)
+})
+
 test('a refused camera returns to the same game and focus', async ({ page }) => {
   await device(page, 'refused')
   await page.goto('pt-br/')

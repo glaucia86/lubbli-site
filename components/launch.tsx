@@ -217,11 +217,11 @@ function LaunchSignup({ language, action }: { language: Locale; action?: string 
           </label>
         ))}
       </fieldset>
+      <p id="launch-retention">{t.retention}</p>
       <label className="draft-consent">
         <input type="checkbox" name="OPT_IN" value="1" required aria-describedby="launch-retention" />
         {t.consent}
       </label>
-      <p id="launch-retention">{t.retention}</p>
       <button
         type={action ? 'submit' : 'button'}
         className="btn"
@@ -266,6 +266,7 @@ function Alerts({ locale, preview }: { locale: Locale; preview: boolean }) {
   const [language, setLanguage] = useState(locale)
   const [open, setOpen] = useState(false)
   const panel = useRef<HTMLDivElement>(null)
+  const toggle = useRef<HTMLButtonElement>(null)
   const t = launchCopy[locale]
   const src = preview ? undefined : launchForms?.[language]
   const formCopy = launchCopy[language]
@@ -273,7 +274,7 @@ function Alerts({ locale, preview }: { locale: Locale; preview: boolean }) {
   useEffect(() => {
     if (!open) return
     panel.current?.focus({ preventScroll: true })
-    panel.current?.firstElementChild?.scrollIntoView({ block: 'center' })
+    toggle.current?.scrollIntoView({ block: 'start' })
   }, [open])
   const steps = [
     { icon: 'heart', body: t.policy },
@@ -292,6 +293,7 @@ function Alerts({ locale, preview }: { locale: Locale; preview: boolean }) {
         </p>
         {src && (
           <button
+            ref={toggle}
             type="button"
             className="btn"
             aria-expanded={open}

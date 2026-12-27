@@ -1,7 +1,7 @@
 import { expect, test as base, type Page } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
-import { activityUrl } from '../content'
+import { activityUrl, copies, home, locales, pageInfo, shareImage } from '../content'
 
 const test = base.extend({
   page: async ({ page, baseURL }, use) => {
@@ -43,9 +43,9 @@ test('localized activity and creator URLs work without losing the parent’s pla
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('en/')
   for (const [lang, file, title, story] of [
-    ['pt-BR', 'pt-br/', 'Inglês com Lubbli', 'pt-br/sobre/'],
-    ['es', 'es/', 'Inglés con Lubbli', 'es/sobre/'],
-    ['en', 'en/', 'English with Lubbli', 'en/about/'],
+    ['pt-BR', 'pt-br/', copies['pt-BR'].pageTitle, 'pt-br/sobre/'],
+    ['es', 'es/', copies.es.pageTitle, 'es/sobre/'],
+    ['en', 'en/', copies.en.pageTitle, 'en/about/'],
   ] as const) {
     await page.locator('#lang').click()
     await page.locator(`#languages button[lang="${lang}"]`).click()
@@ -77,7 +77,10 @@ test('localized activity and creator URLs work without losing the parent’s pla
     await expect(page).toHaveTitle(/Glaucia Lemos/)
     await expectPageFits(page)
     await page.locator('.creator .btn').click()
-    await expect(page).toHaveURL((url) => url.hash === '#top' && url.pathname === '/' + file)
+    await expect(page.locator('#stage')).toBeVisible()
+    await page.goBack()
+    await expect(page.locator('#stage')).toBeHidden()
+    await expect(page).toHaveURL(file)
   }
   await page.goto('en/about/')
   await page.locator('#lang').click()
@@ -273,7 +276,7 @@ async function observeHelloGrove(page: Page, blockAutoplay = false) {
   return page.locator('#test-music')
 }
 
-test('Hello Grove starts by default and remembers the music switch across pages', async ({
+test('Hello Grove waits for the music button and remembers that choice across pages', async ({
   page,
   isMobile,
 }) => {
@@ -288,6 +291,8 @@ test('Hello Grove starts by default and remembers the music switch across pages'
     if (path === 'pt-br/familias/') {
       await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR')
       await page.locator('#listen').click()
+    }
+    if (path === 'pt-br/' || path === 'pt-br/familias/') {
       await expect(toggle).toHaveAttribute('aria-pressed', 'false')
       await expect(music).toHaveCount(0)
       await toggle.click()
@@ -306,10 +311,14 @@ test('Hello Grove starts by default and remembers the music switch across pages'
   }
 })
 
-test('blocked music waits for a gesture and stays off after a manual pause', async ({ page }) => {
+test('music chosen on an earlier visit waits for a gesture and stays off after a manual pause', async ({
+  page,
+}) => {
   const music = await observeHelloGrove(page, true)
   const toggle = page.locator('#sound')
   await page.goto('en/')
+  await page.evaluate(() => localStorage.setItem('lubbli-site:music-on', '1'))
+  await page.reload()
   await expect(music).toHaveJSProperty('paused', true)
   await expect(toggle).toHaveAttribute('aria-pressed', 'false')
   await page.locator('#hi').click()
@@ -328,6 +337,7 @@ test('Hello Grove loops after the extended section and softens while the dinosau
 }) => {
   const music = await observeHelloGrove(page)
   await page.goto('en/')
+  await page.locator('#sound').click()
   await expect(page.locator('#sound')).toHaveAttribute('aria-pressed', 'true')
   await expect(music).toHaveJSProperty('loop', true)
   await expect(music).toHaveJSProperty('paused', false)
@@ -357,6 +367,61 @@ test('Hello Grove loops after the extended section and softens while the dinosau
     await page.locator('#sound').click()
   }
   await expect(music).toHaveJSProperty('paused', true)
+})
+
+test('nothing plays or downloads music before the button, and an adventure pauses it', async ({
+  page,
+}) => {
+  const songs: string[] = []
+  page.on('request', (request) => {
+    if (/\/(hello-grove\.mp3|loop\.wav)/.test(request.url())) songs.push(request.url())
+  })
+  const music = await observeHelloGrove(page)
+  const toggle = page.locator('#sound')
+  await page.goto('en/')
+  await page.locator('.headline h1').click()
+  await page.keyboard.press('Tab')
+  await page.locator('#hi').click()
+  await expect(music).toHaveCount(0)
+  expect(songs).toEqual([])
+  await toggle.click()
+  await expect(music).toHaveJSProperty('volume', 0.2)
+  const scene = page.locator('#stage')
+  await page.locator('#play-puddle').click()
+  await expect(music).toHaveJSProperty('paused', true)
+  await expect(scene.locator('[data-cmd=jump]')).toBeEnabled()
+  await expect(music).toHaveJSProperty('paused', true)
+  await page.goBack()
+  await expect(scene).toBeHidden()
+  await expect(music).toHaveJSProperty('paused', false)
+  await expect(music).toHaveJSProperty('volume', 0.2)
+  await page.locator('#play-puddle').click()
+  await scene.locator('.play-volume').click()
+  await page.reload()
+  await expect(toggle).toHaveAttribute('aria-pressed', 'false')
+  await page.locator('#play-puddle').click()
+  await expect(scene.locator('.play-volume')).toHaveAttribute('aria-pressed', 'false')
+})
+
+test('shared links show the table scene and search engines find every localized page', async ({
+  page,
+  request,
+}) => {
+  const sitemap = await (await request.get('sitemap.xml')).text()
+  for (const locale of locales) {
+    const { title, description } = pageInfo(locale, 'home')
+    await page.goto(home(locale))
+    const meta = (name: string) => page.locator(`meta[property="og:${name}"]`)
+    await expect(meta('title')).toHaveAttribute('content', title)
+    await expect(meta('description')).toHaveAttribute('content', description)
+    await expect(meta('image')).toHaveAttribute('content', 'https://lubbli.com' + shareImage(locale))
+    await expect(meta('image:alt')).toHaveAttribute('content', copies[locale].scene)
+    expect((await request.get(shareImage(locale))).ok()).toBe(true)
+    for (const section of ['home', 'family', 'story', 'privacy'] as const) {
+      expect(sitemap).toContain(`<loc>https://lubbli.com${pageInfo(locale, section).path(locale)}</loc>`)
+    }
+  }
+  expect(await (await request.get('robots.txt')).text()).toContain('https://lubbli.com/sitemap.xml')
 })
 
 test('island exploration, family activity, menu and privacy work with a keyboard', async ({

@@ -120,7 +120,9 @@ svg {
 }
 .brand {
   width: 118px;
-  display: inline-block;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
   transform: rotate(-5deg);
   filter: drop-shadow(0 3px 0 #18305f20);
   line-height: 0;
@@ -543,7 +545,7 @@ html[lang='en'][data-hint='es'] .language-hint[lang='es'] {
     gap: 6px;
   }
   .actions .parents-shortcut {
-    font-size: clamp(13px, 3.5 * var(--page-vw), 16px);
+    font-size: clamp(14px, 3.6 * var(--page-vw), 16px);
     padding: 6px;
     gap: 4px;
   }
@@ -1433,7 +1435,7 @@ body {
     padding-inline: 18px;
   }
   .control-preview button {
-    font-size: clamp(13px, 3.8cqw, 17px);
+    font-size: clamp(14px, 3.8cqw, 17px);
   }
   .control-preview i {
     width: clamp(46px, 15cqw, 74px);
@@ -1494,7 +1496,7 @@ body {
   }
 
   .control-preview button {
-    font-size: 12px;
+    font-size: 14px;
   }
   .control-preview {
     padding-inline: 8px;
@@ -1509,7 +1511,8 @@ body {
 .nav .nav-launch {
   background: #fff9eb;
   border-radius: 30px;
-  padding: 10px 15px;
+  min-height: 44px;
+  padding: 12px 15px;
 }
 @container page (max-width: 1150px) {
   .nav .nav-launch {

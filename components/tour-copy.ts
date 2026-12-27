@@ -40,9 +40,9 @@ export const tourCopy = {
     intro: 'Abra o ovo, escolha um nome e ensine o dinossaurinho a pular.',
     steps: ['Abra o ovo', 'Escolha um nome', 'Ensine uma palavra', 'Guarde a lembrança'],
     notes: [
-      'Encontre a robô no Ninho Mágico e ajude o filhote a sair do ovo.',
+      'Encontre o robô no Ninho Mágico e ajude o filhote a sair do ovo.',
       'Digam “Hello!” juntos. Escolha o nome que vai aparecer no caderno de aventuras.',
-      'Veja a robô pular. Depois, toque em “Jump!” para ensinar o mesmo movimento ao dinossaurinho.',
+      'Veja o robô pular. Depois, toque em “Jump!” para ensinar o mesmo movimento ao dinossaurinho.',
       'O adesivo celebra a primeira palavra do filhote. Experimentem a mesma palavra com um brinquedo em casa.',
     ],
     hatch: 'Toque no ovo',
@@ -58,7 +58,7 @@ export const tourCopy = {
     contexts: ['Primeiros passos', 'Aprender brincando', 'Brincar em família'],
     questions: ['E se ainda não souber ler?', 'Como saber se entendeu?', 'Preciso falar inglês?'],
     answers: [
-      'A robô demonstra um movimento por vez. A criança acompanha o gesto e toca no desenho para participar.',
+      'O robô demonstra um movimento por vez. A criança acompanha o gesto e toca no desenho para participar.',
       'Pergunte “Where’s the dog?” e deixe a criança apontar uma figura. Depois, tente a mesma pergunta com um brinquedo.',
       'Ouçam o exemplo juntos. Revezem-se para ajudar o filhote e retomem a brincadeira no café da manhã.',
     ],
@@ -70,9 +70,9 @@ export const tourCopy = {
     intro: 'Abre el huevo, elige un nombre y enseña a tu dinosaurio a saltar.',
     steps: ['Abre el huevo', 'Elige un nombre', 'Enseña una palabra', 'Guarda el recuerdo'],
     notes: [
-      'Encuentra a la robot en el Nido Mágico y ayuda al pequeño a salir del huevo.',
+      'Encuentra al robot en el Nido Mágico y ayuda al pequeño a salir del huevo.',
       'Digan “Hello!” juntos. Elige un nombre para el cuaderno de aventuras.',
-      'Mira cómo salta la robot. Luego toca “Jump!” para enseñarle el movimiento al dinosaurio.',
+      'Mira cómo salta el robot. Luego toca “Jump!” para enseñarle el movimiento al dinosaurio.',
       'La pegatina celebra la primera palabra del dinosaurio. Prueben esa palabra en casa con un juguete.',
     ],
     hatch: 'Toca el huevo',
@@ -88,7 +88,7 @@ export const tourCopy = {
     contexts: ['Primeros pasos', 'Aprender jugando', 'Jugar en familia'],
     questions: ['¿Y si aún no sabe leer?', '¿Cómo sé si ha entendido?', '¿Tengo que hablar inglés?'],
     answers: [
-      'La robot muestra un movimiento a la vez. Tu peque puede imitar el gesto y tocar un dibujo para participar.',
+      'El robot muestra un movimiento a la vez. Tu peque puede imitar el gesto y tocar un dibujo para participar.',
       'Pregunta “Where’s the dog?” y deja que tu peque señale un dibujo. Luego prueba con un juguete.',
       'Escuchen juntos el ejemplo. Túrnense para ayudar al dinosaurio y repitan el juego durante el desayuno.',
     ],

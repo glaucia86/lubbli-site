@@ -21,6 +21,17 @@ html:has(.play-dialog[open]) {
   overscroll-behavior: contain;
   text-align: center;
 }
+.play-dialog[open] {
+  animation: play-open 520ms cubic-bezier(0.3, 0.6, 0.3, 1);
+}
+@keyframes play-open {
+  from {
+    clip-path: circle(0 at var(--open-from, 50% 70%));
+  }
+  to {
+    clip-path: circle(150% at var(--open-from, 50% 70%));
+  }
+}
 .play-dialog::backdrop {
   background: #172150aa;
   backdrop-filter: blur(6px);
@@ -139,6 +150,7 @@ html:has(.play-dialog[open]) {
   padding: 4px 12px;
 }
 .play-heading h2 {
+  width: 100%;
   padding: 0;
   font:
     630 clamp(30px, min(8.5cqw, 5.5 * var(--play-vh)), 52px)/1.06 Fredoka,
@@ -206,6 +218,68 @@ html:has(.play-dialog[open]) {
   min-height: 0;
   min-width: 0;
   overflow: hidden;
+  container-type: size;
+}
+/* After the landing, the view pulls back: the island was on a phone, on the family's table.
+   The table picture is sized from the island, which is drawn from the width or the height. */
+.play-table {
+  --island: min(92cqw, 135cqh);
+  position: absolute;
+  top: calc(50% + 0.03 * var(--island));
+  left: 50%;
+  width: calc(1.43 * var(--island));
+  aspect-ratio: 2;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(1.3);
+  mask-image:
+    linear-gradient(transparent, #000 14% 86%, transparent 98%),
+    linear-gradient(to right, transparent, #000 12% 88%, transparent);
+  mask-composite: intersect;
+}
+.play-table img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.play-table img + img {
+  top: 0.64%;
+  left: 1.13%;
+  width: 97.42%;
+  height: auto;
+}
+.play-scene canvas,
+.play-table,
+.play-table img + img {
+  transition:
+    transform 1s cubic-bezier(0.3, 0.7, 0.2, 1),
+    opacity 600ms ease;
+}
+.play-dialog[data-mode='puddle']:is([data-step='cheer'], [data-step='finish'], [data-step='again']) {
+  .play-table {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+  .play-scene canvas {
+    transform: scale(0.8);
+  }
+  #static {
+    visibility: hidden;
+  }
+}
+.play-dialog[data-step='again'] .play-table img + img {
+  transform: translateY(-5%);
+}
+.play-note {
+  position: absolute;
+  bottom: 12px;
+  left: 14px;
+  padding: 5px 11px;
+  border-radius: 20px;
+  background: #fff9ebeb;
+  font:
+    750 14px/1.25 Nunito,
+    sans-serif;
 }
 .play-scene canvas,
 .play-scene #static {
@@ -335,9 +409,22 @@ html:has(.play-dialog[open]) {
   width: 100%;
   min-height: 46px;
 }
+.play-app {
+  min-height: 44px;
+}
+.play-app .play-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
 /* Reserve the text and the second row from the start, so “Jump!” never moves under a finger. */
 .play-dialog[data-mode='puddle'] .play-shell {
   grid-template-rows: auto auto minmax(150px, 1fr) clamp(236px, 31 * var(--play-vh), 272px);
+}
+.play-dialog[data-mode='puddle'] .play-shell:has(.play-app) {
+  grid-template-rows: auto auto minmax(150px, 1fr) clamp(284px, 36 * var(--play-vh), 322px);
 }
 .play-dialog[data-mode='puddle'] .play-tray {
   grid-template-rows: auto 1fr;
@@ -345,6 +432,7 @@ html:has(.play-dialog[open]) {
 .play-dialog[data-mode='puddle'] .play-tray p {
   display: grid;
   place-items: center;
+  width: 100%;
   min-height: 3.7em;
   font-size: clamp(16px, min(4.2cqw, 2.4 * var(--play-vh)), 20px);
 }
@@ -483,6 +571,26 @@ html:has(.play-dialog[open]) {
   text-wrap: pretty;
   line-height: 1.35;
 }
+.ar-phone {
+  display: none;
+  align-items: center;
+  gap: 18px;
+  max-width: 530px;
+  margin: 16px 0;
+  text-align: left;
+  line-height: 1.4;
+}
+.ar-phone img {
+  flex: none;
+  border-radius: 14px;
+}
+@media (hover: hover) and (pointer: fine) {
+  @container page (min-width: 1000px) {
+    .ar-phone {
+      display: flex;
+    }
+  }
+}
 .table-actions {
   flex-wrap: wrap;
   gap: 16px;
@@ -594,6 +702,9 @@ html:has(.play-dialog[open]) {
   .play-dialog[data-mode='puddle'] .play-shell {
     grid-template-rows: auto auto minmax(120px, 1fr) 212px;
   }
+  .play-dialog[data-mode='puddle'] .play-shell:has(.play-app) {
+    grid-template-rows: auto auto minmax(120px, 1fr) 263px;
+  }
   .play-dialog[data-mode='puddle'] .play-cross {
     min-height: 66px;
     font-size: 26px;
@@ -629,6 +740,7 @@ html:has(.play-dialog[open]) {
     min-height: 46px;
   }
   .play-heading h2 {
+    width: auto;
     font-size: clamp(18px, 3.4cqw, 25px);
   }
   .play-heading output {
@@ -641,6 +753,7 @@ html:has(.play-dialog[open]) {
   .play-tray {
     grid-column: 2;
     grid-row: 2 / 4;
+    padding-block: 14px;
     border-radius: 30px 0 0;
     grid-template-rows: auto auto;
     align-content: center;
@@ -653,7 +766,8 @@ html:has(.play-dialog[open]) {
   .play-actions {
     gap: 8px;
   }
-  .play-dialog[data-mode='puddle'] .play-shell {
+  .play-dialog[data-mode='puddle'] .play-shell,
+  .play-dialog[data-mode='puddle'] .play-shell:has(.play-app) {
     grid-template-rows: auto auto minmax(120px, 1fr);
   }
   .play-dialog[data-mode='puddle'] .play-tray {
@@ -666,12 +780,18 @@ html:has(.play-dialog[open]) {
   }
   .play-next {
     flex-direction: column;
-    gap: 2px;
-    min-height: 94px;
+    gap: 0;
+    min-height: 90px;
   }
   .play-second {
     flex: none;
     width: 100%;
+  }
+  .play-app .play-link {
+    gap: 6px;
+    padding-inline: 0;
+    font-size: 15px;
+    white-space: nowrap;
   }
   .play-primary {
     padding: 10px;

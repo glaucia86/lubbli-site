@@ -1,7 +1,9 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, type MouseEvent } from 'react'
 import { activityUrl, asset, type Copy, type Locale } from '../content'
 import { Icon } from './art'
 import { type Adventure, type Mode } from './adventure'
+import { launchForms, stores } from './launch-config'
+import { launchCopy } from './launch-copy'
 import { playCopy } from './play-copy'
 import type { Support } from './web-ar'
 import './play.css'
@@ -100,6 +102,16 @@ export function PlayButtons({ game, mode, t, locale, support, openCamera }: Cont
   const controls = useRef<HTMLDivElement>(null)
   const landed = step === 'finish' || step === 'again'
   const ready = step === 'turn' || landed
+  const app = stores.android
+    ? { href: stores.android, label: launchCopy[locale].tryFree }
+    : launchForms && { href: activityUrl(locale) + '#launch', label: launchCopy[locale].notify }
+  // Drop the game's own history entry, so Back returns to the page and not to a closed dialog.
+  function leave(e: MouseEvent<HTMLAnchorElement>) {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+    e.preventDefault()
+    player.stop()
+    location.replace(e.currentTarget.href)
+  }
   useEffect(() => {
     if (panel || ready)
       controls.current?.querySelector<HTMLElement>('button, a')?.focus({ preventScroll: true })
@@ -192,12 +204,7 @@ export function PlayButtons({ game, mode, t, locale, support, openCamera }: Cont
                     className="play-second"
                     href={activityUrl(locale) + '#play-at-home'}
                     id="at-home"
-                    onClick={(e) => {
-                      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
-                      e.preventDefault()
-                      player.stop()
-                      location.replace(e.currentTarget.href)
-                    }}
+                    onClick={leave}
                   >
                     {copy.atHome}
                     <span className="play-forward">{backArrow}</span>
@@ -210,6 +217,16 @@ export function PlayButtons({ game, mode, t, locale, support, openCamera }: Cont
               </>
             )}
           </div>
+          {app && (
+            <div className="play-app">
+              {landed && (
+                <a className="play-link" id="get-app" href={app.href} onClick={leave}>
+                  {app.label}
+                  <span className="play-forward">{backArrow}</span>
+                </a>
+              )}
+            </div>
+          )}
         </>
       )}
     </div>

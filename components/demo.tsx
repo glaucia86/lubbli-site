@@ -47,6 +47,15 @@ function AdventureDialog({ t, locale, mode, sound, support, openCamera, onClose 
     let alive = true
     let started = false
     stage.showModal()
+    // The scene opens out of the button that was tapped.
+    if (from instanceof HTMLElement && from !== document.body) {
+      const box = stage.getBoundingClientRect()
+      const at = from.getBoundingClientRect()
+      stage.style.setProperty(
+        '--open-from',
+        `${at.x + at.width / 2 - box.x}px ${at.y + at.height / 2 - box.y}px`,
+      )
+    }
     // Native back and the in-game back button return to the same map stop or CTA.
     if (!history.state?.lubbliGame) history.pushState({ lubbliGame: true }, '')
     const back = () => leave()
@@ -181,6 +190,12 @@ function AdventureDialog({ t, locale, mode, sound, support, openCamera, onClose 
           </output>
         </div>
         <div className="play-scene">
+          {mode === 'puddle' && (
+            <div className="play-table" aria-hidden="true">
+              <img src={asset('table.webp')} width="1600" height="800" alt="" />
+              {fallback && <img src={asset('table-pair.webp')} width="1728" height="808" alt="" />}
+            </div>
+          )}
           <canvas ref={canvas} role="img" aria-label={copy.picture} aria-hidden={fallback} />
           {fallback && (
             <div id="static">
@@ -189,6 +204,7 @@ function AdventureDialog({ t, locale, mode, sound, support, openCamera, onClose 
               <small>{copy.illustrated}</small>
             </div>
           )}
+          {finish && <small className="play-note">{t.illustration}</small>}
         </div>
         <div className="play-tray">
           <p role="status">{prompt}</p>

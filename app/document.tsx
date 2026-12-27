@@ -1,35 +1,43 @@
 import type { Metadata, Viewport } from 'next'
 import type { ReactNode } from 'react'
-import { asset, pageInfo, siteOrigin, type Locale, type Section } from '../content'
+import {
+  asset,
+  copies,
+  pageAlternates,
+  pageInfo,
+  shareImage,
+  siteOrigin,
+  type Locale,
+  type Section,
+} from '../content'
 import './site.css'
 import './ar.css'
 
 export const viewport: Viewport = { themeColor: '#8ae1ff', colorScheme: 'light' }
 
 export function pageMetadata(locale: Locale, page: 'home' | Section = 'home'): Metadata {
-  const { title, description, path } = pageInfo(locale, page)
-  const url = (path: string) => new URL(path, siteOrigin).href
+  const { title, description } = pageInfo(locale, page)
+  const alternates = pageAlternates(locale, page)
   return {
     title,
     description,
     referrer: 'no-referrer',
-    alternates: {
-      canonical: url(path(locale)),
-      languages: {
-        en: url(path('en')),
-        'pt-BR': url(path('pt-BR')),
-        es: url(path('es')),
-        'x-default': url(path('en')),
-      },
-    },
+    alternates,
     openGraph: {
       type: 'website',
       siteName: 'Lubbli',
-      url: url(path(locale)),
+      url: alternates.canonical,
       title,
       description,
       locale: { en: 'en_US', 'pt-BR': 'pt_BR', es: 'es_ES' }[locale],
-      images: [url(asset('lumi-' + locale.toLowerCase() + '.jpg'))],
+      images: [
+        {
+          url: new URL(shareImage(locale), siteOrigin).href,
+          width: 1200,
+          height: 630,
+          alt: copies[locale].scene,
+        },
+      ],
     },
     twitter: { card: 'summary_large_image' },
   }

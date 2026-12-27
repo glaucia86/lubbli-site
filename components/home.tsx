@@ -209,8 +209,16 @@ export function Home({ initialLocale }: { initialLocale: Locale }) {
   const support = useARSupport()
   const camera = useRef<Camera>(null)
   const sound = useSound()
+  const { rest } = sound
   const t = copies[locale]
   const play = () => setDemo('puddle')
+  useEffect(() => rest(demo !== null || ar), [rest, demo, ar])
+  useEffect(() => {
+    if (location.hash !== '#play') return
+    history.replaceState(history.state, '', location.pathname + location.search)
+    document.getElementById('play-puddle')?.focus({ preventScroll: true })
+    setDemo('puddle')
+  }, [])
   function changeAR(active: boolean) {
     setAR(active)
     if (active) setDemo(null)

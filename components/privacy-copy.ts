@@ -27,7 +27,7 @@ export const notices: Record<Locale, Notice> = {
       play: [
         'Brincar no site',
         'A aventura funciona sem cadastro. O site usa os toques e as escolhas para mostrar a próxima etapa. O progresso fica na memória da página e se perde ao recarregar. As falas da Tess são pré-gravadas. A brincadeira não pede acesso ao microfone.',
-        'O site não cria perfis de crianças, não exibe anúncios e não usa ferramentas de análise de visitas. O navegador pode guardar páginas no histórico, o idioma no endereço e arquivos em cache. Se você desligar a música, o navegador lembra dessa escolha neste dispositivo. A faixa e o ponto de reprodução ficam só na sessão da aba. Você pode apagar essas preferências ao limpar os dados do site.',
+        'O site não cria perfis de crianças, não exibe anúncios e não usa ferramentas de análise de visitas. O navegador pode guardar páginas no histórico, o idioma no endereço e arquivos em cache. Se você ligar a música ou silenciar a brincadeira, o navegador lembra dessa escolha neste dispositivo. A faixa e o ponto de reprodução ficam só na sessão da aba. Você pode apagar essas preferências ao limpar os dados do site.',
       ],
       camera: [
         'Câmera e realidade aumentada',
@@ -37,7 +37,7 @@ export const notices: Record<Locale, Notice> = {
       email: [
         'Aviso de lançamento',
         'A inscrição é opcional e só para adultos. Só ao enviar o formulário, seu navegador transmite os dados diretamente à Brevo. Com sua autorização, a Brevo usa seu e-mail, idioma, plataforma e país, se informado, para confirmar a inscrição e enviar um único aviso. Não inclua dados da criança.',
-        'Você pode retirar sua autorização a qualquer momento. O prazo previsto para excluir os dados da lista é logo após o aviso ou seis meses depois da confirmação, o que ocorrer primeiro. Para cancelar ou pedir a exclusão antes, use o contato abaixo.',
+        'Você pode retirar sua autorização a qualquer momento. O prazo previsto para excluir os dados da lista é logo após o aviso ou seis meses depois da confirmação, o que ocorrer primeiro. Se o app não chegar nesse prazo, você poderá se inscrever de novo. Para cancelar ou pedir a exclusão antes, use o contato abaixo.',
       ],
       hosting: [
         'Hospedagem e serviços externos',
@@ -46,18 +46,18 @@ export const notices: Record<Locale, Notice> = {
       ],
       app: [
         'E o aplicativo?',
-        'Este aviso cobre o site. O app Android está em testes e terá um aviso próprio antes do lançamento. Na aventura 07 do protótipo, a criança pode tocar ou usar a voz para Jump! e Dance! com reconhecimento local. O adulto autoriza câmera e microfone separadamente. O 3D por toque funciona sem ambos.',
+        'Este aviso cobre o site. O app Android está em testes e terá um aviso próprio antes do lançamento. A aventura 07 do protótipo responde ao toque. A voz, com Jump! e Dance!, foi testada só com adultos, e o reconhecimento é local. O adulto autoriza câmera e microfone separadamente. O 3D por toque funciona sem ambos.',
         'No modo de mesa do app, um adulto autoriza a câmera. O ARCore do Google usa a câmera e sensores para localizar superfícies e coleta identificadores de conta ou aparelho, dados de uso, desempenho e diagnóstico.',
       ],
       rights: [
         'Seus direitos e contato',
         'A Lei Geral de Proteção de Dados (LGPD) exige que o melhor interesse da criança venha em primeiro lugar. Você pode perguntar se há dados seus ou da criança que representa, pedir acesso, correção e informações sobre compartilhamento, revogar o consentimento e solicitar a exclusão quando aplicável.',
-        'Glaucia Lemos é a responsável pelo site. Envie uma mensagem privada com o assunto “Privacidade” e diga o que precisa. Evite enviar fotos, documentos ou dados da criança. O LinkedIn pode exigir uma conta. Guarde uma cópia do pedido. Se ele não for atendido, você pode recorrer à ANPD.',
+        'Glaucia Lemos é a responsável pelo site. Escreva para hello@lubbli.com com o assunto “Privacidade” e diga o que precisa. Evite enviar fotos, documentos ou dados da criança. Guarde uma cópia do pedido. Se ele não for atendido, você pode recorrer à ANPD.',
       ],
     },
     closed: 'Em breve, você poderá pedir um aviso. Veja como vai funcionar.',
     open: 'A confirmação é feita pelo e-mail do adulto.',
-    contact: 'Mensagem a Glaucia no LinkedIn',
+    contact: 'Escrever para hello@lubbli.com',
     send: 'Pedir ajuda com meus dados',
     petition: 'Como recorrer à ANPD',
     law: 'Consultar a LGPD',
@@ -72,7 +72,7 @@ export const notices: Record<Locale, Notice> = {
       play: [
         'Playing on the site',
         'You can play without an account. Taps and choices tell the page what to show next. Progress stays in memory and resets when you reload. The voices are prerecorded. The game never requests microphone access.',
-        'The site does not build child profiles, display ads or use visitor analytics. Your browser may keep page history, a language setting in the URL and cached files. If you turn off the music, your browser remembers that choice on this device. The track and playback position last only for the tab session. Clearing site data removes these preferences.',
+        'The site does not build child profiles, display ads or use visitor analytics. Your browser may keep page history, a language setting in the URL and cached files. If you turn on the music or mute the game, your browser remembers that choice on this device. The track and playback position last only for the tab session. Clearing site data removes these preferences.',
       ],
       camera: [
         'Camera and augmented reality',
@@ -82,7 +82,7 @@ export const notices: Record<Locale, Notice> = {
       email: [
         'Launch alert',
         'Signup is optional and for adults only. Your browser sends your details directly to Brevo only when you submit the form. With your permission, Brevo uses your email, language, platform and optional country to confirm your request and send one launch alert. Leave out your child’s details.',
-        'You can withdraw consent at any time. We plan to remove signup details after the alert or six months after confirmation, whichever comes first. To cancel or request earlier deletion, contact us below.',
+        'You can withdraw consent at any time. We plan to remove signup details after the alert or six months after confirmation, whichever comes first. If the app isn’t out by then, you can sign up again. To cancel or request earlier deletion, contact us below.',
       ],
       hosting: [
         'Hosting and external services',
@@ -91,18 +91,18 @@ export const notices: Record<Locale, Notice> = {
       ],
       app: [
         'What about the app?',
-        'This notice covers the website. The Android app is in testing and will have its own notice before launch. In adventure 07 of the prototype, your child can tap or use on-device voice recognition for Jump! and Dance! A grown-up chooses camera and microphone permissions separately. Touch works in 3D without either.',
+        'This notice covers the website. The Android app is in testing and will have its own notice before launch. Adventure 07 of the prototype responds to taps. Voice, with Jump! and Dance!, has only been tested with adults and is recognized on the device. A grown-up chooses camera and microphone permissions separately. Touch works in 3D without either.',
         'Tabletop mode in the app asks an adult to allow camera access. Google’s ARCore uses the camera and sensors to find surfaces and collects account or device identifiers, usage, performance and diagnostic data.',
       ],
       rights: [
         'Your rights and contact',
         'Brazil’s General Data Protection Law (LGPD) puts children’s best interests first. For yourself or a child you represent, you can ask if data is held, request access or corrections, ask who receives it, withdraw consent and request deletion where applicable.',
-        'Glaucia Lemos is responsible for the site. Send a private message with the subject “Privacy” describing your request. Leave out photos, documents and your child’s details. LinkedIn may require an account. Keep a copy. If your request goes unresolved, you can petition Brazil’s data protection authority (ANPD).',
+        'Glaucia Lemos is responsible for the site. Email hello@lubbli.com with the subject “Privacy” and describe your request. Leave out photos, documents and your child’s details. Keep a copy. If your request goes unresolved, you can petition Brazil’s data protection authority (ANPD).',
       ],
     },
     closed: 'Launch alerts are coming soon. Here’s how they’ll work.',
     open: 'Confirmation goes to the adult’s email.',
-    contact: 'Message Glaucia on LinkedIn',
+    contact: 'Email hello@lubbli.com',
     send: 'Get help with my data',
     petition: 'How to petition the ANPD',
     law: 'Read the LGPD',
@@ -117,7 +117,7 @@ export const notices: Record<Locale, Notice> = {
       play: [
         'Jugar en el sitio',
         'Puedes jugar sin crear una cuenta. El sitio usa los toques y las elecciones para mostrar el siguiente paso. El progreso queda en la memoria de la página y se pierde al recargar. La voz de Tess está pregrabada. El juego no solicita acceso al micrófono.',
-        'El sitio no crea perfiles infantiles, muestra publicidad ni utiliza herramientas de análisis de visitas. El navegador puede guardar el historial, el idioma en la dirección y archivos en caché. Si apagas la música, el navegador recuerda tu elección en este dispositivo. La canción y el punto de reproducción solo se guardan durante la sesión de la pestaña. Puedes borrar estas preferencias al limpiar los datos del sitio.',
+        'El sitio no crea perfiles infantiles, muestra publicidad ni utiliza herramientas de análisis de visitas. El navegador puede guardar el historial, el idioma en la dirección y archivos en caché. Si activas la música o silencias el juego, el navegador recuerda tu elección en este dispositivo. La canción y el punto de reproducción solo se guardan durante la sesión de la pestaña. Puedes borrar estas preferencias al limpiar los datos del sitio.',
       ],
       camera: [
         'Cámara y realidad aumentada',
@@ -127,7 +127,7 @@ export const notices: Record<Locale, Notice> = {
       email: [
         'Aviso de lanzamiento',
         'La inscripción es opcional y solo para adultos. Tu navegador envía los datos directamente a Brevo solo cuando envías el formulario. Con tu permiso, Brevo usa tu correo, idioma, plataforma y país, si lo indicas, para confirmar tu solicitud y enviar un único aviso. No incluyas datos de menores.',
-        'Puedes retirar tu consentimiento cuando quieras. Está previsto borrar los datos de la lista tras el aviso o seis meses después de la confirmación, lo que ocurra primero. Para cancelar o solicitar la eliminación antes, usa el contacto que aparece más abajo.',
+        'Puedes retirar tu consentimiento cuando quieras. Está previsto borrar los datos de la lista tras el aviso o seis meses después de la confirmación, lo que ocurra primero. Si la app no llega en ese plazo, podrás inscribirte de nuevo. Para cancelar o solicitar la eliminación antes, usa el contacto que aparece más abajo.',
       ],
       hosting: [
         'Alojamiento y servicios externos',
@@ -136,18 +136,18 @@ export const notices: Record<Locale, Notice> = {
       ],
       app: [
         '¿Y la aplicación?',
-        'Este aviso cubre el sitio web. La aplicación para Android está en pruebas y tendrá su propio aviso antes del lanzamiento. En la aventura 07 del prototipo se puede tocar o usar el reconocimiento de voz local para Jump! y Dance! Un adulto autoriza la cámara y el micrófono por separado. El modo 3D táctil funciona sin ambos.',
+        'Este aviso cubre el sitio web. La aplicación para Android está en pruebas y tendrá su propio aviso antes del lanzamiento. La aventura 07 del prototipo responde al toque. La voz, con Jump! y Dance!, solo se ha probado con adultos y se reconoce en el dispositivo. Un adulto autoriza la cámara y el micrófono por separado. El modo 3D táctil funciona sin ambos.',
         'En el modo de mesa de la aplicación, un adulto autoriza la cámara. ARCore de Google usa la cámara y los sensores para detectar superficies y recopila identificadores de cuenta o dispositivo, datos de uso, rendimiento y diagnóstico.',
       ],
       rights: [
         'Tus derechos y contacto',
         'La Ley General de Protección de Datos de Brasil (LGPD) exige priorizar el interés superior del menor. Puedes preguntar si hay datos tuyos o del menor que representas, solicitar acceso y corrección, saber con quién se comparten, retirar el consentimiento y pedir la eliminación cuando corresponda.',
-        'Glaucia Lemos es la responsable del sitio. Envía un mensaje privado con el asunto “Privacidad” y explica tu solicitud. Evita enviar fotos, documentos o datos del menor. LinkedIn puede exigir una cuenta. Guarda una copia. Si tu solicitud queda sin resolver, puedes recurrir a la autoridad brasileña de protección de datos (ANPD).',
+        'Glaucia Lemos es la responsable del sitio. Escribe a hello@lubbli.com con el asunto “Privacidad” y explica tu solicitud. Evita enviar fotos, documentos o datos del menor. Guarda una copia. Si tu solicitud queda sin resolver, puedes recurrir a la autoridad brasileña de protección de datos (ANPD).',
       ],
     },
     closed: 'Pronto podrás solicitar un aviso. Así funcionará.',
     open: 'La confirmación llega al correo del adulto.',
-    contact: 'Mensaje a Glaucia en LinkedIn',
+    contact: 'Escribir a hello@lubbli.com',
     send: 'Ayuda con mis datos',
     petition: 'Cómo recurrir a la ANPD',
     law: 'Consultar la LGPD',

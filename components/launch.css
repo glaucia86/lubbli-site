@@ -261,6 +261,7 @@ a.release-store:hover {
   justify-self: start;
   text-align: center;
   min-height: 48px;
+  scroll-margin-top: 16px;
   margin-block: 6px 4px;
   padding: 12px 22px;
   font-size: 18px;
@@ -650,7 +651,7 @@ a.release-store:hover {
     font-size: clamp(17px, 4.4cqw, 21px);
   }
   .release-store small {
-    font-size: 13px;
+    font-size: 14px;
   }
   .release-store > strong {
     font-size: 14px;
