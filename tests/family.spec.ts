@@ -148,6 +148,8 @@ test('launch links preserve context and only an explicit adult action can load a
     calls.push(route.request().url())
     return route.fulfill({ contentType: 'text/html', body: '<p>Local fixture</p>' })
   })
+  // Chromium can deliver a click made right after a scroll to the form's iframe.
+  await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('es/familias/#launch')
   await expect(page.locator('#back')).toHaveAttribute('href', '/es/#launch')
   await page.locator('#family-lang').click()
@@ -174,6 +176,8 @@ test('launch links preserve context and only an explicit adult action can load a
     await toggle.click()
     await expect(steps).toBeHidden()
     const languages = page.locator('#release-notify .release-language')
+    await expect(toggle).toBeInViewport({ ratio: 0.99 })
+    await expect(languages).toBeInViewport({ ratio: 0.99 })
     await expect(languages.locator('[aria-pressed="true"]')).toHaveAttribute('lang', 'pt-BR')
     for (const lang of ['pt-BR', 'en', 'es'] as const) {
       await languages.locator(`button[lang="${lang}"]`).click()
@@ -184,6 +188,7 @@ test('launch links preserve context and only an explicit adult action can load a
       await expect(page.frameLocator('#release-notify iframe').getByText('Local fixture')).toBeVisible()
     }
     expect(new Set(calls).size).toBe(3)
+    await expect(toggle).toBeInViewport({ ratio: 0.99 })
     await toggle.click()
     await expect(page.locator('iframe')).toHaveCount(0)
   } else {

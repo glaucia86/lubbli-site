@@ -192,7 +192,9 @@ function Alerts({ locale, preview }: { locale: Locale; preview: boolean }) {
   const t = launchCopy[locale]
   const src = preview ? undefined : launchForms?.[language]
   useEffect(() => {
-    if (open) panel.current?.focus()
+    if (!open) return
+    panel.current?.focus({ preventScroll: true })
+    panel.current?.firstElementChild?.scrollIntoView({ block: 'center' })
   }, [open])
   const steps = [
     { icon: 'heart', body: t.policy },
