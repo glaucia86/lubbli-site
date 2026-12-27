@@ -79,9 +79,6 @@
   "privacyLink": "Privacidade neste site",
   "privacyTitle": "Privacidade e LGPD",
   "pSite": "A prévia funciona sem conta ou microfone e não salva o progresso. A realidade aumentada opcional usa a câmera do aparelho. O site não grava nem envia imagens. A lista de lançamento é separada e exclusiva para adultos. Serviços externos têm suas próprias políticas de privacidade.",
-  "starMode": "Estrela do Lubbli",
-  "starHeading": "Cada criança no seu ritmo",
-  "starStory": "Na aventura, toque na estrela para fazer uma pausa ou rever o exemplo. Explore os controles aqui.",
   "safe": "Na realidade aumentada, acompanhe a criança e confira se há obstáculos ao redor da mesa.",
   "q8": "Como a brincadeira vira inglês no dia a dia?",
   "a8": "A criança ouve Water, please! e escolhe uma bebida. Troquem de papel para que ela peça suco a você. Vale apontar também. As palavras voltam em situações diferentes e vocês podem repetir a brincadeira na hora do lanche.",
@@ -106,13 +103,6 @@
     "print": "Imprimir brincadeira",
     "description": "Brinquem de piquenique, façam pedidos em inglês e descubram como praticar juntos com os exemplos do Parent Hub."
   },
-  "controls": ["Pausar", "Som", "Ajuda", "Descanso"],
-  "effects": [
-    "Pare até no meio do salto. Continue do mesmo ponto.",
-    "Ligue ou desligue o som. As imagens continuam mostrando o que fazer.",
-    "Veja o robô demonstrar o movimento mais uma vez.",
-    "Façam uma pausa juntos. Voltem quando quiserem."
-  ],
   "stamps": "Adesivos encontrados",
   "available": "Prévia jogável",
   "planned": "RA em desenvolvimento",

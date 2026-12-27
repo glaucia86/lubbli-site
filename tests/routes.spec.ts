@@ -38,7 +38,10 @@ for (const [locale, start, family, story, privacy] of [
 
 test('links retain other parameters and fragments when changing languages', async ({ page }) => {
   await page.goto('./?lang=pt-BR#words')
-  await expect(page).toHaveURL('pt-br/#words')
+  await expect(page).toHaveURL('pt-br/familias/#family-heading')
+  await expect(page.locator('#family-heading')).toBeInViewport()
+  await page.goto('./?lang=pt-BR#journey')
+  await expect(page).toHaveURL('pt-br/#journey')
   await page.goto('familias.html?lang=pt-BR&preview=brevo#launch', { waitUntil: 'commit' })
   await expect(page).toHaveURL('pt-br/familias/?preview=brevo#launch')
   await expect(page.locator('.release-draft')).toBeVisible()

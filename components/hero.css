@@ -424,10 +424,12 @@
 @container page (max-height: 539px) {
   .hero {
     --wave-height: 30px;
-    height: calc(var(--page-height) + var(--hint, 0px));
-    min-height: 350px;
+    /* Zoomed text can need more than one screen. Grow instead of cutting the buttons. */
+    height: auto;
+    min-height: max(350px, calc(var(--page-height) + var(--hint, 0px)));
+    max-height: none;
     padding-top: calc(56px + var(--hint, 0px));
-    padding-bottom: 14px;
+    padding-bottom: 4px;
   }
   .headline h1 {
     font-size: clamp(24px, 4cqw, 40px);
@@ -473,6 +475,34 @@
   }
   .hero-note {
     font-size: 14px;
+  }
+}
+
+/* A narrow and short view, such as a computer at 400% zoom: one column, picture last. */
+@container page (max-width: 480px) and (max-height: 539px) {
+  .hero {
+    grid-template: 'headline' auto 'entry' auto 'scene' 62cqw / minmax(0, 1fr);
+    padding-top: calc(76px + var(--hint, 0px));
+    padding-bottom: 0;
+  }
+  .headline,
+  .entry {
+    padding-inline: var(--side);
+  }
+  .headline p {
+    font-size: 16px;
+  }
+  .hero-scene {
+    position: relative;
+    inset: auto;
+    grid-area: scene;
+  }
+  .hero-table {
+    --table: 108cqw;
+    right: auto;
+    bottom: 12px;
+    left: 50%;
+    translate: -50% 0;
   }
 }
 

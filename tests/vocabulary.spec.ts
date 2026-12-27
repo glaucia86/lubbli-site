@@ -1,5 +1,5 @@
 import { expect, test, type Locator, type Page } from '@playwright/test'
-import { copies, type Locale } from '../content'
+import { type Locale } from '../content'
 
 test.use({ reducedMotion: 'reduce' })
 
@@ -36,7 +36,9 @@ async function expectLayout(game: Locator) {
     .toBe(true)
 }
 
-test('the home picnic continues in Families by keyboard and opens example 04', async ({ page }) => {
+test('an old link to the picnic opens Families, plays by keyboard and shows example 04', async ({
+  page,
+}) => {
   await page.addInitScript(() => {
     const play = HTMLMediaElement.prototype.play
     HTMLMediaElement.prototype.play = async function () {
@@ -53,11 +55,11 @@ test('the home picnic continues in Families by keyboard and opens example 04', a
   }
 
   await page.goto('pt-br/#words')
-  await expect(page.locator('#motion')).toHaveAttribute('aria-label', copies['pt-BR'].resumeScene)
+  await expect(page).toHaveURL('pt-br/familias/#family-heading')
+  await expect(page.locator('#back')).toHaveAttribute('href', '/pt-br/#family')
   const game = page.locator('.fruit-game')
   const apple = game.locator('[data-fruit="apple"]')
   const banana = game.locator('[data-fruit="banana"]')
-  await expect(page.locator('#words .topic-list')).toHaveCount(0)
   await expectBasket(game, 'listen', '')
   await expectLayout(game)
   await hear('Apple, please!', 'apple-please')
@@ -67,22 +69,17 @@ test('the home picnic continues in Families by keyboard and opens example 04', a
   await page.keyboard.press('Tab')
   await expect(apple).toBeFocused()
   await changeLanguage(page, 'es')
-  await expect(page).toHaveURL('es/#words')
+  await expect(page).toHaveURL('es/familias/#family-heading')
   await expectBasket(game, 'hint', '')
   await apple.press('Space')
-  await expectBasket(game, 'ready', 'apple')
-  await changeLanguage(page, 'en')
-  await expect(page).toHaveURL('en/#words')
-  await expectBasket(game, 'ready', 'apple')
-  await expectLayout(game)
-  await game.locator('.fruit-continue').press('Enter')
-
-  await expect(page).toHaveURL('en/families/#family-heading')
   await expectBasket(game, 'choose', 'apple')
   await expect(game.locator('.fruit-prompt')).toBeFocused()
+  await changeLanguage(page, 'en')
+  await expect(page).toHaveURL('en/families/#family-heading')
+  await expectBasket(game, 'choose', 'apple')
+  await expectLayout(game)
   await hear('Apple or banana?', 'which-fruit')
   await expect(game).toBeInViewport()
-  await expect(page.locator('#back')).toHaveAttribute('href', '/en/#words')
   const sharedUrl = page.url()
 
   await changeLanguage(page, 'pt-BR')

@@ -79,9 +79,6 @@
   "privacyLink": "Privacy on this site",
   "privacyTitle": "Privacy and the LGPD",
   "pSite": "The preview works without an account or microphone. No progress is saved. Optional AR uses your device camera. This site does not record or send images. The launch list is separate and only for adults. External services have their own privacy policies.",
-  "starMode": "Lubbli Star",
-  "starHeading": "Play at your own pace",
-  "starStory": "In the adventure, tap the star to take a break or see the example again. Explore the controls here.",
   "safe": "For AR play, stay with your child and check the area around the table for obstacles.",
   "q8": "How does playing turn into English?",
   "a8": "Your child hears Water, please! and picks a drink. Swap roles so they can ask you for juice. A gesture counts, too. The same words come back in new situations so you can try them at snack time.",
@@ -106,13 +103,6 @@
     "print": "Print this game",
     "description": "Play a picnic game, take turns asking for fruit in English and explore sample activities in the Parent Hub."
   },
-  "controls": ["Pause", "Sound", "Help", "Rest"],
-  "effects": [
-    "Freeze the jump and pick up right where you left off.",
-    "Turn sound on or off. The pictures still show what to do.",
-    "Watch the robot demonstrate the movement one more time.",
-    "Take a quiet break together. Come back when you’re ready."
-  ],
   "stamps": "Stickers found",
   "available": "Playable preview",
   "planned": "AR in development",

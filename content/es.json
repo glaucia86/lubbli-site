@@ -79,9 +79,6 @@
   "privacyLink": "Privacidad en este sitio",
   "privacyTitle": "Privacidad y LGPD",
   "pSite": "La vista previa funciona sin cuenta ni micrófono y no guarda el progreso. La realidad aumentada opcional usa la cámara del dispositivo. El sitio no graba ni envía imágenes. La lista de lanzamiento es independiente y solo para adultos. Los servicios externos tienen sus propias políticas de privacidad.",
-  "starMode": "Estrella de Lubbli",
-  "starHeading": "Cada peque a su ritmo",
-  "starStory": "En la aventura, toca la estrella para hacer una pausa o volver a ver el ejemplo. Explora los controles aquí.",
   "safe": "Al jugar con realidad aumentada, acompaña a tu peque y comprueba que no haya obstáculos alrededor de la mesa.",
   "q8": "¿Cómo se usa el inglés en la vida diaria?",
   "a8": "Tu peque escucha Water, please! y elige una bebida. Cambien de papel para que te pida zumo. También puede señalar. Las palabras vuelven en otras situaciones y pueden repetir el juego a la hora de la merienda.",
@@ -106,13 +103,6 @@
     "print": "Imprimir el juego",
     "description": "Jueguen al pícnic, pidan fruta en inglés y exploren las actividades de ejemplo del Parent Hub."
   },
-  "controls": ["Pausa", "Sonido", "Ayuda", "Descanso"],
-  "effects": [
-    "Detén el salto en el aire y sigue desde el mismo punto.",
-    "Activa o desactiva el sonido. Las imágenes siguen indicando qué hacer.",
-    "Vuelve a ver cómo el robot hace el movimiento.",
-    "Descansen juntos. Vuelvan cuando quieran."
-  ],
   "stamps": "Pegatinas encontradas",
   "available": "Vista previa jugable",
   "planned": "RA en desarrollo",
