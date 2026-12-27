@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { activityUrl, copies, home, locales, privacyUrl, type Locale } from '../content'
+import { activityUrl, asset, copies, home, locales, privacyUrl, type Locale } from '../content'
 import { Icon } from './art'
 import { launchForms, stores } from './launch-config'
 import { launchCopy } from './launch-copy'
@@ -120,66 +120,143 @@ function StoreBadge({ platform, locale }: { platform: 'android' | 'iphone'; loca
 
 const languages = { en: 'English', 'pt-BR': 'Português', es: 'Español' }
 
-// Layout review only. No form, submission handler or state containing typed data.
-function LocalDraft({ language }: { language: Locale }) {
+// Keep Brevo's public _COUNTRY values. Only the labels and ordering change by language.
+const regions = (
+  'ad ae af ag ai al am ao aq ar as at au aw ax az ba bb bd be bf bg bh bi bj bl bm bn bo bq br bs bt bv bw by bz ' +
+  'ca cc cd cf cg ch ci ck cl cm cn co cr cu cv cw cx cy cz de dj dk dm do dz ea ec ee eg eh er es et fi fj fk fm fo fr ' +
+  'ga gb gd ge gf gg gh gi gl gm gn gp gq gr gs gt gu gw gy hk hm hn hr ht hu ic id ie il im in io iq ir is it ' +
+  'je jm jo jp ke kg kh ki km kn kp kr kw ky kz la lb lc li lk lr ls lt lu lv ly ma mc md me mf mg mh mk ml mm mn mo mp mq mr ms mt mu mv mw mx my mz ' +
+  'na nc ne nf ng ni nl no np nr nu nz om pa pe pf pg ph pk pl pm pn pr ps pt pw py qa re ro rs ru rw ' +
+  'sa sb sc sd se sg sh si sj sk sl sm sn so sr ss st sv sx sy sz tc td tf tg th tj tk tl tm tn to tr tt tv tw tz ' +
+  'ua ug um us uy uz va vc ve vg vi vn vu wf ws xk ye yt za zm zw'
+).split(' ')
+
+function Country({ language }: { language: Locale }) {
   const t = launchCopy[language]
+  const names = new Intl.DisplayNames(language, { type: 'region' })
+  const order = new Intl.Collator(language)
+  const countries = regions
+    .map((code) => ({ code, name: names.of(code.toUpperCase()) ?? code }))
+    .sort((a, b) => order.compare(a.name, b.name))
   return (
-    <div className="release-draft" lang={language}>
-      <p className="draft-notice">
-        <Icon name="shield" />
-        {t.preview}
+    <label>
+      {t.country}
+      <select name="_COUNTRY" defaultValue="" autoComplete="off">
+        <option value="">{t.chooseCountry}</option>
+        {countries.map(({ code, name }) => (
+          <option key={code} value={code}>
+            {name}
+          </option>
+        ))}
+      </select>
+    </label>
+  )
+}
+
+// Both preview modes omit the form itself so Enter cannot submit an address.
+function LaunchSignup({ language, action }: { language: Locale; action?: string }) {
+  const t = launchCopy[language]
+  const [status, setStatus] = useState<'ready' | 'sending' | 'sent' | 'failed'>('ready')
+
+  async function submit(event: React.SubmitEvent<HTMLFormElement>) {
+    event.preventDefault()
+    if (!action || status === 'sending') return
+    const body = new URLSearchParams()
+    new FormData(event.currentTarget).forEach((value, name) => body.append(name, String(value)))
+    setStatus('sending')
+    try {
+      const response = await fetch(action, {
+        method: 'POST',
+        body,
+        credentials: 'omit',
+        referrerPolicy: 'no-referrer',
+        signal: AbortSignal.timeout(20000),
+      })
+      const accepted = response.ok && (await response.json())?.success === true
+      setStatus(accepted ? 'sent' : 'failed')
+    } catch {
+      setStatus('failed')
+    }
+  }
+
+  if (status === 'sent')
+    return (
+      <p lang={language} className="signup-result" role="status">
+        <Icon name="check" />
+        {t.sent}
       </p>
+    )
+  const fields = (
+    <>
       <label>
         {t.email}
-        <input type="email" placeholder="alex@example.com" autoComplete="off" required />
+        <input
+          type="email"
+          name="EMAIL"
+          placeholder="alex@example.com"
+          autoComplete={action ? 'email' : 'off'}
+          required
+          aria-describedby="launch-help"
+        />
       </label>
-      <label>
-        {t.country}
-        <input type="text" autoComplete="off" />
-      </label>
+      <Country language={language} />
+      <p id="launch-help">{t.help}</p>
       <fieldset>
         <legend>{t.platform}</legend>
         {(['android', 'iphone'] as const).map((device) => (
           <label key={device}>
-            <input type="radio" name="draft-platform" required />
+            <input
+              type="radio"
+              name="LUBBLI_PLATAFORMA"
+              value={device === 'android' ? '1' : '2'}
+              required
+            />
             <Platform platform={device} />
             {devices[device]}
           </label>
         ))}
       </fieldset>
       <label className="draft-consent">
-        <input type="checkbox" required />
+        <input type="checkbox" name="OPT_IN" value="1" required aria-describedby="launch-retention" />
         {t.consent}
       </label>
-      <p>{t.retention}</p>
-      <button type="button" className="btn" disabled>
-        {t.send}
+      <p id="launch-retention">{t.retention}</p>
+      <button
+        type={action ? 'submit' : 'button'}
+        className="btn"
+        disabled={!action || status === 'sending'}
+      >
+        {status === 'sending' ? t.sending : t.send}
+        <Icon name="next" />
       </button>
-    </div>
+    </>
   )
-}
-
-function SignupFrame({ language, src }: { language: Locale; src: string }) {
-  const [loading, setLoading] = useState(true)
-  return (
-    <div className="signup-frame" aria-busy={loading}>
-      {loading && (
-        <div className="signup-placeholder" aria-hidden="true">
-          <span />
-          <span />
-          <span />
-          <span />
-        </div>
+  return action ? (
+    <form className="release-fields" lang={language} method="post" action={action} onSubmit={submit}>
+      {fields}
+      {status === 'failed' && (
+        <p className="signup-result" role="alert">
+          {t.failed}
+        </p>
       )}
-      <iframe
-        referrerPolicy="no-referrer"
-        src={src}
-        title={launchCopy[language].formTitle}
-        lang={language}
-        sandbox="allow-forms allow-scripts allow-same-origin allow-popups"
-        allow="camera 'none'; microphone 'none'; geolocation 'none'"
-        onLoad={() => setLoading(false)}
+      <input
+        type="text"
+        hidden
+        tabIndex={-1}
+        autoComplete="off"
+        name="email_address_check"
+        defaultValue=""
       />
+      <input type="hidden" name="locale" value={language === 'pt-BR' ? 'pt' : language} />
+      <input type="hidden" name="html_type" value="simple" />
+    </form>
+  ) : (
+    <div className="release-fields release-draft" lang={language}>
+      {fields}
+      <p className="draft-notice">
+        <Icon name="shield" />
+        {t.preview}
+      </p>
     </div>
   )
 }
@@ -190,6 +267,8 @@ function Alerts({ locale, preview }: { locale: Locale; preview: boolean }) {
   const panel = useRef<HTMLDivElement>(null)
   const t = launchCopy[locale]
   const src = preview ? undefined : launchForms?.[language]
+  const formCopy = launchCopy[language]
+  const action = process.env.NEXT_PUBLIC_BREVO_REVIEW === '1' ? undefined : src
   useEffect(() => {
     if (open) panel.current?.focus()
   }, [open])
@@ -232,13 +311,20 @@ function Alerts({ locale, preview }: { locale: Locale; preview: boolean }) {
           id="release-notify"
           ref={panel}
           role="region"
-          aria-label={t.formTitle}
+          aria-label={formCopy.formTitle}
           tabIndex={-1}
           hidden={!open && !preview}
         >
-          <div className="release-language" role="group" aria-label={t.language}>
+          <div className="signup-banner" lang={language}>
+            <div>
+              <h4>{formCopy.heading}</h4>
+              <p>{formCopy.introMail}</p>
+            </div>
+            <img width="150" height="150" alt="" src={asset('wave.webp')} />
+          </div>
+          <div className="release-language" role="group" aria-label={formCopy.language} lang={language}>
             <span>
-              <Icon name="globe" /> {t.language}
+              <Icon name="globe" /> {formCopy.language}
             </span>
             {locales.map((code) => (
               <button
@@ -252,16 +338,7 @@ function Alerts({ locale, preview }: { locale: Locale; preview: boolean }) {
               </button>
             ))}
           </div>
-          {preview && <LocalDraft key={language} language={language} />}
-          {open && src && (
-            <>
-              <p>{t.help}</p>
-              <SignupFrame key={language} language={language} src={src} />
-              <a href={src} target="_blank" rel="noopener noreferrer">
-                {t.openForm} ↗
-              </a>
-            </>
-          )}
+          {(preview || open) && <LaunchSignup key={language} language={language} action={action} />}
         </div>
       )}
       <details>

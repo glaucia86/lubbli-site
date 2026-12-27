@@ -70,7 +70,12 @@ export function Privacy({ locale }: { locale: Locale }) {
                   {id === 'email' && <strong>{launchForms ? n.open : n.closed}</strong>}
                   <p>{first}</p>
                   <p>{second}</p>
-                  {id === 'email' && <a href="https://www.brevo.com/legal/privacypolicy/">Brevo ↗</a>}
+                  {id === 'email' && (
+                    <div className="privacy-help">
+                      <a href="mailto:hello@lubbli.com">hello@lubbli.com</a>
+                      <a href="https://www.brevo.com/legal/privacypolicy/">Brevo ↗</a>
+                    </div>
+                  )}
                   {id === 'hosting' && (
                     <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">
                       GitHub Pages ↗

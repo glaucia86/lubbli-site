@@ -36,7 +36,7 @@ export const notices: Record<Locale, Notice> = {
       ],
       email: [
         'Aviso de lançamento',
-        'A inscrição é opcional e só para adultos. Ao abrir o formulário, o navegador se conecta à Brevo antes mesmo do envio. Com sua autorização, a Brevo usa seu e-mail, idioma, plataforma e país, se informado, para confirmar a inscrição e enviar um único aviso. Não inclua dados da criança.',
+        'A inscrição é opcional e só para adultos. Só ao enviar o formulário, seu navegador transmite os dados diretamente à Brevo. Com sua autorização, a Brevo usa seu e-mail, idioma, plataforma e país, se informado, para confirmar a inscrição e enviar um único aviso. Não inclua dados da criança.',
         'Você pode retirar sua autorização a qualquer momento. O prazo previsto para excluir os dados da lista é logo após o aviso ou seis meses depois da confirmação, o que ocorrer primeiro. Para cancelar ou pedir a exclusão antes, use o contato abaixo.',
       ],
       hosting: [
@@ -55,7 +55,7 @@ export const notices: Record<Locale, Notice> = {
         'Glaucia Lemos é a responsável pelo site. Envie uma mensagem privada com o assunto “Privacidade” e diga o que precisa. Evite enviar fotos, documentos ou dados da criança. O LinkedIn pode exigir uma conta. Guarde uma cópia do pedido. Se ele não for atendido, você pode recorrer à ANPD.',
       ],
     },
-    closed: 'Inscrições fechadas. Veja como a lista vai funcionar.',
+    closed: 'Em breve, você poderá pedir um aviso. Veja como vai funcionar.',
     open: 'A confirmação é feita pelo e-mail do adulto.',
     contact: 'Mensagem a Glaucia no LinkedIn',
     send: 'Pedir ajuda com meus dados',
@@ -81,7 +81,7 @@ export const notices: Record<Locale, Notice> = {
       ],
       email: [
         'Launch alert',
-        'Signup is optional and for adults only. Opening the form connects your browser to Brevo before you submit anything. With your permission, Brevo uses your email, language, platform and optional country to confirm your request and send one launch alert. Leave out your child’s details.',
+        'Signup is optional and for adults only. Your browser sends your details directly to Brevo only when you submit the form. With your permission, Brevo uses your email, language, platform and optional country to confirm your request and send one launch alert. Leave out your child’s details.',
         'You can withdraw consent at any time. We plan to remove signup details after the alert or six months after confirmation, whichever comes first. To cancel or request earlier deletion, contact us below.',
       ],
       hosting: [
@@ -100,7 +100,7 @@ export const notices: Record<Locale, Notice> = {
         'Glaucia Lemos is responsible for the site. Send a private message with the subject “Privacy” describing your request. Leave out photos, documents and your child’s details. LinkedIn may require an account. Keep a copy. If your request goes unresolved, you can petition Brazil’s data protection authority (ANPD).',
       ],
     },
-    closed: 'Signups are closed. Here’s how the list will work.',
+    closed: 'Launch alerts are coming soon. Here’s how they’ll work.',
     open: 'Confirmation goes to the adult’s email.',
     contact: 'Message Glaucia on LinkedIn',
     send: 'Get help with my data',
@@ -126,7 +126,7 @@ export const notices: Record<Locale, Notice> = {
       ],
       email: [
         'Aviso de lanzamiento',
-        'La inscripción es opcional y solo para adultos. Al abrir el formulario, el navegador se conecta a Brevo antes del envío. Con tu permiso, Brevo usa tu correo, idioma, plataforma y país, si lo indicas, para confirmar tu solicitud y enviar un único aviso. No incluyas datos de menores.',
+        'La inscripción es opcional y solo para adultos. Tu navegador envía los datos directamente a Brevo solo cuando envías el formulario. Con tu permiso, Brevo usa tu correo, idioma, plataforma y país, si lo indicas, para confirmar tu solicitud y enviar un único aviso. No incluyas datos de menores.',
         'Puedes retirar tu consentimiento cuando quieras. Está previsto borrar los datos de la lista tras el aviso o seis meses después de la confirmación, lo que ocurra primero. Para cancelar o solicitar la eliminación antes, usa el contacto que aparece más abajo.',
       ],
       hosting: [
@@ -145,7 +145,7 @@ export const notices: Record<Locale, Notice> = {
         'Glaucia Lemos es la responsable del sitio. Envía un mensaje privado con el asunto “Privacidad” y explica tu solicitud. Evita enviar fotos, documentos o datos del menor. LinkedIn puede exigir una cuenta. Guarda una copia. Si tu solicitud queda sin resolver, puedes recurrir a la autoridad brasileña de protección de datos (ANPD).',
       ],
     },
-    closed: 'Inscripciones cerradas. Así funcionará la lista.',
+    closed: 'Pronto podrás solicitar un aviso. Así funcionará.',
     open: 'La confirmación llega al correo del adulto.',
     contact: 'Mensaje a Glaucia en LinkedIn',
     send: 'Ayuda con mis datos',
