@@ -1,5 +1,5 @@
 import cancel from '../content/cancel.json'
-import { asset, cancelUrl, copies, type Locale } from '../content'
+import { asset, cancelUrl, contactEmail, copies, type Locale } from '../content'
 import { Icon, wave } from './art'
 import { InnerHeader } from './inner-header'
 import { launchForms } from './launch-config'
@@ -74,7 +74,7 @@ export function Privacy({ locale }: { locale: Locale }) {
                   {id === 'email' && (
                     <div className="privacy-help">
                       <a href={cancelUrl(locale)}>{cancel[locale].link}</a>
-                      <a href="mailto:hello@lubbli.com">hello@lubbli.com</a>
+                      <a href={'mailto:' + contactEmail}>{contactEmail}</a>
                       <a href="https://www.brevo.com/legal/privacypolicy/">Brevo ↗</a>
                     </div>
                   )}
@@ -90,8 +90,8 @@ export function Privacy({ locale }: { locale: Locale }) {
                   )}
                   {id === 'rights' && (
                     <div className="privacy-help">
-                      <a className="btn" href="https://www.linkedin.com/in/glaucialemos/">
-                        {n.contact} ↗
+                      <a className="btn" href={'mailto:' + contactEmail}>
+                        {n.contact}
                       </a>
                       <a href="https://www.gov.br/anpd/pt-br/fluxo-da-peticao-do-titular">
                         {n.petition} ↗

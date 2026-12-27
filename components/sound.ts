@@ -5,13 +5,14 @@ import { audioAsset } from '../content'
 export const tracks = { song2: 'Hello Grove', grove: 'A Little Hello' }
 type Track = keyof typeof tracks
 const firstTrack: Track = 'song2'
-const disabledKey = 'lubbli-site:music-off'
+const musicKey = 'lubbli-site:music-on'
+const mutedKey = 'lubbli-site:muted'
 const playbackKey = 'lubbli-site:playback'
 
-function rememberMusic(enabled: boolean) {
+function remember(key: string, on: boolean) {
   try {
-    if (enabled) localStorage.removeItem(disabledKey)
-    else localStorage.setItem(disabledKey, '1')
+    if (on) localStorage.setItem(key, '1')
+    else localStorage.removeItem(key)
   } catch {
     // Private browsing may disallow storage. The in-page control still works.
   }
@@ -41,9 +42,11 @@ export function useSound() {
   const [track, setTrack] = useState<Track>(firstTrack)
   const selected = useRef<Track>(firstTrack)
   const resumeTime = useRef<number | undefined>(undefined)
-  const enabled = useRef(true)
+  const enabled = useRef(false)
   const blocked = useRef(false)
   const held = useRef(false)
+  const resting = useRef(false)
+  const fading = useRef(0)
   const request = useRef(0)
   const [active, setActive] = useState(false)
   const [muted, setMuted] = useState(false)
@@ -56,7 +59,29 @@ export function useSound() {
     }
     return bank.current.get(key)!
   }, [])
+  const fade = useCallback((to: number, duration: number, done?: () => void) => {
+    window.clearInterval(fading.current)
+    const song = music.current
+    if (!song) return
+    const from = song.volume
+    const start = performance.now()
+    fading.current = window.setInterval(() => {
+      const progress = Math.min(1, (performance.now() - start) / duration)
+      song.volume = progress === 1 ? to : from + (to - from) * progress
+      if (progress < 1) return
+      window.clearInterval(fading.current)
+      done?.()
+    }, 25)
+  }, [])
+  // The music stays under a voice. An adventure fades it out completely.
+  const settle = useCallback(
+    (duration = 150) => {
+      if (!resting.current) fade(word.current ? 0.04 : 0.2, duration)
+    },
+    [fade],
+  )
   const pauseMusic = useCallback(() => {
+    window.clearInterval(fading.current)
     request.current++
     music.current?.pause()
     bank.current.get('sprout')?.pause()
@@ -64,17 +89,18 @@ export function useSound() {
   }, [])
 
   const startMusic = useCallback(() => {
-    if (!enabled.current || quiet.current || held.current || document.hidden) return
+    if (!enabled.current || quiet.current || held.current || resting.current || document.hidden) return
     const song = get(selected.current)
     if (resumeTime.current !== undefined) {
       song.currentTime = resumeTime.current
       resumeTime.current = undefined
     }
-    if (song === music.current && !song.paused) return
+    if (song === music.current && !song.paused) return settle()
     const attempt = ++request.current
     blocked.current = false
     music.current = song
-    song.volume = word.current ? 0.04 : 0.2
+    song.volume = 0
+    settle(300)
     song
       .play()
       .then(() => {
@@ -85,17 +111,27 @@ export function useSound() {
         blocked.current = error.name === 'NotAllowedError'
         setActive(false)
       })
-  }, [get])
+  }, [get, settle])
 
   const mute = useCallback(
     (value: boolean) => {
       quiet.current = value
       setMuted(value)
+      remember(mutedKey, value)
       for (const audio of bank.current.values()) audio.muted = value
       if (value) pauseMusic()
       else startMusic()
     },
     [pauseMusic, startMusic],
+  )
+
+  const rest = useCallback(
+    (value: boolean) => {
+      resting.current = value
+      if (value) fade(0, 150, pauseMusic)
+      else startMusic()
+    },
+    [fade, pauseMusic, startMusic],
   )
 
   const hold = useCallback(() => {
@@ -113,12 +149,12 @@ export function useSound() {
       speech.play().catch(() => {
         if (word.current === speech) {
           word.current = null
-          if (music.current) music.current.volume = 0.2
+          settle()
         }
       })
-  }, [startMusic])
+  }, [settle, startMusic])
   const ping = useCallback(() => {
-    if (!music.current || music.current.paused || !enabled.current) return
+    if (!enabled.current || quiet.current) return
     const fx = get('sprout')
     fx.volume = 0.32
     fx.currentTime = 0
@@ -127,7 +163,7 @@ export function useSound() {
   const stopMusic = useCallback(() => {
     enabled.current = false
     blocked.current = false
-    rememberMusic(false)
+    remember(musicKey, false)
     pauseMusic()
   }, [pauseMusic])
   const stopWord = useCallback(() => {
@@ -138,19 +174,19 @@ export function useSound() {
     }
     word.current = null
     bank.current.get('sprout')?.pause()
-    if (music.current) music.current.volume = 0.2
-  }, [])
+    settle()
+  }, [settle])
   const say = useCallback(
     async (key: Line, player?: HTMLAudioElement) => {
       stopWord()
       const audio = player ?? get(key)
       word.current = audio
       audio.currentTime = 0
-      if (music.current) music.current.volume = 0.04
+      settle()
       const finish = () => {
         if (word.current !== audio) return
         word.current = null
-        if (music.current) music.current.volume = 0.2
+        settle()
       }
       audio.onended = finish
       audio.onerror = finish
@@ -164,7 +200,7 @@ export function useSound() {
         return false
       }
     },
-    [get, stopWord],
+    [get, settle, stopWord],
   )
   function playMusic(key: Track) {
     if (selected.current !== key) {
@@ -174,13 +210,16 @@ export function useSound() {
     selected.current = key
     setTrack(key)
     enabled.current = true
-    rememberMusic(true)
+    remember(musicKey, true)
     mute(false)
   }
   useEffect(() => {
     function restore() {
       try {
-        enabled.current = localStorage.getItem(disabledKey) !== '1'
+        enabled.current = localStorage.getItem(musicKey) === '1'
+        quiet.current = localStorage.getItem(mutedKey) === '1'
+        setMuted(quiet.current)
+        for (const audio of bank.current.values()) audio.muted = quiet.current
         const saved = JSON.parse(sessionStorage.getItem(playbackKey) ?? 'null')
         if (saved && Object.hasOwn(tracks, saved.track) && Number.isFinite(saved.time)) {
           selected.current = saved.track
@@ -228,8 +267,8 @@ export function useSound() {
       if (event.persisted) restore()
     }
     function syncPreference(event: StorageEvent) {
-      if (event.key !== disabledKey || event.storageArea !== localStorage) return
-      enabled.current = event.newValue !== '1'
+      if (event.key !== musicKey || event.storageArea !== localStorage) return
+      enabled.current = event.newValue === '1'
       if (enabled.current) startMusic()
       else pauseMusic()
     }
@@ -261,6 +300,7 @@ export function useSound() {
     stopWord,
     muted,
     mute,
+    rest,
     hold,
     release,
   }

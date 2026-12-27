@@ -215,6 +215,7 @@ export type Motion = {
   reduced: boolean
   duration?: number
   variant?: number
+  landed?: boolean
 }
 const { sin, cos, PI } = Math
 export const smooth = (n: number) => n * n * (3 - 2 * n)

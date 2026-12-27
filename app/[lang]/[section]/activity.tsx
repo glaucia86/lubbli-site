@@ -1,7 +1,15 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { asset, audioAsset, home, copies, type Locale } from '../../../content'
+import {
+  activityUrl,
+  asset,
+  audioAsset,
+  contactEmail,
+  home,
+  copies,
+  type Locale,
+} from '../../../content'
 import { usePageLanguage } from '../../../components/use-page-language'
 import { Logo, branded } from '../../../components/brand'
 import { Icon } from '../../../components/art'
@@ -9,6 +17,8 @@ import { ParentHub } from '../../../components/parent-hub'
 import { Plans } from '../../../components/plans'
 import { FamilyGuide } from '../../../components/family-guide'
 import { Launch } from '../../../components/launch'
+import { launchCopy } from '../../../components/launch-copy'
+import { Share } from '../../../components/share'
 import { Footer } from '../../../components/story'
 import { LanguageMenu } from '../../../components/header-menu'
 import { MusicToggle } from '../../../components/music-toggle'
@@ -266,6 +276,12 @@ export function Activity({ initialLocale }: { initialLocale: Locale }) {
                 </svg>
                 {t.print}
               </button>
+              <Share
+                key={locale}
+                locale={locale}
+                path={activityUrl(locale) + '#play-at-home'}
+                text={launchCopy[locale].shareGame}
+              />
             </div>
           </div>
         </section>
@@ -277,14 +293,19 @@ export function Activity({ initialLocale }: { initialLocale: Locale }) {
           <img src={asset('glaucia.webp')} width="460" height="460" alt="Glaucia Lemos" loading="lazy" />
           <div>
             <h2>{family.contact}</h2>
-            <a
-              id="contact"
-              target="_blank"
-              rel="noopener noreferrer"
-              href="https://www.linkedin.com/in/glaucialemos/"
-            >
-              {t.contact} ↗
-            </a>
+            <div className="contact-links">
+              <a id="contact" href={'mailto:' + contactEmail}>
+                {t.email}
+              </a>
+              <a
+                target="_blank"
+                rel="noopener noreferrer"
+                href="https://www.linkedin.com/in/glaucialemos/"
+                aria-label={t.contact}
+              >
+                LinkedIn ↗
+              </a>
+            </div>
             <small>{t.privacy}</small>
           </div>
         </section>

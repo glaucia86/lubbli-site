@@ -189,6 +189,8 @@ test('launch links preserve context and opening the signup makes no Brevo reques
     await toggle.click()
     await expect(steps).toBeHidden()
     const languages = page.locator('#release-notify .release-language')
+    await expect(toggle).toBeInViewport({ ratio: 0.99 })
+    await expect(languages).toBeInViewport({ ratio: 0.99 })
     await expect(languages.locator('[aria-pressed="true"]')).toHaveAttribute('lang', 'pt-BR')
     for (const lang of ['pt-BR', 'en', 'es'] as const) {
       await languages.locator(`button[lang="${lang}"]`).click()
@@ -240,7 +242,7 @@ test('launch links preserve context and opening the signup makes no Brevo reques
     await expect(page.locator('.release-pending')).toHaveText(launchCopy['pt-BR'].pending)
     await expect(letter.locator('a.btn')).toHaveAttribute(
       'href',
-      /(?:pt-br\/#family|^https:\/\/play\.google\.com\/store\/apps\/details)/,
+      /(?:^#play-at-home$|^https:\/\/play\.google\.com\/store\/apps\/details)/,
     )
     await expect(page.locator('input,form,iframe')).toHaveCount(0)
     await page.locator('.release-alerts summary').click()

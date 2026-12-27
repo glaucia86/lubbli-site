@@ -53,7 +53,7 @@ The interactive website preview works with sound off and requires no camera, mic
 
 1. Open [the homepage](https://lubbli.com/en/) and select **Try the adventure**. Wait for the robot to demonstrate **Jump!**. Use the arrow by touch or keyboard.
 2. Open the star to pause, even in midair. Choose **Show me** for another example or **Keep playing** to continue. With reduced motion enabled, poses show the action. If WebGL is unavailable, pictures guide the same turns.
-3. After landing, choose **Play again** or [**Play at home**](https://lubbli.com/en/families/#play-at-home). Listen to the same command, act it out with a toy, then switch roles.
+3. After landing, the view pulls back to show the island on a phone, on a family table. The picture is labeled as an illustration. Choose **Play again** or [**Play at home**](https://lubbli.com/en/families/#play-at-home). While signups are open, adults can also go to the launch alert. Listen to the same command, act it out with a toy, then switch roles.
 
 [Inside the app](https://lubbli.com/en/#how) is an interactive simulation of the planned experience. Open the egg in the Magic Nest, choose a nickname, show the dinosaur how to jump and find a sticker in its book. The preview runs once when it comes into view. You can pause it or pick a step, and reduced motion starts in manual mode. Names come from three presets and stay in memory.
 
@@ -65,18 +65,18 @@ The [adventure map](https://lubbli.com/en/#journey) lets you switch between **Ma
 
 The [movement activities](https://lubbli.com/en/families/#play-at-home) pair each command with examples of a child copying, recognizing a cue or leading the activity. A single tap doesn’t tell you whether a child recognizes a word or can use it independently.
 
-**On phones and tablets**, families can start the adventure and check Google Play and App Store availability on the first screen. Each store button leads to launch details until its verified listing URL is configured. The bottom bar offers shortcuts to Home, App, Map, AR and Family. It hides during the activity and AR session.
+**The first screen** shows the pair on a table through a phone, labeled as an illustration. Tap the characters to hear *Jump!* and see the dinosaur jump. **See it in augmented reality** leads to the camera options without opening the camera. On a computer without AR, that section offers a QR code for opening the page on a phone. The app status links to launch details. With all three signup forms configured, it becomes an invitation to the launch alert. Store badges replace it once a verified listing URL is configured. On phones and tablets, the bottom bar offers shortcuts to Home, App, Map, AR and Family. It hides during the activity and AR session.
 
 On tablets, turn the screen sideways to see the story and controls next to the characters. In portrait, the controls sit below the scene. These screenshots show the website in simulated Android tablet and iPad layouts.
 
 <p align="center">
-  <a href="docs/tablet-portrait.png"><img src="docs/tablet-portrait.png" alt="Portrait tablet with the adventure button and both stores below the characters" width="28%"></a>
+  <a href="docs/tablet-portrait.png"><img src="docs/tablet-portrait.png" alt="Portrait tablet with the adventure button, the AR link and the app status below the characters" width="28%"></a>
   <a href="docs/tablet-landscape.png"><img src="docs/tablet-landscape.png" alt="Landscape tablet with the controls and the animated scene side by side" width="65%"></a>
 </p>
 
 The [creator’s story](https://lubbli.com/en/about/) includes a three-page picture book and a look at the engineering behind the preview.
 
-**Listen together.** *Hello Grove* is the first track on every page. The 1 minute 59 second instrumental loops, softens while Tess or the dinosaur speaks and pauses in a hidden tab. Browsers that block autoplay wait for a tap, click or key press. Use the music button in any header to turn it off. When browser storage is available, the site remembers that choice on this device and keeps the track and playback position for the current tab session.
+**Listen together.** Music starts only when you turn it on with the music button in any header. *Hello Grove* is the first track. The 1 minute 59 second instrumental loops, softens while Tess or the dinosaur speaks and pauses during the adventure, in AR and in a hidden tab. If a browser blocks autoplay on your next visit, the music waits for a tap, click or key press. When browser storage is available, the site remembers whether you turned on the music or muted the game on this device and keeps the track and playback position for the current tab session.
 
 On the home page, use the arrow keys to explore the language and music menus and Escape to close them.
 
@@ -148,7 +148,7 @@ flowchart TD
     Form --> Confirm["Email confirmation"]
 ```
 
-The [phone preview](components/tour.tsx) loads the 3D crossing for the teaching step. The [adventure controller](components/adventure.ts) tracks whose turn it is and how much time has elapsed. The [3D scene](scene/view.ts) reads that clock so the dinosaur can pause while the AR camera continues to track the table. The [opening](scene/opening.ts) uses the same [dinosaur](scene/dino.ts) inside its egg.
+The [phone preview](components/tour.tsx) loads the 3D crossing for the teaching step. The [adventure controller](components/adventure.ts) tracks whose turn it is and how much time has elapsed. The [3D scene](scene/view.ts) reads that clock so the dinosaur can pause while the AR camera continues to track the table. The [first screen](components/hero.tsx) uses the same scene over a [picture of the table](public/assets/table.webp). A [still of the pair](public/assets/table-pair.webp) appears first and stays when WebGL is unavailable. Capture it again after changing the characters or the clearing.
 
 ### Technology stack
 
@@ -211,9 +211,9 @@ Playwright starts the [preview server](scripts/preview.mjs) on port 4173. Rebuil
 | --- | --- |
 | [Automated tests](tests/) | Chromium at 1440 × 900 and 390 × 844. Tests cover keyboard play, pausing, replay, language changes, printing, reduced motion and the picture fallback. |
 | [Design and family experience](AGENTS.md) | Review the path from a playable lesson to the Parent Hub, plans and launch information. Compare the same screen at 390 px and 1440 px before and after changes. |
-| [Phone and tablet layouts](tests/mobile-layout.spec.ts) | Chromium, Firefox and WebKit check store buttons, shortcuts, curved section edges and the preview. The suite includes tall 980 px viewports, tablet rotation and a desktop profile without touch. |
+| [Phone and tablet layouts](tests/mobile-layout.spec.ts) | Chromium, Firefox and WebKit check the first-screen actions, shortcuts, curved section edges and the preview. The suite includes tall 980 px viewports, tablet rotation and a desktop profile without touch. |
 | [Curriculum](tests/learning-path.spec.ts) and [family guide](tests/family-guide.spec.ts) | Chromium, Firefox and WebKit cover the island, the 22 targets, optional clues, the FAQ, the [Parent Hub](tests/parent-hub.spec.ts) and [Android plans](tests/plans.spec.ts). |
-| [Simulated integrations](tests/placement.spec.ts) | Tests feed poses to the placement code, simulate camera denial and check the USDZ response. [Form tests](tests/family.spec.ts) intercept Brevo requests. |
+| [Simulated integrations](tests/placement.spec.ts) | Tests feed poses to the placement code, simulate camera denial and check the USDZ response. [Table tests](tests/table.spec.ts) cover the first screen, the move from the crossing to AR and sharing. [Form tests](tests/family.spec.ts) intercept Brevo requests. |
 | Physical devices | Check Chrome and Edge on a Samsung Galaxy S24+, Chrome on an Android tablet and Safari on an iPad. Verify rotation, browser controls, focus and returning from another app. Check actual surface tracking, camera shutdown and Quick Look playback on supported hardware. |
 
 The [Pages workflow](.github/workflows/pages.yml) checks pull requests and pushes to `main`. It also supports manual runs. On `ubuntu-latest`, `actions/checkout@v7` and `actions/setup-node@v7` prepare Node.js 24. The workflow runs `npm ci`, type checking, the static build, `npx playwright install --with-deps chromium firefox webkit --no-shell` and `npm test`. Only a successful run on `main` can publish `out/` through `actions/upload-pages-artifact@v5` and `actions/deploy-pages@v5`. A failed check leaves the previous site online.
@@ -226,7 +226,7 @@ Every footer links to the family privacy notice in [English](https://lubbli.com/
 
 The preview keeps progress in memory. It never requests a microphone or records or uploads camera images. Families can listen to the words and repeat them together. Touch controls trigger the actions. On-device voice commands are limited to the Android prototype. [Site privacy](https://lubbli.com/en/#site-privacy) explains the optional services.
 
-**Launch alerts are for adults.** With no configuration, signup stays closed and the family guide points back to the playable preview. A complete set of approved form links enables the alert invitation. A verified Google Play listing takes priority in the family guide for the Brazilian Android launch. To enable alerts, follow the [Brevo setup and verification guide in Portuguese](docs/brevo.md).
+**Launch alerts are for adults.** With no configuration, signup stays closed. The launch section offers a game to keep and a link to send, and the family guide points back to the playable preview. A complete set of approved form links enables the alert invitation. A verified Google Play listing takes priority in the family guide for the Brazilian Android launch. To enable alerts, follow the [Brevo setup and verification guide in Portuguese](docs/brevo.md).
 
 To review the layout locally, open the [signup preview](http://127.0.0.1:4173/pt-br/familias/?preview=brevo#launch) after starting the preview server. Use sample data. This local mockup has no submit action or connection to Brevo.
 

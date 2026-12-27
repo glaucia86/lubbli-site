@@ -2,6 +2,7 @@
 
 import {
   asset,
+  contactEmail,
   copies,
   home,
   storyUrl,
@@ -81,7 +82,7 @@ export function Footer({
             <h3>{t.about}</h3>
             <a href={storyUrl(locale)}>Glaucia Lemos</a>
             <a href={root + '#faq'}>{t.faq}</a>
-            <a href="mailto:hello@lubbli.com">{t.contact}</a>
+            <a href={'mailto:' + contactEmail}>{t.contact}</a>
           </div>
         </div>
         <div className="attribution">

@@ -20,6 +20,7 @@ test('the family shortcut works before playing and keeps the app invitation sepa
   await expect(guide.locator('nav a')).toHaveCount(3)
   for (const area of ['play-at-home', 'parent-hub', 'plans']) {
     await guide.locator('a[href="#' + area + '"]').press('Enter')
+    await expect(page).toHaveURL('pt-br/familias/#' + area)
     await expect(page.locator('#' + area)).toBeInViewport()
   }
   await expect(page.locator('#plans button[aria-controls="android-brasil"]')).toHaveAttribute(

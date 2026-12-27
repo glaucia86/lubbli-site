@@ -15,7 +15,7 @@ import { Journey } from './journey'
 import { Launch } from './launch'
 import { Footer, Author } from './story'
 import { Demo } from './demo'
-import { WebAR } from './web-ar'
+import { useARSupport, WebAR, type Camera } from './web-ar'
 import { useSound, type Sound } from './sound'
 
 import { Tour, Benefits } from './tour'
@@ -206,9 +206,25 @@ export function Home({ initialLocale }: { initialLocale: Locale }) {
   const { locale, change } = usePageLanguage(initialLocale, 'home')
   const [demo, setDemo] = useState<'puddle' | 'stage' | null>(null)
   const [ar, setAR] = useState(false)
+  const support = useARSupport()
+  const camera = useRef<Camera>(null)
   const sound = useSound()
+  const { rest } = sound
   const t = copies[locale]
   const play = () => setDemo('puddle')
+  useEffect(() => rest(demo !== null || ar), [rest, demo, ar])
+  useEffect(() => {
+    if (location.hash !== '#play') return
+    history.replaceState(history.state, '', location.pathname + location.search)
+    document.getElementById('play-puddle')?.focus({ preventScroll: true })
+    setDemo('puddle')
+  }, [])
+  function changeAR(active: boolean) {
+    setAR(active)
+    if (active) setDemo(null)
+    // Drop the history entry of a game that continued on the table, once the camera is closed.
+    else if (history.state?.lubbliGame) history.back()
+  }
   return (
     <>
       <Header t={t} locale={locale} change={change} sound={sound} />
@@ -241,11 +257,13 @@ export function Home({ initialLocale }: { initialLocale: Locale }) {
                 <h3 id="ar-web-title">{t.arWebTitle}</h3>
                 <p>{t.arStory}</p>
                 <WebAR
+                  ref={camera}
+                  support={support}
                   t={t}
                   locale={locale}
                   sound={sound}
                   openDemo={() => setDemo('stage')}
-                  onActive={setAR}
+                  onActive={changeAR}
                 />
               </div>
               <aside className="ar-update" aria-labelledby="ar-update-title">
@@ -255,6 +273,9 @@ export function Home({ initialLocale }: { initialLocale: Locale }) {
                 </h3>
                 <p>{branded(t.arAppStory)}</p>
               </aside>
+              <p className="ar-plan">
+                {t.arPlan} <a href={activityUrl(locale) + '#plans'}>{t.arPlans}</a>
+              </p>
             </div>
           </div>
         </section>
@@ -273,6 +294,8 @@ export function Home({ initialLocale }: { initialLocale: Locale }) {
         sound={sound}
         open={demo !== null}
         mode={demo ?? 'puddle'}
+        support={support}
+        openCamera={async (from) => (await camera.current?.start(from)) ?? false}
         onClose={() => setDemo(null)}
         locale={locale}
       />

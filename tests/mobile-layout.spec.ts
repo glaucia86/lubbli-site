@@ -15,14 +15,17 @@ async function checkOpening(page: Page, width: number, height: number) {
     expect(box.height).toBeGreaterThanOrEqual(44)
     await expect(link).toBeInViewport({ ratio: 0.99 })
   }
-  const stores = page.locator('.hero-stores a')
-  await expect(stores).toHaveCount(2)
-  for (const button of [page.locator('#play-puddle'), ...(await stores.all())]) {
+  for (const button of ['#play-puddle', '#see-ar', '.hero-status, .hero-stores'].map((s) =>
+    page.locator(s),
+  )) {
     await expect(button).toBeInViewport({ ratio: 0.99 })
     const box = (await button.boundingBox())!
     expect(box.y + box.height).toBeLessThanOrEqual(bar.y + 1)
   }
   await expect(page.locator('.headline h1')).toBeInViewport({ ratio: 0.99 })
+  const text = (await page.locator('.headline p').boundingBox())!
+  const bubble = (await page.locator('.hero .bubble').boundingBox())!
+  expect(bubble.y >= text.y + text.height || bubble.x >= text.x + text.width).toBe(true)
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth - innerWidth),
   ).toBeLessThanOrEqual(1)
@@ -107,6 +110,7 @@ test('phone controls stay readable when browser bars or the reported pointer cha
   await page.goto('en/')
   await page.evaluate(() => document.fonts.ready)
   for (const [w, h] of [
+    [320, 568],
     [384, 694],
     [980, 1768],
     [980, 1600],
@@ -121,7 +125,7 @@ test('phone controls stay readable when browser bars or the reported pointer cha
   expect(phone.y).toBeGreaterThanOrEqual(title.y + title.height - 1)
 })
 
-test('tablets keep store links, navigation and the playable preview when rotated', async ({
+test('tablets keep the AR link, navigation and the playable preview when rotated', async ({
   page,
   hasTouch,
 }) => {
@@ -134,7 +138,7 @@ test('tablets keep store links, navigation and the playable preview when rotated
     ]) {
       await page.setViewportSize({ width, height })
       await expect(page.locator('.mobile-dock')).toBeHidden()
-      await expect(page.locator('.hero-links')).toBeVisible()
+      await expect(page.locator('#see-ar')).toBeInViewport({ ratio: 1 })
     }
     return
   }
@@ -147,8 +151,8 @@ test('tablets keep store links, navigation and the playable preview when rotated
     [960, 600],
   ]) {
     await checkOpening(page, w, h)
-    const stage = (await page.locator('.action-frame').boundingBox())!
-    const title = (await page.locator('.headline').boundingBox())!
+    const stage = (await page.locator('#hi').boundingBox())!
+    const title = (await page.locator('.headline p').boundingBox())!
     if (w > h) expect(stage.x).toBeGreaterThanOrEqual(title.x + title.width - 1)
     else expect(stage.y).toBeGreaterThanOrEqual(title.y + title.height - 1)
   }

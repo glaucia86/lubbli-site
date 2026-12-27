@@ -2,7 +2,7 @@
 
 A lista é para **adultos que querem saber quando o aplicativo estará disponível**. A atividade em família funciona mesmo com a lista fechada. A publicação do site e o envio de uma campanha são ações separadas.
 
-**Antes da abertura da lista**, enquanto a conta e os três formulários estiverem em preparação, deixe as variáveis de formulário ausentes. O convite principal leva à atividade *Água ou suco?* no navegador. O contato pelo LinkedIn fica em uma área separada. Não há campo de e-mail nem requisição à Brevo na página pública.
+**Antes da abertura da lista**, enquanto a conta e os três formulários estiverem em preparação, deixe as variáveis de formulário ausentes. O convite principal leva à brincadeira com um brinquedo em `#play-at-home`. O adulto também pode enviar o link do site. Quando os três formulários estiverem configurados, a primeira tela passa a mostrar **Quero saber quando lançar**, que leva à área do aviso. O contato por e-mail fica em uma área separada. Não há campo de e-mail nem requisição à Brevo na página pública.
 
 ### Conferir o desenho do formulário sem abrir inscrições
 
@@ -130,6 +130,6 @@ O [validador](../components/launch-config.ts) exige três URLs distintas no dom�
 
 Antes de enviar, confira a ficha oficial do aplicativo e os mercados disponíveis. A estreia prevista é Android no Brasil. iPhone e outros países aguardam confirmação. O idioma do site não comprova disponibilidade regional.
 
-- Somente com fichas oficiais ativas, defina `NEXT_PUBLIC_GOOGLE_PLAY_URL` e/ou `NEXT_PUBLIC_APP_STORE_URL` separadamente. O selo de cada plataforma só se transforma em link de download com URL da loja correspondente. Verifique o destino após publicar.
+- Somente com fichas oficiais ativas, defina `NEXT_PUBLIC_GOOGLE_PLAY_URL` e/ou `NEXT_PUBLIC_APP_STORE_URL` separadamente. O selo de cada plataforma só se transforma em link de download com URL da loja correspondente. Verifique o destino após publicar. Atualize também os textos que falam em app em desenvolvimento e em iPhone sem data (`pageTitle`, `meta` e `appStatus` em `content/*.json`, `retention` em `components/launch-copy.ts`).
 - Na Brevo, filtre a [campanha](https://help.brevo.com/hc/pt/articles/4413566705298) por plataforma, idioma e país informado. Para quem omitiu o país, use uma mensagem que identifique os mercados atendidos, sem afirmar disponibilidade local. Não inclua cancelados, pendentes, vencidos ou quem já recebeu o aviso.
 - Reserve capacidade para as confirmações. Se o saldo diário não bastar, retome apenas com os destinatários restantes, verificando cancelamentos e expirações entre os lotes. Confira os destinatários de teste e o link de saída antes de qualquer envio real. Exclua os dados da inscrição após o aviso.

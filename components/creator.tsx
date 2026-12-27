@@ -239,7 +239,7 @@ export function Story({ locale }: { locale: Locale }) {
           </div>
         </section>
         <div className="story-actions wrap">
-          <a className="btn" href={home(locale) + '#top'}>
+          <a className="btn" href={home(locale) + '#play'}>
             <Icon name="play" />
             {t.cta}
           </a>

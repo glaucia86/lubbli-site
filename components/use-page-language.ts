@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { activityUrl, asset, home, locales, pageInfo, type Locale } from '../content'
+import { activityUrl, copies, home, locales, pageInfo, shareImage, type Locale } from '../content'
 
 type Page = 'home' | 'family'
 
@@ -34,7 +34,7 @@ export function usePageLanguage(initial: Locale, page: Page) {
     const { title, description } = pageInfo(locale, page)
     const canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]')
     const url = new URL(path(locale), canonical?.href ?? location.href)
-    const image = new URL(asset('lumi-' + locale.toLowerCase() + '.jpg'), url)
+    const image = new URL(shareImage(locale), url)
     document.documentElement.lang = locale
     document.title = title
     if (canonical) canonical.href = url.href
@@ -48,6 +48,7 @@ export function usePageLanguage(initial: Locale, page: Page) {
     meta('meta[property="og:title"], meta[name="twitter:title"]', title)
     meta('meta[property="og:description"], meta[name="twitter:description"]', description)
     meta('meta[property="og:image"], meta[name="twitter:image"]', image.href)
+    meta('meta[property="og:image:alt"], meta[name="twitter:image:alt"]', copies[locale].scene)
     meta('meta[property="og:url"]', url.href)
     meta('meta[property="og:locale"]', { en: 'en_US', 'pt-BR': 'pt_BR', es: 'es_ES' }[locale])
   }, [locale, page, path])

@@ -1,0 +1,516 @@
+/* Text beside the table on wide screens. Portrait screens stack the same three areas. */
+.hero {
+  --dock: var(--dock-space, 0px);
+  --wave-height: clamp(38px, 9cqh, 92px);
+  --side: clamp(20px, 6.4cqw, 92px);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  grid-template: 'headline' auto 'entry' auto / 38cqw;
+  align-content: safe center;
+  height: var(--page-height);
+  min-height: 600px;
+  max-height: 1230px;
+  padding: calc(84px + var(--hint, 0px)) 0 calc(var(--dock) + 0.7 * var(--wave-height));
+  background: linear-gradient(#7adcff, #bdeefe 38%, #fff3dd 66%);
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--dock);
+  background: var(--cream);
+  pointer-events: none;
+}
+.headline {
+  grid-area: headline;
+  padding-left: var(--side);
+}
+.headline h1 {
+  font-size: clamp(38px, min(4.2cqw, 8cqh), 76px);
+}
+.headline h1 span {
+  display: block;
+  width: fit-content;
+}
+.headline .last {
+  margin-top: 0.12em;
+}
+.headline p {
+  max-width: 23em;
+  margin-top: clamp(12px, 2.4cqh, 24px);
+  font-size: clamp(17px, min(1.48cqw, 2.6cqh), 25px);
+  font-weight: 800;
+  line-height: 1.38;
+  text-wrap: pretty;
+}
+.entry {
+  grid-area: entry;
+  display: grid;
+  gap: clamp(8px, 1.4cqh, 13px);
+  margin-top: clamp(12px, 3cqh, 30px);
+  padding-left: var(--side);
+}
+.entry > * {
+  width: min(100%, 340px);
+}
+.entry .btn {
+  min-height: 58px;
+  padding: 12px 18px;
+  font-size: clamp(20px, 1.7cqw, 26px);
+}
+.hero-ar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 48px;
+  padding: 8px 14px;
+  border: 2px solid var(--purple);
+  border-radius: 99px;
+  color: var(--purple);
+  background: #fff;
+  font:
+    850 17px/1.15 Nunito,
+    sans-serif;
+  text-align: center;
+}
+.hero-ar:hover {
+  background: #eee6ff;
+}
+.hero-status {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 16px;
+  font-weight: 750;
+  line-height: 1.25;
+  text-wrap: balance;
+  text-decoration: underline;
+  text-decoration-color: #19245166;
+  text-underline-offset: 4px;
+}
+.hero-status:hover {
+  color: var(--purple);
+}
+
+/* Signups are open: the status becomes the invitation, in the same place. */
+.hero .hero-notify {
+  flex-direction: column;
+  justify-content: center;
+  width: min(100%, 340px);
+  min-height: 48px;
+  margin: 0;
+  padding: 4px 14px;
+  border-radius: 99px;
+  background: var(--yellow);
+  font-size: 17px;
+  font-weight: 850;
+  line-height: 1.15;
+  text-align: center;
+  text-decoration: none;
+}
+.hero-notify small {
+  font-size: 14px;
+  font-weight: 750;
+}
+.hero .hero-notify:hover {
+  color: var(--ink);
+  background: #ffdd77;
+}
+
+/* The room, the 3D pair and the tap area share one 2:1 frame, so they scale as one picture. */
+.hero-scene {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.hero-table {
+  --table: min(84.5cqw, 200cqh - 300px);
+  position: absolute;
+  right: calc(-0.133 * var(--table));
+  bottom: calc(var(--dock) + 0.3 * var(--wave-height));
+  width: var(--table);
+  aspect-ratio: 2;
+}
+#table {
+  display: block;
+  width: 100%;
+  height: 100%;
+  mask-image: linear-gradient(transparent, black 15%), linear-gradient(to right, transparent, black 17%);
+  mask-composite: intersect;
+}
+#art,
+#cinema {
+  position: absolute;
+  top: 0.64%;
+  left: 1.13%;
+  display: block;
+  width: 97.42%;
+  height: auto;
+  aspect-ratio: 864 / 404;
+}
+#hi {
+  position: absolute;
+  inset: -4% 27% 19%;
+  padding: 0;
+  border-radius: 32px;
+  -webkit-tap-highlight-color: transparent;
+}
+.bubble {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.3em;
+  padding: 0.26em 0.62em 0.36em;
+  border-radius: 2em;
+  color: var(--purple);
+  background: white;
+  box-shadow: 0 5px 0 #455c7d1f;
+  font-size: clamp(17px, 3.5cqw, 52px);
+  transform: rotate(4deg);
+  transition:
+    rotate 0.35s,
+    scale 0.35s;
+}
+.bubble::after {
+  content: '';
+  position: absolute;
+  left: 24%;
+  top: 93%;
+  width: 0.6em;
+  height: 0.42em;
+  background: white;
+  clip-path: polygon(0 0, 100% 0, 7% 100%);
+}
+.bubble .icon {
+  width: 0.8em;
+  height: 0.8em;
+}
+#hi:hover .bubble,
+.bubble.pop {
+  rotate: -8deg;
+  scale: 1.09;
+}
+.hero-note,
+#motion {
+  position: absolute;
+  right: 4%;
+  bottom: calc(var(--dock) + var(--wave-height) + 10px);
+}
+.hero-note {
+  right: calc(4% + 58px);
+  margin-bottom: 9px;
+  padding: 5px 11px;
+  border-radius: 20px;
+  background: #fff9ebeb;
+  font-size: 14px;
+  font-weight: 750;
+  line-height: 1.25;
+}
+#motion {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  color: var(--purple);
+  background: #fffef4;
+  box-shadow: 0 3px 0 #48365a36;
+}
+#motion .icon {
+  width: 21px;
+  height: 21px;
+}
+
+.hero .wave {
+  bottom: calc(var(--dock) - 1px);
+  height: var(--wave-height);
+}
+.more {
+  position: absolute;
+  bottom: calc(var(--dock) + 6px);
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  color: var(--purple);
+  background: var(--cream);
+  translate: -50% 0;
+}
+.more:is(:hover, :focus-visible) {
+  color: #3d1c92;
+  background: white;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .more .icon {
+    transition: transform 180ms ease;
+  }
+  .more:is(:hover, :focus-visible) .icon {
+    transform: translateY(3px);
+  }
+}
+
+@container page (max-aspect-ratio: 4/5) or ((max-width: 767px) and (min-height: 540px)) {
+  .hero {
+    --wave-height: clamp(30px, 0.052 * var(--page-height), 60px);
+    --side: clamp(12px, 5 * var(--page-vw), 28px);
+    grid-template: 'headline' auto 'scene' minmax(0, 1fr) 'entry' auto / minmax(0, 1fr);
+    align-content: stretch;
+    min-height: 540px;
+    max-height: 1400px;
+    padding: 0;
+    text-align: center;
+  }
+  .headline {
+    margin: calc(clamp(66px, 0.095 * var(--page-height), 112px) + var(--hint, 0px)) var(--side) 0;
+    padding: 0;
+  }
+  .headline h1 {
+    font-size: clamp(30px, 10.2 * var(--page-vw), 66px);
+  }
+  .headline h1 span {
+    display: inline;
+    white-space: nowrap;
+  }
+  .headline p {
+    max-width: 21.5em;
+    margin: clamp(8px, 0.017 * var(--page-height), 20px) auto 0;
+    font-size: clamp(16px, 4.35 * var(--page-vw), 25px);
+    line-height: 1.34;
+    text-wrap: balance;
+  }
+  .hero-scene {
+    position: relative;
+    inset: auto;
+    grid-area: scene;
+  }
+  .hero-table {
+    right: auto;
+    bottom: 0;
+    left: 50%;
+    width: auto;
+    height: max(48 * var(--page-vw), min(70 * var(--page-vw), 96%));
+    translate: -50% 0;
+  }
+  #table {
+    mask-image: linear-gradient(transparent, black 15%);
+  }
+  #hi {
+    top: -1%;
+  }
+  .bubble {
+    font-size: clamp(16px, 5.4 * var(--page-vw), 44px);
+  }
+  .hero-note,
+  #motion {
+    right: 10px;
+    bottom: calc(var(--wave-height) + 2px);
+  }
+  .hero-note {
+    right: auto;
+    left: 10px;
+    font-size: 14px;
+  }
+  #motion {
+    width: 44px;
+    height: 44px;
+  }
+  .entry {
+    justify-items: center;
+    gap: 9px;
+    margin: 0;
+    padding: 14px var(--side) calc(var(--dock) + 2px);
+    background: var(--cream);
+  }
+  .entry > * {
+    width: min(100%, 440px);
+  }
+  .entry .btn {
+    min-height: 56px;
+    font-size: clamp(20px, 5.6 * var(--page-vw), 26px);
+  }
+  .hero-ar {
+    min-height: 46px;
+  }
+  .hero-status {
+    justify-content: center;
+    width: calc(100% + 2 * var(--side) - 14px);
+    margin: -9px calc(7px - var(--side)) 0;
+    font-size: clamp(14px, 3.55 * var(--page-vw), 17px);
+  }
+  .hero .hero-notify {
+    width: min(100%, 440px);
+  }
+  .hero .wave,
+  .more {
+    grid-area: scene;
+    bottom: -1px;
+  }
+  .more {
+    bottom: -6px;
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* Tall phones have room for larger text between the header and the table. */
+@container page (max-width: 767px) and (min-height: 780px) {
+  .headline {
+    margin-top: calc(clamp(80px, 0.108 * var(--page-height), 112px) + var(--hint, 0px));
+  }
+  .headline h1 {
+    font-size: clamp(34px, 11.2 * var(--page-vw), 66px);
+  }
+  .headline p {
+    margin-top: 16px;
+    font-size: clamp(17px, 4.9 * var(--page-vw), 25px);
+  }
+}
+
+@container page (max-width: 767px) and (min-height: 540px) and (max-height: 735px) {
+  .hero {
+    height: calc(var(--page-height) + var(--hint, 0px));
+  }
+  .headline h1 {
+    font-size: clamp(28px, 8.7 * var(--page-vw), 38px);
+  }
+  .headline p {
+    font-size: 15px;
+    line-height: 1.24;
+  }
+  .entry {
+    gap: 7px;
+    padding-top: 10px;
+  }
+  .entry .btn {
+    min-height: 48px;
+    padding-block: 8px;
+  }
+  .hero-ar {
+    min-height: 44px;
+    padding-block: 5px;
+    font-size: 16px;
+  }
+  .hero-status {
+    margin-top: -7px;
+  }
+}
+
+/* The smallest phones */
+@container page (max-width: 767px) and (min-height: 540px) and (max-height: 620px) {
+  .headline {
+    margin-top: calc(60px + var(--hint, 0px));
+  }
+  .headline h1 {
+    font-size: 26px;
+  }
+  .headline p {
+    margin-top: 5px;
+    font-size: 14.5px;
+    line-height: 1.2;
+  }
+  .hero-table {
+    height: max(44 * var(--page-vw), min(70 * var(--page-vw), 96%));
+  }
+}
+
+/* A phone on its side */
+@container page (max-height: 539px) {
+  .hero {
+    --wave-height: 30px;
+    height: calc(var(--page-height) + var(--hint, 0px));
+    min-height: 350px;
+    padding-top: calc(56px + var(--hint, 0px));
+    padding-bottom: 14px;
+  }
+  .headline h1 {
+    font-size: clamp(24px, 4cqw, 40px);
+  }
+  .headline h1 span {
+    display: inline;
+    white-space: nowrap;
+  }
+  .headline p {
+    margin-top: 6px;
+    font-size: clamp(14px, 1.8cqw, 17px);
+    line-height: 1.28;
+  }
+  .entry {
+    gap: 6px;
+    margin-top: 9px;
+  }
+  .entry .btn {
+    min-height: 44px;
+    padding-block: 6px;
+    font-size: 18px;
+  }
+  .hero-ar {
+    min-height: 44px;
+    padding: 4px 10px;
+    font-size: 15px;
+  }
+  .hero-status {
+    margin-top: -4px;
+    font-size: 14px;
+  }
+  .hero-table {
+    --table: min(76cqw, 200cqh - 176px);
+  }
+  .more {
+    bottom: 0;
+    width: 44px;
+    height: 44px;
+  }
+  .hero-note,
+  #motion {
+    bottom: 34px;
+  }
+  .hero-note {
+    font-size: 14px;
+  }
+}
+
+/* Store badges appear here once a listing is live. */
+.hero-stores .store-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+.hero-stores .store-links a {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 2px 7px;
+  padding: 6px 4px;
+  border-radius: 17px;
+  color: #ffda73;
+  background: linear-gradient(135deg, #253360, #141836);
+  box-shadow: 0 3px 0 #111738;
+  font-size: 14px;
+  text-align: left;
+  white-space: normal;
+}
+.hero-stores .store-links [data-platform='iphone'] {
+  color: #9ee8ff;
+}
+.hero-stores .store-links strong {
+  color: #fff;
+}
+.hero-stores .store-links svg {
+  grid-row: 1 / 3;
+  align-self: center;
+  width: 28px;
+  height: auto;
+  margin: 0;
+}
+.hero-stores .store-links span {
+  display: none;
+}
+.hero-stores .store-links a:is(:hover, :focus-visible) {
+  background: #342078;
+}

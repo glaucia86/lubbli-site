@@ -1,10 +1,15 @@
-import { activityUrl, type Locale, type Copy } from '../content'
+import { activityUrl, home, type Locale, type Copy } from '../content'
 import { tourCopy } from './tour-copy'
 import { Icon } from './art'
 import { Logo } from './brand'
 import { tracks, type Sound } from './sound'
 import { MusicToggle } from './music-toggle'
 import { HeaderPicker, LanguageMenu, useHeaderMenu } from './header-menu'
+
+const hints = [
+  ['pt-BR', 'Ver em português'],
+  ['es', 'Ver en español'],
+] as const
 
 export function Header({
   t,
@@ -20,6 +25,24 @@ export function Header({
   const menu = useHeaderMenu<HTMLElement>()
   return (
     <header className="nav">
+      {hints.map(([lang, label]) => (
+        <a
+          key={lang}
+          className="language-hint"
+          lang={lang}
+          hrefLang={lang}
+          href={home(lang)}
+          onClick={(e) => {
+            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+            e.preventDefault()
+            change(lang)
+            document.getElementById('lang')?.focus({ preventScroll: true })
+          }}
+        >
+          {label}
+          <Icon name="next" />
+        </a>
+      ))}
       <a className="brand" href="#top">
         <Logo />
       </a>

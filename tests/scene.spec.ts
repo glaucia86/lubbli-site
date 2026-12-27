@@ -52,6 +52,13 @@ test('the teacher demonstrates first, then the baby crosses, pauses midair and l
   expect(landing.x).toBeGreaterThan(0)
   cast.pose({ ...jump, pose: 'wait' }, 1600)
   expect(baby.position).toEqual(landing)
+  // Another “Jump!” stays on this bank.
+  cast.pose({ ...jump, landed: true }, 720)
+  expect(baby.position.x).toBe(landing.x)
+  expect(baby.position.z).toBe(landing.z)
+  expect(baby.position.y).toBeGreaterThan(0.5)
+  cast.pose({ ...jump, landed: true }, 1500)
+  expect(baby.position).toEqual(landing)
   cast.pose(example, 0)
   expect(baby.position).toEqual(start)
 })

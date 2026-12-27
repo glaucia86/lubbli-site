@@ -79,6 +79,7 @@ test('the home picnic continues in Families by keyboard and opens example 04', a
 
   await expect(page).toHaveURL('en/families/#family-heading')
   await expectBasket(game, 'choose', 'apple')
+  await expect(game.locator('.fruit-prompt')).toBeFocused()
   await hear('Apple or banana?', 'which-fruit')
   await expect(game).toBeInViewport()
   await expect(page.locator('#back')).toHaveAttribute('href', '/en/#words')

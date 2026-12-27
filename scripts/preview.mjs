@@ -16,6 +16,7 @@ const types = {
   woff2: 'font/woff2',
   usdz: 'model/vnd.usdz+zip',
   txt: 'text/plain',
+  xml: 'application/xml',
 }
 createServer(async (req, res) => {
   try {

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useImperativeHandle, useRef, useState, type Ref } from 'react'
 import type { Placement, placeOnTable } from '../scene/ar'
 import { asset, type Copy, type Locale } from '../content'
 import { branded } from './brand'
@@ -8,24 +8,43 @@ import { PlayButtons, Star } from './play-controls'
 import { playCopy } from './play-copy'
 import type { Sound } from './sound'
 
-type Support = 'checking' | 'quick-look' | 'webxr' | 'none'
+export type Support = 'checking' | 'quick-look' | 'webxr' | 'none'
+export type Camera = { start: (from?: HTMLElement | null) => Promise<boolean> }
 type Surface = Awaited<ReturnType<typeof placeOnTable>>
 type State = Placement | 'idle' | 'starting' | 'error'
 
+export function useARSupport() {
+  const [support, setSupport] = useState<Support>('checking')
+  useEffect(() => {
+    const apple = document.createElement('a').relList.supports?.('ar')
+    const fallback = apple ? 'quick-look' : 'none'
+    if (window.isSecureContext && navigator.xr) {
+      navigator.xr
+        .isSessionSupported('immersive-ar')
+        .then((ok) => setSupport(ok ? 'webxr' : fallback))
+        .catch(() => setSupport(fallback))
+    } else setSupport(fallback)
+  }, [])
+  return support
+}
+
 export function WebAR({
+  ref,
+  support,
   t,
   locale,
   openDemo,
   sound,
   onActive,
 }: {
+  ref: Ref<Camera>
+  support: Support
   t: Copy
   locale: Locale
   openDemo: () => void
   sound: Sound
   onActive: (value: boolean) => void
 }) {
-  const [support, setSupport] = useState<Support>('checking')
   const [state, setState] = useState<State>('idle')
   const game = useAdventure(sound)
   const { player, panel, setPanel, word } = game
@@ -35,19 +54,12 @@ export function WebAR({
   const session = useRef<XRSession | null>(null)
   const surface = useRef<Surface | null>(null)
   const startButton = useRef<HTMLButtonElement>(null)
+  const back = useRef<HTMLElement | null>(null)
   const mounted = useRef(false)
   const active = state === 'scanning' || state === 'ready' || state === 'placed'
 
   useEffect(() => {
     mounted.current = true
-    const apple = document.createElement('a').relList.supports?.('ar')
-    const fallback = apple ? 'quick-look' : 'none'
-    if (window.isSecureContext && navigator.xr) {
-      navigator.xr
-        .isSessionSupported('immersive-ar')
-        .then((ok) => setSupport(ok ? 'webxr' : fallback))
-        .catch(() => setSupport(fallback))
-    } else setSupport(fallback)
     const exit = () => {
       session.current?.end().catch(() => {})
     }
@@ -59,8 +71,28 @@ export function WebAR({
     }
   }, [])
 
-  async function start() {
-    if (!navigator.xr || !overlay.current || state === 'starting' || session.current) return
+  // Wait for the button to be enabled again. Closing a game also steps back in the history,
+  // which can clear focus and restore an earlier scroll position.
+  useEffect(() => {
+    const target = back.current
+    if (!target || (state !== 'idle' && state !== 'error')) return
+    back.current = null
+    const focus = () => target.focus({ preventScroll: target !== startButton.current })
+    const restore = () =>
+      requestAnimationFrame(() =>
+        requestAnimationFrame(() => {
+          if (document.activeElement === document.body) focus()
+        }),
+      )
+    focus()
+    restore()
+    if (history.state?.lubbliGame) window.addEventListener('popstate', restore, { once: true })
+  }, [state])
+
+  // Resolves to false if the camera never opened, so the caller can carry on without it.
+  async function start(from: HTMLElement | null = startButton.current) {
+    if (!navigator.xr || !overlay.current || state === 'starting' || session.current) return false
+    back.current = from
     setState('starting')
     let current: XRSession | undefined
     let failed = false
@@ -72,10 +104,11 @@ export function WebAR({
       player.detach()
       player.stop()
       if (!mounted.current) return
-      onActive(false)
+      if (current) onActive(false)
       setPanel(null)
       setState(failed ? 'error' : 'idle')
-      requestAnimationFrame(() => startButton.current?.focus({ preventScroll: true }))
+      // A session that breaks after opening leads to its message. Otherwise, return to the starting point.
+      if (failed && current) back.current = startButton.current
     }
     try {
       // Keep the browser gesture intact until the adult has answered the prompt.
@@ -85,7 +118,7 @@ export function WebAR({
       })
       if (!mounted.current) {
         await current.end()
-        return
+        return false
       }
       session.current = current
       current.addEventListener('end', () => queueMicrotask(finish), { once: true })
@@ -95,24 +128,39 @@ export function WebAR({
         import('../scene/view'),
         import('../scene/ar'),
       ])
-      if (session.current !== current || !canvas.current) return
+      if (session.current !== current || !canvas.current) return true
       const model = createView(canvas.current, 'stage')
       player.attach(model)
       const controls = await placeOnTable(current, model, setState)
       if (session.current !== current) {
         controls.dispose()
-        return
+        return true
       }
       surface.current = controls
+      return true
     } catch {
       failed = true
       if (current) await current.end().catch(() => {})
       finish()
+      return !!current
     }
   }
+  useImperativeHandle(ref, () => ({ start }))
   return (
     <div id="webar">
       {support === 'none' && <p className="table-tip">{t.arFallback}</p>}
+      {support === 'none' && (
+        <div className="ar-phone">
+          <img
+            src={asset('qr-' + locale.toLowerCase() + '.svg')}
+            width="132"
+            height="132"
+            alt="QR Code"
+            loading="lazy"
+          />
+          <p>{t.arPhone}</p>
+        </div>
+      )}
       {support === 'quick-look' && <p className="table-tip">{copy.apple}</p>}
       {state === 'error' && (
         <p role="status" className="table-tip">
@@ -126,7 +174,7 @@ export function WebAR({
             className="btn"
             ref={startButton}
             disabled={state === 'starting' || active}
-            onClick={start}
+            onClick={() => start()}
           >
             <Icon name="table" />
             {state === 'starting' ? t.arLoading : t.arStart}

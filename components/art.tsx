@@ -4,6 +4,7 @@ const icons = {
   heart: <path d="M12 21C9 18 2 14 2 8a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 6-7 10-10 13Z" />,
   map: <path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17M15 5v17" />,
   water: <path fill="#4bc5ff" d="M12 2C11 4 5 11 5 15a7 7 0 0 0 14 0c0-4-6-11-7-13ZM9 15q0 2 2 3" />,
+  send: <path d="M21 3 10 14M21 3l-7 18-4-7-7-4Z" />,
   next: <path d="M3 12h18m-7-7 7 7-7 7" />,
   rest: <path fill="currentColor" d="M21 14a10 10 0 0 1-11-11 9.5 9.5 0 1 0 11 11Z" />,
   help: (

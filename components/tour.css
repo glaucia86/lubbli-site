@@ -385,8 +385,8 @@
 .parent-cases article > span {
   display: block;
   text-transform: uppercase;
-  letter-spacing: 0.075em;
-  font-size: 13px;
+  letter-spacing: 0.05em;
+  font-size: 14px;
   font-weight: 950;
   margin: 24px 12px 10px;
   color: #5c34ab;
@@ -510,7 +510,7 @@
     font-size: 22px;
   }
   .parent-cases article > span {
-    font-size: 12px;
+    font-size: 14px;
     margin: 4px 0 0;
   }
   .parent-cases p {
@@ -536,7 +536,7 @@
     text-align: left;
     column-gap: 7px;
     row-gap: 3px;
-    font-size: 13px;
+    font-size: 14px;
     line-height: 1.15;
     padding: 10px;
     border-radius: 18px;

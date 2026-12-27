@@ -5,6 +5,7 @@ import { useAdventure, type Mode } from './adventure'
 import { backArrow, PlayButtons, Star } from './play-controls'
 import { playCopy } from './play-copy'
 import type { Sound } from './sound'
+import type { Support } from './web-ar'
 
 type DemoProps = {
   t: Copy
@@ -12,6 +13,8 @@ type DemoProps = {
   mode: Mode
   sound: Sound
   open: boolean
+  support: Support
+  openCamera: (from: HTMLElement | null) => Promise<boolean>
   onClose: () => void
 }
 
@@ -19,10 +22,12 @@ export function Demo(props: DemoProps) {
   return props.open ? <AdventureDialog key={props.mode} {...props} /> : null
 }
 
-function AdventureDialog({ t, locale, mode, sound, onClose }: DemoProps) {
+function AdventureDialog({ t, locale, mode, sound, support, openCamera, onClose }: DemoProps) {
   const dialog = useRef<HTMLDialogElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
   const closing = useRef(false)
+  const opener = useRef<Element | null>(null)
+  const [denied, setDenied] = useState(false)
   const [fallback, setFallback] = useState(true)
   const game = useAdventure(sound)
   const { step, word, panel, setPanel, player } = game
@@ -38,10 +43,19 @@ function AdventureDialog({ t, locale, mode, sound, onClose }: DemoProps) {
   useEffect(() => {
     const stage = dialog.current!
     const el = canvas.current!
-    const opener = document.activeElement
+    const from = (opener.current ??= document.activeElement)
     let alive = true
     let started = false
     stage.showModal()
+    // The scene opens out of the button that was tapped.
+    if (from instanceof HTMLElement && from !== document.body) {
+      const box = stage.getBoundingClientRect()
+      const at = from.getBoundingClientRect()
+      stage.style.setProperty(
+        '--open-from',
+        `${at.x + at.width / 2 - box.x}px ${at.y + at.height / 2 - box.y}px`,
+      )
+    }
     // Native back and the in-game back button return to the same map stop or CTA.
     if (!history.state?.lubbliGame) history.pushState({ lubbliGame: true }, '')
     const back = () => leave()
@@ -91,16 +105,27 @@ function AdventureDialog({ t, locale, mode, sound, onClose }: DemoProps) {
       player.detach()
       stage.close()
       // Returning to a URL with a fragment can clear focus just after popstate.
-      if (opener instanceof HTMLElement) {
+      if (from instanceof HTMLElement) {
         requestAnimationFrame(() => {
-          if (opener.isConnected && document.activeElement === document.body)
-            opener.focus({ preventScroll: true })
+          if (from.isConnected && document.activeElement === document.body)
+            from.focus({ preventScroll: true })
         })
       }
     }
   }, [mode, player, setPanel])
 
-  const finish = step === 'finish'
+  // The camera has to open from this tap, with the page behind the dialog available to WebXR.
+  // A refusal brings the same game back. A session replaces it.
+  async function camera() {
+    dialog.current!.close()
+    const from = opener.current instanceof HTMLElement ? opener.current : null
+    if ((await openCamera(from)) || !dialog.current) return
+    setDenied(true)
+    dialog.current.showModal()
+    dialog.current.querySelector<HTMLElement>('#open-camera')?.focus({ preventScroll: true })
+  }
+
+  const finish = step === 'finish' || step === 'again'
   const prompt =
     panel === 'rest'
       ? copy.resting
@@ -117,7 +142,11 @@ function AdventureDialog({ t, locale, mode, sound, onClose }: DemoProps) {
               : step === 'cross'
                 ? copy.cross
                 : finish
-                  ? copy.finish
+                  ? denied
+                    ? t.arError
+                    : support === 'webxr' || support === 'quick-look'
+                      ? copy.toTable
+                      : copy.toy
                   : step === 'cheer'
                     ? copy.cheer
                     : copy.watch
@@ -127,7 +156,7 @@ function AdventureDialog({ t, locale, mode, sound, onClose }: DemoProps) {
     step === 'jump' ||
     (step === 'hint' && word === 'jump') ||
     step === 'cheer' ||
-    finish
+    step === 'again'
 
   return (
     <dialog
@@ -156,11 +185,17 @@ function AdventureDialog({ t, locale, mode, sound, onClose }: DemoProps) {
         </div>
         <div className="play-heading" aria-live="polite">
           <h2 id="instruction">{finish || step === 'cheer' ? copy.cheer : copy[mode]}</h2>
-          <output lang="en" hidden={step === 'loading' || finish || step === 'cheer'}>
+          <output lang="en" hidden={step === 'loading'}>
             {word === 'dance' ? 'Dance!' : word === 'jump' ? 'Jump!' : 'Hello!'}
           </output>
         </div>
         <div className="play-scene">
+          {mode === 'puddle' && (
+            <div className="play-table" aria-hidden="true">
+              <img src={asset('table.webp')} width="1600" height="800" alt="" />
+              {fallback && <img src={asset('table-pair.webp')} width="1728" height="808" alt="" />}
+            </div>
+          )}
           <canvas ref={canvas} role="img" aria-label={copy.picture} aria-hidden={fallback} />
           {fallback && (
             <div id="static">
@@ -169,10 +204,18 @@ function AdventureDialog({ t, locale, mode, sound, onClose }: DemoProps) {
               <small>{copy.illustrated}</small>
             </div>
           )}
+          {finish && <small className="play-note">{t.illustration}</small>}
         </div>
         <div className="play-tray">
           <p role="status">{prompt}</p>
-          <PlayButtons game={game} t={t} mode={mode} locale={locale} />
+          <PlayButtons
+            game={game}
+            t={t}
+            mode={mode}
+            locale={locale}
+            support={support}
+            openCamera={camera}
+          />
         </div>
       </div>
     </dialog>
