@@ -8,8 +8,7 @@ test('the proposed cycle spans twelve adventures and separates the pilot from th
 }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   if (isMobile) await page.setViewportSize({ width: 320, height: 670 })
-  await page.goto('pt-br/#lessons')
-  await expect(page.locator('#motion')).toHaveAttribute('aria-label', copies['pt-BR'].resumeScene)
+  await page.goto('pt-br/familias/#lessons')
   const path = page.locator('#lessons')
   const catalog = path.locator('.lesson-toggle')
   await expect(catalog).toHaveAttribute('aria-expanded', 'true')
@@ -52,8 +51,7 @@ test('the proposed cycle spans twelve adventures and separates the pilot from th
   await parts.nth(1).click()
   await picker.first().click()
   await path.locator('#island-lesson a').press('Enter')
-  await expect(page).toHaveURL('pt-br/familias/#family-heading')
-  await expect(page.locator('#family-heading')).toBeInViewport()
+  await expect(page).toHaveURL('pt-br/jogar/')
   await expect(page.locator('.fruit-game')).toHaveAttribute('data-stage', 'listen')
 })
 
@@ -88,9 +86,9 @@ test('the eleven introductions cover 22 distinct targets before the party review
 })
 
 for (const [url, locale, inside, above] of [
-  ['en/#lessons', 'en', 'inside the box', 'on the lid'],
-  ['pt-br/#lessons', 'pt-BR', 'dentro da caixa', 'em cima da tampa'],
-  ['es/#lessons', 'es', 'dentro de la caja', 'sobre la tapa'],
+  ['en/families/#lessons', 'en', 'inside the box', 'on the lid'],
+  ['pt-br/familias/#lessons', 'pt-BR', 'dentro da caixa', 'em cima da tampa'],
+  ['es/familias/#lessons', 'es', 'dentro de la caja', 'sobre la tapa'],
 ] as const) {
   test(
     'the hiding place keeps the leaf in place without sensors · ' + locale,
@@ -116,7 +114,6 @@ for (const [url, locale, inside, above] of [
         }
       })
       await page.goto(url)
-      await expect(page.locator('#motion')).toHaveAttribute('aria-label', copies[locale].resumeScene)
       const activity = page.locator('#hiding-place')
       await expect(activity).toHaveCount(0)
       await page.locator('.lesson-sample').press('Enter')
