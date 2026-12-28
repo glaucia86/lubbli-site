@@ -409,6 +409,7 @@ function Alerts({ locale, preview }: { locale: Locale; preview: boolean }) {
 export function Launch({ locale, forFamily = false }: { locale: Locale; forFamily?: boolean }) {
   const t = launchCopy[locale]
   const [preview, setPreview] = useState(false)
+  const signup = !stores.android && !!launchForms
   useEffect(() => {
     if (['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)) {
       setPreview(new URLSearchParams(location.search).get('preview') === 'brevo')
@@ -435,7 +436,7 @@ export function Launch({ locale, forFamily = false }: { locale: Locale; forFamil
               <p>{launchForms ? t.introMail : t.mailStatus}</p>
               {!stores.android && !launchForms && <p>{t.keepIntro}</p>}
             </div>
-            {!stores.android && launchForms && (
+            {signup && launchForms && (
               <LaunchSignup
                 key={locale}
                 short
@@ -458,14 +459,12 @@ export function Launch({ locale, forFamily = false }: { locale: Locale; forFamil
               path={home(locale)}
               text={stores.android || stores.iphone ? t.shareLive : t.shareText}
             />
-            <a
-              className={!stores.android && launchForms ? 'btn release-action' : 'release-info'}
-              id="join"
-              href={activityUrl(locale) + '#launch'}
-            >
-              {launchForms ? t.notify : t.details} <span aria-hidden="true">→</span>
-            </a>
-            {(stores.android || launchForms) && (
+            {!signup && (
+              <a className="release-info" id="join" href={activityUrl(locale) + '#launch'}>
+                {launchForms ? t.notify : t.details} <span aria-hidden="true">→</span>
+              </a>
+            )}
+            {stores.android && (
               <a className="release-info" href={activityUrl(locale) + '#play-at-home'}>
                 {t.keep}
               </a>
