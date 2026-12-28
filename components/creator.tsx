@@ -103,6 +103,7 @@ function Storybook({ locale }: { locale: Locale }) {
 
 function Engineering({ locale }: { locale: Locale }) {
   const t = copies[locale].story
+  const lang = { en: 'en', 'pt-BR': 'pt', es: 'es' }[locale]
   return (
     <section className="creator-engineering" id="engineering" aria-labelledby="engineering-title">
       <div className="wrap">
@@ -116,7 +117,7 @@ function Engineering({ locale }: { locale: Locale }) {
           <p>{t.bio}</p>
           <p>{t.leadership}</p>
           <div className="career-links">
-            <a href="https://glaucialemos.dev/en/projetos">{t.profile} ↗</a>
+            <a href={`https://glaucialemos.dev/${lang}/projetos`}>{t.profile} ↗</a>
             <a
               href="https://www.linkedin.com/in/glaucialemos/"
               aria-label={copies[locale].activity.contact}
