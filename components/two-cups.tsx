@@ -92,7 +92,17 @@ function Cup({ drink }: { drink: Drink }) {
 
 type Turn = 'serve' | 'served' | 'choose' | 'finish'
 
-export function TwoCups({ locale, sound }: { locale: Locale; sound: Sound }) {
+export function TwoCups({
+  locale,
+  sound,
+  titleId = 'picnic-title',
+  onDone,
+}: {
+  locale: Locale
+  sound: Sound
+  titleId?: string
+  onDone?: () => void
+}) {
   const t = instructions[locale]
   const [round, setRound] = useState(0)
   const [turn, setTurn] = useState<Turn>('serve')
@@ -127,6 +137,7 @@ export function TwoCups({ locale, sound }: { locale: Locale; sound: Sound }) {
     } else {
       select(value)
       next('finish')
+      onDone?.()
     }
   }
   function listen(clip: Parameters<Sound['say']>[0]) {
@@ -135,7 +146,7 @@ export function TwoCups({ locale, sound }: { locale: Locale; sound: Sound }) {
   }
 
   return (
-    <div className="picnic" role="group" aria-labelledby="picnic-title" data-turn={turn}>
+    <div className="picnic" role="group" aria-labelledby={titleId} data-turn={turn}>
       <div className="picnic-scene" style={{ backgroundImage: `url("${asset('set.webp')}")` }}>
         <div className="picnic-friends">
           <img src={asset('buddies.webp')} alt="" loading="lazy" width="900" height="900" />

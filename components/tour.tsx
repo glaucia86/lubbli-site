@@ -2,9 +2,9 @@ import { useEffect, useRef, useState } from 'react'
 import { activityUrl, asset, type Locale } from '../content'
 import { Icon } from './art'
 import { Logo } from './brand'
-import { Hatching } from './hatching'
+import { babyNames as names, eggSounds, Hatching } from './hatching'
 import type { HatchStage } from '../scene/hatch-pose'
-import type { EggSound, Sound } from './sound'
+import type { Sound } from './sound'
 import { StoreLinks } from './launch'
 import { tourCopy } from './tour-copy'
 import './tour.css'
@@ -70,8 +70,6 @@ function JumpPreview({ crossing, running }: { crossing: boolean; running: boolea
   )
 }
 
-const names = ['Pip', 'Mimi', 'Toto']
-const eggSounds: EggSound[] = ['egg-crack', 'egg-peek', 'egg-hatch']
 const icons = ['star', 'heart', 'jump', 'book'] as const
 
 export function Tour({ locale, sound, blocked }: { locale: Locale; sound: Sound; blocked: boolean }) {

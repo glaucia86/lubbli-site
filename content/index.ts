@@ -10,6 +10,7 @@ import {
   storyUrl,
   privacyUrl,
   cancelUrl,
+  playUrl,
   type Locale,
   type Section,
 } from './routes'
@@ -45,6 +46,7 @@ export function pageInfo(locale: Locale, page: 'home' | Section) {
       description: cancel[locale].intro,
       path: cancelUrl,
     },
+    play: { title: t.world.title, description: t.world.meta, path: playUrl },
     privacy: { title: t.privacyTitle + ' · Lubbli', description: t.pSite, path: privacyUrl },
   }[page]
 }

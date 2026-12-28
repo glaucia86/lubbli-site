@@ -184,5 +184,24 @@
   "q15": "Quando poderemos baixar o aplicativo?",
   "a15": "Primeiro no Android, no Brasil. Ainda não há data para Android, iPhone nem outros países. Enquanto isso, vocês podem brincar aqui no navegador.",
   "q16": "Como saber quando o aplicativo for lançado?",
-  "a16": "Quando a lista abrir, um responsável poderá pedir um único aviso por e-mail e confirmar o endereço. Não é preciso informar dados da criança. O cancelamento pode ser feito a qualquer momento."
+  "a16": "Quando a lista abrir, um responsável poderá pedir um único aviso por e-mail e confirmar o endereço. Não é preciso informar dados da criança. O cancelamento pode ser feito a qualquer momento.",
+  "world": {
+    "title": "Jogar no mapa de inglês · Lubbli",
+    "meta": "Seis brincadeiras em inglês numa ilha 3D. Abra o ovo, sirva a água, monte a cesta de frutas e pule a poça com um dinossaurinho. Grátis e sem cadastro.",
+    "open": "Jogar no mapa",
+    "hint": "Toque em um lugar para brincar",
+    "back": "Voltar ao mapa",
+    "star": "estrela conquistada",
+    "stars": "Estrelas",
+    "parents": "Para os pais",
+    "preview": "Prévia do app",
+    "soon": "Mais ilhas · Em desenvolvimento",
+    "table": "Um adulto pode levar o filhote para a sua mesa.",
+    "put": "Toque na palavra que põe a folha no lugar certo.",
+    "found": "Você conseguiu!",
+    "named": "Muito prazer!",
+    "egg": "Abra o ovo",
+    "hide": "O esconderijo",
+    "where": "Para onde {name} vai agora?"
+  }
 }

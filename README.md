@@ -61,6 +61,8 @@ The interactive website preview works with sound off and requires no camera, mic
   <a href="https://lubbli.com/en/#how"><img src="docs/preview-app.png" alt="Interactive phone preview of the Magic Nest and the four steps of the journey" width="85%"></a>
 </p>
 
+**Play on the map.** [/en/play/](https://lubbli.com/en/play/) opens a 3D island with six games: hatch the egg, *Water or juice?*, the fruit basket, the puddle, the dance clearing and the hiding place. The dinosaur hops along the stones to the place your child taps. Every place is open from the start and a finished game lights its stone. Stars last for the visit. The page has no prices, forms or tracking. With reduced motion or without WebGL, a picture of the same island takes over.
+
 The [adventure map](https://lubbli.com/en/#journey) lets you switch between **Map** and **AR preview**. The preview shows the characters on an illustrated table without requesting camera access. Try **Jump!** and **Dance!**, then switch back to see the stickers you collected. [Water or juice?](https://lubbli.com/en/#family) is a playable, illustrated taste of adventure 03. Read a request together, serve the dinosaur and swap roles so your child can order a drink. AR for this scene is still in development. Stickers are temporary.
 
 The [movement activities](https://lubbli.com/en/families/#play-at-home) pair each command with examples of a child copying, recognizing a cue or leading the activity. A single tap doesn’t tell you whether a child recognizes a word or can use it independently.
@@ -150,7 +152,7 @@ flowchart TD
     Form --> Confirm["Email confirmation"]
 ```
 
-The [phone preview](components/tour.tsx) loads the 3D crossing for the teaching step. The [adventure controller](components/adventure.ts) tracks whose turn it is and how much time has elapsed. The [3D scene](scene/view.ts) reads that clock so the dinosaur can pause while the AR camera continues to track the table. The [first screen](components/hero.tsx) uses the same scene over a [picture of the table](public/assets/table.webp). A [still of the pair](public/assets/table-pair.webp) appears first and stays when WebGL is unavailable. Capture it again after changing the characters or the clearing.
+The [phone preview](components/tour.tsx) loads the 3D crossing for the teaching step. The [adventure controller](components/adventure.ts) tracks whose turn it is and how much time has elapsed. The [3D scene](scene/view.ts) reads that clock so the dinosaur can pause while the AR camera continues to track the table. The [island](scene/island.ts) shares its [layout](scene/island-map.ts) with the page, so the buttons are in place before the 3D loads. After changing the island, render its pictures again (`map-wide.webp`, `map-tall.webp` and `map-baby.webp` in `public/assets/`). The [first screen](components/hero.tsx) uses the same scene over a [picture of the table](public/assets/table.webp). A [still of the pair](public/assets/table-pair.webp) appears first and stays when WebGL is unavailable. Capture it again after changing the characters or the clearing.
 
 ### Technology stack
 

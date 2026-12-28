@@ -71,7 +71,8 @@ const labels = {
 
 type Fruit = 'apple' | 'banana'
 type Turn = { stage: 'listen' | 'hint' | 'choose' } | { stage: 'give' | 'done'; fruit: Fruit }
-type Props = { locale: Locale; sound: Sound; onHub: () => void }
+// On the map, the dialog has the title and the basket only reports its star.
+type Props = { locale: Locale; sound: Sound; onHub?: () => void; onDone?: () => void }
 const speech: Record<PicnicLine, string> = {
   'apple-please': 'Apple, please!',
   'banana-please': 'Banana, please!',
@@ -83,7 +84,7 @@ function Piece({ fruit }: { fruit: Fruit }) {
   return fruit === 'apple' ? <TopicArt topic="food" /> : <Banana />
 }
 
-export function FruitBasket({ locale, sound, onHub }: Props) {
+export function FruitBasket({ locale, sound, onHub, onDone }: Props) {
   const t = labels[locale]
   const [turn, setTurn] = useState<Turn>({ stage: 'listen' })
   const prompt = useRef<HTMLDivElement>(null)
@@ -125,8 +126,12 @@ export function FruitBasket({ locale, sound, onHub }: Props) {
   }
 
   return (
-    <section className="fruit-section" id="fruit-basket" aria-labelledby="family-heading">
-      <div className="fruit-heading">
+    <section
+      className="fruit-section"
+      id="fruit-basket"
+      aria-labelledby={onDone ? 'mission-title' : 'family-heading'}
+    >
+      <div className="fruit-heading" hidden={!!onDone}>
         <span className="toy">
           <Icon name="star" />
           {t.preview}
@@ -197,7 +202,11 @@ export function FruitBasket({ locale, sound, onHub }: Props) {
             <span className="fruit-sr">{contents}</span>
             <h3>{heading}</h3>
             <p>
-              {stage === 'listen' && playable ? t.listenAudio : t[stage]}
+              {stage === 'listen' && playable
+                ? t.listenAudio
+                : stage === 'done' && onDone
+                  ? copies[locale].world.found
+                  : t[stage]}
               {stage === 'give' && (
                 <>
                   {' '}
@@ -227,7 +236,10 @@ export function FruitBasket({ locale, sound, onHub }: Props) {
             <button
               className="btn fruit-give"
               type="button"
-              onClick={() => move({ stage: 'done', fruit: request })}
+              onClick={() => {
+                move({ stage: 'done', fruit: request })
+                onDone?.()
+              }}
             >
               <Piece fruit={request} />
               {t.deliver[request]}
@@ -235,10 +247,12 @@ export function FruitBasket({ locale, sound, onHub }: Props) {
           )}
           {stage === 'done' && (
             <div className="fruit-end">
-              <a href="#parent-hub" className="btn fruit-hub" onClick={onHub}>
-                {t.hub}
-                <Icon name="next" />
-              </a>
+              {onHub && (
+                <a href="#parent-hub" className="btn fruit-hub" onClick={onHub}>
+                  {t.hub}
+                  <Icon name="next" />
+                </a>
+              )}
               <button
                 type="button"
                 className="fruit-repeat toy"

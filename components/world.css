@@ -1,0 +1,307 @@
+.world {
+  display: flex;
+  flex-direction: column;
+  height: max(var(--page-height), 360px);
+  background: linear-gradient(#a5e8ff, #7fdcf7 34%, var(--lagoon));
+}
+.world-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: min(94%, 1340px);
+  margin-inline: auto;
+  padding-block: 12px 4px;
+  z-index: 5;
+}
+.world-bar .languages {
+  z-index: 5;
+}
+.world-stars,
+.world-parents {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 46px;
+  border-radius: var(--corner-full);
+  font: 600 var(--type-3) / 1 Fredoka;
+}
+.world-stars {
+  margin-inline: auto;
+  padding: 0 18px 0 12px;
+  background: var(--paper);
+  box-shadow: var(--depth-1);
+  font-variant-numeric: tabular-nums;
+}
+.world-parents {
+  padding: 0 14px;
+}
+.world-parents:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.world main {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+.world-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 14px;
+  padding: 4px 16px 0;
+  text-align: center;
+}
+.world-title h1 {
+  font-size: var(--type-6);
+}
+.world-title .tag {
+  margin: 0;
+  padding: 5px 12px;
+  font-size: var(--type-1);
+  background: var(--paper);
+}
+.world-title p {
+  width: 100%;
+  min-height: 1.4em;
+  font: 800 var(--type-3) / 1.35 Nunito;
+  text-wrap: balance;
+}
+.world-title .btn {
+  font-size: var(--type-3);
+  padding: 10px 20px;
+  gap: 8px;
+}
+.mission-dialog {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.mission-dialog:not([open]) {
+  display: none;
+}
+.mission-dialog .play-bar {
+  width: 100%;
+}
+.mission-dialog h2 {
+  font-size: var(--type-6);
+}
+.mission-stage {
+  display: grid;
+  flex: 1;
+  width: min(94%, 860px);
+  min-height: 0;
+  align-items: center;
+  justify-items: center;
+}
+.mission-stage > .picnic {
+  grid-area: auto;
+  align-self: center;
+}
+.mission-stage > .fruit-section {
+  width: 100%;
+}
+.mission-end {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 82px;
+  padding: 6px 18px max(14px, env(safe-area-inset-bottom));
+}
+.egg-mission {
+  position: relative;
+  align-self: stretch;
+  width: min(100%, 60cqh);
+  min-height: 320px;
+}
+.egg-mission .hatch-sky {
+  inset: 0;
+  border-radius: var(--corner-l);
+}
+.egg-mission .hatch-sky img:first-child {
+  inset: auto 0 0 50%;
+  height: 130%;
+  translate: -50% 0;
+}
+.egg-mission .hatch-sky img:last-child:not(:first-child) {
+  object-fit: contain;
+  object-position: bottom;
+}
+.egg-controls {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-bottom: 18px;
+}
+.egg-tap {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: end center;
+  padding-bottom: 18px;
+  border-radius: var(--corner-l);
+}
+.egg-tap .play-primary {
+  width: auto;
+}
+.egg-tap[aria-disabled='true'] .play-primary {
+  visibility: hidden;
+}
+.egg-name {
+  padding: 8px 18px;
+  background: var(--paper);
+  border-radius: var(--corner-full);
+  font: 700 var(--type-4) / 1.25 Fredoka;
+}
+.egg-name strong {
+  color: var(--purple);
+}
+.egg-names {
+  display: flex;
+  gap: 10px;
+}
+.egg-names button {
+  min-width: 84px;
+  min-height: 54px;
+  background: var(--purple);
+  color: white;
+  border-radius: var(--corner-m);
+  box-shadow: 0 5px 0 #391898;
+  font-size: var(--type-5);
+}
+.hide-mission {
+  width: min(100%, 560px);
+  padding: 14px;
+  background: var(--paper);
+  border-radius: var(--corner-l);
+  box-shadow: var(--depth-2);
+}
+.hide-mission .hiding-landscape {
+  height: clamp(170px, 38cqh, 330px);
+  margin: 0;
+}
+.hide-request {
+  display: grid;
+  place-content: center;
+  gap: 4px;
+  min-height: 92px;
+  text-wrap: balance;
+}
+.hide-request strong {
+  font-size: var(--type-6);
+}
+.hide-request b {
+  color: var(--purple);
+}
+.hide-request span {
+  font-size: var(--type-2);
+}
+.hide-mission .hiding-words button {
+  min-height: 58px;
+}
+.hide-mission .hiding-words [aria-pressed='true'] {
+  color: white;
+  background: var(--purple);
+}
+@container page (max-width: 780px) {
+  .world-bar {
+    gap: 8px;
+  }
+  .world-bar .sound-label,
+  .world-parents span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .world-bar .brand {
+    width: 84px;
+  }
+  .world-parents {
+    justify-content: center;
+    width: 46px;
+    padding: 0;
+    background: #ffffffaf;
+  }
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  .world-title {
+    position: absolute;
+    z-index: 1;
+    left: 3%;
+    top: 2px;
+    max-width: 24%;
+    padding: 0;
+    justify-content: flex-start;
+    text-align: left;
+  }
+  .world-title h1 {
+    font-size: var(--type-5);
+  }
+  .world-title p {
+    font-size: var(--type-2);
+  }
+  .mission-dialog h2 {
+    position: absolute;
+    top: 18px;
+    left: 144px;
+    font-size: var(--type-5);
+  }
+  .mission-stage {
+    flex: none;
+    margin-block: auto;
+  }
+  .mission-end {
+    position: absolute;
+    top: max(6px, env(safe-area-inset-top));
+    right: calc(74px + env(safe-area-inset-right));
+    width: auto;
+    min-height: 0;
+    padding: 0;
+  }
+  .mission-end .play-primary {
+    min-height: 48px;
+    font-size: var(--type-3);
+  }
+  .egg-mission {
+    width: min(100%, 420px);
+    height: 300px;
+    min-height: 0;
+  }
+  .mission-stage > .picnic {
+    display: grid;
+    grid-template-columns: 52% 48%;
+    width: min(100%, 720px);
+  }
+  .mission-stage .picnic-scene {
+    grid-row: 1 / 4;
+    height: 290px;
+  }
+  .mission-stage .picnic-choice {
+    min-width: 44%;
+  }
+  .mission-stage .picnic-cup {
+    width: 70px;
+  }
+  .mission-stage .picnic-friends .picnic-cup {
+    width: 24%;
+  }
+  .hide-mission {
+    padding: 10px;
+  }
+  .hide-mission .hiding-landscape {
+    height: 140px;
+  }
+  .hide-request {
+    min-height: 84px;
+  }
+}

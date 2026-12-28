@@ -36,6 +36,7 @@ export function WebAR({
   openDemo,
   sound,
   onActive,
+  bare = false,
 }: {
   ref: Ref<Camera>
   support: Support
@@ -44,6 +45,8 @@ export function WebAR({
   openDemo: () => void
   sound: Sound
   onActive: (value: boolean) => void
+  // The map brings its own invitation and only needs the camera session.
+  bare?: boolean
 }) {
   const [state, setState] = useState<State>('idle')
   const game = useAdventure(sound)
@@ -147,59 +150,63 @@ export function WebAR({
   }
   useImperativeHandle(ref, () => ({ start }))
   return (
-    <div id="webar">
-      {support === 'none' && <p className="table-tip">{t.arFallback}</p>}
-      {support === 'none' && (
-        <div className="ar-phone">
-          <img
-            src={asset('qr-' + locale.toLowerCase() + '.svg')}
-            width="132"
-            height="132"
-            alt="QR Code"
-            loading="lazy"
-          />
-          <p>{t.arPhone}</p>
-        </div>
+    <div id={bare ? undefined : 'webar'}>
+      {!bare && (
+        <>
+          {support === 'none' && <p className="table-tip">{t.arFallback}</p>}
+          {support === 'none' && (
+            <div className="ar-phone">
+              <img
+                src={asset('qr-' + locale.toLowerCase() + '.svg')}
+                width="132"
+                height="132"
+                alt="QR Code"
+                loading="lazy"
+              />
+              <p>{t.arPhone}</p>
+            </div>
+          )}
+          {support === 'quick-look' && <p className="table-tip">{copy.apple}</p>}
+          {state === 'error' && (
+            <p role="status" className="table-tip">
+              {t.arError}
+            </p>
+          )}
+          <div className="table-actions">
+            {support === 'webxr' && (
+              <button
+                id="start-ar"
+                className="btn"
+                ref={startButton}
+                disabled={state === 'starting' || active}
+                onClick={() => start()}
+              >
+                <Icon name="table" />
+                {state === 'starting' ? t.arLoading : t.arStart}
+              </button>
+            )}
+            {support === 'quick-look' && (
+              <a
+                className="btn quick-look"
+                rel="ar"
+                href={asset('lubbli.usdz')}
+                data-label={t.arApple}
+                aria-label={t.arApple}
+              >
+                <img src={asset('pair.webp')} alt="" width="42" height="42" />
+              </a>
+            )}
+            <button
+              className={'open ' + (support === 'none' || support === 'checking' ? 'btn' : 'play-link')}
+              disabled={state === 'starting' || active}
+              onClick={openDemo}
+            >
+              <Icon name="play" />
+              {t.noCamera}
+            </button>
+          </div>
+        </>
       )}
-      {support === 'quick-look' && <p className="table-tip">{copy.apple}</p>}
-      {state === 'error' && (
-        <p role="status" className="table-tip">
-          {t.arError}
-        </p>
-      )}
-      <div className="table-actions">
-        {support === 'webxr' && (
-          <button
-            id="start-ar"
-            className="btn"
-            ref={startButton}
-            disabled={state === 'starting' || active}
-            onClick={() => start()}
-          >
-            <Icon name="table" />
-            {state === 'starting' ? t.arLoading : t.arStart}
-          </button>
-        )}
-        {support === 'quick-look' && (
-          <a
-            className="btn quick-look"
-            rel="ar"
-            href={asset('lubbli.usdz')}
-            data-label={t.arApple}
-            aria-label={t.arApple}
-          >
-            <img src={asset('pair.webp')} alt="" width="42" height="42" />
-          </a>
-        )}
-        <button
-          className={'open ' + (support === 'none' || support === 'checking' ? 'btn' : 'play-link')}
-          disabled={state === 'starting' || active}
-          onClick={openDemo}
-        >
-          <Icon name="play" />
-          {t.noCamera}
-        </button>
-      </div>
       <canvas className="table-renderer" ref={canvas} aria-hidden="true" />
       <div id="ar-overlay" ref={overlay} hidden={!active} data-panel={panel ?? 'playing'}>
         <div className="play-bar">

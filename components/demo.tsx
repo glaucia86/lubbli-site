@@ -1,7 +1,8 @@
 import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import { asset, type Copy, type Locale } from '../content'
 import { Icon } from './art'
-import { useAdventure, type Mode } from './adventure'
+import { useAdventure, type Mode, type Step } from './adventure'
+import { useGameDialog } from './game-dialog'
 import { backArrow, PlayButtons, Star } from './play-controls'
 import { playCopy } from './play-copy'
 import type { Sound } from './sound'
@@ -16,50 +17,39 @@ type DemoProps = {
   support: Support
   openCamera: (from: HTMLElement | null) => Promise<boolean>
   onClose: () => void
+  onStep?: (step: Step) => void
+  map?: { label: string; earned: boolean }
 }
 
 export function Demo(props: DemoProps) {
   return props.open ? <AdventureDialog key={props.mode} {...props} /> : null
 }
 
-function AdventureDialog({ t, locale, mode, sound, support, openCamera, onClose }: DemoProps) {
-  const dialog = useRef<HTMLDialogElement>(null)
+function AdventureDialog({
+  t,
+  locale,
+  mode,
+  sound,
+  support,
+  openCamera,
+  onClose,
+  onStep,
+  map,
+}: DemoProps) {
+  const { dialog, opener, exit } = useGameDialog(onClose)
   const canvas = useRef<HTMLCanvasElement>(null)
-  const closing = useRef(false)
-  const opener = useRef<Element | null>(null)
   const [denied, setDenied] = useState(false)
   const [fallback, setFallback] = useState(true)
   const game = useAdventure(sound)
   const { step, word, panel, setPanel, player } = game
   const copy = playCopy[locale]
-  const leave = useEffectEvent(onClose)
-  function exit() {
-    if (closing.current) return
-    closing.current = true
-    if (history.state?.lubbliGame) history.back()
-    else onClose()
-  }
+  const report = useEffectEvent((next: Step) => onStep?.(next))
+  useEffect(() => report(step), [step])
 
   useEffect(() => {
-    const stage = dialog.current!
     const el = canvas.current!
-    const from = (opener.current ??= document.activeElement)
     let alive = true
     let started = false
-    stage.showModal()
-    // The scene opens out of the button that was tapped.
-    if (from instanceof HTMLElement && from !== document.body) {
-      const box = stage.getBoundingClientRect()
-      const at = from.getBoundingClientRect()
-      stage.style.setProperty(
-        '--open-from',
-        `${at.x + at.width / 2 - box.x}px ${at.y + at.height / 2 - box.y}px`,
-      )
-    }
-    // Native back and the in-game back button return to the same map stop or CTA.
-    if (!history.state?.lubbliGame) history.pushState({ lubbliGame: true }, '')
-    const back = () => leave()
-    window.addEventListener('popstate', back)
 
     function begin() {
       if (!alive || started) return
@@ -98,19 +88,10 @@ function AdventureDialog({ t, locale, mode, sound, support, openCamera, onClose 
     return () => {
       alive = false
       window.clearTimeout(timeout)
-      window.removeEventListener('popstate', back)
       document.removeEventListener('visibilitychange', hide, true)
       el.removeEventListener('webglcontextlost', offline)
       player.stop()
       player.detach()
-      stage.close()
-      // Returning to a URL with a fragment can clear focus just after popstate.
-      if (from instanceof HTMLElement) {
-        requestAnimationFrame(() => {
-          if (from.isConnected && document.activeElement === document.body)
-            from.focus({ preventScroll: true })
-        })
-      }
     }
   }, [mode, player, setPanel])
 
@@ -223,6 +204,7 @@ function AdventureDialog({ t, locale, mode, sound, support, openCamera, onClose 
             locale={locale}
             support={support}
             openCamera={camera}
+            map={map && { ...map, leave: exit }}
           />
         </div>
       </div>

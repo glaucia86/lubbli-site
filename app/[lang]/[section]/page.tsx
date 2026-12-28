@@ -2,6 +2,7 @@ import { Cancel } from '../../../components/cancel'
 import { notFound } from 'next/navigation'
 import { Story } from '../../../components/creator'
 import { Privacy } from '../../../components/privacy'
+import { World } from '../../../components/world'
 import { sections, type Section } from '../../../content'
 import { pageMetadata } from '../../document'
 import { localized } from '../locales'
@@ -33,6 +34,7 @@ export default async function LocalizedPage(route: Route) {
   const { locale, page } = await resolvePage(route)
   if (page === 'family') return <Activity initialLocale={locale} />
   if (page === 'story') return <Story locale={locale} />
+  if (page === 'play') return <World initialLocale={locale} />
   if (page === 'cancel') return <Cancel locale={locale} />
   return <Privacy locale={locale} />
 }

@@ -3,7 +3,7 @@ import type { Locale } from '../content'
 import { Icon } from './art'
 import './hiding-place.css'
 
-const copy = {
+export const hidingCopy = {
   en: {
     sample: 'Illustration of a planned lesson',
     scene: 'Setting',
@@ -75,10 +75,10 @@ const copy = {
   },
 }
 
-type Position = 'in' | 'on'
+export type Position = 'in' | 'on'
 type Scene = ReturnType<typeof import('../scene/hiding-place').makeHidingPlace>
 
-function Box({ position }: { position: Position }) {
+export function Box({ position }: { position: Position }) {
   const canvas = useRef<HTMLCanvasElement>(null)
   const toy = useRef<Scene>(undefined)
   const latest = useRef(position)
@@ -186,7 +186,7 @@ const skillIcons = [
   <Icon key="swap" name="replay" />,
 ]
 
-function Where({ position }: { position: Position }) {
+export function Where({ position }: { position: Position }) {
   return (
     <svg width="34" height="30" viewBox="0 0 34 30" aria-hidden="true" fill="none">
       <path d="M4 16L8 10H26L30 16V26H4Z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
@@ -199,8 +199,59 @@ function Where({ position }: { position: Position }) {
   )
 }
 
+export function Setting({ scene }: { scene: 'island' | 'table' }) {
+  return (
+    <svg className="hiding-setting" viewBox="0 0 440 228" preserveAspectRatio="xMidYMid slice">
+      {scene === 'island' ? (
+        <>
+          <g fill="white" opacity=".82">
+            <path d="M30 62a16 16 0 0 1 15-16 22 22 0 0 1 44-1 15 15 0 0 1 20 17Z" />
+            <path d="M298 45a16 16 0 0 1 17-11 19 19 0 0 1 37 1 12 12 0 0 1 18 10Z" />
+          </g>
+          <path d="M0 144Q78 68 155 128T316 122Q390 60 440 128V228H0Z" fill="#68cbab" />
+          <path d="M0 150Q45 111 160 147T327 138T440 149V228H0Z" fill="#c7ed7e" />
+          <path d="M0 187Q220 133 440 186V228H0Z" fill="#96d464" />
+          {[25, 88, 344, 386].map((x, i) => (
+            <g key={x} transform={'translate(' + x + ' ' + (i % 2 ? 196 : 167) + ')'}>
+              <path d="M0 17Q-14-4-17 11Q-16 17 0 17Q15-8 18 9Q16 18 0 17" fill="#3baf69" />
+              <path
+                d="M0-5C-9-19-15-2-6 1C-19 7-7 18 0 7C10 19 18 3 7 0C19-10 4-15 0-5"
+                fill={i % 2 ? '#fffaf0' : '#ff8191'}
+              />
+              <circle r="5" fill="#ffbe21" />
+            </g>
+          ))}
+        </>
+      ) : (
+        <>
+          <path d="M0 0h440v228H0Z" fill="#ffecce" />
+          <path d="M0 76H440V228H0Z" fill="#efb575" />
+          <path
+            d="M0 123H440M0 195H440M70 76L28 228M371 76L422 228M200 76L204 228"
+            stroke="#d99960"
+            strokeWidth="3"
+          />
+          <path
+            d="M74 57V27H106M334 27H366V57M366 170V200H334M106 200H74V170"
+            fill="none"
+            stroke="white"
+            strokeLinecap="round"
+            strokeWidth="6"
+          />
+        </>
+      )}
+      <path
+        d="M86 108V90M77 99H95M328 95V85M323 90H333"
+        stroke="#fff9cd"
+        strokeWidth="5"
+        strokeLinecap="round"
+      />
+    </svg>
+  )
+}
+
 export function HidingPlace({ locale }: { locale: Locale }) {
-  const t = copy[locale]
+  const t = hidingCopy[locale]
   const [scene, setScene] = useState<'island' | 'table'>('island')
   const [word, setWord] = useState<Position>('in')
   const [clue, setClue] = useState(false)
@@ -224,52 +275,7 @@ export function HidingPlace({ locale }: { locale: Locale }) {
           ))}
         </div>
         <div className="hiding-landscape" aria-hidden="true">
-          <svg className="hiding-setting" viewBox="0 0 440 228" preserveAspectRatio="xMidYMid slice">
-            {scene === 'island' ? (
-              <>
-                <g fill="white" opacity=".82">
-                  <path d="M30 62a16 16 0 0 1 15-16 22 22 0 0 1 44-1 15 15 0 0 1 20 17Z" />
-                  <path d="M298 45a16 16 0 0 1 17-11 19 19 0 0 1 37 1 12 12 0 0 1 18 10Z" />
-                </g>
-                <path d="M0 144Q78 68 155 128T316 122Q390 60 440 128V228H0Z" fill="#68cbab" />
-                <path d="M0 150Q45 111 160 147T327 138T440 149V228H0Z" fill="#c7ed7e" />
-                <path d="M0 187Q220 133 440 186V228H0Z" fill="#96d464" />
-                {[25, 88, 344, 386].map((x, i) => (
-                  <g key={x} transform={'translate(' + x + ' ' + (i % 2 ? 196 : 167) + ')'}>
-                    <path d="M0 17Q-14-4-17 11Q-16 17 0 17Q15-8 18 9Q16 18 0 17" fill="#3baf69" />
-                    <path
-                      d="M0-5C-9-19-15-2-6 1C-19 7-7 18 0 7C10 19 18 3 7 0C19-10 4-15 0-5"
-                      fill={i % 2 ? '#fffaf0' : '#ff8191'}
-                    />
-                    <circle r="5" fill="#ffbe21" />
-                  </g>
-                ))}
-              </>
-            ) : (
-              <>
-                <path d="M0 0h440v228H0Z" fill="#ffecce" />
-                <path d="M0 76H440V228H0Z" fill="#efb575" />
-                <path
-                  d="M0 123H440M0 195H440M70 76L28 228M371 76L422 228M200 76L204 228"
-                  stroke="#d99960"
-                  strokeWidth="3"
-                />
-                <path
-                  d="M74 57V27H106M334 27H366V57M366 170V200H334M106 200H74V170"
-                  fill="none"
-                  stroke="white"
-                  strokeLinecap="round"
-                  strokeWidth="6"
-                />
-              </>
-            )}
-            <path
-              d="M86 108V90M77 99H95M328 95V85M323 90H333"
-              stroke="#fff9cd"
-              strokeWidth="5"
-              strokeLinecap="round"
-            />
-          </svg>
+          <Setting scene={scene} />
           <Box position={word} />
         </div>
         <div className="hiding-prompt">{scene === 'table' ? t.camera : t.word}</div>
