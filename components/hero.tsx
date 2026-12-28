@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import type { View } from '../scene/view'
 import { asset, playUrl, type Copy, type Locale } from '../content'
 import { Icon, wave } from './art'
+import { Title } from './brand'
 import { launchForms, stores } from './launch-config'
 import { launchCopy } from './launch-copy'
 import { StoreLinks } from './launch'
@@ -179,7 +180,7 @@ export function Hero({
       }}
     >
       <div className="headline">
-        <h1>{t.front.h1}</h1>
+        <Title lines={t.front.h1} />
         <p>{t.front.subtitle}</p>
       </div>
       <div className="hero-scene">

@@ -175,7 +175,7 @@
     "where": "¿A dónde va {name} ahora?"
   },
   "front": {
-    "h1": "Inglés para niños con un dinosaurio en tu mesa",
+    "h1": ["Aprende inglés", "con"],
     "subtitle": "Tu peque elige una palabra y el dinosaurio hace la acción. En la pantalla o en tu mesa, con realidad aumentada. De 3 a 10 años.",
     "play": "Jugar",
     "see": "Verlo en mi mesa",
