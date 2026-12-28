@@ -128,9 +128,11 @@ test('landing reveals the family table and shows adults the next step towards th
   }
 })
 
-test('the About page opens the game directly and Back returns to the home page', async ({ page }) => {
+test('the creator’s story opens the game directly and Back returns to the home page', async ({
+  page,
+}) => {
   await page.goto('pt-br/sobre/')
-  await page.locator('.creator-start .btn').click()
+  await page.locator('.story-actions .btn').click()
   const stage = page.locator('#stage')
   await expect(stage).toHaveAttribute('data-mode', 'puddle')
   await expect(stage).toHaveAttribute('data-step', 'turn')

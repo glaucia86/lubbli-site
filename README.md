@@ -74,7 +74,7 @@ On tablets, turn the screen sideways to see the story and controls next to the c
   <a href="docs/tablet-landscape.png"><img src="docs/tablet-landscape.png" alt="Landscape tablet with the controls and the animated scene side by side" width="65%"></a>
 </p>
 
-The [About Lubbli](https://lubbli.com/en/about/) page includes a three-page picture book, how the adventures are made and a short card on who created it.
+The [creator’s story](https://lubbli.com/en/about/) includes a three-page picture book and a look at the engineering behind the preview.
 
 **Listen together.** Music starts only when you turn it on with the music button in any header. *Hello Grove* is the first track. The 1 minute 59 second instrumental loops, softens while Tess or the dinosaur speaks and pauses during the adventure, in AR and in a hidden tab. If a browser blocks autoplay on your next visit, the music waits for a tap, click or key press. When browser storage is available, the site remembers whether you turned on the music or muted the game on this device and keeps the track and playback position for the current tab session.
 

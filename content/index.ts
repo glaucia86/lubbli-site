@@ -39,7 +39,7 @@ export function pageInfo(locale: Locale, page: 'home' | Section) {
       description: t.activity.description,
       path: activityUrl,
     },
-    story: { title: t.about + ' · ' + t.creditsLine, description: t.story.meta, path: storyUrl },
+    story: { title: t.origin + ' · Glaucia Lemos', description: t.story.meta, path: storyUrl },
     cancel: {
       title: cancel[locale].title + ' · Lubbli',
       description: cancel[locale].intro,

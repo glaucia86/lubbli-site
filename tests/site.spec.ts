@@ -74,7 +74,7 @@ test('localized activity and creator URLs work without losing the parent’s pla
       'https://lubbli.com/' + story,
     )
     await expect(page.locator('h1 .wordmark')).toBeVisible()
-    await expect(page).toHaveTitle(copies[lang].about + ' · ' + copies[lang].creditsLine)
+    await expect(page).toHaveTitle(/Glaucia Lemos/)
     await expectPageFits(page)
     await page.locator('.creator .btn').click()
     await expect(page.locator('#stage')).toBeVisible()

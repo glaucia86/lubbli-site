@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test'
-import { copies, home, locales, storyUrl } from '../content'
+import { activityUrl, copies, locales, storyUrl } from '../content'
 
-test('the About page puts the app first and introduces its creator briefly in each language', async ({
+test('the creator’s story connects language learning and applied AI in each language', async ({
   page,
   isMobile,
 }) => {
@@ -10,25 +10,39 @@ test('the About page puts the app first and introduces its creator briefly in ea
   for (const lang of locales) {
     const t = copies[lang]
     await page.goto(storyUrl(lang))
+    await expect(page.locator('.creator-start')).toContainText('Carmen Sandiego')
+    await expect(page.locator('.creator-start')).toContainText(/gamifi/i)
     await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', t.story.meta)
-    await expect(page.locator('h1 .wordmark')).toBeVisible()
-    await expect(page.locator('.creator-start .btn')).toHaveAttribute('href', home(lang) + '#play')
-    const method = page.getByRole('region', { name: t.story.method })
-    await expect(method.getByRole('listitem')).toHaveCount(3)
-    await expect(method).toContainText('Cambridge English')
-    const creator = page.getByRole('region', { name: t.story.creator })
-    await expect(creator).toContainText('Glaucia Lemos')
-    await expect(creator).toContainText('Microsoft')
-    await expect(creator.getByRole('link', { name: t.story.linkedin })).toHaveAttribute(
+    await page.getByRole('link', { name: t.story.projects }).press('Enter')
+    await expect(page).toHaveURL(/#engineering$/)
+    const profile = page.getByRole('region', { name: 'Applied AI Engineer' })
+    await expect(profile.locator('h2')).toBeInViewport()
+    await expect(profile.getByRole('link', { name: t.activity.contact })).toHaveAttribute(
       'href',
       'https://www.linkedin.com/in/glaucialemos/',
     )
-    await expect(creator.getByRole('link', { name: t.story.profile })).toHaveAttribute(
+    await expect(page.locator('footer a[href*="linkedin.com"]')).toHaveCount(0)
+    await expect(profile).not.toContainText('Principal Software Engineer')
+    await expect(profile).toContainText('Microsoft')
+    await expect(profile).toContainText(t.story.leadership)
+    await expect(profile).toContainText('Model Context Protocol (MCP)')
+    await expect(profile.getByTitle(/WebXR/)).toHaveAttribute(
       'href',
-      `https://glaucialemos.dev/${lang.slice(0, 2)}/projetos`,
+      'https://github.com/glaucia86/lubbli-site',
     )
-    await expect(page.locator('a[href*="linkedin.com"]')).toHaveCount(1)
-    await expect(page.locator('main')).not.toContainText(/Applied AI|MCP|RAG|LangChain/)
+    await expect(profile.getByRole('link', { name: /Sabor da Maria/ })).toHaveAttribute(
+      'href',
+      'https://github.com/glaucia86/sabor-da-maria-hermes-agent',
+    )
+    await expect(profile.getByRole('link', { name: t.story.search })).toHaveAttribute(
+      'href',
+      'https://github.com/glaucia86/rag-search-ingestion-langchainjs-gemini',
+    )
+    await expect(profile).toContainText('Salim Laimeche')
+    await expect(profile.getByTitle(/Building Agentic AI Apps/)).toHaveAttribute(
+      'href',
+      /^https:\/\/www\.packtpub\.com\/.*9781806700936$/,
+    )
     await expect(page.locator('.note-quote')).toContainText(t.quote)
     await expect(page.locator('body')).not.toContainText(/\bLubbli\b/, { useInnerText: true })
     await page.locator('.story-open').press('Enter')
@@ -51,5 +65,6 @@ test('the About page puts the app first and introduces its creator briefly in ea
     await next.press('Enter')
     await prev.press('Enter')
     await expect(page.locator('#book-text h3')).toHaveText(t.story.pages[0][0])
+    await expect(page.locator('.story-actions .forward')).toHaveAttribute('href', activityUrl(lang))
   }
 })
