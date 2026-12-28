@@ -116,6 +116,12 @@ for (const [url, locale, inside, above] of [
       await page.goto(url)
       const activity = page.locator('#hiding-place')
       await expect(activity).toHaveCount(0)
+      // The course opens once the page has read its address. A hidden button can't take the key.
+      await expect(page.locator('.lesson-sample')).toBeVisible()
+      // Let the page draw once. No one presses Enter before the first frame.
+      await page.evaluate(
+        () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))),
+      )
       await page.locator('.lesson-sample').press('Enter')
       await expect(page.locator('.lesson-picker button').nth(1)).toHaveAttribute('aria-pressed', 'true')
       await expect(page.locator('.lesson-picker button').nth(1)).toBeFocused()

@@ -29,10 +29,11 @@ test('six games earn six stars by keyboard, with no tracking, offers or sensors'
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await withoutWebGL(page)
   await page.addInitScript(() => {
-    navigator.mediaDevices.getUserMedia = async () => {
-      document.documentElement.dataset.sensor = 'camera'
-      throw new Error('Unexpected camera access')
-    }
+    if (navigator.mediaDevices)
+      navigator.mediaDevices.getUserMedia = async () => {
+        document.documentElement.dataset.sensor = 'camera'
+        throw new Error('Unexpected camera access')
+      }
     const sessions: string[] = []
     Object.defineProperty(window, 'arSessions', { value: sessions })
     Object.defineProperty(navigator, 'xr', {
