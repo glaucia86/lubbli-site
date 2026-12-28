@@ -38,7 +38,7 @@ export function WebAR({
   onActive,
   bare = false,
 }: {
-  ref: Ref<Camera>
+  ref?: Ref<Camera>
   support: Support
   t: Copy
   locale: Locale
@@ -74,8 +74,7 @@ export function WebAR({
     }
   }, [])
 
-  // Wait for the button to be enabled again. Closing a game also steps back in the history,
-  // which can clear focus and restore an earlier scroll position.
+  // Wait for the button to be enabled again. Leaving a session can also clear the focus.
   useEffect(() => {
     const target = back.current
     if (!target || (state !== 'idle' && state !== 'error')) return
@@ -89,10 +88,9 @@ export function WebAR({
       )
     focus()
     restore()
-    if (history.state?.lubbliGame) window.addEventListener('popstate', restore, { once: true })
   }, [state])
 
-  // Resolves to false if the camera never opened, so the caller can carry on without it.
+  // Resolves to false if the camera was refused or could not track a table.
   async function start(from: HTMLElement | null = startButton.current) {
     if (!navigator.xr || !overlay.current || state === 'starting' || session.current) return false
     back.current = from
@@ -110,8 +108,6 @@ export function WebAR({
       if (current) onActive(false)
       setPanel(null)
       setState(failed ? 'error' : 'idle')
-      // A session that breaks after opening leads to its message. Otherwise, return to the starting point.
-      if (failed && current) back.current = startButton.current
     }
     try {
       // Keep the browser gesture intact until the adult has answered the prompt.
@@ -145,7 +141,7 @@ export function WebAR({
       failed = true
       if (current) await current.end().catch(() => {})
       finish()
-      return !!current
+      return false
     }
   }
   useImperativeHandle(ref, () => ({ start }))

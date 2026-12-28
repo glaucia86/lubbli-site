@@ -1,4 +1,4 @@
-import { home, asset, copies, type Locale } from '../content'
+import { asset, copies, stopUrl, type Locale } from '../content'
 import { Icon } from './art'
 import { stores, launchForms } from './launch-config'
 import { launchCopy } from './launch-copy'
@@ -26,7 +26,7 @@ export function FamilyGuide({ locale }: { locale: Locale }) {
   const copy = guide[locale]
   const t = copies[locale]
   const launch = launchCopy[locale]
-  const href = stores.android ?? (launchForms ? '#launch' : home(locale) + '#family')
+  const href = stores.android ?? (launchForms ? '#launch' : stopUrl(locale, 'water'))
   return (
     <section id="family-guide" aria-labelledby="guide-heading">
       <div className="guide-cover">

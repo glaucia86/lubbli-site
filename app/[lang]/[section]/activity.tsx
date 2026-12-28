@@ -8,6 +8,7 @@ import {
   contactEmail,
   home,
   copies,
+  stopUrl,
   type Locale,
 } from '../../../content'
 import { usePageLanguage } from '../../../components/use-page-language'
@@ -220,7 +221,7 @@ export function Activity({ initialLocale }: { initialLocale: Locale }) {
           <div className="family-lead">
             <h2 id="actions">{t.actions}</h2>
             <p>{family.lead}</p>
-            <a className="family-lessons" href={home(locale) + '#family'}>
+            <a className="family-lessons" href={stopUrl(locale, 'water')}>
               <Icon name="water" />
               {copies[locale].playCups}
               <Icon name="next" />

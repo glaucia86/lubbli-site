@@ -9,6 +9,7 @@ import {
   activityUrl,
   cancelUrl,
   playUrl,
+  stopUrl,
   privacyUrl,
   type Locale,
 } from '../content'
@@ -64,7 +65,6 @@ export function Footer({
           </div>
           <div>
             <h3>{t.discover}</h3>
-            <a href={root + '#how'}>{t.how}</a>
             <a href={root + '#demo'}>{t.ar}</a>
             <a href={playUrl(locale)}>{t.mapTitle}</a>
             <a href={(family ? '' : activityUrl(locale)) + '#lessons'}>{t.lessons}</a>
@@ -72,7 +72,7 @@ export function Footer({
           </div>
           <div>
             <h3>{t.family}</h3>
-            <a href={root + '#family'}>{t.home}</a>
+            <a href={stopUrl(locale, 'water')}>{t.prompt}</a>
             <a href={family ? '#top' : activityUrl(locale)}>{t.parentCta}</a>
             <a href={(family ? '' : activityUrl(locale)) + '#parent-hub'}>Parent Hub</a>
             <a href={(family ? '' : activityUrl(locale)) + '#plans'}>{t.plansLabel}</a>

@@ -89,6 +89,8 @@ test('direct links keep the game printable and language changes preserve the ret
       '#print',
       '#plans',
       '#family-guide',
+      '#lessons',
+      '#faq',
       '#parent-hub',
       '#contact',
       'footer',

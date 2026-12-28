@@ -164,8 +164,6 @@ export function World({ initialLocale }: { initialLocale: Locale }) {
           sound={sound}
           mode={adventure}
           open
-          support="none"
-          openCamera={async () => false}
           onClose={close}
           onStep={(step: Step) => {
             if (step === (adventure === 'puddle' ? 'finish' : 'dance')) game.onDone()

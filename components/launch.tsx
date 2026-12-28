@@ -244,7 +244,9 @@ function LaunchSignup({
           </label>
         ))}
       </fieldset>
-      <p id="launch-retention">{t.retention}</p>
+      <p id="launch-retention">
+        {short ? <a href={privacyUrl(language) + '#email'}>{t.privacy}</a> : t.retention}
+      </p>
       <label className="draft-consent">
         <input type="checkbox" name="OPT_IN" value="1" required aria-describedby="launch-retention" />
         {t.consent}
@@ -460,18 +462,20 @@ export function Launch({ locale, forFamily = false }: { locale: Locale; forFamil
               text={stores.android || stores.iphone ? t.shareLive : t.shareText}
             />
             {!signup && (
-              <a className="release-info" id="join" href={activityUrl(locale) + '#launch'}>
-                {launchForms ? t.notify : t.details} <span aria-hidden="true">→</span>
-              </a>
+              <>
+                <a className="release-info" id="join" href={activityUrl(locale) + '#launch'}>
+                  {launchForms ? t.notify : t.details} <span aria-hidden="true">→</span>
+                </a>
+                <a href="#site-privacy" className="privacy-btn">
+                  {copies[locale].privacyLink}
+                </a>
+              </>
             )}
             {stores.android && (
               <a className="release-info" href={activityUrl(locale) + '#play-at-home'}>
                 {t.keep}
               </a>
             )}
-            <a href="#site-privacy" className="privacy-btn">
-              {copies[locale].privacyLink}
-            </a>
           </div>
         )}
         {(forFamily || preview) && <Alerts key={locale} locale={locale} preview={preview} />}

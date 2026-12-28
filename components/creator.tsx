@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { asset, copies, home, activityUrl, type Locale } from '../content'
+import { asset, copies, home, activityUrl, stopUrl, type Locale } from '../content'
 import { branded } from './brand'
 import { Icon, wave } from './art'
 import { Footer } from './story'
@@ -226,7 +226,7 @@ export function Story({ locale }: { locale: Locale }) {
             <div className="note-letter">
               <h2>{t.story.heading}</h2>
               <p>{t.story.letter}</p>
-              <a className="forward" href={home(locale) + '#family'}>
+              <a className="forward" href={stopUrl(locale, 'water')}>
                 <Icon name="play" />
                 {t.playCups}
               </a>
@@ -240,7 +240,7 @@ export function Story({ locale }: { locale: Locale }) {
         </section>
         <Engineering locale={locale} />
         <div className="story-actions wrap">
-          <a className="btn" href={home(locale) + '#play'}>
+          <a className="btn" href={stopUrl(locale, 'jump')}>
             <Icon name="play" />
             {t.cta}
           </a>

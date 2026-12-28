@@ -15,7 +15,7 @@ test('the family shortcut works before playing and keeps the app invitation sepa
   await expect(guide).toBeInViewport()
   await expect(guide.locator('a.btn')).toHaveAttribute(
     'href',
-    /(?:pt-br\/#family|#launch|^https:\/\/play\.google\.com\/store\/apps\/details\?id=.+)$/,
+    /(?:pt-br\/jogar\/#water|#launch|^https:\/\/play\.google\.com\/store\/apps\/details\?id=.+)$/,
   )
   await expect(guide.locator('nav a')).toHaveCount(3)
   for (const area of ['play-at-home', 'parent-hub', 'plans']) {
@@ -35,8 +35,7 @@ for (const locale of locales) {
     'parents can explore the FAQ by keyboard and find the right language · ' + locale,
     async ({ page }) => {
       const copy = copies[locale]
-      await page.goto(home(locale) + '#faq')
-      await expect(page.locator('#motion')).toHaveAttribute('aria-label', copy.resumeScene)
+      await page.goto(activityUrl(locale) + '#faq')
       const groups = page.locator('.faq-topics button')
       const answers = page.locator('#faq-answers details')
       await expect(groups).toHaveText(copy.faqTopics)
@@ -53,11 +52,8 @@ for (const locale of locales) {
         } else if (index === 1) {
           await expect(answer).toContainText(/Android.*Jump!.*Dance!.*Hello!/)
         } else {
-          await expect(answer.locator('a')).toHaveAttribute('href', activityUrl(locale) + '#plans')
-          await expect(answers.nth(2).locator('a')).toHaveAttribute(
-            'href',
-            activityUrl(locale) + '#parent-hub',
-          )
+          await expect(answer.locator('a')).toHaveAttribute('href', '#plans')
+          await expect(answers.nth(2).locator('a')).toHaveAttribute('href', '#parent-hub')
         }
       }
       await expect(page.locator('body')).not.toContainText('R$')

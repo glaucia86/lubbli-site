@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import {
   activityUrl,
   asset,
@@ -25,7 +25,7 @@ import { Questions } from './questions'
 import { useSound } from './sound'
 import { Footer } from './story'
 import { usePageLanguage } from './use-page-language'
-import { useARSupport, WebAR, type Camera } from './web-ar'
+import { useARSupport, WebAR } from './web-ar'
 import { WorldMap } from './world-map'
 import './home.css'
 
@@ -64,7 +64,6 @@ export function Home({ initialLocale }: { initialLocale: Locale }) {
   const [demo, setDemo] = useState(false)
   const [ar, setAR] = useState(false)
   const support = useARSupport()
-  const camera = useRef<Camera>(null)
   const sound = useSound()
   const { rest } = sound
   const t = copies[locale]
@@ -86,12 +85,6 @@ export function Home({ initialLocale }: { initialLocale: Locale }) {
     window.addEventListener('hashchange', follow)
     return () => window.removeEventListener('hashchange', follow)
   }, [initialLocale])
-  function changeAR(active: boolean) {
-    setAR(active)
-    if (active) setDemo(false)
-    // Drop the history entry of a game that continued on the table, once the camera is closed.
-    else if (history.state?.lubbliGame) history.back()
-  }
   return (
     <>
       <Header t={t} locale={locale} change={change} sound={sound} />
@@ -135,13 +128,12 @@ export function Home({ initialLocale }: { initialLocale: Locale }) {
               <h2>{t.arHeading}</h2>
               <p>{t.arStory}</p>
               <WebAR
-                ref={camera}
                 support={support}
                 t={t}
                 locale={locale}
                 sound={sound}
                 openDemo={() => setDemo(true)}
-                onActive={changeAR}
+                onActive={setAR}
               />
             </div>
           </div>
@@ -164,8 +156,6 @@ export function Home({ initialLocale }: { initialLocale: Locale }) {
         sound={sound}
         open={demo}
         mode="stage"
-        support={support}
-        openCamera={async (from) => (await camera.current?.start(from)) ?? false}
         onClose={() => setDemo(false)}
         locale={locale}
       />

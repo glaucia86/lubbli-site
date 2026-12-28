@@ -210,7 +210,7 @@ test('every stop stays in view with room for a finger in both orientations', asy
 
 test('changing languages keeps the stars and the shareable address', async ({ page, request }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  await page.goto('en/#journey')
+  await page.goto('en/#how')
   await page.locator('#open-map').click()
   await expect(page).toHaveURL('en/play/')
   await page.locator('.world-stop').nth(5).click()

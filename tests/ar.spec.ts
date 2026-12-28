@@ -1,47 +1,42 @@
 import { expect, test } from '@playwright/test'
-import { copies } from '../content'
+import { activityUrl, copies, home } from '../content'
 
 const { en } = copies
 
 test.use({ reducedMotion: 'reduce' })
 
-for (const [lang, path, sizeGesture, moveGesture, speech] of [
-  ['en', 'en/', 'two fingers', 'one finger', 'Speech recognition'],
-  ['pt-BR', 'pt-br/', 'dois dedos', 'um dedo', 'reconhecimento de fala'],
-  ['es', 'es/', 'dos dedos', 'un dedo', 'reconocimiento de voz'],
+for (const [lang, speech] of [
+  ['en', 'Speech recognition'],
+  ['pt-BR', 'reconhecimento de fala'],
+  ['es', 'reconocimiento de voz'],
 ] as const) {
-  test(`the Android test update is separate from the web controls in ${lang}`, async ({ page }) => {
+  test(`the AR section offers only what this browser can do, and questions lead to a game in ${lang}`, async ({
+    page,
+  }) => {
     const t = copies[lang]
     await page.addInitScript(() => {
       Object.defineProperty(navigator, 'xr', { value: undefined })
     })
-    await page.goto(path + '#demo')
+    await page.goto(home(lang) + '#demo')
     const demo = page.locator('#demo')
-    const web = demo.getByRole('group', { name: t.arWebTitle })
-    const update = demo.getByRole('complementary', { name: t.arAppTitle })
     await expect(page.locator('html')).toHaveAttribute('lang', lang)
     await expect(demo.getByRole('heading', { level: 2 })).toHaveText(t.arHeading)
     await expect(demo.locator('figcaption')).toHaveText(t.arCaption)
-    await expect(web).toContainText('Jump!')
-    await expect(web).toContainText('Dance!')
-    await expect(web).not.toContainText(/Android|Spin!|fingers?|dedos?/i)
-    await expect(web.getByRole('button', { name: t.noCamera })).toBeVisible()
-    await expect(update).toContainText('Android')
-    await expect(update).toContainText(sizeGesture)
-    await expect(update).toContainText(moveGesture)
-    await expect(update.locator('button, a, input')).toHaveCount(0)
-    await expect(update.locator('img[alt="Lubbli"]')).toHaveAttribute('src', /lubbli\.svg$/)
-    const bottom = await web.evaluate((el) => el.getBoundingClientRect().bottom)
-    expect(await update.evaluate((el) => el.getBoundingClientRect().top)).toBeGreaterThan(bottom)
+    await expect(demo.getByRole('button', { name: t.noCamera })).toBeVisible()
+    await expect(demo.locator('#start-ar')).toHaveCount(0)
+    await expect(demo).not.toContainText(/Spin!|R\$/)
 
     const faq = page.locator('#faq')
+    await expect(faq.locator('#faq-answers details')).toHaveCount(6)
     await faq.locator('summary').filter({ hasText: t.q2 }).press('Enter')
     await expect(faq.getByText(t.a2)).toBeVisible()
     await expect(faq.getByText(t.a2)).toContainText(speech)
+    await faq.locator('#all-questions').press('Enter')
+    await expect(page).toHaveURL(activityUrl(lang) + '#faq')
     await faq.locator('summary').filter({ hasText: t.q5 }).press('Enter')
     await faq.getByRole('link', { name: t.playCups }).press('Enter')
-    await expect(page).toHaveURL(/#family$/)
     await expect(page.locator('.picnic')).toBeVisible()
+    await expect(page.locator('html')).toHaveAttribute('lang', lang)
   })
 }
 

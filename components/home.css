@@ -92,8 +92,17 @@
   .hero .headline h1 {
     font-size: clamp(22px, min(7.9cqw, 3.9cqh), 38px);
   }
+  /* The title, the whole island and the bar share one screen. */
+  #how.sea {
+    gap: 12px;
+    padding-block-start: 28px;
+  }
+  .map-intro p {
+    margin-top: 6px;
+    line-height: 1.35;
+  }
   #how .world-map {
-    height: min(100cqw / 0.55, 80cqh);
+    height: min(100cqw / 0.55, max(65cqh, 420px));
   }
   #family #parent-teaser > svg {
     display: none;

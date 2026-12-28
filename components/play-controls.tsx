@@ -1,12 +1,9 @@
-import { useEffect, useRef, type MouseEvent } from 'react'
-import { activityUrl, asset, type Copy, type Locale } from '../content'
+import { useEffect, useRef } from 'react'
+import type { Copy, Locale } from '../content'
 import { Icon } from './art'
 import { type Adventure, type Mode } from './adventure'
-import { launchForms, stores } from './launch-config'
-import { launchCopy } from './launch-copy'
 import { playCopy } from './play-copy'
 import type { Sound } from './sound'
-import type { Support } from './web-ar'
 import './play.css'
 
 type Controls = {
@@ -14,8 +11,6 @@ type Controls = {
   mode: Mode
   t: Copy
   locale: Locale
-  support?: Support
-  openCamera?: () => void
   // On the map, a finished game leads back to it, without links for parents.
   map?: { label: string; earned: boolean; leave: () => void }
 }
@@ -106,30 +101,18 @@ export function Star({ game, locale }: Pick<Controls, 'game' | 'locale'>) {
   )
 }
 
-export function PlayButtons({ game, mode, t, locale, support, openCamera, map }: Controls) {
+export function PlayButtons({ game, mode, t, locale, map }: Controls) {
   const { step, panel, player, setPanel } = game
   const copy = playCopy[locale]
   const controls = useRef<HTMLDivElement>(null)
   const landed = step === 'finish' || step === 'again'
   const ready = step === 'turn' || landed
-  const app = map
-    ? undefined
-    : stores.android
-      ? { href: stores.android, label: launchCopy[locale].tryFree }
-      : launchForms && { href: activityUrl(locale) + '#launch', label: launchCopy[locale].notify }
   const toMap = map && (
     <button type="button" className="play-second" id="to-map" onClick={map.leave}>
       <Icon name="star" />
       {map.label}
     </button>
   )
-  // Drop the game's own history entry, so Back returns to the page and not to a closed dialog.
-  function leave(e: MouseEvent<HTMLAnchorElement>) {
-    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
-    e.preventDefault()
-    player.stop()
-    location.replace(e.currentTarget.href)
-  }
   useEffect(() => {
     if (panel || ready)
       controls.current?.querySelector<HTMLElement>('button, a')?.focus({ preventScroll: true })
@@ -204,34 +187,7 @@ export function PlayButtons({ game, mode, t, locale, support, openCamera, map }:
           <div className="play-next">
             {landed && (
               <>
-                {toMap ??
-                  (support === 'webxr' ? (
-                    <button type="button" className="play-second" id="open-camera" onClick={openCamera}>
-                      <Icon name="table" />
-                      {copy.camera}
-                    </button>
-                  ) : support === 'quick-look' ? (
-                    <a
-                      className="play-second quick-look"
-                      id="open-camera"
-                      rel="ar"
-                      href={asset('lubbli.usdz')}
-                      data-label={copy.camera}
-                      aria-label={copy.camera}
-                    >
-                      <img src={asset('pair.webp')} alt="" width="30" height="30" />
-                    </a>
-                  ) : (
-                    <a
-                      className="play-second"
-                      href={activityUrl(locale) + '#play-at-home'}
-                      id="at-home"
-                      onClick={leave}
-                    >
-                      {copy.atHome}
-                      <span className="play-forward">{backArrow}</span>
-                    </a>
-                  ))}
+                {toMap}
                 <button className="play-link" id="repeat" onClick={() => player.start('puddle')}>
                   <Icon name="replay" />
                   {copy.repeat}
@@ -239,16 +195,6 @@ export function PlayButtons({ game, mode, t, locale, support, openCamera, map }:
               </>
             )}
           </div>
-          {app && (
-            <div className="play-app">
-              {landed && (
-                <a className="play-link" id="get-app" href={app.href} onClick={leave}>
-                  {app.label}
-                  <span className="play-forward">{backArrow}</span>
-                </a>
-              )}
-            </div>
-          )}
         </>
       )}
     </div>

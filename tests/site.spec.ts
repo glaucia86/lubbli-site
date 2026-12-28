@@ -1,7 +1,7 @@
 import { expect, test as base, type Page } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
-import { activityUrl, copies, home, locales, pageInfo, shareImage } from '../content'
+import { activityUrl, copies, home, locales, pageInfo, playUrl, shareImage } from '../content'
 
 const test = base.extend({
   page: async ({ page, baseURL }, use) => {
@@ -55,13 +55,21 @@ test('localized activity and creator URLs work without losing the parent’s pla
       'href',
       'https://lubbli.com/' + file,
     )
-    await expect(page.locator('h1 img[alt="Lubbli"]')).toHaveAttribute('src', '/assets/lubbli.svg')
+    await expect(page.locator('h1')).toHaveText(copies[lang].front.h1)
+    await expect(page.locator('.nav img[alt="Lubbli"]')).toHaveAttribute('src', '/assets/lubbli.svg')
     await expect(page.locator('body')).not.toContainText(/\bLubbli\b/, { useInnerText: true })
     await expectPageFits(page)
     await expect(page.locator('.release-email h3')).toContainText(/e-?mail|correo/i)
-    await expect(page.locator('#launch input, #launch iframe')).toHaveCount(0)
-    await page.locator('#join').click()
-    await expect(page).toHaveURL(activityUrl(lang) + '#launch')
+    await expect(page.locator('#launch iframe')).toHaveCount(0)
+    // With signups open, the home page has the form. Otherwise it links to how the alert works.
+    if (await page.locator('#launch form').count()) {
+      await expect(page.locator('#launch input[type=email]')).toBeVisible()
+      await page.goto(activityUrl(lang) + '#launch')
+    } else {
+      await expect(page.locator('#launch input')).toHaveCount(0)
+      await page.locator('#join').click()
+      await expect(page).toHaveURL(activityUrl(lang) + '#launch')
+    }
     await expect(page.locator('.family .wordmark').first()).toBeVisible()
     await page.locator('#back').click()
     await expect(page).toHaveURL(file + '#launch')
@@ -80,6 +88,8 @@ test('localized activity and creator URLs work without losing the parent’s pla
     await expect(page.locator('#stage')).toBeVisible()
     await page.goBack()
     await expect(page.locator('#stage')).toBeHidden()
+    await expect(page).toHaveURL(playUrl(lang))
+    await page.locator('.world-bar .brand').click()
     await expect(page).toHaveURL(file)
   }
   await page.goto('en/about/')
@@ -179,7 +189,7 @@ test('the adventure, AR link and app status fit above a touch navigation bar', a
     await page.setViewportSize({ width, height })
     await expectPageFits(page)
     await expect(dock).toBeInViewport({ ratio: 1 })
-    for (const target of [page.locator('#play-puddle'), ar, status]) {
+    for (const target of [page.locator('#play-map'), ar, status]) {
       await expect(target).toBeInViewport({ ratio: 1 })
       const box = (await target.boundingBox())!
       expect(box.y + box.height).toBeLessThanOrEqual((await dock.boundingBox())!.y)
@@ -192,17 +202,17 @@ test('the adventure, AR link and app status fit above a touch navigation bar', a
   await page.goto('pt-br/')
   await ar.tap()
   await expect(page.locator('#webar')).toBeInViewport()
-  for (const id of ['how', 'journey', 'demo', 'family', 'top']) {
+  for (const id of ['how', 'demo', 'family', 'launch', 'top']) {
     const link = dock.locator('[href="#' + id + '"]')
     await link.tap()
     await expect(link).toHaveAttribute('aria-current', 'location')
     await expect(page.locator('#' + id)).toBeInViewport()
   }
-  await page.locator('#play-puddle').tap()
-  await expect(dock).toBeHidden()
+  await page.locator('#play-map').tap()
+  await expect(page).toHaveURL('pt-br/jogar/')
 })
 
-test('a tall touch screen with a wide layout viewport keeps phone controls and a stacked preview', async ({
+test('a tall touch screen with a wide layout viewport keeps phone controls and the whole map in view', async ({
   page,
   isMobile,
 }) => {
@@ -211,9 +221,9 @@ test('a tall touch screen with a wide layout viewport keeps phone controls and a
   await page.setViewportSize({ width: 980, height: 1768 })
   await page.goto('en/')
   const dock = page.locator('.mobile-dock')
-  const preview = page.locator('.handset')
-  const title = page.locator('.tour-title')
-  const play = page.locator('#play-puddle')
+  const preview = page.locator('#how .world-map')
+  const title = page.locator('.map-intro')
+  const play = page.locator('#play-map')
   const links = page.locator('#see-ar, .hero-status, .hero-stores')
   await expect(dock).toBeInViewport({ ratio: 1 })
   await expectPageFits(page)
@@ -235,18 +245,15 @@ test('a tall touch screen with a wide layout viewport keeps phone controls and a
   expect(phone.y).toBeGreaterThanOrEqual(heading.y + heading.height)
   expect(phone.y + phone.height).toBeLessThanOrEqual(bar.y)
   await dock.locator('[href="#top"]').tap()
-  // A portrait 16:10 tablet has room for the side-by-side tour.
   await page.setViewportSize({ width: 800, height: 1280 })
   await expect(dock).toBeInViewport({ ratio: 1 })
   await expect(links.first()).toBeInViewport({ ratio: 1 })
   await expectPageFits(page)
-  const tabletTitle = (await title.boundingBox())!
-  expect((await preview.boundingBox())!.x).toBeGreaterThan(tabletTitle.x + tabletTitle.width)
   await page.setViewportSize({ width: 980, height: 1768 })
   await expect(dock).toBeInViewport({ ratio: 1 })
   await play.tap()
-  await expect(dock).toBeHidden()
-  await expect(page.locator('.play-dialog')).toBeInViewport({ ratio: 0.99 })
+  await expect(page).toHaveURL('en/play/')
+  await expect(page.locator('.world-stop').last()).toBeInViewport({ ratio: 0.99 })
 })
 
 test('the Portuguese opening plays the current Tess recording at a content-versioned URL', async ({
@@ -360,7 +367,7 @@ test('Hello Grove loops after the extended section and softens while the dinosau
   })
   const restarted = await position()
   await expect.poll(position).toBeGreaterThan(restarted + 0.2)
-  await page.locator('.picnic-speech').click()
+  await page.locator('#hi').click()
   await expect(music).toHaveJSProperty('volume', 0.04)
   await expect(music).toHaveJSProperty('volume', 0.2)
   if (isMobile) {
@@ -390,7 +397,8 @@ test('nothing plays or downloads music before the button, and an adventure pause
   await toggle.click()
   await expect(music).toHaveJSProperty('volume', 0.2)
   const scene = page.locator('#stage')
-  await page.locator('#play-puddle').click()
+  const play = page.locator('#webar .open')
+  await play.click()
   await expect(music).toHaveJSProperty('paused', true)
   await expect(scene.locator('[data-cmd=jump]')).toBeEnabled()
   await expect(music).toHaveJSProperty('paused', true)
@@ -398,11 +406,11 @@ test('nothing plays or downloads music before the button, and an adventure pause
   await expect(scene).toBeHidden()
   await expect(music).toHaveJSProperty('paused', false)
   await expect(music).toHaveJSProperty('volume', 0.2)
-  await page.locator('#play-puddle').click()
+  await play.click()
   await scene.locator('.play-volume').click()
   await page.reload()
   await expect(toggle).toHaveAttribute('aria-pressed', 'false')
-  await page.locator('#play-puddle').click()
+  await play.click()
   await expect(scene.locator('.play-volume')).toHaveAttribute('aria-pressed', 'false')
 })
 
@@ -441,35 +449,34 @@ test('island exploration, family activity, menu and privacy work with a keyboard
     await page.keyboard.press('Escape')
     await expect(page.locator('.hamb')).toBeFocused()
   }
-  const shortcuts = page.locator(isMobile ? '.mobile-dock' : 'footer')
-  await shortcuts.locator('[href="#journey"]').click()
-  await expect(page.locator('#moment')).toContainText('0/3')
-  for (const i of [1, 2, 0, 0]) {
-    await page.locator('.place').nth(i).press('Enter')
-    await expect(page.locator('.place').nth(i)).toHaveAttribute('aria-pressed', 'true')
-    await expect(page.locator('.mission h3')).toHaveText(
-      ['Puddle crossing', 'Water or juice?', 'Dance clearing'][i],
-    )
-  }
-  await expect(page.locator('#moment')).toContainText('3/3')
-  const catalog = page.locator('.lesson-toggle')
-  await expect(catalog).toHaveAttribute('aria-expanded', 'false')
-  await page.locator('footer a[href="#lessons"]').press('Enter')
-  await expect(catalog).toHaveAttribute('aria-expanded', 'true')
-  await expect(page.locator('.chapter-picker')).toBeVisible()
-  await page.locator('.privacy-btn').click()
+  // Each place on the home map opens its own game, and Back returns here.
+  const stops = page.locator('#how .world-stop')
+  await expect(stops).toHaveCount(6)
+  await stops.nth(1).press('Enter')
+  await expect(page.locator('.picnic')).toBeVisible()
+  await page.goBack()
+  await expect(page.locator('dialog[open]')).toHaveCount(0)
+  await page.goBack()
+  await expect(page).toHaveURL('en/')
+  await page.locator('#site-privacy summary').press('Enter')
   await expect(page.locator('#site-privacy')).toHaveAttribute('open', '')
   await page.locator('footer .back-up').press('Enter')
   await expect(page).toHaveURL(/#top$/)
+  await page.locator('footer a[href$="#lessons"]').press('Enter')
+  await expect(page).toHaveURL('en/families/#lessons')
+  await expect(page.locator('.lesson-toggle')).toHaveAttribute('aria-expanded', 'true')
+  await expect(page.locator('.chapter-picker')).toBeVisible()
 })
 
 test('a direct family link needs no 3D engine or sign-in', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('en/#family', { waitUntil: 'networkidle' })
-  await expect(page.locator('#family-activity')).toBeInViewport()
+  const plans = page.locator('.parents-links a').last()
+  await expect(page.locator('#family h2')).toBeInViewport()
   await expect(page.locator('#cinema')).toBeHidden()
-  await page.locator('#family-activity').click()
-  await expect(page).toHaveURL('en/families/')
+  await expect(page.locator('.world-map')).not.toHaveAttribute('data-mode', 'live')
+  await plans.click()
+  await expect(page).toHaveURL('en/families/#plans')
   await expect(page.locator('#print')).toBeVisible()
   await page.locator('#back').click()
   await expect(page).toHaveURL(/#family$/)
@@ -493,41 +500,16 @@ test('opening fits compact, landscape, phone and tablet widths, even without Web
   ]) {
     await page.setViewportSize({ width, height })
     await expectPageFits(page)
-    await expect(page.locator('#play-puddle')).toBeInViewport({ ratio: 1 })
+    await expect(page.locator('#play-map')).toBeInViewport({ ratio: 1 })
     await expect(page.locator('#art')).toBeVisible()
     await expect(page.locator('#cinema')).toBeHidden()
     await expect(page.locator('.nav')).toBeInViewport()
     const overlap = await page.evaluate(() => {
-      const [nav, heading, cta] = ['.nav', '.headline', '#play-puddle'].map((s) =>
+      const [nav, heading, cta] = ['.nav', '.headline', '#play-map'].map((s) =>
         document.querySelector(s)!.getBoundingClientRect(),
       )
       return heading.top < nav.bottom - 8 || heading.bottom > cta.top
     })
     expect(overlap, 'opening ' + width).toBeFalsy()
   }
-})
-test('parents can try the app on the phone, teach a word and take it home', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' })
-  await page.goto('pt-br/#how')
-  const phone = page.locator('#sample-screen')
-  await expect(phone).toHaveAttribute('data-scene', '0')
-  const egg = phone.locator('.nest')
-  for (const label of ['Toque no ovo', 'Toque de novo', 'Só mais um!']) {
-    await expect(egg).toContainText(label)
-    await egg.press('Enter')
-  }
-  await expect(phone.getByRole('status')).toHaveText('O filhote nasceu!')
-  await expect(phone).toHaveAttribute('data-scene', '1')
-  await expect(phone.getByRole('button', { name: 'Pip' })).toBeFocused()
-  await phone.getByRole('button', { name: 'Mimi' }).click()
-  await expect(phone.locator('.tutor')).toContainText('Jump!')
-  await phone.locator('.tutor button').click()
-  await expect(phone).toHaveAttribute('data-scene', '3')
-  await expect(phone.locator('.memory')).toContainText('Mimi')
-  await expect(phone.locator('a')).toHaveAttribute('href', '/pt-br/familias/')
-  await phone.locator('.tour-toggle').click()
-  await expect(phone).toHaveAttribute('data-scene', '0')
-  await phone.locator('.tour-toggle').click()
-  await expect(phone).toHaveAttribute('data-auto', 'false')
-  await expectPageFits(page)
 })
