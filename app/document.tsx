@@ -77,6 +77,8 @@ export function Document({
             href={asset(name + '.woff2')}
           />
         ))}
+        {/* Paint the opening in one piece. Its buttons sit below the scene and would push it up. */}
+        <link rel="expect" href="#top" blocking="render" />
         <link rel="icon" href={asset('lubbli.svg')} type="image/svg+xml" />
         <link rel="stylesheet" href={asset('fonts.css')} />
       </head>

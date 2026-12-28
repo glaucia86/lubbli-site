@@ -51,6 +51,7 @@ body {
   background: var(--cream);
   font:
     650 18px/1.54 Nunito,
+    'Nunito Fallback',
     system-ui,
     sans-serif;
 }

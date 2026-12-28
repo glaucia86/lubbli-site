@@ -7,17 +7,17 @@ import './family-guide.css'
 const guide = {
   en: {
     title: 'English for families',
-    text: 'At snack time, ask for water in English. Switch roles and let your child point to the cup or ask for a drink.',
+    text: 'Tomorrow at snack time, say “Water, please!” and wait for your child to hand you the cup. Then it’s their turn to order.',
     activity: 'Try a move',
   },
   'pt-BR': {
     title: 'Inglês em família',
-    text: 'No lanche, peça água em inglês. Troquem de papel. A criança pode apontar para o copo ou pedir a bebida.',
+    text: 'Amanhã, no lanche, diga “Water, please!” e espere a criança entregar o copo. Depois é a vez dela de pedir.',
     activity: 'Brincar em casa',
   },
   es: {
     title: 'Inglés en familia',
-    text: 'Pide agua en inglés. Cambien de papel. Tu peque puede señalar el vaso o pedir la bebida.',
+    text: 'Mañana, en la merienda, di “Water, please!” y espera a que tu peque te dé el vaso. Después le toca pedir.',
     activity: 'Jugar en casa',
   },
 }

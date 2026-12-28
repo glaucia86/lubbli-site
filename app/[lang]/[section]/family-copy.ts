@@ -1,7 +1,7 @@
 export const familyCopy = {
   en: {
     language: 'Site language',
-    lead: 'Pick a word on your phone or tablet. Listen together, then bring it to life with a favorite toy.',
+    lead: 'Pick a word, listen together and make a toy do what it says.',
     pick: 'Choose a word to play with',
     listen: 'Listen to',
     replay: 'Hear it again',
@@ -83,7 +83,7 @@ export const familyCopy = {
   },
   'pt-BR': {
     language: 'Idioma do site',
-    lead: 'Escolham uma palavra no celular ou tablet. Ouçam juntos e usem um brinquedo para mostrar o que ela significa.',
+    lead: 'Escolham uma palavra, ouçam juntos e façam um brinquedo obedecer.',
     pick: 'Escolher uma palavra para brincar',
     listen: 'Ouvir',
     replay: 'Ouvir de novo',
@@ -178,7 +178,7 @@ export const familyCopy = {
   },
   es: {
     language: 'Idioma del sitio',
-    lead: 'Elijan una palabra en el móvil o la tableta. Escuchen juntos y usen un juguete para mostrar qué significa.',
+    lead: 'Elijan una palabra, escuchen juntos y hagan que un juguete obedezca.',
     pick: 'Elegir una palabra para jugar',
     listen: 'Escuchar',
     replay: 'Volver a escuchar',

@@ -9,8 +9,7 @@ import './learning-path.css'
 const copy = {
   en: {
     title: '12 English adventures',
-    intro:
-      'Four chapters introduce 22 words and expressions. Your child can listen, point, speak or read a clue.',
+    intro: 'Four chapters, 22 words and expressions, and a little dinosaur to look after.',
     open: 'See all 12 adventures',
     close: 'Hide the adventures',
     sample: 'Explore “in” and “on”',
@@ -19,7 +18,7 @@ const copy = {
     lessons: 'Adventures',
     adventure: 'Adventure',
     formats: ['First words', 'Putting words together', 'Conversation'],
-    note: 'The examples vary with what your child already knows in each situation.',
+    note: 'One word, two words or a whole sentence. Each child joins in their own way.',
     pilot: 'Planned for the first family pilot',
     pilotText:
       'Adventures 01, 02, 03 and 07, plus a short visit inspired by 12. The full island party comes later.',
@@ -28,8 +27,7 @@ const copy = {
   },
   'pt-BR': {
     title: '12 aventuras em inglês',
-    intro:
-      'Quatro capítulos apresentam 22 palavras e expressões. A criança pode ouvir, apontar, falar ou ler uma pista.',
+    intro: 'Quatro capítulos, 22 palavras e expressões e um dinossaurinho para cuidar.',
     open: 'Ver as 12 aventuras',
     close: 'Recolher as aventuras',
     sample: 'Explorar “in” e “on”',
@@ -38,7 +36,7 @@ const copy = {
     lessons: 'Aventuras',
     adventure: 'Aventura',
     formats: ['Primeiras palavras', 'Combinações', 'Já conversa'],
-    note: 'Os exemplos variam com o que a criança já sabe em cada situação.',
+    note: 'Uma palavra, duas ou uma frase inteira. Cada criança entra na conversa do seu jeito.',
     pilot: 'Previsão para o primeiro piloto com famílias',
     pilotText:
       'Aventuras 01, 02, 03 e 07, mais uma visita curta inspirada na 12. A festa completa vem depois.',
@@ -47,8 +45,7 @@ const copy = {
   },
   es: {
     title: '12 aventuras en inglés',
-    intro:
-      'Cuatro capítulos presentan 22 palabras y expresiones. Tu peque puede escuchar, señalar, hablar o leer una pista.',
+    intro: 'Cuatro capítulos, 22 palabras y expresiones y un pequeño dinosaurio al que cuidar.',
     open: 'Ver las 12 aventuras',
     close: 'Ocultar las aventuras',
     sample: 'Explorar “in” y “on”',
@@ -57,7 +54,7 @@ const copy = {
     lessons: 'Aventuras',
     adventure: 'Aventura',
     formats: ['Primeras palabras', 'Combinaciones', 'Conversación'],
-    note: 'Los ejemplos varían según lo que tu peque ya sabe en cada situación.',
+    note: 'Una palabra, dos o una frase entera. Cada peque participa a su manera.',
     pilot: 'Primer piloto previsto con familias',
     pilotText:
       'Aventuras 01, 02, 03 y 07, más una visita breve inspirada en la 12. La fiesta completa llegará después.',
