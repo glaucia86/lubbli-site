@@ -55,7 +55,7 @@ test('localized activity and creator URLs work without losing the parent’s pla
       'href',
       'https://lubbli.com/' + file,
     )
-    await expect(page.locator('h1')).toHaveText(copies[lang].front.h1)
+    await expect(page.locator('h1')).toHaveAccessibleName(copies[lang].front.h1.join(' ') + ' Lubbli')
     await expect(page.locator('.nav img[alt="Lubbli"]')).toHaveAttribute('src', '/assets/lubbli.svg')
     await expect(page.locator('body')).not.toContainText(/\bLubbli\b/, { useInnerText: true })
     await expectPageFits(page)

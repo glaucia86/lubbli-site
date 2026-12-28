@@ -175,7 +175,7 @@
     "where": "Where should {name} go next?"
   },
   "front": {
-    "h1": "English for kids, with a dinosaur on your table",
+    "h1": ["Learn English", "with"],
     "subtitle": "Your child picks a word, and the little dinosaur acts it out. On screen, or on your table through augmented reality. Ages 3–10.",
     "play": "Play",
     "see": "See it on my table",
