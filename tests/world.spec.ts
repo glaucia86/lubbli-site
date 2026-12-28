@@ -21,7 +21,10 @@ async function backToMap(page: Page, stars: number) {
   await expect(page.locator('.world-stars')).toHaveText(stars + '/6')
 }
 
-test('six games earn six stars by keyboard, with no tracking, offers or sensors', async ({ page }) => {
+test('six games earn six stars by keyboard, with no tracking, offers or sensors', async ({
+  page,
+  browserName,
+}) => {
   test.setTimeout(120_000)
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await withoutWebGL(page)
@@ -30,6 +33,17 @@ test('six games earn six stars by keyboard, with no tracking, offers or sensors'
       document.documentElement.dataset.sensor = 'camera'
       throw new Error('Unexpected camera access')
     }
+    const sessions: string[] = []
+    Object.defineProperty(window, 'arSessions', { value: sessions })
+    Object.defineProperty(navigator, 'xr', {
+      value: {
+        isSessionSupported: async (mode: string) => mode === 'immersive-ar',
+        requestSession: async (mode: string) => {
+          sessions.push(mode)
+          throw new DOMException('Permission denied', 'NotAllowedError')
+        },
+      },
+    })
   })
   const outside: string[] = []
   page.on('request', (request) => {
@@ -88,12 +102,47 @@ test('six games earn six stars by keyboard, with no tracking, offers or sensors'
   await page.locator('[data-word=in]').press('Enter')
   await expect(page.locator('.hide-request')).toContainText('Put it on the box.')
   await page.locator('[data-word=on]').press('Enter')
+  const camera = page.locator('#map-camera')
+  await expect(camera).toHaveCount(0)
   await backToMap(page, 6)
 
   expect(outside).toEqual([])
   await expect(page.locator('html')).not.toHaveAttribute('data-sensor', /.+/)
   await expect(page.locator('body')).not.toContainText(/R\$|email/i)
   await expect(page.locator('input, form')).toHaveCount(0)
+
+  // The last star invites a grown-up. Only that tap asks for the camera, and a refusal keeps the map.
+  const sessions = () => page.evaluate(() => Reflect.get(window, 'arSessions'))
+  expect(await sessions()).toEqual([])
+  if (browserName !== 'chromium') return
+  await expect(page.locator('.world-title p')).toHaveText(copies.en.world.table)
+  await camera.press('Enter')
+  await expect(page.locator('.world-title p')).toHaveText(copies.en.arError)
+  expect(await sessions()).toEqual(['immersive-ar'])
+  await stop.nth(1).press('Enter')
+  await expect(page.locator('.picnic')).toBeVisible()
+})
+
+test('a phone that can’t keep up gets the picture and keeps every game', async ({
+  page,
+  browserName,
+}) => {
+  test.skip(browserName !== 'chromium', 'Headless WebGL is only guaranteed in Chromium.')
+  // Report five frames per second without slowing the test down.
+  await page.addInitScript(() => {
+    let time = 0
+    window.requestAnimationFrame = (draw) => window.setTimeout(() => draw((time += 200)), 4)
+    window.cancelAnimationFrame = (id) => window.clearTimeout(id)
+  })
+  await page.goto('pt-br/jogar/')
+  const map = page.locator('.world-map')
+  await expect(map).toHaveAttribute('data-mode', 'live', { timeout: 30_000 })
+  await expect(map).toHaveAttribute('data-mode', 'still', { timeout: 30_000 })
+  await expect(map.locator('picture img')).toBeVisible()
+  await expect(map.locator('.world-baby')).toBeVisible()
+  await expect(map.locator('canvas')).toBeHidden()
+  await page.locator('.world-stop').nth(1).click()
+  await expect(page.locator('.picnic')).toBeVisible()
 })
 
 test('the dinosaur walks to the chosen place in 3D and Back returns to the same stop', async ({
