@@ -35,7 +35,7 @@ export function Author({ locale }: Props) {
           <h2>“{t.quote}”</h2>
           <p>{branded(t.by)}</p>
           <a className="forward" href={storyUrl(locale)}>
-            {branded(t.details)}
+            {t.details}
             <Icon name="next" />
           </a>
         </div>
@@ -79,8 +79,8 @@ export function Footer({
             <a href={cancelUrl(locale)}>{cancel[locale].link}</a>
           </div>
           <div>
-            <h3>{branded(t.about)}</h3>
-            <a href={storyUrl(locale)}>{t.story.link}</a>
+            <h3>{t.about}</h3>
+            <a href={storyUrl(locale)}>Glaucia Lemos</a>
             <a href={root + '#faq'}>{t.faq}</a>
             <a href={'mailto:' + contactEmail}>{t.contact}</a>
           </div>

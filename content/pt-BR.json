@@ -40,7 +40,8 @@
   "credits": "Créditos",
   "jump": "Pular",
   "dance": "Dançar",
-  "about": "Sobre o Lubbli",
+  "about": "Nossa história",
+  "authorText": "Jogar Carmen Sandiego na adolescência despertou minha curiosidade pela programação. Hoje, crio um app que usa gamificação para ensinar idiomas a crianças de 3 a 10 anos, começando pelo inglês.",
   "ar": "Realidade aumentada",
   "arHeading": "Sua mesa vira um palco",
   "arWebTitle": "Brinque aqui no site",
@@ -59,7 +60,7 @@
   "fx": "Efeito sonoro",
   "by": "Glaucia Lemos, criadora do Lubbli",
   "track": "Escolher música",
-  "details": "Conheça o Lubbli",
+  "details": "Conheça minha trajetória",
   "mapTitle": "Mapa de aventuras",
   "mapSub": "Explore dois movimentos da aventura 07 e conheça as bebidas da aventura 03. Cada parada tem um adesivo.",
   "stop1": "Travessia da poça",
@@ -95,6 +96,7 @@
   "activity": {
     "head": "Inglês em família",
     "actions": "Hora de se mexer",
+    "contact": "Falar com Glaucia no LinkedIn",
     "email": "Escrever para hello@lubbli.com",
     "privacy": "Para responsáveis. Não envie dados da criança.",
     "back": "Voltar ao Lubbli",
@@ -111,16 +113,19 @@
     "Troquem de papel. A criança pode fazer um gesto, dizer “Water!” ou pedir com uma frase."
   ],
   "nextTime": "Um jeito de fazer o pedido",
+  "origin": "Por que criei o Lubbli",
   "quote": "Quero que cada criança aprenda suas primeiras palavras e frases em inglês brincando com os pais. E que seja tão divertido que ela peça pra brincar de novo!",
   "story": {
-    "meta": "Conheça o Lubbli, app de inglês em desenvolvimento para crianças de 3 a 10 anos, e veja como as aventuras são criadas.",
+    "meta": "Conheça Glaucia Lemos, engenheira de software e criadora do Lubbli, app de idiomas para crianças de 3 a 10 anos. Veja seus projetos de IA aplicada.",
+    "hello": "Oi, eu sou a Glaucia!",
     "read": "Abrir o livro da história",
+    "projects": "Meus projetos de IA",
     "chapter": "Uma missão em inglês",
     "title": "E se uma palavra ajudasse um amigo?",
     "pages": [
       [
         "Uma poça no caminho",
-        "Um dinossaurinho chega a uma poça e precisa de ajuda para atravessar. É um motivo para a criança usar uma palavra em inglês.",
+        "Eu queria dar às crianças um motivo para usar o inglês. Foi assim que imaginei um dinossaurinho diante de uma poça. Ele precisa de ajuda para chegar ao outro lado.",
         "Um robô conhece um dinossaurinho que acaba de sair do ovo."
       ],
       [
@@ -139,29 +144,20 @@
     "again": "Ler de novo",
     "page": "Página",
     "heading": "Um recado para as famílias",
-    "bio": "Glaucia Lemos criou o Lubbli. Ela desenvolve software há mais de 13 anos e trabalhou por mais de seis na Microsoft.",
+    "bio": "Desenvolvo software há mais de 13 anos. Crio aplicações agênticas que usam o Model Context Protocol (MCP) para conectar a IA a ferramentas.",
+    "leadership": "Por um ano, liderei a transformação com IA em um dos maiores bancos da América Latina.",
+    "kitchen": "Adaptei o Hermes Agent para consultar custos via MCP e ajudar uma cozinheira a definir o preço de cada prato.",
+    "search": "Busca em PDFs com RAG",
+    "rag": "Usei LangChain.js para localizar trechos de um PDF e o Gemini para responder com base neles.",
+    "microsoft": "Na Microsoft",
+    "advocacy": "Mais de seis anos como Developer Advocate, com código aberto e oficinas em três idiomas.",
+    "writing": "Livro sobre agentes de IA",
+    "book": "Em coautoria com Salim Laimeche, pela Packt.",
+    "tech": "Por trás da aventura",
+    "stack": "Pistas visuais acompanham as falas gravadas. A criança pode escolher a fruta mesmo sem som.",
     "letter": "Já imaginou um dinossaurinho pedindo água na mesa da sua cozinha? É essa surpresa que quero levar ao celular ou tablet de vocês. Experimentem juntos agora. Você faz o pedido do filhote e a criança escolhe o copo. Depois, troquem de papel!",
-    "profile": "Portfólio",
-    "back": "Início",
-    "linkedin": "Falar com Glaucia no LinkedIn",
-    "lead": "O Lubbli é um app de inglês em desenvolvimento para crianças de 3 a 10 anos. Elas usam palavras em inglês para ajudar um dinossaurinho, com um adulto por perto.",
-    "link": "A história",
-    "method": "Como as aventuras são criadas",
-    "facts": [
-      [
-        "Cada palavra tem uma ação",
-        "“Jump!” ajuda o filhote a pular a poça. “Water, please!” é o pedido de uma bebida."
-      ],
-      [
-        "Referências usadas",
-        "O Quadro Europeu Comum de Referência (CEFR) e os materiais da Cambridge English para crianças ajudam a definir os objetivos das atividades. O Lubbli não tem parceria com essas instituições nem certifica níveis de inglês."
-      ],
-      [
-        "O que ainda falta",
-        "Um professor de inglês ainda vai revisar as 12 aventuras, e famílias ainda vão testá-las."
-      ]
-    ],
-    "creator": "Quem criou"
+    "profile": "Outros projetos",
+    "back": "Início"
   },
   "discover": "Explorar",
   "contact": "Contato",
