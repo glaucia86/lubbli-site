@@ -249,6 +249,9 @@ html[data-hint='es'] .language-hint[lang='es'] {
   white-space: nowrap;
 }
 .nav nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   padding: 12px 0;
 }
 .actions {
@@ -609,24 +612,24 @@ html[data-hint='es'] .language-hint[lang='es'] {
   --section-arc: 50% 50% 0 0 / var(--section-rise) var(--section-rise) 0 0;
 }
 /* Full-width bands only. Controls, cards and content wrappers keep their own shape. */
-:where(.sea, #demo, #family, #about, .creator-engineering, .creator-note, .family-contact, .horizon) {
+:where(.sea, #demo, #family, #about, .creator-note, .family-contact, .horizon) {
   border-radius: var(--section-arc);
 }
-/* Stagger the crests leading into the map, the demo and the creator story. */
-:where(.sea, .creator-engineering) {
+/* Stagger the crests leading into the map, the demo and the note to families. */
+.sea {
   border-radius: 32% 68% 0 0 / var(--section-rise) var(--section-rise) 0 0;
 }
 :where(#demo, .creator-note) {
   border-radius: 68% 32% 0 0 / var(--section-rise) var(--section-rise) 0 0;
 }
 /* At a color change, let the previous surface show through the two corners. */
-:where(.sea, .creator-engineering, .horizon) {
+:where(.sea, .horizon) {
   position: relative;
   margin-block-start: calc(-1 * var(--section-rise));
   padding-block-start: calc(var(--section-rise) / 2);
 }
 /* Where the following section has a narrow wrapper, draw the cream edge here. */
-:where(.sea, #family, .creator-engineering)::after {
+:where(.sea, #family, .creator-note)::after {
   content: '';
   display: block;
   height: var(--section-rise);
@@ -637,7 +640,7 @@ html[data-hint='es'] .language-hint[lang='es'] {
 }
 /* A shallow S-curve, with the cream arc above as the fallback. */
 @supports (clip-path: shape(from 0 0, line to 100% 100%, close)) {
-  :where(.sea, .creator-engineering)::after {
+  :where(.sea, .creator-note)::after {
     border-radius: 0;
     clip-path: shape(
       from 0 55%,

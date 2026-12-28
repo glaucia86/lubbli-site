@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test'
 import { approvedForms, publishedStores } from '../components/launch-config'
 import { familyCopy } from '../app/[lang]/[section]/family-copy'
 import { launchCopy } from '../components/launch-copy'
-import { activityUrl, home, locales } from '../content'
+import { activityUrl, copies, home, locales } from '../content'
 
 test('a missing or untrusted URL never enables a signup or a fake store badge', () => {
   const base = 'https://example.sibforms.com/serve/' + 'a'.repeat(44)
@@ -127,10 +127,9 @@ test('selected word carries through listening, family examples and the printable
     await page.locator(`#languages button[lang="${lang}"]`).click()
     await page.locator('#listen').click()
     await expect(page.locator('#listen')).toContainText(familyCopy[lang].replay)
-    await expect(footer.getByRole('link', { name: 'Glaucia Lemos', exact: true })).toHaveAttribute(
-      'href',
-      '/' + story,
-    )
+    await expect(
+      footer.getByRole('link', { name: copies[lang].story.link, exact: true }),
+    ).toHaveAttribute('href', '/' + story)
     await expect(page.locator('.family-instructions')).toContainText(familyCopy[lang][id].steps[0][1])
     for (const [label] of familyCopy[lang].moments) {
       await page.getByRole('button', { name: label, exact: true }).click()

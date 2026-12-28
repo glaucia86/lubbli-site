@@ -1,7 +1,7 @@
 import { activityUrl, home, type Locale, type Copy } from '../content'
 import { tourCopy } from './tour-copy'
 import { Icon } from './art'
-import { Logo } from './brand'
+import { Logo, branded } from './brand'
 import { tracks, type Sound } from './sound'
 import { MusicToggle } from './music-toggle'
 import { HeaderPicker, LanguageMenu, useHeaderMenu } from './header-menu'
@@ -59,7 +59,7 @@ export function Header({
         <a className="nav-launch" href="#launch">
           {t.availability}
         </a>
-        <a href="#about">{t.about}</a>
+        <a href="#about">{branded(t.about)}</a>
         {(Object.keys(tracks) as (keyof typeof tracks)[]).map((track) => (
           <button
             className="menu-track"
