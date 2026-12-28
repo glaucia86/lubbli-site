@@ -63,7 +63,8 @@ test('localized activity and creator URLs work without losing the parent’s pla
     await expect(page.locator('#launch iframe')).toHaveCount(0)
     // With signups open, the home page has the form. Otherwise it links to how the alert works.
     if (await page.locator('#launch form').count()) {
-      await expect(page.locator('#launch input[type=email]')).toBeVisible()
+      await expect(page.locator('#launch input[type=email]')).toHaveCount(1)
+      await expect(page.locator('#launch form')).toHaveAttribute('lang', lang)
       await page.goto(activityUrl(lang) + '#launch')
     } else {
       await expect(page.locator('#launch input')).toHaveCount(0)

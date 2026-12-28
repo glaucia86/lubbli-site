@@ -441,7 +441,7 @@ export function Launch({ locale, forFamily = false }: { locale: Locale; forFamil
             </div>
             {signup && launchForms && (
               <LaunchSignup
-                key={locale}
+                key={'signup-' + locale}
                 short
                 language={locale}
                 action={process.env.NEXT_PUBLIC_BREVO_REVIEW === '1' ? undefined : launchForms[locale]}
