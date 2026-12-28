@@ -6,6 +6,29 @@
   --sky: #8ce1ff;
   --coral: #ff876e;
   --mint: #60dbbd;
+  /* Surfaces, corners, depth, type and motion for new and revised screens. */
+  --paper: #fff;
+  --lilac: #eee5ff;
+  --sand: #ffe9b8;
+  --lagoon: #6ed8f0;
+  --corner-s: 16px;
+  --corner-m: 24px;
+  --corner-l: 36px;
+  --corner-full: 99px;
+  --depth-1: 0 4px 0 #19245124;
+  --depth-2: 0 5px 0 #1924512b, 0 14px 28px #19245121;
+  --depth-3: 0 25px 70px #10133960;
+  --type-1: 14px;
+  --type-2: 16px;
+  --type-3: 18px;
+  --type-4: clamp(19px, 1.5cqw, 22px);
+  --type-5: clamp(22px, 2cqw, 28px);
+  --type-6: clamp(27px, 2.8cqw, 38px);
+  --type-7: clamp(34px, 4.2cqw, 58px);
+  --type-8: clamp(40px, 5.2cqw, 76px);
+  --quick: 160ms;
+  --move: 320ms;
+  --travel: 900ms;
 }
 * {
   box-sizing: border-box;

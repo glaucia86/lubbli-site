@@ -1,6 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import { asset } from '../content'
 import { hatchTime, type HatchStage } from '../scene/hatch-pose'
+import type { EggSound } from './sound'
+import './hatching.css'
+
+export const babyNames = ['Pip', 'Mimi', 'Toto']
+export const eggSounds: EggSound[] = ['egg-crack', 'egg-peek', 'egg-hatch']
 
 type Props = { stage: HatchStage; running: boolean; settled: boolean; onBorn: () => void }
 

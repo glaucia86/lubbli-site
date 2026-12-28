@@ -5,6 +5,7 @@ import { type Adventure, type Mode } from './adventure'
 import { launchForms, stores } from './launch-config'
 import { launchCopy } from './launch-copy'
 import { playCopy } from './play-copy'
+import type { Sound } from './sound'
 import type { Support } from './web-ar'
 import './play.css'
 
@@ -15,6 +16,8 @@ type Controls = {
   locale: Locale
   support?: Support
   openCamera?: () => void
+  // On the map, a finished game leads back to it, without links for parents.
+  map?: { label: string; earned: boolean; leave: () => void }
 }
 
 const jump = (
@@ -43,22 +46,29 @@ export const backArrow = (
   </svg>
 )
 
+export function Volume({ sound, locale }: { sound: Sound; locale: Locale }) {
+  const copy = playCopy[locale]
+  return (
+    <button
+      type="button"
+      className="play-tool play-volume"
+      aria-label={copy.sound}
+      title={sound.muted ? copy.silent : copy.sound}
+      aria-pressed={!sound.muted}
+      onClick={() => sound.mute(!sound.muted)}
+    >
+      <Icon name={sound.muted ? 'muted' : 'volume'} />
+    </button>
+  )
+}
+
 export function Star({ game, locale }: Pick<Controls, 'game' | 'locale'>) {
   const { sound, player, panel, setPanel } = game
   const copy = playCopy[locale]
   const paused = !!panel
   return (
     <div className="play-star">
-      <button
-        type="button"
-        className="play-tool play-volume"
-        aria-label={copy.sound}
-        title={sound.muted ? copy.silent : copy.sound}
-        aria-pressed={!sound.muted}
-        onClick={() => sound.mute(!sound.muted)}
-      >
-        <Icon name={sound.muted ? 'muted' : 'volume'} />
-      </button>
+      <Volume sound={sound} locale={locale} />
       <button
         type="button"
         id="pause-star"
@@ -96,15 +106,23 @@ export function Star({ game, locale }: Pick<Controls, 'game' | 'locale'>) {
   )
 }
 
-export function PlayButtons({ game, mode, t, locale, support, openCamera }: Controls) {
+export function PlayButtons({ game, mode, t, locale, support, openCamera, map }: Controls) {
   const { step, panel, player, setPanel } = game
   const copy = playCopy[locale]
   const controls = useRef<HTMLDivElement>(null)
   const landed = step === 'finish' || step === 'again'
   const ready = step === 'turn' || landed
-  const app = stores.android
-    ? { href: stores.android, label: launchCopy[locale].tryFree }
-    : launchForms && { href: activityUrl(locale) + '#launch', label: launchCopy[locale].notify }
+  const app = map
+    ? undefined
+    : stores.android
+      ? { href: stores.android, label: launchCopy[locale].tryFree }
+      : launchForms && { href: activityUrl(locale) + '#launch', label: launchCopy[locale].notify }
+  const toMap = map && (
+    <button type="button" className="play-second" id="to-map" onClick={map.leave}>
+      <Icon name="star" />
+      {map.label}
+    </button>
+  )
   // Drop the game's own history entry, so Back returns to the page and not to a closed dialog.
   function leave(e: MouseEvent<HTMLAnchorElement>) {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
@@ -152,22 +170,25 @@ export function PlayButtons({ game, mode, t, locale, support, openCamera }: Cont
           )}
         </>
       ) : mode === 'stage' ? (
-        <div className="play-actions" id="choices">
-          {(['jump', 'dance'] as const).map((action) => (
-            <button
-              key={action}
-              data-cmd={action}
-              className="play-action"
-              disabled={step === 'loading'}
-              data-moving={step === action}
-              onClick={() => player.command(action, mode)}
-            >
-              {action === 'jump' ? jump : <Icon name="music" />}
-              <span lang="en">{action === 'jump' ? 'Jump!' : 'Dance!'}</span>
-              {locale !== 'en' && <small>{t[action]}</small>}
-            </button>
-          ))}
-        </div>
+        <>
+          <div className="play-actions" id="choices">
+            {(['jump', 'dance'] as const).map((action) => (
+              <button
+                key={action}
+                data-cmd={action}
+                className="play-action"
+                disabled={step === 'loading'}
+                data-moving={step === action}
+                onClick={() => player.command(action, mode)}
+              >
+                {action === 'jump' ? jump : <Icon name="music" />}
+                <span lang="en">{action === 'jump' ? 'Jump!' : 'Dance!'}</span>
+                {locale !== 'en' && <small>{t[action]}</small>}
+              </button>
+            ))}
+          </div>
+          {map && <div className="play-next">{map.earned && toMap}</div>}
+        </>
       ) : (
         <>
           <button
@@ -183,33 +204,34 @@ export function PlayButtons({ game, mode, t, locale, support, openCamera }: Cont
           <div className="play-next">
             {landed && (
               <>
-                {support === 'webxr' ? (
-                  <button type="button" className="play-second" id="open-camera" onClick={openCamera}>
-                    <Icon name="table" />
-                    {copy.camera}
-                  </button>
-                ) : support === 'quick-look' ? (
-                  <a
-                    className="play-second quick-look"
-                    id="open-camera"
-                    rel="ar"
-                    href={asset('lubbli.usdz')}
-                    data-label={copy.camera}
-                    aria-label={copy.camera}
-                  >
-                    <img src={asset('pair.webp')} alt="" width="30" height="30" />
-                  </a>
-                ) : (
-                  <a
-                    className="play-second"
-                    href={activityUrl(locale) + '#play-at-home'}
-                    id="at-home"
-                    onClick={leave}
-                  >
-                    {copy.atHome}
-                    <span className="play-forward">{backArrow}</span>
-                  </a>
-                )}
+                {toMap ??
+                  (support === 'webxr' ? (
+                    <button type="button" className="play-second" id="open-camera" onClick={openCamera}>
+                      <Icon name="table" />
+                      {copy.camera}
+                    </button>
+                  ) : support === 'quick-look' ? (
+                    <a
+                      className="play-second quick-look"
+                      id="open-camera"
+                      rel="ar"
+                      href={asset('lubbli.usdz')}
+                      data-label={copy.camera}
+                      aria-label={copy.camera}
+                    >
+                      <img src={asset('pair.webp')} alt="" width="30" height="30" />
+                    </a>
+                  ) : (
+                    <a
+                      className="play-second"
+                      href={activityUrl(locale) + '#play-at-home'}
+                      id="at-home"
+                      onClick={leave}
+                    >
+                      {copy.atHome}
+                      <span className="play-forward">{backArrow}</span>
+                    </a>
+                  ))}
                 <button className="play-link" id="repeat" onClick={() => player.start('puddle')}>
                   <Icon name="replay" />
                   {copy.repeat}

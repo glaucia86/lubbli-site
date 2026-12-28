@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { asset, type Copy, type Locale } from '../content'
+import { asset, playUrl, type Copy, type Locale } from '../content'
 import type { View } from '../scene/view'
 import type { Sound } from './sound'
 import { Icon } from './art'
@@ -326,6 +326,10 @@ export function Journey({
         <div className="directions">
           <h2>{t.mapTitle}</h2>
           <p>{preview ? copy.invite : t.mapSub}</p>
+          <a className="btn" id="open-map" href={playUrl(locale)}>
+            <Icon name="map" />
+            {t.world.open}
+          </a>
         </div>
         <div className="journey-view">
           <div className="journey-mode" role="group" aria-label={t.mapTitle}>

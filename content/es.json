@@ -184,5 +184,24 @@
   "q15": "¿Cuándo podremos descargar la app?",
   "a15": "Primero en Android, en Brasil. Aún no hay fecha para Android, iPhone ni otros países. Mientras tanto, pueden jugar aquí en el navegador.",
   "q16": "¿Cómo recibo el aviso de lanzamiento?",
-  "a16": "Cuando se abra la lista, un adulto responsable podrá solicitar un único aviso y confirmar su correo. No se piden datos de menores. Puedes darte de baja en cualquier momento."
+  "a16": "Cuando se abra la lista, un adulto responsable podrá solicitar un único aviso y confirmar su correo. No se piden datos de menores. Puedes darte de baja en cualquier momento.",
+  "world": {
+    "title": "Jugar en el mapa de inglés · Lubbli",
+    "meta": "Seis juegos en inglés en una isla 3D. Abre el huevo, sirve el agua, prepara la cesta de frutas y salta el charco con un pequeño dinosaurio. Gratis y sin registro.",
+    "open": "Jugar en el mapa",
+    "hint": "Toca un lugar para jugar",
+    "back": "Volver al mapa",
+    "star": "estrella conseguida",
+    "stars": "Estrellas",
+    "parents": "Para padres",
+    "preview": "Vista previa de la app",
+    "soon": "Más islas · En desarrollo",
+    "table": "Un adulto puede llevar al dinosaurio a su mesa.",
+    "put": "Toca la palabra que pone la hoja en su lugar.",
+    "found": "¡Lo lograste!",
+    "named": "¡Mucho gusto!",
+    "egg": "Abre el huevo",
+    "hide": "El escondite",
+    "where": "¿A dónde va {name} ahora?"
+  }
 }

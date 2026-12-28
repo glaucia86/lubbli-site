@@ -184,5 +184,24 @@
   "q15": "When can we download the app?",
   "a15": "First on Android, in Brazil. There’s no date yet for Android, iPhone or other countries. In the meantime, you can play here in your browser.",
   "q16": "How can I get a launch alert?",
-  "a16": "When signups open, a parent or caregiver can request one email and confirm their address. No child information is needed. You can unsubscribe at any time."
+  "a16": "When signups open, a parent or caregiver can request one email and confirm their address. No child information is needed. You can unsubscribe at any time.",
+  "world": {
+    "title": "Play the English map · Lubbli",
+    "meta": "Six English games on a 3D island. Hatch the egg, serve the water, pack the fruit and jump the puddle with a little dinosaur. Free, with no account.",
+    "open": "Play on the map",
+    "hint": "Tap a place to play",
+    "back": "Back to the map",
+    "star": "star earned",
+    "stars": "Stars",
+    "parents": "For parents",
+    "preview": "App preview",
+    "soon": "More islands · In development",
+    "table": "A grown-up can bring the dinosaur to your table.",
+    "put": "Tap the word that puts the leaf in the right place.",
+    "found": "You did it!",
+    "named": "Nice to meet you!",
+    "egg": "Hatch the egg",
+    "hide": "The hiding place",
+    "where": "Where should {name} go next?"
+  }
 }

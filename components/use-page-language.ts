@@ -1,12 +1,22 @@
 import { useEffect, useState } from 'react'
-import { activityUrl, copies, home, locales, pageInfo, shareImage, type Locale } from '../content'
+import {
+  activityUrl,
+  copies,
+  home,
+  locales,
+  pageInfo,
+  playUrl,
+  shareImage,
+  type Locale,
+} from '../content'
 
-type Page = 'home' | 'family'
+const paths = { home, family: activityUrl, play: playUrl }
+type Page = keyof typeof paths
 
 // Switch the text and the shareable URL without restarting the current turn.
 export function usePageLanguage(initial: Locale, page: Page) {
   const [locale, setLocale] = useState(initial)
-  const path = page === 'home' ? home : activityUrl
+  const path = paths[page]
 
   function change(next: Locale) {
     const url = new URL(location.href)
