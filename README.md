@@ -55,7 +55,7 @@ The interactive website preview works with sound off and requires no camera, mic
 2. Open the star to pause, even in midair. Choose **Show me** for another example or **Keep playing** to continue. With reduced motion enabled, poses show the action. If WebGL is unavailable, pictures guide the same turns.
 3. After landing, the view pulls back to show the island on a phone, on a family table. The picture is labeled as an illustration. Choose **Play again** or [**Play at home**](https://lubbli.com/en/families/#play-at-home). While signups are open, adults can also go to the launch alert. Listen to the same command, act it out with a toy, then switch roles.
 
-[Inside the app](https://lubbli.com/en/#how) is an interactive simulation of the planned experience. Open the egg in the Magic Nest, choose a nickname, show the dinosaur how to jump and find a sticker in its book. The preview runs once when it comes into view. You can pause it or pick a step, and reduced motion starts in manual mode. Names come from three presets and stay in memory.
+[Inside the app](https://lubbli.com/en/#how) is an interactive simulation of the planned experience. Tap the egg in the Magic Nest three times to hatch it, choose a nickname, show the dinosaur how to jump and find a sticker in its book. The egg waits for your child. Press play to watch the whole tour in silence, pause it or pick a step. Names come from three presets and stay in memory.
 
 <p align="center">
   <a href="https://lubbli.com/en/#how"><img src="docs/preview-app.png" alt="Interactive phone preview of the Magic Nest and the four steps of the journey" width="85%"></a>
@@ -81,6 +81,8 @@ The [creator’s story](https://lubbli.com/en/about/) includes a three-page pict
 On the home page, use the arrow keys to explore the language and music menus and Escape to close them.
 
 **Tess’s voice.** The [opening “Hello!”](public/assets/hello.wav) is the reference for Tess’s English cues. In *Water or juice?*, Tess asks “What would you like?” The *Spin!* command comes from the same OpenAI Sound recording as *Hello!*. The site uses edits of the Android recordings for *Jump!* and *Dance!* to match the opening more closely. Listen to all three commands alongside *Hello!* before replacing any of them.
+
+**The eggshell.** The shell sounds in the Magic Nest were generated for this site. The [hatching clip](public/assets/egg-hatch.wav) also contains *Hello!*, so replace both files together.
 
 ## What families can explore
 

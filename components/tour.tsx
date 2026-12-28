@@ -2,7 +2,9 @@ import { useEffect, useRef, useState } from 'react'
 import { activityUrl, asset, type Locale } from '../content'
 import { Icon } from './art'
 import { Logo } from './brand'
-import type { Sound } from './sound'
+import { Hatching } from './hatching'
+import type { HatchStage } from '../scene/hatch-pose'
+import type { EggSound, Sound } from './sound'
 import { StoreLinks } from './launch'
 import { tourCopy } from './tour-copy'
 import './tour.css'
@@ -69,12 +71,16 @@ function JumpPreview({ crossing, running }: { crossing: boolean; running: boolea
 }
 
 const names = ['Pip', 'Mimi', 'Toto']
+const eggSounds: EggSound[] = ['egg-crack', 'egg-peek', 'egg-hatch']
 const icons = ['star', 'heart', 'jump', 'book'] as const
 
 export function Tour({ locale, sound, blocked }: { locale: Locale; sound: Sound; blocked: boolean }) {
   const t = tourCopy[locale]
   const screen = useRef<HTMLDivElement>(null)
   const [step, setStep] = useState(0)
+  const [hatch, setHatch] = useState<HatchStage>(0)
+  const [open, setOpen] = useState(false)
+  const picks = useRef<HTMLDivElement>(null)
   const [name, setName] = useState(names[0])
   const [visible, setVisible] = useState(false)
   const [auto, setAuto] = useState(false)
@@ -84,14 +90,14 @@ export function Tour({ locale, sound, blocked }: { locale: Locale; sound: Sound;
   useEffect(() => {
     const el = screen.current!
     const reduce = matchMedia('(prefers-reduced-motion: reduce)')
-    setAuto(!reduce.matches)
     let seen = false
     function sync() {
       setVisible(seen && !document.hidden)
     }
     const observe = new IntersectionObserver(
-      ([entry]) => {
-        seen = entry.intersectionRatio >= 0.45
+      (entries) => {
+        // A fast scroll can report several positions at once. Only the last one is current.
+        seen = entries.at(-1)!.intersectionRatio >= 0.45
         sync()
       },
       { threshold: [0, 0.45] },
@@ -110,6 +116,12 @@ export function Tour({ locale, sound, blocked }: { locale: Locale; sound: Sound;
   }, [])
   useEffect(() => {
     if (!active || (!auto && !jumping) || step === 3) return
+    // The hatching scene itself reports when the baby is out.
+    if (step === 0) {
+      if (hatch === 3) return
+      const wait = window.setTimeout(() => setHatch((hatch + 1) as HatchStage), [900, 1400, 1700][hatch])
+      return () => window.clearTimeout(wait)
+    }
     const timeout = window.setTimeout(
       () => {
         if (step === 2 && !jumping) {
@@ -123,14 +135,38 @@ export function Tour({ locale, sound, blocked }: { locale: Locale; sound: Sound;
       jumping ? 1900 : step === 2 ? 3200 : 3800,
     )
     return () => window.clearTimeout(timeout)
-  }, [active, auto, step, jumping])
+  }, [active, auto, step, jumping, hatch])
+  // Extra taps from the hatching must not pick a name. Then keep the keyboard in the phone.
+  useEffect(() => {
+    if (step !== 1) return
+    const timer = window.setTimeout(() => setOpen(true), 450)
+    return () => {
+      window.clearTimeout(timer)
+      setOpen(false)
+    }
+  }, [step])
+  useEffect(() => {
+    if (open && document.activeElement === document.body)
+      picks.current?.querySelector('button')?.focus({ preventScroll: true })
+  }, [open])
   function visit(i: number) {
+    sound.stopWord()
     setAuto(false)
     setFrozen(false)
     setJumping(false)
     setStep(i)
+    setHatch(i === 0 ? 0 : 3)
+  }
+  function tapEgg() {
+    if (hatch === 3) return
+    setAuto(false)
+    setFrozen(false)
+    setHatch((hatch + 1) as HatchStage)
+    sound.say(eggSounds[hatch])
+    sound.load(eggSounds)
   }
   function toggle() {
+    sound.stopWord()
     if (step === 3) {
       visit(0)
       setAuto(true)
@@ -161,7 +197,7 @@ export function Tour({ locale, sound, blocked }: { locale: Locale; sound: Sound;
                 key={title}
                 aria-controls="sample-screen"
                 aria-pressed={step === i}
-                onClick={() => visit(i)}
+                onClick={() => (i === 0 && step === 0 ? tapEgg() : visit(i))}
               >
                 <i>
                   <Icon name={icons[i]} />
@@ -177,6 +213,9 @@ export function Tour({ locale, sound, blocked }: { locale: Locale; sound: Sound;
         </div>
         <div className="display-case">
           <div className="handset" ref={screen}>
+            {step < 2 && (
+              <Hatching stage={hatch} running={active} settled={step === 1} onBorn={() => setStep(1)} />
+            )}
             <div id="sample-screen" data-scene={step} data-auto={auto && active} data-jump={jumping}>
               <div className="tour-chrome">
                 <Logo />
@@ -186,20 +225,13 @@ export function Tour({ locale, sound, blocked }: { locale: Locale; sound: Sound;
               </div>
               <div className="glass" key={step}>
                 {step === 0 && (
-                  <button
-                    className="nest"
-                    onClick={() => {
-                      visit(1)
-                      sound.say('hello')
-                    }}
-                  >
-                    <img alt="" fetchPriority="low" src={asset('egg.webp')} />
+                  <button className="nest" data-hatch={hatch} onClick={tapEgg}>
                     <span lang="en" className="toy">
                       Magic Nest
                     </span>
                     <span className="tap-here" aria-hidden="true" />
                     <strong>
-                      {t.hatch}
+                      {t.hatch[Math.min(hatch, 2)]}
                       <Icon name="next" />
                     </strong>
                   </button>
@@ -209,13 +241,13 @@ export function Tour({ locale, sound, blocked }: { locale: Locale; sound: Sound;
                     <span className="toy" lang="en">
                       Hello!
                     </span>
-                    <img src={asset('buddies.webp')} alt="" />
                     <p>{t.name}</p>
-                    <div>
+                    <div ref={picks}>
                       {names.map((n) => (
                         <button
                           className="toy"
                           key={n}
+                          disabled={!open}
                           onClick={() => {
                             setName(n)
                             visit(2)
@@ -264,6 +296,9 @@ export function Tour({ locale, sound, blocked }: { locale: Locale; sound: Sound;
                   </div>
                 )}
               </div>
+              <span className="hatch-status" role="status">
+                {step < 2 && !auto && t.hatched[hatch]}
+              </span>
               <div className="tour-progress" aria-hidden="true">
                 {icons.map((icon, i) => (
                   <i key={icon} data-lit={i <= step} />

@@ -186,7 +186,7 @@ test('tablets keep the AR link, navigation and the playable preview when rotated
   await expect(page.locator('.mobile-dock [href="#how"]')).toHaveAttribute('aria-current', 'location')
   const egg = (await phone.locator('.nest strong').boundingBox())!
   expect(egg.y + egg.height).toBeLessThanOrEqual((await page.locator('.mobile-dock').boundingBox())!.y)
-  await phone.locator('.nest').tap()
+  for (let i = 0; i < 3; i++) await phone.locator('.nest').tap()
   await phone.getByRole('button', { name: 'Mimi' }).tap()
   await expect(phone.locator('.tutor')).toContainText('Jump!')
   await page.locator('.mobile-dock [href="#top"]').tap()
