@@ -42,10 +42,7 @@ export function Hero({
     const sync = () => setVisible(inFrame && !document.hidden)
     const observer = new IntersectionObserver((entries) => {
       inFrame = entries.at(-1)!.isIntersecting
-      if (inFrame && !loading) {
-        loading = true
-        load()
-      }
+      if (inFrame) wait()
       sync()
     })
     observer.observe(root.current!)
@@ -56,6 +53,21 @@ export function Hero({
       scene = undefined
       setView(null)
     }
+    // The picture tells the whole story. The 3D engine waits for a quiet page or the first touch.
+    let timer: number | undefined
+    const begin = () => {
+      window.clearTimeout(timer)
+      if (loading || !mounted) return
+      loading = true
+      load()
+    }
+    function wait() {
+      if (loading || timer !== undefined) return
+      const queue = () => (timer = window.setTimeout(begin, 2500))
+      if (document.readyState === 'complete') queue()
+      else window.addEventListener('load', queue, { once: true })
+    }
+    root.current!.addEventListener('pointerdown', begin, { once: true })
     const load = () =>
       import('../scene/view')
         .then(({ createView }) => {
@@ -76,6 +88,7 @@ export function Hero({
     document.addEventListener('visibilitychange', sync)
     return () => {
       mounted = false
+      window.clearTimeout(timer)
       observer.disconnect()
       el.removeEventListener('webglcontextlost', offline)
       reduce.removeEventListener('change', motion)
