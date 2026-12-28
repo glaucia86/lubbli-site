@@ -1,25 +1,26 @@
 .mobile-dock {
   display: none;
 }
-html:has(.mobile-dock) {
+/* The bar is the last element in the page. Reserve its space with the opening, which arrives first. */
+html:has(.hero) {
   --mobile-dock: calc(74px + env(safe-area-inset-bottom, 0px));
 }
 @media screen and (max-width: 767px) and (min-height: 540px),
   screen and (any-pointer: coarse) and (max-width: 1440px) and (min-height: 551px) {
-  html:has(.mobile-dock) {
+  html:has(.hero) {
     scroll-padding-bottom: var(--mobile-dock);
     --dock-display: grid;
     --dock-space: var(--mobile-dock);
   }
 }
 @container page (max-width: 767px) and (min-height: 540px) {
-  body:has(.mobile-dock) {
+  body:has(.hero) {
     --dock-display: grid;
     --dock-space: var(--mobile-dock);
   }
 }
 @media screen {
-  body:has(.mobile-dock) .horizon {
+  body:has(.hero) .horizon {
     padding-bottom: var(--dock-space, 0px);
   }
   .mobile-dock {

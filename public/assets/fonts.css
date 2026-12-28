@@ -10,3 +10,16 @@
   font-weight: 200 1000;
   font-display: block;
 }
+/* Same width as Nunito, so lines don't rewrap and move the page when the font arrives. */
+@font-face {
+  font-family: 'Nunito Fallback';
+  src: local('Arial'), local('Liberation Sans'), local('Helvetica');
+  font-weight: 200 500;
+  size-adjust: 99%;
+}
+@font-face {
+  font-family: 'Nunito Fallback';
+  src: local('Arial Bold'), local('Liberation Sans Bold'), local('Helvetica Bold');
+  font-weight: 501 1000;
+  size-adjust: 98.5%;
+}

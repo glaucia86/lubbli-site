@@ -129,6 +129,29 @@ test('a computer at 200% and 400% zoom shows the whole opening', async ({ page, 
   }
 })
 
+test('the opening keeps its place before the bottom bar arrives', async ({ page, isMobile }) => {
+  test.skip(!isMobile)
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('en/')
+  await page.evaluate(() => document.fonts.ready)
+  // The bar is the last element in the HTML, so a slow connection paints the opening without it.
+  const positions = await page.evaluate(() => {
+    const top = () =>
+      ['.hero-table', '#play-puddle', '.more'].map((selector) =>
+        Math.round(document.querySelector(selector)!.getBoundingClientRect().top),
+      )
+    const after = top()
+    const bar = document.querySelector('.mobile-dock')!
+    const parent = bar.parentNode!
+    const next = bar.nextSibling
+    bar.remove()
+    const before = top()
+    parent.insertBefore(bar, next)
+    return { before, after }
+  })
+  expect(positions.before).toEqual(positions.after)
+})
+
 test('phone controls stay readable when browser bars or the reported pointer change', async ({
   page,
 }) => {
