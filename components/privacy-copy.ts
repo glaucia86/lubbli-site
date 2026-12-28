@@ -41,7 +41,7 @@ export const notices: Record<Locale, Notice> = {
       ],
       hosting: [
         'Hospedagem e serviços externos',
-        'O GitHub Pages entrega as páginas e registra o endereço IP de cada visita por segurança. O GitHub administra o prazo de guarda desses registros. A equipe do site não recebe uma lista dos IPs dos visitantes.',
+        'A Cloudflare entrega as páginas e trata o endereço IP de cada visita para entregar o conteúdo e proteger o site. A Cloudflare administra o prazo de guarda desses registros. A equipe do site não recebe uma lista dos IPs dos visitantes.',
         'Se você abrir um link externo, como o LinkedIn, o serviço de destino recebe a visita e aplica sua própria política. Consulte as informações de cada serviço para saber onde e por quanto tempo ele trata os dados.',
       ],
       app: [
@@ -86,7 +86,7 @@ export const notices: Record<Locale, Notice> = {
       ],
       hosting: [
         'Hosting and external services',
-        'GitHub Pages delivers the site and logs the IP address of every visit for security. GitHub manages how long these logs are kept. The site team does not receive a list of visitors’ IP addresses.',
+        'Cloudflare delivers the site and processes the IP address of every visit to serve the content and protect the site. Cloudflare manages how long these records are kept. The site team does not receive a list of visitors’ IP addresses.',
         'If you follow an external link, such as LinkedIn, that service receives the visit and applies its own policy. Check each service for details on where it handles your data and for how long.',
       ],
       app: [
@@ -131,7 +131,7 @@ export const notices: Record<Locale, Notice> = {
       ],
       hosting: [
         'Alojamiento y servicios externos',
-        'GitHub Pages entrega las páginas y registra la dirección IP de cada visita por seguridad. GitHub gestiona la conservación de esos registros. El equipo del sitio no recibe una lista de las direcciones IP de los visitantes.',
+        'Cloudflare entrega las páginas y trata la dirección IP de cada visita para entregar el contenido y proteger el sitio. Cloudflare gestiona la conservación de esos registros. El equipo del sitio no recibe una lista de las direcciones IP de los visitantes.',
         'Si abres un enlace externo, como LinkedIn, ese servicio recibe la visita y aplica su propia política. Consulta la información de cada servicio para saber dónde trata los datos y durante cuánto tiempo.',
       ],
       app: [

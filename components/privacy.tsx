@@ -79,8 +79,8 @@ export function Privacy({ locale }: { locale: Locale }) {
                     </div>
                   )}
                   {id === 'hosting' && (
-                    <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">
-                      GitHub Pages ↗
+                    <a href="https://www.cloudflare.com/privacypolicy/">
+                      Cloudflare ↗
                     </a>
                   )}
                   {id === 'app' && (

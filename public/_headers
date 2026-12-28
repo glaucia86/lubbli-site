@@ -1,0 +1,14 @@
+# Cloudflare Pages: cache rules (issue #10).
+# Versioned files (content hash in the name or in ?v=) stay in the browser for one year.
+# Everything else, including HTML, keeps the default: revalidate on every visit.
+
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Audio is requested as /assets/<name>.wav?v=<sha256 prefix> (content/index.ts),
+# so a changed file gets a new URL.
+/assets/*.wav
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/*.mp3
+  Cache-Control: public, max-age=31536000, immutable
