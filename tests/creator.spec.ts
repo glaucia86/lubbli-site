@@ -21,6 +21,10 @@ test('the creator’s story connects language learning and applied AI in each la
       'href',
       'https://www.linkedin.com/in/glaucialemos/',
     )
+    await expect(profile.getByRole('link', { name: t.story.profile })).toHaveAttribute(
+      'href',
+      `https://glaucialemos.dev/${lang.slice(0, 2)}/projetos`,
+    )
     await expect(page.locator('footer a[href*="linkedin.com"]')).toHaveCount(0)
     await expect(profile).not.toContainText('Principal Software Engineer')
     await expect(profile).toContainText('Microsoft')
