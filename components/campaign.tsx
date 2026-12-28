@@ -2,7 +2,7 @@
 
 import { asset, copies, home, playUrl, privacyUrl, type Locale } from '../content'
 import { Icon } from './art'
-import { branded, Logo } from './brand'
+import { branded, Logo, Title } from './brand'
 import { Measurement } from './consent'
 import { LanguageMenu } from './header-menu'
 import { LaunchSignup } from './launch'
@@ -27,7 +27,7 @@ export function Campaign({ initialLocale }: { initialLocale: Locale }) {
       </header>
       <main id="top">
         <div className="campaign-text">
-          <h1>{t.front.h1}</h1>
+          <Title lines={t.front.h1} />
           <p>{t.front.subtitle}</p>
         </div>
         <figure>
