@@ -203,5 +203,22 @@
     "egg": "Abra o ovo",
     "hide": "O esconderijo",
     "where": "Para onde {name} vai agora?"
+  },
+  "front": {
+    "h1": "Inglês para crianças com um dinossauro na sua mesa",
+    "subtitle": "A criança escolhe uma palavra e o dinossaurinho faz a ação. Na tela ou na sua mesa, em realidade aumentada. Dos 3 aos 10 anos.",
+    "play": "Jogar",
+    "see": "Ver na minha mesa",
+    "map": "Cada palavra faz a aventura andar",
+    "mapText": "Seis brincadeiras em uma ilha. Toque em um lugar para começar.",
+    "parents": "O que seu filho pratica",
+    "practice": ["Ouvir e escolher", "Pedir em inglês", "Comandar a brincadeira"],
+    "practiceText": [
+      "O filhote pede água. A criança procura o copo.",
+      "Eles trocam de papel, e a criança faz o pedido.",
+      "“Jump!” ou “Dance!” Quem decide é a criança."
+    ],
+    "course": "Ver as 12 aventuras",
+    "all": "Ver todas as dúvidas"
   }
 }

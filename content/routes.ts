@@ -21,4 +21,7 @@ export const storyUrl = (locale: Locale) => home(locale) + sections[locale].stor
 export const privacyUrl = (locale: Locale) => home(locale) + sections[locale].privacy + '/'
 
 export const playUrl = (locale: Locale) => home(locale) + sections[locale].play + '/'
+// One address per place on the map, in trail order.
+export const stopIds = ['hello', 'water', 'apple', 'jump', 'dance', 'in-on'] as const
+export const stopUrl = (locale: Locale, stop: (typeof stopIds)[number]) => playUrl(locale) + '#' + stop
 export const cancelUrl = (locale: Locale) => home(locale) + sections[locale].cancel + '/'

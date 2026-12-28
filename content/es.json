@@ -203,5 +203,22 @@
     "egg": "Abre el huevo",
     "hide": "El escondite",
     "where": "¿A dónde va {name} ahora?"
+  },
+  "front": {
+    "h1": "Inglés para niños con un dinosaurio en tu mesa",
+    "subtitle": "Tu peque elige una palabra y el dinosaurio hace la acción. En la pantalla o en tu mesa, con realidad aumentada. De 3 a 10 años.",
+    "play": "Jugar",
+    "see": "Verlo en mi mesa",
+    "map": "Cada palabra hace avanzar la aventura",
+    "mapText": "Seis juegos en una isla. Toca un lugar para empezar.",
+    "parents": "Lo que practica tu peque",
+    "practice": ["Escuchar y elegir", "Pedir en inglés", "Dirigir el juego"],
+    "practiceText": [
+      "El dinosaurio pide agua. Tu peque busca el vaso.",
+      "Cambian de papel y tu peque hace el pedido.",
+      "“Jump!” o “Dance!” Decide tu peque."
+    ],
+    "course": "Ver las 12 aventuras",
+    "all": "Ver todas las preguntas"
   }
 }

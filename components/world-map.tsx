@@ -7,7 +7,7 @@ import {
   type CSSProperties,
   type Ref,
 } from 'react'
-import { asset, copies, type Locale } from '../content'
+import { asset, copies, stopIds, stopUrl, type Locale } from '../content'
 import { far, project, stops, type Layout, type Spot } from '../scene/island-map'
 import type { Island } from '../scene/island'
 import { Icon } from './art'
@@ -55,7 +55,7 @@ export function WorldMap({
   flying?: number
   at: number
   active: boolean
-  choose: (stop: number, from: HTMLButtonElement) => void
+  choose?: (stop: number, from: HTMLButtonElement) => void
 }) {
   const t = copies[locale].world
   const canvas = useRef<HTMLCanvasElement>(null)
@@ -66,6 +66,8 @@ export function WorldMap({
   const [layout, setLayout] = useState<Layout | null>(null)
   const [calm, setCalm] = useState(false)
   const [visible, setVisible] = useState(false)
+  const [seen, setSeen] = useState(false)
+  if (visible && !seen) setSeen(true)
 
   useEffect(() => {
     const shape = matchMedia(portrait)
@@ -79,10 +81,13 @@ export function WorldMap({
     reduce.addEventListener('change', sync)
     let inside = false
     const show = () => setVisible(inside && !document.hidden)
-    const observer = new IntersectionObserver((entries) => {
-      inside = entries.at(-1)!.isIntersecting
-      show()
-    })
+    const observer = new IntersectionObserver(
+      (entries) => {
+        inside = entries.at(-1)!.intersectionRatio >= 0.3
+        show()
+      },
+      { threshold: [0, 0.3] },
+    )
     observer.observe(canvas.current!)
     document.addEventListener('visibilitychange', show)
     return () => {
@@ -101,7 +106,7 @@ export function WorldMap({
   })
   // The picture paints first. The 3D island follows once the page is quiet.
   useEffect(() => {
-    if (!layout || calm) {
+    if (!layout || !seen || calm) {
       if (calm) setMode('still')
       return
     }
@@ -139,7 +144,7 @@ export function WorldMap({
       el.removeEventListener('webglcontextlost', drop)
       drop()
     }
-  }, [layout, calm])
+  }, [layout, seen, calm])
 
   useEffect(() => island.current?.show(stars, next), [stars, next, mode])
 
@@ -209,21 +214,25 @@ export function WorldMap({
         <ol>
           {words.map((word, i) => {
             const star = stars.includes(i)
+            const stop = {
+              className: 'world-stop',
+              'data-star': star,
+              'data-next': i === next,
+              'aria-label': `${word} ${titles[i]}${star ? ' · ' + t.star : ''}`,
+              children: (
+                <span className="toy" lang="en">
+                  {star && <Icon name="star" />}
+                  {word}
+                </span>
+              ),
+            }
             return (
               <li key={word} style={stopPins[i]}>
-                <button
-                  type="button"
-                  className="world-stop"
-                  data-star={star}
-                  data-next={i === next}
-                  aria-label={`${word} ${titles[i]}${star ? ' · ' + t.star : ''}`}
-                  onClick={(e) => choose(i, e.currentTarget)}
-                >
-                  <span className="toy" lang="en">
-                    {star && <Icon name="star" />}
-                    {word}
-                  </span>
-                </button>
+                {choose ? (
+                  <button type="button" {...stop} onClick={(e) => choose(i, e.currentTarget)} />
+                ) : (
+                  <a {...stop} href={stopUrl(locale, stopIds[i])} />
+                )}
               </li>
             )
           })}

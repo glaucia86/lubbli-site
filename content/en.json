@@ -203,5 +203,22 @@
     "egg": "Hatch the egg",
     "hide": "The hiding place",
     "where": "Where should {name} go next?"
+  },
+  "front": {
+    "h1": "English for kids, with a dinosaur on your table",
+    "subtitle": "Your child picks a word, and the little dinosaur acts it out. On screen, or on your table through augmented reality. Ages 3–10.",
+    "play": "Play",
+    "see": "See it on my table",
+    "map": "Every word moves the adventure along",
+    "mapText": "Six games on one island. Tap a place to start.",
+    "parents": "What your child practices",
+    "practice": ["Listen and choose", "Ask in English", "Take the lead"],
+    "practiceText": [
+      "The dinosaur asks for water. Your child finds the cup.",
+      "They switch roles, and your child orders.",
+      "“Jump!” or “Dance!” Your child decides what happens."
+    ],
+    "course": "See the 12 adventures",
+    "all": "All questions"
   }
 }

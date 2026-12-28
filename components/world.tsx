@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { activityUrl, asset, copies, home, type Locale } from '../content'
+import { activityUrl, asset, copies, home, stopIds, type Locale } from '../content'
 import type { Step } from './adventure'
 import { Icon } from './art'
 import { Logo } from './brand'
@@ -43,6 +43,15 @@ export function World({ initialLocale }: { initialLocale: Locale }) {
 
   useEffect(() => rest(mission !== null || ar), [rest, mission, ar])
   useEffect(() => () => window.clearTimeout(journey.current), [])
+  // A link can lead straight to one place. The address then returns to the map itself.
+  useEffect(() => {
+    const stop = stopIds.findIndex((id) => location.hash === '#' + id)
+    if (stop < 0) return
+    history.replaceState(history.state, '', location.pathname + location.search)
+    document.querySelectorAll<HTMLElement>('.world-stop')[stop].focus({ preventScroll: true })
+    setAt(stop)
+    setMission(stop)
+  }, [])
   useEffect(() => {
     if (flying === undefined) return
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
