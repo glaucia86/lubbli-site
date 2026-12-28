@@ -7,7 +7,8 @@ type Notice = {
   children: string
   say: string
   index: string
-  sections: Record<'play' | 'camera' | 'email' | 'hosting' | 'app' | 'rights', Topic>
+  sections: Record<'play' | 'camera' | 'visits' | 'email' | 'hosting' | 'app' | 'rights', Topic>
+  unmeasured: string
   closed: string
   open: string
   contact: string
@@ -19,7 +20,7 @@ type Notice = {
 export const notices: Record<Locale, Notice> = {
   'pt-BR': {
     badge: 'Guia para famílias',
-    date: 'Atualizado em 25 de dezembro de 2026',
+    date: 'Atualizado em 28 de dezembro de 2026',
     children: 'Para ler com a criança',
     say: 'Pode brincar sem contar seu nome. A Tess fala e você pode repetir. O site não escuta você. Quer ver o dinossauro na mesa? Chame um adulto para abrir a câmera.',
     index: 'Nesta página',
@@ -27,12 +28,17 @@ export const notices: Record<Locale, Notice> = {
       play: [
         'Brincar no site',
         'A aventura funciona sem cadastro. O site usa os toques e as escolhas para mostrar a próxima etapa. O progresso fica na memória da página e se perde ao recarregar. As falas da Tess são pré-gravadas. A brincadeira não pede acesso ao microfone.',
-        'O site não cria perfis de crianças, não exibe anúncios e não usa ferramentas de análise de visitas. O navegador pode guardar páginas no histórico, o idioma no endereço e arquivos em cache. Se você ligar a música ou silenciar a brincadeira, o navegador lembra dessa escolha neste dispositivo. A faixa e o ponto de reprodução ficam só na sessão da aba. Você pode apagar essas preferências ao limpar os dados do site.',
+        'O site não cria perfis de crianças nem exibe anúncios. Os jogos do mapa não são medidos. O navegador pode guardar páginas no histórico, o idioma no endereço e arquivos em cache. Se você ligar a música ou silenciar a brincadeira, o navegador lembra dessa escolha neste dispositivo. A faixa e o ponto de reprodução ficam só na sessão da aba. Você pode apagar essas preferências ao limpar os dados do site.',
       ],
       camera: [
         'Câmera e realidade aumentada',
         'Dá para brincar em 3D sem câmera. Na realidade aumentada, o navegador ou o visualizador do aparelho usa a câmera e sensores para encontrar uma superfície. O site posiciona o personagem sem gravar ou enviar imagens do ambiente.',
         'Peça a um adulto para escolher um espaço seguro, longe de rostos e documentos. Para desligar a câmera, saia da realidade aumentada ou feche o visualizador. Pausar a música mantém a câmera ligada. Você pode revogar a permissão nos ajustes do aparelho ou do navegador.',
+      ],
+      visits: [
+        'Medição de visitas',
+        'Se você aceitar, o Google Analytics conta visitas nas páginas para adultos e os toques em botões como Jogar e Planos. Na página dos nossos anúncios, a Meta e o TikTok também sabem da visita e da inscrição. Esses serviços recebem o endereço IP, dados do navegador e identificadores guardados em cookies, e podem tratar tudo isso em outros países. Nenhum deles recebe seu e-mail.',
+        'Os jogos do mapa nunca carregam esses serviços. Recusar não muda nada no site. A escolha vale por seis meses neste navegador, e você pode trocar aqui.',
       ],
       email: [
         'Aviso de lançamento',
@@ -55,6 +61,8 @@ export const notices: Record<Locale, Notice> = {
         'Glaucia Lemos é a responsável pelo site. Escreva para hello@lubbli.com com o assunto “Privacidade” e diga o que precisa. Evite enviar fotos, documentos ou dados da criança. Guarde uma cópia do pedido. Se ele não for atendido, você pode recorrer à ANPD.',
       ],
     },
+    unmeasured:
+      'Hoje o site não mede visitas nem usa pixels de anúncios. Se isso mudar, este aviso muda antes e o site pede sua autorização.',
     closed: 'Em breve, você poderá pedir um aviso. Veja como vai funcionar.',
     open: 'A confirmação é feita pelo e-mail do adulto.',
     contact: 'Escrever para hello@lubbli.com',
@@ -64,7 +72,7 @@ export const notices: Record<Locale, Notice> = {
   },
   en: {
     badge: 'Family guide',
-    date: 'Updated December 25, 2026',
+    date: 'Updated December 28, 2026',
     children: 'Read this together',
     say: 'You can play without telling us your name. Listen to Tess and repeat after her. The site can’t hear you. Want to see the dinosaur on your table? Ask a grown-up to open the camera.',
     index: 'On this page',
@@ -72,12 +80,17 @@ export const notices: Record<Locale, Notice> = {
       play: [
         'Playing on the site',
         'You can play without an account. Taps and choices tell the page what to show next. Progress stays in memory and resets when you reload. The voices are prerecorded. The game never requests microphone access.',
-        'The site does not build child profiles, display ads or use visitor analytics. Your browser may keep page history, a language setting in the URL and cached files. If you turn on the music or mute the game, your browser remembers that choice on this device. The track and playback position last only for the tab session. Clearing site data removes these preferences.',
+        'The site does not build child profiles or display ads. The games on the map are not measured. Your browser may keep page history, a language setting in the URL and cached files. If you turn on the music or mute the game, your browser remembers that choice on this device. The track and playback position last only for the tab session. Clearing site data removes these preferences.',
       ],
       camera: [
         'Camera and augmented reality',
         'You can play in 3D without a camera. In augmented reality, your browser or device viewer uses the camera and sensors to find a surface. The site places the character without recording or uploading images of your surroundings.',
         'Ask an adult to choose a safe space away from faces and documents. Exit AR or close the viewer to turn off the camera. Pausing the music leaves the camera on. You can revoke permission in your device or browser settings.',
+      ],
+      visits: [
+        'Visit measurement',
+        'If you accept, Google Analytics counts visits to the pages for adults and taps on buttons such as Play and Plans. On the page our ads lead to, Meta and TikTok also learn about the visit and the signup. These services receive the IP address, browser details and identifiers stored in cookies, and may process them in other countries. None of them receives your email.',
+        'The games on the map never load these services. Declining changes nothing on the site. Your choice lasts six months in this browser, and you can change it here.',
       ],
       email: [
         'Launch alert',
@@ -100,6 +113,8 @@ export const notices: Record<Locale, Notice> = {
         'Glaucia Lemos is responsible for the site. Email hello@lubbli.com with the subject “Privacy” and describe your request. Leave out photos, documents and your child’s details. Keep a copy. If your request goes unresolved, you can petition Brazil’s data protection authority (ANPD).',
       ],
     },
+    unmeasured:
+      'Today the site doesn’t measure visits or use ad pixels. If that changes, this notice changes first and the site asks for your permission.',
     closed: 'Launch alerts are coming soon. Here’s how they’ll work.',
     open: 'Confirmation goes to the adult’s email.',
     contact: 'Email hello@lubbli.com',
@@ -109,7 +124,7 @@ export const notices: Record<Locale, Notice> = {
   },
   es: {
     badge: 'Guía para familias',
-    date: 'Actualizado el 25 de diciembre de 2026',
+    date: 'Actualizado el 28 de diciembre de 2026',
     children: 'Para leer en familia',
     say: 'Puedes jugar sin decir tu nombre. Escucha a Tess y repite lo que dice. El sitio no te escucha. ¿Quieres ver al dinosaurio en tu mesa? Pide a un adulto que abra la cámara.',
     index: 'En esta página',
@@ -117,12 +132,17 @@ export const notices: Record<Locale, Notice> = {
       play: [
         'Jugar en el sitio',
         'Puedes jugar sin crear una cuenta. El sitio usa los toques y las elecciones para mostrar el siguiente paso. El progreso queda en la memoria de la página y se pierde al recargar. La voz de Tess está pregrabada. El juego no solicita acceso al micrófono.',
-        'El sitio no crea perfiles infantiles, muestra publicidad ni utiliza herramientas de análisis de visitas. El navegador puede guardar el historial, el idioma en la dirección y archivos en caché. Si activas la música o silencias el juego, el navegador recuerda tu elección en este dispositivo. La canción y el punto de reproducción solo se guardan durante la sesión de la pestaña. Puedes borrar estas preferencias al limpiar los datos del sitio.',
+        'El sitio no crea perfiles infantiles ni muestra publicidad. Los juegos del mapa no se miden. El navegador puede guardar el historial, el idioma en la dirección y archivos en caché. Si activas la música o silencias el juego, el navegador recuerda tu elección en este dispositivo. La canción y el punto de reproducción solo se guardan durante la sesión de la pestaña. Puedes borrar estas preferencias al limpiar los datos del sitio.',
       ],
       camera: [
         'Cámara y realidad aumentada',
         'Se puede jugar en 3D sin cámara. En realidad aumentada, el navegador o el visor del dispositivo usa la cámara y los sensores para encontrar una superficie. El sitio coloca al personaje sin grabar ni enviar imágenes del entorno.',
         'Pide a un adulto que elija un espacio seguro, lejos de caras y documentos. Para apagar la cámara, sal de la realidad aumentada o cierra el visor. Al pausar la música, la cámara sigue encendida. Puedes retirar el permiso en los ajustes del dispositivo o del navegador.',
+      ],
+      visits: [
+        'Medición de visitas',
+        'Si aceptas, Google Analytics cuenta las visitas a las páginas para adultos y los toques en botones como Jugar y Planes. En la página de nuestros anuncios, Meta y TikTok también saben de la visita y la inscripción. Estos servicios reciben la dirección IP, datos del navegador e identificadores guardados en cookies, y pueden tratarlos en otros países. Ninguno recibe tu correo.',
+        'Los juegos del mapa nunca cargan estos servicios. Rechazar no cambia nada en el sitio. Tu elección vale seis meses en este navegador y puedes cambiarla aquí.',
       ],
       email: [
         'Aviso de lanzamiento',
@@ -145,6 +165,8 @@ export const notices: Record<Locale, Notice> = {
         'Glaucia Lemos es la responsable del sitio. Escribe a hello@lubbli.com con el asunto “Privacidad” y explica tu solicitud. Evita enviar fotos, documentos o datos del menor. Guarda una copia. Si tu solicitud queda sin resolver, puedes recurrir a la autoridad brasileña de protección de datos (ANPD).',
       ],
     },
+    unmeasured:
+      'Hoy el sitio no mide visitas ni usa píxeles de anuncios. Si eso cambia, este aviso cambia antes y el sitio te pide permiso.',
     closed: 'Pronto podrás solicitar un aviso. Así funcionará.',
     open: 'La confirmación llega al correo del adulto.',
     contact: 'Escribir a hello@lubbli.com',

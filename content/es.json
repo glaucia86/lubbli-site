@@ -189,6 +189,11 @@
       "“Jump!” o “Dance!” Decide tu peque."
     ],
     "course": "Ver las 12 aventuras",
-    "all": "Ver todas las preguntas"
+    "all": "Ver todas las preguntas",
+    "inside": {
+      "android": "La realidad aumentada no se abre dentro de esta aplicación. Ábrela en Chrome o juega en 3D aquí.",
+      "other": "La realidad aumentada no se abre dentro de esta aplicación. En el menú, abre el navegador o juega en 3D aquí."
+    },
+    "chrome": "Abrir en Chrome"
   }
 }

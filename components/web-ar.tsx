@@ -1,6 +1,6 @@
 import { useEffect, useImperativeHandle, useRef, useState, type Ref } from 'react'
 import type { Placement, placeOnTable } from '../scene/ar'
-import { asset, type Copy, type Locale } from '../content'
+import { asset, home, type Copy, type Locale } from '../content'
 import { branded } from './brand'
 import { Icon } from './art'
 import { useAdventure } from './adventure'
@@ -59,6 +59,12 @@ export function WebAR({
   const startButton = useRef<HTMLButtonElement>(null)
   const back = useRef<HTMLElement | null>(null)
   const mounted = useRef(false)
+  const [inside, setInside] = useState<'android' | 'other' | null>(null)
+  useEffect(() => {
+    const agent = navigator.userAgent
+    if (/Instagram|FBAN|FBAV|musical_ly|BytedanceWebview|TikTok/i.test(agent))
+      setInside(/Android/.test(agent) ? 'android' : 'other')
+  }, [])
   const active = state === 'scanning' || state === 'ready' || state === 'placed'
 
   useEffect(() => {
@@ -149,7 +155,19 @@ export function WebAR({
     <div id={bare ? undefined : 'webar'}>
       {!bare && (
         <>
-          {support === 'none' && <p className="table-tip">{t.arFallback}</p>}
+          {support === 'none' && (
+            <p className="table-tip">{inside ? t.front.inside[inside] : t.arFallback}</p>
+          )}
+          {support === 'none' && inside === 'android' && (
+            <a
+              className="btn"
+              id="open-chrome"
+              href={`intent://lubbli.com${home(locale)}#webar#Intent;scheme=https;package=com.android.chrome;end`}
+            >
+              <Icon name="table" />
+              {t.front.chrome}
+            </a>
+          )}
           {support === 'none' && (
             <div className="ar-phone">
               <img
@@ -172,6 +190,7 @@ export function WebAR({
             {support === 'webxr' && (
               <button
                 id="start-ar"
+                data-measure="ar_click"
                 className="btn"
                 ref={startButton}
                 disabled={state === 'starting' || active}
@@ -184,6 +203,7 @@ export function WebAR({
             {support === 'quick-look' && (
               <a
                 className="btn quick-look"
+                data-measure="ar_click"
                 rel="ar"
                 href={asset('lubbli.usdz')}
                 data-label={t.arApple}

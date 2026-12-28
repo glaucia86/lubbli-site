@@ -221,6 +221,7 @@ Playwright starts the [preview server](scripts/preview.mjs) on port 4173. Rebuil
 | [Curriculum](tests/learning-path.spec.ts) and [family guide](tests/family-guide.spec.ts) | Chromium, Firefox and WebKit cover the island, the 22 targets, optional clues, the FAQ, the [Parent Hub](tests/parent-hub.spec.ts) and [Android plans](tests/plans.spec.ts). |
 | [Simulated integrations](tests/placement.spec.ts) | Tests feed poses to the placement code, simulate camera denial and check the USDZ response. [Table tests](tests/table.spec.ts) cover the first screen, the camera from the finished map and sharing. [Form tests](tests/family.spec.ts) intercept Brevo requests. |
 | [Page weight](tests/weight.spec.ts) | Chromium fails the build if the home page passes 400 KB or the map passes 370 KB before it finishes loading on a phone, or if the layout moves. |
+| [Measurement](tests/measurement.spec.ts) | Tests stop every outside request. They check that nothing loads before consent, that pixels stay on the ad page, that no event carries an email and that the games don’t include this code. |
 | Physical devices | Check Chrome and Edge on a Samsung Galaxy S24+, Chrome on an Android tablet and Safari on an iPad. Verify rotation, browser controls, focus and returning from another app. Check actual surface tracking, camera shutdown and Quick Look playback on supported hardware. |
 
 The [Pages workflow](.github/workflows/pages.yml) checks pull requests and pushes to `main`. It also supports manual runs. On `ubuntu-latest`, `actions/checkout@v7` and `actions/setup-node@v7` prepare Node.js 24. The workflow runs `npm ci`, type checking, the static build, `npx playwright install --with-deps chromium firefox webkit --no-shell` and `npm test`. Only a successful run on `main` can publish `out/` through `actions/upload-pages-artifact@v5` and `actions/deploy-pages@v5`. A failed check leaves the previous site online.
@@ -242,6 +243,23 @@ To review the layout locally, open the [signup preview](http://127.0.0.1:4173/pt
 - The [family page](https://lubbli.com/en/families/#launch) loads the form only when an adult opens it. The country list follows the selected email language. Only submission connects to Brevo, which handles confirmation. Verify delivery, duplicate handling, immediate unsubscribe and deletion with test addresses before enabling production forms.
 - [Self-service cancellation](cancellation/README.md) uses a separate Vercel function with Brevo and Upstash. The Pages build needs `NEXT_PUBLIC_CANCEL_ENABLED=1` to show the verification form. Only the server handles credentials. A successful cancellation removes membership in the launch list and preserves unrelated subscriptions.
 - Delete signup data after the alert or six months after first confirmation, whichever comes first. The static site cannot enforce this policy. Configure and verify it in Brevo.
+
+### Visits and campaigns
+
+**Nothing is measured until you configure it and an adult agrees.** Set these public IDs as repository variables. The [validator](components/measurement.ts) ignores malformed values. Before setting the first one, read the [privacy notice](components/privacy-copy.ts), which switches to the measured version in the same build.
+
+| Variable | Service | Where it can load |
+| --- | --- | --- |
+| `NEXT_PUBLIC_GA_ID` | Google Analytics 4 | Home, Families and the ad page |
+| `NEXT_PUBLIC_META_PIXEL_ID` | Meta | The ad page only |
+| `NEXT_PUBLIC_TIKTOK_PIXEL_ID` | TikTok | The ad page only |
+
+- **The games never load these services.** The map at `/en/play/` doesn’t even include their code.
+- **The ad page** is `/pt-br/app/`, `/en/app/` or `/es/app/`. Search engines skip it. Add `utm_source`, `utm_medium` and `utm_campaign` to each ad link, for example `https://lubbli.com/pt-br/app/?utm_source=instagram&utm_medium=paid&utm_campaign=launch`. Once the store link is active, Google Play receives these labels with the install.
+- **Events:** `play_click`, `ar_click`, `signup_start`, `generate_lead`, `plans_view` and `store_click`. No event includes an email. Meta and TikTok receive only the visit, the signup and the store click.
+- **Consent** lasts six months. Accepting on the home page covers Google Analytics. The ad page asks again before loading a pixel. Global Privacy Control counts as a no.
+- In Google Analytics, turn off form interactions under enhanced measurement and keep data retention at two months. In Meta, keep automatic events and advanced matching off. In TikTok, do the same.
+- To review it locally without an account, open [the ad page](http://127.0.0.1:4173/pt-br/app/?preview=measure) with `?preview=measure` and scroll. The sample IDs work only on this computer.
 
 Set `NEXT_PUBLIC_GOOGLE_PLAY_URL` or `NEXT_PUBLIC_APP_STORE_URL` only after verifying the corresponding public listing. Each platform can become available independently.
 

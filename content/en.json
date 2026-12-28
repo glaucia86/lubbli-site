@@ -189,6 +189,11 @@
       "“Jump!” or “Dance!” Your child decides what happens."
     ],
     "course": "See the 12 adventures",
-    "all": "All questions"
+    "all": "All questions",
+    "inside": {
+      "android": "Augmented reality can’t open inside this app. Open it in Chrome or play in 3D here.",
+      "other": "Augmented reality can’t open inside this app. Use the menu to open your browser, or play in 3D here."
+    },
+    "chrome": "Open in Chrome"
   }
 }

@@ -1,0 +1,141 @@
+.campaign {
+  display: flex;
+  flex-direction: column;
+  min-height: var(--page-height);
+  background: linear-gradient(#8fe2ff, #c9f2ff 42%, var(--cream) 78%);
+}
+.campaign header,
+.campaign footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: min(92%, 1180px);
+  margin-inline: auto;
+}
+.campaign header {
+  padding-block: 12px;
+  z-index: 5;
+}
+.campaign main {
+  display: grid;
+  flex: 1;
+  grid-template: 'text picture' auto 'action picture' 1fr / minmax(0, 0.85fr) minmax(0, 1fr);
+  gap: 24px clamp(24px, 4cqw, 64px);
+  align-content: center;
+  width: min(92%, 1180px);
+  margin-inline: auto;
+  padding-block: 12px 36px;
+}
+.campaign-text {
+  grid-area: text;
+  align-self: end;
+}
+.campaign h1 {
+  font-size: var(--type-7);
+}
+.campaign-text p {
+  margin-top: 14px;
+  font-size: var(--type-4);
+  font-weight: 800;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+.campaign figure {
+  position: relative;
+  grid-area: picture;
+  align-self: center;
+  aspect-ratio: 1.25;
+  overflow: hidden;
+  border: 6px solid var(--paper);
+  border-radius: var(--corner-l);
+  box-shadow: var(--depth-2);
+}
+.campaign figure img {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: 100%;
+  width: auto;
+  max-width: none;
+  translate: -50% 0;
+}
+.campaign figure img + img {
+  top: 0.64%;
+  height: 93%;
+}
+.campaign figcaption {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  padding: 4px 12px;
+  background: #fff9ebeb;
+  border-radius: var(--corner-full);
+  font-size: var(--type-1);
+  font-weight: 800;
+}
+.campaign .campaign-action {
+  grid-area: action;
+  display: block;
+  padding: 0;
+  border: 0;
+  text-align: left;
+}
+.campaign-action h2 {
+  font-size: var(--type-5);
+}
+.campaign-action > p {
+  margin-block: 6px 14px;
+  font-size: var(--type-2);
+}
+.campaign-action .release-fields {
+  max-width: 480px;
+  box-shadow: var(--depth-1);
+  background: var(--paper);
+}
+.campaign footer {
+  padding-block: 18px 22px;
+  font-size: var(--type-2);
+}
+.campaign footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.campaign footer .wordmark {
+  width: 58px;
+  height: auto;
+  vertical-align: middle;
+}
+@container page (max-width: 780px) {
+  .campaign main {
+    grid-template: 'text' 'picture' 'action' / 100%;
+    gap: 16px;
+    padding-top: 0;
+  }
+  .campaign h1 {
+    font-size: clamp(27px, 7.8cqw, 38px);
+  }
+  .campaign-text p {
+    margin-top: 8px;
+    font-size: var(--type-3);
+  }
+  .campaign figure {
+    aspect-ratio: 1.7;
+  }
+}
+/* On a phone held sideways, the picture stays next to the promise. */
+@media (orientation: landscape) and (max-height: 540px) {
+  .campaign figure {
+    align-self: start;
+  }
+  .campaign h1 {
+    font-size: var(--type-5);
+  }
+  .campaign-text p {
+    margin-top: 8px;
+    font-size: var(--type-2);
+  }
+}

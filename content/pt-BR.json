@@ -189,6 +189,11 @@
       "“Jump!” ou “Dance!” Quem decide é a criança."
     ],
     "course": "Ver as 12 aventuras",
-    "all": "Ver todas as dúvidas"
+    "all": "Ver todas as dúvidas",
+    "inside": {
+      "android": "A realidade aumentada não abre dentro deste aplicativo. Abra no Chrome ou brinque em 3D aqui.",
+      "other": "A realidade aumentada não abre dentro deste aplicativo. No menu, escolha abrir no navegador ou brinque em 3D aqui."
+    },
+    "chrome": "Abrir no Chrome"
   }
 }

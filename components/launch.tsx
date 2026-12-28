@@ -166,7 +166,7 @@ function Country({ language }: { language: Locale }) {
 }
 
 // Both preview modes omit the form itself so Enter cannot submit an address.
-function LaunchSignup({
+export function LaunchSignup({
   language,
   action,
   short = false,
@@ -203,6 +203,7 @@ function LaunchSignup({
       })
       const accepted = response.ok && (await response.json())?.success === true
       setStatus(accepted ? 'sent' : 'failed')
+      if (accepted) window.dispatchEvent(new Event('lubbli:signup'))
     } catch {
       setStatus('failed')
     }

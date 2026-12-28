@@ -237,11 +237,11 @@ export function Hero({
         </button>
       </div>
       <div className="entry">
-        <a id="play-map" className="btn" href={playUrl(locale)}>
+        <a id="play-map" data-measure="play_click" className="btn" href={playUrl(locale)}>
           <Icon name="play" />
           {t.front.play}
         </a>
-        <a id="see-ar" className="hero-ar" href="#webar">
+        <a id="see-ar" data-measure="ar_click" className="hero-ar" href="#webar">
           <Icon name="table" />
           {t.front.see}
         </a>

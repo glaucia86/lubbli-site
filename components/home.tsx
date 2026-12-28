@@ -15,6 +15,7 @@ import {
 } from '../content'
 import { Icon } from './art'
 import { branded } from './brand'
+import { Measurement } from './consent'
 import { Demo } from './demo'
 import { Header } from './header'
 import { Hero } from './hero'
@@ -90,7 +91,7 @@ export function Home({ initialLocale }: { initialLocale: Locale }) {
       <Header t={t} locale={locale} change={change} sound={sound} />
       <main>
         <Hero locale={locale} t={t} sound={sound} blocked={busy} />
-        <section id="how" className="sea" aria-labelledby="map-heading">
+        <section id="how" className="sea" aria-labelledby="map-heading" data-measure="play_click">
           <div className="map-intro">
             <h2 id="map-heading">{t.front.map}</h2>
             <p>{t.front.mapText}</p>
@@ -151,6 +152,7 @@ export function Home({ initialLocale }: { initialLocale: Locale }) {
       </main>
       <Footer locale={locale} />
       <MobileDock locale={locale} hidden={busy} />
+      <Measurement locale={locale} />
       <Demo
         t={t}
         sound={sound}
