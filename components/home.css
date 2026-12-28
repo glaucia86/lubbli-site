@@ -90,7 +90,7 @@
 }
 @container page (max-width: 767px) and (min-height: 540px) {
   .hero .headline h1 {
-    font-size: clamp(29px, min(9cqw, 4.6cqh), 40px);
+    font-size: clamp(22px, min(7.9cqw, 3.9cqh), 38px);
   }
   #how .world-map {
     height: min(100cqw / 0.55, 80cqh);
@@ -130,5 +130,17 @@
 @container page (max-width: 767px) {
   #launch .release-intro > svg {
     display: none;
+  }
+}
+/* The longer title keeps the buttons and the arrow on short screens. */
+@container page (max-height: 539px) {
+  .hero .headline h1 {
+    font-size: clamp(19px, 2.9cqw, 30px);
+  }
+}
+@container page (max-width: 767px) and (min-height: 540px) and (max-height: 735px) {
+  .hero .headline p {
+    font-size: 14px;
+    line-height: 1.2;
   }
 }
