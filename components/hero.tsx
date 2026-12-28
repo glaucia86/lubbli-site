@@ -70,15 +70,18 @@ export function Hero({
     root.current!.addEventListener('pointerdown', begin, { once: true })
     const load = () =>
       import('../scene/view')
-        .then(({ createView }) => {
+        .then(async ({ createView }) => {
           if (
             !mounted ||
             !el.getContext('webgl2', { alpha: true, antialias: true, powerPreference: 'low-power' })
           )
             return
-          scene = createView(el, 'stage')
-          scene.pause()
-          setView(scene)
+          const made = createView(el, 'stage')
+          scene = made
+          made.pause()
+          // Shaders compile in the background, so the first frame doesn't hold the page.
+          await made.ready()
+          if (mounted && scene === made) setView(made)
         })
         .catch(() => {
           if (mounted) offline()

@@ -67,6 +67,14 @@ export function WorldMap({
   const [calm, setCalm] = useState(false)
   const [visible, setVisible] = useState(false)
   const [seen, setSeen] = useState(false)
+  // Below the opening, the picture lets the first screen finish loading.
+  const [pictured, setPictured] = useState(!!choose)
+  useEffect(() => {
+    const show = () => setPictured(true)
+    if (document.readyState === 'complete') show()
+    else window.addEventListener('load', show, { once: true })
+    return () => window.removeEventListener('load', show)
+  }, [])
   if (visible && !seen) setSeen(true)
 
   useEffect(() => {
@@ -194,10 +202,12 @@ export function WorldMap({
     <div className="world-map" data-mode={mode}>
       <canvas ref={canvas} aria-hidden="true" />
       <div className="world-frame">
-        <picture>
-          <source media={portrait} srcSet={asset('map-tall.webp')} width="780" height="1418" />
-          <img src={asset('map-wide.webp')} width="1600" height="930" alt="" fetchPriority="high" />
-        </picture>
+        {pictured && (
+          <picture>
+            <source media={portrait} srcSet={asset('map-tall.webp')} width="780" height="1418" />
+            <img src={asset('map-wide.webp')} width="1600" height="930" alt="" fetchPriority="high" />
+          </picture>
+        )}
         {mode === 'still' && (
           <img
             className="world-baby"
