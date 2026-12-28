@@ -6,60 +6,6 @@
   grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
   row-gap: 20px;
 }
-.picnic-intro {
-  grid-area: intro;
-  align-self: end;
-}
-.picnic-intro p {
-  max-width: 43ch;
-}
-#family-activity {
-  grid-area: more;
-  align-self: start;
-  margin: 0;
-  min-height: 46px;
-}
-.picnic-tips {
-  grid-area: tips;
-}
-.picnic-tips summary {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  justify-content: space-between;
-  padding-block: 12px;
-  font: 600 21px Fredoka;
-  color: #075f55;
-  border-block: 2px dashed #95d8c3;
-  list-style: none;
-}
-.picnic-tips summary::-webkit-details-marker {
-  display: none;
-}
-.picnic-tips[open] summary svg {
-  transform: rotate(180deg);
-}
-.picnic-tips .notebook {
-  margin: 26px 0;
-}
-@container page (min-width: 781px) {
-  .picnic-tips {
-    margin-top: 14px;
-  }
-  .picnic-tips .notebook {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    column-gap: clamp(18px, 3cqw, 40px);
-    padding-block: 32px 20px;
-    transform: none;
-  }
-  .picnic-tips .notebook p {
-    font-size: clamp(16px, 1.2cqw, 18px);
-  }
-  .picnic-tips .notebook > p {
-    grid-column: 1 / -1;
-  }
-}
 .picnic {
   grid-area: game;
   width: min(100%, 510px);
@@ -240,22 +186,8 @@
     text-align: center;
     padding-block: 42px;
   }
-  .picnic-intro p {
-    margin-inline: auto;
-  }
-  #family .picnic-intro h2 + p {
-    margin-top: 10px;
-    line-height: 1.35;
-  }
   #family .tag {
     margin-bottom: 10px;
-  }
-  #family-activity {
-    justify-self: center;
-    min-height: 44px;
-  }
-  .picnic-tips .notebook {
-    text-align: left;
   }
   .picnic {
     border: 5px solid white;

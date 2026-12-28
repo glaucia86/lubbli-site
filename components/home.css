@@ -48,12 +48,15 @@
   flex-wrap: wrap;
   gap: 0 34px;
 }
+.parents-links .forward {
+  margin-top: 6px;
+}
 .creator-line {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 6px 16px;
-  padding-block: 8px 46px;
+  padding-block: 8px calc(var(--section-rise) + 40px);
 }
 .creator-line img {
   border-radius: 50%;
@@ -116,6 +119,9 @@
   }
   .horizon .footer-nav > div:first-child {
     grid-column: 1 / -1;
+  }
+  .horizon .footer-nav > div:nth-child(3) {
+    grid-row: span 2;
   }
 }
 /* The short signup reads on its own light panel, inside the night sky. */

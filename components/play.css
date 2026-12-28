@@ -138,8 +138,7 @@ html:has(.play-dialog[open]) {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.play-back .play-symbol,
-.play-forward .play-symbol {
+.play-back .play-symbol {
   fill: none;
 }
 .play-heading {
@@ -407,16 +406,6 @@ html:has(.play-dialog[open]) {
   width: 100%;
   min-height: 46px;
 }
-.play-app {
-  min-height: 44px;
-}
-.play-app .play-link {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
 /* Reserve the text and the second row from the start, so “Jump!” never moves under a finger. */
 .play-dialog[data-mode='puddle'] .play-shell {
   grid-template-rows: auto auto minmax(150px, 1fr) clamp(236px, 31 * var(--play-vh), 272px);
@@ -441,9 +430,6 @@ html:has(.play-dialog[open]) {
 .play-dialog[data-mode='puddle'] .play-cross .play-symbol {
   width: 54px;
   height: 54px;
-}
-.play-forward {
-  transform: rotate(180deg);
 }
 .play-actions,
 .play-assist {
@@ -784,12 +770,6 @@ html:has(.play-dialog[open]) {
   .play-second {
     flex: none;
     width: 100%;
-  }
-  .play-app .play-link {
-    gap: 6px;
-    padding-inline: 0;
-    font-size: 15px;
-    white-space: nowrap;
   }
   .play-primary {
     padding: 10px;

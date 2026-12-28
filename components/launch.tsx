@@ -13,6 +13,7 @@ import {
 } from '../content'
 import cancel from '../content/cancel.json'
 import { Icon } from './art'
+import { branded } from './brand'
 import { launchForms, stores } from './launch-config'
 import { launchCopy } from './launch-copy'
 import { Share } from './share'
@@ -435,7 +436,7 @@ export function Launch({ locale, forFamily = false }: { locale: Locale; forFamil
           <div className="release-next">
             <div className="release-email">
               <h3>{t.mailHeading}</h3>
-              <p>{launchForms ? t.introMail : t.mailStatus}</p>
+              <p>{branded(launchForms ? t.introMail : t.mailStatus)}</p>
               {!stores.android && !launchForms && <p>{t.keepIntro}</p>}
             </div>
             {signup && launchForms && (

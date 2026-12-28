@@ -100,11 +100,6 @@ export function Questions({ t, locale, short = false }: { t: Copy; locale: Local
           </details>
         ))}
       </div>
-      {short && (
-        <a className="forward" id="all-questions" href={activityUrl(locale) + '#faq'}>
-          {t.front.all} <Icon name="next" />
-        </a>
-      )}
       <details id="site-privacy" ref={privacy}>
         <summary>
           <span>{t.privacyLink}</span>
@@ -115,6 +110,11 @@ export function Questions({ t, locale, short = false }: { t: Copy; locale: Local
           {t.privacyTitle} <Icon name="next" />
         </a>
       </details>
+      {short && (
+        <a className="forward" id="all-questions" href={activityUrl(locale) + '#faq'}>
+          {t.front.all} <Icon name="next" />
+        </a>
+      )}
     </section>
   )
 }

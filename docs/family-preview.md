@@ -8,8 +8,8 @@ Com as dependências instaladas, execute `npm run typecheck`, `npm run build` e 
 
 | Experiência | English | Português | Español |
 | --- | --- | --- | --- |
-| Ementa | [Island](http://127.0.0.1:4173/en/#lessons) | [Ilha](http://127.0.0.1:4173/pt-br/#lessons) | [Isla](http://127.0.0.1:4173/es/#lessons) |
-| Aventura 03 | [Water or juice?](http://127.0.0.1:4173/en/#family) | [Água ou suco?](http://127.0.0.1:4173/pt-br/#family) | [¿Agua o zumo?](http://127.0.0.1:4173/es/#family) |
+| Ementa | [Island](http://127.0.0.1:4173/en/families/#lessons) | [Ilha](http://127.0.0.1:4173/pt-br/familias/#lessons) | [Isla](http://127.0.0.1:4173/es/familias/#lessons) |
+| Aventura 03 | [Water or juice?](http://127.0.0.1:4173/en/play/#water) | [Água ou suco?](http://127.0.0.1:4173/pt-br/jogar/#water) | [¿Agua o zumo?](http://127.0.0.1:4173/es/jugar/#water) |
 | Aventura 04 | [Both rounds](http://127.0.0.1:4173/en/families/#family-heading) | [As duas rodadas](http://127.0.0.1:4173/pt-br/familias/#family-heading) | [Las dos rondas](http://127.0.0.1:4173/es/familias/#family-heading) |
 | Área de responsáveis | [Families](http://127.0.0.1:4173/en/families/#family-guide) | [Famílias](http://127.0.0.1:4173/pt-br/familias/#family-guide) | [Familias](http://127.0.0.1:4173/es/familias/#family-guide) |
 | Parent Hub | [Week](http://127.0.0.1:4173/en/families/#parent-hub) | [Semana](http://127.0.0.1:4173/pt-br/familias/#parent-hub) | [Semana](http://127.0.0.1:4173/es/familias/#parent-hub) |

@@ -20,32 +20,6 @@ import { Credits } from './credits'
 
 type Props = { locale: Locale }
 
-export function Author({ locale }: Props) {
-  const t = copies[locale]
-  return (
-    <section id="about">
-      <div className="wrap">
-        <img
-          className="portrait"
-          src={asset('glaucia.webp')}
-          width="460"
-          height="460"
-          loading="lazy"
-          alt="Glaucia Lemos"
-        />
-        <div>
-          <h2>“{t.quote}”</h2>
-          <p>{branded(t.by)}</p>
-          <a className="forward" href={storyUrl(locale)}>
-            {t.details}
-            <Icon name="next" />
-          </a>
-        </div>
-      </div>
-    </section>
-  )
-}
-
 export function Footer({
   locale,
   inner = false,

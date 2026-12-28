@@ -51,23 +51,23 @@ The interactive website preview works with sound off and requires no camera, mic
 
 ## Try the adventure
 
-1. Open [the homepage](https://lubbli.com/en/) and select **Try the adventure**. Wait for the robot to demonstrate **Jump!**. Use the arrow by touch or keyboard.
+1. Open [the homepage](https://lubbli.com/en/) and select **Play**, then **Jump!** on the map. Wait for the robot to demonstrate **Jump!**. Use the arrow by touch or keyboard.
 2. Open the star to pause, even in midair. Choose **Show me** for another example or **Keep playing** to continue. With reduced motion enabled, poses show the action. If WebGL is unavailable, pictures guide the same turns.
-3. After landing, the view pulls back to show the island on a phone, on a family table. The picture is labeled as an illustration. Choose **Play again** or [**Play at home**](https://lubbli.com/en/families/#play-at-home). While signups are open, adults can also go to the launch alert. Listen to the same command, act it out with a toy, then switch roles.
-
-[Inside the app](https://lubbli.com/en/#how) is an interactive simulation of the planned experience. Tap the egg in the Magic Nest three times to hatch it, choose a nickname, show the dinosaur how to jump and find a sticker in its book. The egg waits for your child. Press play to watch the whole tour in silence, pause it or pick a step. Names come from three presets and stay in memory.
+3. After landing, the view pulls back to show the island on a phone, on a family table. The picture is labeled as an illustration. Choose **Play again** or go back to the map with a star. Then try [**Play at home**](https://lubbli.com/en/families/#play-at-home): listen to the same command, act it out with a toy and switch roles.
 
 <p align="center">
-  <a href="https://lubbli.com/en/#how"><img src="docs/preview-app.png" alt="Interactive phone preview of the Magic Nest and the four steps of the journey" width="85%"></a>
+  <a href="https://lubbli.com/en/play/"><img src="docs/map/after-1440.png" alt="3D island with six games along a trail of stepping stones" width="85%"></a>
 </p>
 
 **Play on the map.** [/en/play/](https://lubbli.com/en/play/) opens a 3D island with six games: hatch the egg, *Water or juice?*, the fruit basket, the puddle, the dance clearing and the hiding place. The dinosaur hops along the stones to the place your child taps. Every place is open from the start and a finished game lights its stone. Stars last for the visit. The page has no prices, forms or tracking. With reduced motion or without WebGL, a picture of the same island takes over.
 
-The [adventure map](https://lubbli.com/en/#journey) lets you switch between **Map** and **AR preview**. The preview shows the characters on an illustrated table without requesting camera access. Try **Jump!** and **Dance!**, then switch back to see the stickers you collected. [Water or juice?](https://lubbli.com/en/#family) is a playable, illustrated taste of adventure 03. Read a request together, serve the dinosaur and swap roles so your child can order a drink. AR for this scene is still in development. Stickers are temporary.
+**Hatch the egg.** Tap the egg three times and choose a nickname from three presets. The egg waits for your child. **Water or juice?** is an illustrated taste of adventure 03. Read a request together, serve the dinosaur and swap roles so your child can order a drink. After six stars, a compatible phone offers a grown-up the camera, to bring the dinosaur to the table.
+
+**The home page speaks to parents** in six sections: the opening, the live map, augmented reality, what a child practices, the launch and six questions. Each place on its map opens that game. The course, the plans, the Parent Hub and every question are on the [Families page](https://lubbli.com/en/families/). Old links such as `#journey` and `#lessons` still lead to the right page.
 
 The [movement activities](https://lubbli.com/en/families/#play-at-home) pair each command with examples of a child copying, recognizing a cue or leading the activity. A single tap doesn’t tell you whether a child recognizes a word or can use it independently.
 
-**The first screen** shows the pair on a table through a phone, labeled as an illustration. Tap the characters to hear *Jump!* and see the dinosaur jump. **See it in augmented reality** leads to the camera options without opening the camera. On a computer without AR, that section offers a QR code for opening the page on a phone. The app status links to launch details. With all three signup forms configured, it becomes an invitation to the launch alert. Store badges replace it once a verified listing URL is configured. On phones and tablets, the bottom bar offers shortcuts to Home, App, AR, Map and Family. It hides during the activity and AR session.
+**The first screen** shows the pair on a table through a phone, labeled as an illustration. Tap the characters to hear *Jump!* and see the dinosaur jump. **See it on my table** leads to the camera options without opening the camera. On a computer without AR, that section offers a QR code for opening the page on a phone. The 3D scene loads once the page is quiet or at the first touch. The app status links to the launch section. With all three signup forms configured, that section asks for an email, suggests the device in use and leaves the optional country to the Families page. Store badges replace the status once a verified listing URL is configured. On phones and tablets, the bottom bar offers shortcuts to Home, Map, AR, Parents and App. It hides during the activity and AR session.
 
 On tablets, turn the screen sideways to see the story and controls next to the characters. In portrait, the controls sit below the scene. These screenshots show the website in simulated Android tablet and iPad layouts.
 
@@ -152,14 +152,14 @@ flowchart TD
     Form --> Confirm["Email confirmation"]
 ```
 
-The [phone preview](components/tour.tsx) loads the 3D crossing for the teaching step. The [adventure controller](components/adventure.ts) tracks whose turn it is and how much time has elapsed. The [3D scene](scene/view.ts) reads that clock so the dinosaur can pause while the AR camera continues to track the table. The [island](scene/island.ts) shares its [layout](scene/island-map.ts) with the page, so the buttons are in place before the 3D loads. After changing the island, render its pictures again (`map-wide.webp`, `map-tall.webp` and `map-baby.webp` in `public/assets/`). The [first screen](components/hero.tsx) uses the same scene over a [picture of the table](public/assets/table.webp). A [still of the pair](public/assets/table-pair.webp) appears first and stays when WebGL is unavailable. Capture it again after changing the characters or the clearing.
+The [adventure controller](components/adventure.ts) tracks whose turn it is and how much time has elapsed. The [3D scene](scene/view.ts) reads that clock so the dinosaur can pause while the AR camera continues to track the table. The [island](scene/island.ts) shares its [layout](scene/island-map.ts) with the page, so the buttons are in place before the 3D loads. After changing the island, render its pictures again (`map-wide.webp`, `map-tall.webp` and `map-baby.webp` in `public/assets/`). The [first screen](components/hero.tsx) uses the same scene over a [picture of the table](public/assets/table.webp). A [still of the pair](public/assets/table-pair.webp) appears first and stays when WebGL is unavailable. Capture it again after changing the characters or the clearing.
 
 ### Technology stack
 
 | Component | Version | Role |
 | --- | --- | --- |
 | [Next.js](next.config.ts) | 16.5.3 | Exports the [App Router pages](app/) as HTML and static assets. |
-| [React](components/home.tsx) | 19.3.1 | Handles language selection, adventure controls, sound, the lesson map and family previews. |
+| [React](components/home.tsx) | 19.3.1 | Handles language selection, the six sections for parents, sound and the AR preview. |
 | [TypeScript](tsconfig.json) | 5.9.3 | Checks props, translations and animation commands in strict mode. |
 | [Three.js](scene/) | 0.188.0 | Renders the characters, bridge, clearing and hiding place in WebGL 2. |
 | [Playwright Test](playwright.config.ts) | 1.66.1 | Tests the export in Chromium, also checks layouts and the learning and family journeys in Firefox and WebKit, and exercises the scene logic in Node.js. |
@@ -217,9 +217,10 @@ Playwright starts the [preview server](scripts/preview.mjs) on port 4173. Rebuil
 | --- | --- |
 | [Automated tests](tests/) | Chromium at 1440 × 900 and 390 × 844. Tests cover keyboard play, pausing, replay, language changes, printing, reduced motion and the picture fallback. |
 | [Design and family experience](AGENTS.md) | Review the path from a playable lesson to the Parent Hub, plans and launch information. Compare the same screen at 390 px and 1440 px before and after changes. |
-| [Phone and tablet layouts](tests/mobile-layout.spec.ts) | Chromium, Firefox and WebKit check the first-screen actions, shortcuts, curved section edges and the preview. The suite includes tall 980 px viewports, tablet rotation and a desktop profile without touch. |
+| [Phone and tablet layouts](tests/mobile-layout.spec.ts) | Chromium, Firefox and WebKit check the first-screen actions, shortcuts, curved section edges and the map. The suite includes tall 980 px viewports, tablet rotation and a desktop profile without touch. |
 | [Curriculum](tests/learning-path.spec.ts) and [family guide](tests/family-guide.spec.ts) | Chromium, Firefox and WebKit cover the island, the 22 targets, optional clues, the FAQ, the [Parent Hub](tests/parent-hub.spec.ts) and [Android plans](tests/plans.spec.ts). |
-| [Simulated integrations](tests/placement.spec.ts) | Tests feed poses to the placement code, simulate camera denial and check the USDZ response. [Table tests](tests/table.spec.ts) cover the first screen, the move from the crossing to AR and sharing. [Form tests](tests/family.spec.ts) intercept Brevo requests. |
+| [Simulated integrations](tests/placement.spec.ts) | Tests feed poses to the placement code, simulate camera denial and check the USDZ response. [Table tests](tests/table.spec.ts) cover the first screen, the camera from the finished map and sharing. [Form tests](tests/family.spec.ts) intercept Brevo requests. |
+| [Page weight](tests/weight.spec.ts) | Chromium fails the build if the home page passes 400 KB or the map passes 370 KB before it finishes loading on a phone, or if the layout moves. |
 | Physical devices | Check Chrome and Edge on a Samsung Galaxy S24+, Chrome on an Android tablet and Safari on an iPad. Verify rotation, browser controls, focus and returning from another app. Check actual surface tracking, camera shutdown and Quick Look playback on supported hardware. |
 
 The [Pages workflow](.github/workflows/pages.yml) checks pull requests and pushes to `main`. It also supports manual runs. On `ubuntu-latest`, `actions/checkout@v7` and `actions/setup-node@v7` prepare Node.js 24. The workflow runs `npm ci`, type checking, the static build, `npx playwright install --with-deps chromium firefox webkit --no-shell` and `npm test`. Only a successful run on `main` can publish `out/` through `actions/upload-pages-artifact@v5` and `actions/deploy-pages@v5`. A failed check leaves the previous site online.
