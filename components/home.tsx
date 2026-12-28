@@ -7,197 +7,88 @@ import {
   copies,
   home,
   locales,
-  privacyUrl,
+  playUrl,
+  stopUrl,
+  storyUrl,
   type Copy,
   type Locale,
 } from '../content'
-import { usePageLanguage } from './use-page-language'
 import { Icon } from './art'
 import { branded } from './brand'
-import { stores, launchForms } from './launch-config'
-import { launchCopy } from './launch-copy'
-import { ParentTeaser } from './parent-hub'
-import { Header } from './header'
-import { MobileDock } from './mobile-dock'
-import { Hero } from './hero'
-import { Journey } from './journey'
-import { Launch } from './launch'
-import { Footer, Author } from './story'
 import { Demo } from './demo'
+import { Header } from './header'
+import { Hero } from './hero'
+import { Launch } from './launch'
+import { MobileDock } from './mobile-dock'
+import { ParentTeaser } from './parent-hub'
+import { Questions } from './questions'
+import { useSound } from './sound'
+import { Footer } from './story'
+import { usePageLanguage } from './use-page-language'
 import { useARSupport, WebAR, type Camera } from './web-ar'
-import { useSound, type Sound } from './sound'
+import { WorldMap } from './world-map'
+import './home.css'
 
-import { Tour, Benefits } from './tour'
-import { LearningPath } from './learning-path'
-import { TwoCups } from './two-cups'
+const skills = ['volume', 'heart', 'jump'] as const
 
-function Family({ t, locale, sound }: { t: Copy; locale: Locale; sound: Sound }) {
+function Parents({ t, locale }: { t: Copy; locale: Locale }) {
   return (
     <section id="family">
-      <div className="wrap">
-        <div className="picnic-intro">
-          <span className="tag">
-            <Icon name="heart" />
-            {t.available} · 03
-          </span>
-          <h2 id="picnic-title">{t.prompt}</h2>
-          <p>{t.care}</p>
-        </div>
-        <TwoCups locale={locale} sound={sound} />
-        <a id="family-activity" className="forward" href={activityUrl(locale)}>
-          {t.parentCta}
-          <Icon name="next" />
-        </a>
-        <details className="picnic-tips">
-          <summary>
-            {t.home}
-            <Icon name="down" />
-          </summary>
-          <div className="notebook">
-            {t.signals.map((heading, i) => (
-              <div key={heading}>
-                <h3>{heading}</h3>
-                <p>{t.observations[i]}</p>
-              </div>
-            ))}
-            <p>{t.tip}</p>
-          </div>
-        </details>
+      <div className="wrap parents">
+        <h2>{t.front.parents}</h2>
+        <ul>
+          {skills.map((icon, i) => (
+            <li key={icon}>
+              <Icon name={icon} />
+              <h3>{t.front.practice[i]}</h3>
+              <p>{t.front.practiceText[i]}</p>
+            </li>
+          ))}
+        </ul>
         <ParentTeaser locale={locale} />
+        <div className="parents-links">
+          <a className="forward" href={activityUrl(locale) + '#lessons'}>
+            {t.front.course} <Icon name="next" />
+          </a>
+          <a className="forward" href={activityUrl(locale) + '#plans'}>
+            {t.arPlans} <Icon name="next" />
+          </a>
+        </div>
       </div>
-    </section>
-  )
-}
-
-function Questions({ t, locale }: { t: Copy; locale: Locale }) {
-  const [topic, setTopic] = useState(0)
-  const sections = [
-    [1, 8, 2, 9, 5],
-    [10, 3, 4, 7],
-    [11, 6, 12, 13, 14, 15, 16],
-  ] as const
-  const launch = launchCopy[locale]
-  const privacy = useRef<HTMLDetailsElement>(null)
-  useEffect(() => {
-    const reveal = () => {
-      if (privacy.current && location.hash === '#site-privacy') privacy.current.open = true
-    }
-    const click = (e: MouseEvent) => {
-      if (privacy.current && e.target instanceof Element && e.target.closest('a[href="#site-privacy"]'))
-        privacy.current.open = true
-    }
-    reveal()
-    document.addEventListener('click', click)
-    window.addEventListener('hashchange', reveal)
-    return () => {
-      document.removeEventListener('click', click)
-      window.removeEventListener('hashchange', reveal)
-    }
-  }, [])
-  return (
-    <section id="faq" className="wrap">
-      <h2 className="center">{t.questions}</h2>
-      <div className="faq-topics" role="group" aria-label={t.questions}>
-        {t.faqTopics.map((label, i) => (
-          <button
-            key={label}
-            type="button"
-            aria-pressed={topic === i}
-            aria-controls="faq-answers"
-            onClick={() => setTopic(i)}
-          >
-            <Icon name={i === 0 ? 'book' : i === 1 ? 'heart' : 'star'} /> {label}
-          </button>
-        ))}
-      </div>
-      <div id="faq-answers">
-        {sections[topic].map((i) => (
-          <details key={i}>
-            <summary>
-              <span>{branded(t[`q${i}`])}</span>
-              <Icon name="down" />
-            </summary>
-            <p>
-              {branded(
-                i === 15 && stores.android
-                  ? launch.live
-                  : i === 16 && launchForms
-                    ? launch.invitation
-                    : t[`a${i}`],
-              )}
-            </p>
-            {i === 9 && (
-              <a className="forward" href="#lessons">
-                {t.lessons}
-                <Icon name="next" />
-              </a>
-            )}
-            {i === 6 && (
-              <a className="forward" href={activityUrl(locale) + '#plans'}>
-                {t.plansLabel}
-                <Icon name="next" />
-              </a>
-            )}
-            {i === 12 && (
-              <a className="forward" href={activityUrl(locale) + '#parent-hub'}>
-                Parent Hub
-                <Icon name="next" />
-              </a>
-            )}
-            {(i === 15 || i === 16) && (
-              <a className="forward" href="#launch">
-                {t.availability}
-                <Icon name="next" />
-              </a>
-            )}
-            {i === 5 && (
-              <a className="forward" href="#family">
-                {t.playCups}
-                <Icon name="next" />
-              </a>
-            )}
-          </details>
-        ))}
-      </div>
-      <details id="site-privacy" ref={privacy}>
-        <summary>
-          <span>{t.privacyLink}</span>
-          <Icon name="down" />
-        </summary>
-        <p>{t.pSite}</p>
-        <a className="forward" href={privacyUrl(locale)}>
-          {t.privacyTitle} <Icon name="next" />
-        </a>
-      </details>
     </section>
   )
 }
 
 export function Home({ initialLocale }: { initialLocale: Locale }) {
   const { locale, change } = usePageLanguage(initialLocale, 'home')
-  const [demo, setDemo] = useState<'puddle' | 'stage' | null>(null)
+  const [demo, setDemo] = useState(false)
   const [ar, setAR] = useState(false)
   const support = useARSupport()
   const camera = useRef<Camera>(null)
   const sound = useSound()
   const { rest } = sound
   const t = copies[locale]
-  const play = () => setDemo('puddle')
-  useEffect(() => rest(demo !== null || ar), [rest, demo, ar])
+  const busy = demo || ar
+  useEffect(() => rest(busy), [rest, busy])
   useEffect(() => {
-    // The fruit basket moved to the family page. Saved links still find it.
-    if (location.hash === '#words') {
+    // Games and the course moved to their own pages. Saved links still find them.
+    function follow() {
       const current = locales.find((lang) => home(lang) === location.pathname) ?? initialLocale
-      location.replace(activityUrl(current) + '#family-heading')
+      const moved: Record<string, string> = {
+        '#play': stopUrl(current, 'jump'),
+        '#journey': playUrl(current),
+        '#lessons': activityUrl(current) + '#lessons',
+        '#words': activityUrl(current) + '#family-heading',
+      }
+      if (moved[location.hash]) location.replace(moved[location.hash])
     }
-    if (location.hash !== '#play') return
-    history.replaceState(history.state, '', location.pathname + location.search)
-    document.getElementById('play-puddle')?.focus({ preventScroll: true })
-    setDemo('puddle')
+    follow()
+    window.addEventListener('hashchange', follow)
+    return () => window.removeEventListener('hashchange', follow)
   }, [initialLocale])
   function changeAR(active: boolean) {
     setAR(active)
-    if (active) setDemo(null)
+    if (active) setDemo(false)
     // Drop the history entry of a game that continued on the table, once the camera is closed.
     else if (history.state?.lubbliGame) history.back()
   }
@@ -205,8 +96,18 @@ export function Home({ initialLocale }: { initialLocale: Locale }) {
     <>
       <Header t={t} locale={locale} change={change} sound={sound} />
       <main>
-        <Hero locale={locale} t={t} sound={sound} openDemo={play} blocked={demo !== null || ar} />
-        <Tour locale={locale} sound={sound} blocked={demo !== null || ar} />
+        <Hero locale={locale} t={t} sound={sound} blocked={busy} />
+        <section id="how" className="sea" aria-labelledby="map-heading">
+          <div className="map-intro">
+            <h2 id="map-heading">{t.front.map}</h2>
+            <p>{t.front.mapText}</p>
+          </div>
+          <WorldMap locale={locale} stars={[]} next={0} at={0} active={!busy} />
+          <a className="btn" id="open-map" href={playUrl(locale)}>
+            <Icon name="map" />
+            {t.world.open}
+          </a>
+        </section>
         <section id="demo">
           <div className="wrap theater">
             <figure className="ar-illustration">
@@ -223,12 +124,6 @@ export function Home({ initialLocale }: { initialLocale: Locale }) {
                     />
                   </div>
                 </div>
-                <span lang="en" className="toy">
-                  <Icon name="jump" /> Jump!
-                </span>
-                <span lang="en" className="toy">
-                  <Icon name="music" /> Dance!
-                </span>
               </div>
               <figcaption>{t.arCaption}</figcaption>
             </figure>
@@ -238,50 +133,40 @@ export function Home({ initialLocale }: { initialLocale: Locale }) {
                 {t.ar}
               </span>
               <h2>{t.arHeading}</h2>
-              <div className="ar-web" role="group" aria-labelledby="ar-web-title">
-                <h3 id="ar-web-title">{t.arWebTitle}</h3>
-                <p>{t.arStory}</p>
-                <WebAR
-                  ref={camera}
-                  support={support}
-                  t={t}
-                  locale={locale}
-                  sound={sound}
-                  openDemo={() => setDemo('stage')}
-                  onActive={changeAR}
-                />
-              </div>
-              <aside className="ar-update" aria-labelledby="ar-update-title">
-                <h3 id="ar-update-title">
-                  <Icon name="star" />
-                  {t.arAppTitle}
-                </h3>
-                <p>{branded(t.arAppStory)}</p>
-              </aside>
-              <p className="ar-plan">
-                {t.arPlan} <a href={activityUrl(locale) + '#plans'}>{t.arPlans}</a>
-              </p>
+              <p>{t.arStory}</p>
+              <WebAR
+                ref={camera}
+                support={support}
+                t={t}
+                locale={locale}
+                sound={sound}
+                openDemo={() => setDemo(true)}
+                onActive={changeAR}
+              />
             </div>
           </div>
         </section>
-        <Journey t={t} locale={locale} play={play} sound={sound} />
-        <LearningPath locale={locale} />
-        <Benefits locale={locale} />
-        <Family t={t} locale={locale} sound={sound} />
+        <Parents t={t} locale={locale} />
         <Launch locale={locale} />
-        <Questions t={t} locale={locale} />
-        <Author locale={locale} />
+        <Questions t={t} locale={locale} short />
+        <p id="about" className="wrap creator-line">
+          <img src={asset('glaucia.webp')} width="56" height="56" loading="lazy" alt="" />
+          <span>{branded(t.by)}</span>
+          <a className="forward" href={storyUrl(locale)}>
+            {t.details} <Icon name="next" />
+          </a>
+        </p>
       </main>
       <Footer locale={locale} />
-      <MobileDock locale={locale} hidden={demo !== null || ar} />
+      <MobileDock locale={locale} hidden={busy} />
       <Demo
         t={t}
         sound={sound}
-        open={demo !== null}
-        mode={demo ?? 'puddle'}
+        open={demo}
+        mode="stage"
         support={support}
         openCamera={async (from) => (await camera.current?.start(from)) ?? false}
-        onClose={() => setDemo(null)}
+        onClose={() => setDemo(false)}
         locale={locale}
       />
     </>

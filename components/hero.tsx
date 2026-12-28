@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { View } from '../scene/view'
-import { activityUrl, asset, type Copy, type Locale } from '../content'
+import { asset, playUrl, type Copy, type Locale } from '../content'
 import { Icon, wave } from './art'
-import { Logo } from './brand'
 import { launchForms, stores } from './launch-config'
 import { launchCopy } from './launch-copy'
 import { StoreLinks } from './launch'
@@ -16,13 +15,11 @@ export function Hero({
   t,
   locale,
   sound,
-  openDemo,
   blocked,
 }: {
   t: Copy
   locale: Locale
   sound: Sound
-  openDemo: () => void
   blocked: boolean
 }) {
   const root = useRef<HTMLElement>(null)
@@ -166,13 +163,8 @@ export function Hero({
       }}
     >
       <div className="headline">
-        <h1>
-          <span>{t.h1}</span>{' '}
-          <span className="last">
-            <Logo />
-          </span>
-        </h1>
-        <p>{t.subtitle}</p>
+        <h1>{t.front.h1}</h1>
+        <p>{t.front.subtitle}</p>
       </div>
       <div className="hero-scene">
         <div className="hero-table">
@@ -229,22 +221,21 @@ export function Hero({
         </button>
       </div>
       <div className="entry">
-        <button id="play-puddle" className="btn open" onClick={openDemo}>
+        <a id="play-map" className="btn" href={playUrl(locale)}>
           <Icon name="play" />
-          <span>{t.cta}</span>
-        </button>
+          {t.front.play}
+        </a>
         <a id="see-ar" className="hero-ar" href="#webar">
           <Icon name="table" />
-          {t.arSee}
+          {t.front.see}
         </a>
         {stores.android || stores.iphone ? (
           <div className="hero-stores">
             <StoreLinks locale={locale} showStores />
           </div>
         ) : launchForms ? (
-          <a className="hero-status hero-notify" href={activityUrl(locale) + '#launch'}>
-            <small>{t.appStage}</small>
-            {launchCopy[locale].notify}
+          <a className="hero-status" href="#launch">
+            {t.appStage}. {launchCopy[locale].notify}
           </a>
         ) : (
           <a className="hero-status" href="#launch">

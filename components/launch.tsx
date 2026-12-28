@@ -165,9 +165,26 @@ function Country({ language }: { language: Locale }) {
 }
 
 // Both preview modes omit the form itself so Enter cannot submit an address.
-function LaunchSignup({ language, action }: { language: Locale; action?: string }) {
+function LaunchSignup({
+  language,
+  action,
+  short = false,
+}: {
+  language: Locale
+  action?: string
+  short?: boolean
+}) {
   const t = launchCopy[language]
   const [status, setStatus] = useState<'ready' | 'sending' | 'sent' | 'failed'>('ready')
+
+  const fieldset = useRef<HTMLFieldSetElement>(null)
+  // Suggest the device in the parent's hands. Either choice stays one tap away.
+  useEffect(() => {
+    if (!short) return
+    const apple = /iPhone|iPad|Macintosh/.test(navigator.userAgent)
+    const choice = fieldset.current?.querySelector<HTMLInputElement>(`input[value="${apple ? 2 : 1}"]`)
+    if (choice) choice.checked = true
+  }, [short])
 
   async function submit(event: React.SubmitEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -210,9 +227,9 @@ function LaunchSignup({ language, action }: { language: Locale; action?: string 
           aria-describedby="launch-help"
         />
       </label>
-      <Country language={language} />
+      {!short && <Country language={language} />}
       <p id="launch-help">{t.help}</p>
-      <fieldset>
+      <fieldset ref={fieldset}>
         <legend>{t.platform}</legend>
         {(['android', 'iphone'] as const).map((device) => (
           <label key={device}>
@@ -415,9 +432,17 @@ export function Launch({ locale, forFamily = false }: { locale: Locale; forFamil
           <div className="release-next">
             <div className="release-email">
               <h3>{t.mailHeading}</h3>
-              <p>{launchForms ? t.invitation : t.mailStatus}</p>
+              <p>{launchForms ? t.introMail : t.mailStatus}</p>
               {!stores.android && !launchForms && <p>{t.keepIntro}</p>}
             </div>
+            {!stores.android && launchForms && (
+              <LaunchSignup
+                key={locale}
+                short
+                language={locale}
+                action={process.env.NEXT_PUBLIC_BREVO_REVIEW === '1' ? undefined : launchForms[locale]}
+              />
+            )}
             {(stores.android || !launchForms) && (
               <a
                 className="btn release-action"

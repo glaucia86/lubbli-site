@@ -8,6 +8,7 @@ import {
   storyUrl,
   activityUrl,
   cancelUrl,
+  playUrl,
   privacyUrl,
   type Locale,
 } from '../content'
@@ -65,8 +66,8 @@ export function Footer({
             <h3>{t.discover}</h3>
             <a href={root + '#how'}>{t.how}</a>
             <a href={root + '#demo'}>{t.ar}</a>
-            <a href={root + '#journey'}>{t.mapTitle}</a>
-            <a href={root + '#lessons'}>{t.lessons}</a>
+            <a href={playUrl(locale)}>{t.mapTitle}</a>
+            <a href={(family ? '' : activityUrl(locale)) + '#lessons'}>{t.lessons}</a>
             <a href={(family ? '' : activityUrl(locale)) + '#family-heading'}>{t.words}</a>
           </div>
           <div>
@@ -81,7 +82,7 @@ export function Footer({
           <div>
             <h3>{t.about}</h3>
             <a href={storyUrl(locale)}>Glaucia Lemos</a>
-            <a href={root + '#faq'}>{t.faq}</a>
+            <a href={(family ? '' : activityUrl(locale)) + '#faq'}>{t.faq}</a>
             <a href={'mailto:' + contactEmail}>{t.contact}</a>
           </div>
         </div>

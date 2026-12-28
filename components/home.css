@@ -1,0 +1,111 @@
+/* The live map keeps the frame of the game, between its title and its button. */
+#how {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  scroll-margin-top: 0;
+}
+.map-intro {
+  padding-inline: 20px;
+  text-align: center;
+}
+.map-intro h2 {
+  font-size: var(--type-7);
+}
+.map-intro p {
+  margin-top: 10px;
+  font-size: var(--type-4);
+}
+#how .world-map {
+  flex: none;
+  width: min(100%, 1180px);
+  height: min(1180px / 1.72, 100cqw / 1.72);
+}
+#how .btn {
+  margin-bottom: calc(var(--air) * 0.6);
+}
+.parents {
+  padding-block: calc(var(--air) + 8px) var(--air);
+}
+.parents ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 3.4cqw, 48px);
+  margin: 34px 0;
+  padding: 0;
+  list-style: none;
+}
+.parents li .icon {
+  width: 34px;
+  height: 34px;
+  color: var(--purple);
+}
+.parents li h3 {
+  margin-block: 10px 6px;
+}
+.parents-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 34px;
+}
+.creator-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+  padding-block: 8px 46px;
+}
+.creator-line img {
+  border-radius: 50%;
+}
+.creator-line .forward {
+  margin: 0;
+}
+@container page (max-aspect-ratio: 1/1) {
+  #how .world-map {
+    height: min(100cqw / 0.55, 96cqh);
+  }
+}
+@container page (max-width: 780px) {
+  .parents ul {
+    grid-template-columns: 1fr;
+    margin-block: 24px;
+  }
+  .parents li {
+    display: grid;
+    grid-template-columns: 34px 1fr;
+    column-gap: 16px;
+  }
+  .parents li h3 {
+    margin: 0;
+    align-self: center;
+  }
+  .parents li p {
+    grid-column: 2;
+  }
+}
+/* The opening keeps its wave and arrow. The sea starts below them. */
+#how.sea {
+  margin-block-start: 0;
+}
+@container page (max-width: 767px) and (min-height: 540px) {
+  .hero .headline h1 {
+    font-size: clamp(29px, min(9cqw, 4.6cqh), 40px);
+  }
+  #how .world-map {
+    height: min(100cqw / 0.55, 80cqh);
+  }
+  #family #parent-teaser > svg {
+    display: none;
+  }
+  .parents {
+    padding-block: 52px 36px;
+  }
+  .horizon .footer-nav {
+    grid-template-columns: 1fr 1fr;
+    gap: 22px 18px;
+  }
+  .horizon .footer-nav > div:first-child {
+    grid-column: 1 / -1;
+  }
+}

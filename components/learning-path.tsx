@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { HidingPlace } from './hiding-place'
-import { activityUrl, asset, copies, type Locale } from '../content'
+import { asset, copies, stopUrl, type Locale } from '../content'
 import { Icon } from './art'
 import { chapters } from './lessons'
 import { TopicArt } from './topic-art'
@@ -191,19 +191,19 @@ export function LearningPath({ locale }: { locale: Locale }) {
               <h3 lang="en">{lesson.terms}</h3>
               <p>{lesson.scene[lang]}</p>
               {id === '03' && (
-                <a href="#family" className="forward">
+                <a href={stopUrl(locale, 'water')} className="forward">
                   {copies[locale].playCups}
                   <Icon name="next" />
                 </a>
               )}
               {id === '04' && (
-                <a href={activityUrl(locale) + '#family-heading'} className="forward">
+                <a href={stopUrl(locale, 'apple')} className="forward">
                   {copies[locale].playFruit}
                   <Icon name="next" />
                 </a>
               )}
               {id === '07' && (
-                <a href="#demo" className="forward">
+                <a href={stopUrl(locale, 'dance')} className="forward">
                   {t.demo}
                   <Icon name="next" />
                 </a>

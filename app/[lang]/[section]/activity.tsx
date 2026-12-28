@@ -17,6 +17,8 @@ import { ParentHub } from '../../../components/parent-hub'
 import { Plans } from '../../../components/plans'
 import { FamilyGuide } from '../../../components/family-guide'
 import { Launch } from '../../../components/launch'
+import { LearningPath } from '../../../components/learning-path'
+import { Questions } from '../../../components/questions'
 import { launchCopy } from '../../../components/launch-copy'
 import { Share } from '../../../components/share'
 import { Footer } from '../../../components/story'
@@ -209,7 +211,7 @@ export function Activity({ initialLocale }: { initialLocale: Locale }) {
             <Icon name="volume" /> {t.actions}
             <Icon name="down" />
           </a>
-          <a className="family-lessons" href={home(locale) + '#lessons'}>
+          <a className="family-lessons" href="#lessons">
             <Icon name="book" />
             {copies[locale].lessons} <Icon name="next" />
           </a>
@@ -269,8 +271,10 @@ export function Activity({ initialLocale }: { initialLocale: Locale }) {
         </section>
         <Moments locale={locale} game={game} />
         <ParentHub locale={locale} selected={sample} onSelect={setSample} fromBasket={fromBasket} />
+        <LearningPath locale={locale} />
         <Plans locale={locale} />
         <Launch locale={locale} forFamily />
+        <Questions t={copies[locale]} locale={locale} />
         <section className="family-contact">
           <img src={asset('glaucia.webp')} width="460" height="460" alt="Glaucia Lemos" loading="lazy" />
           <div>

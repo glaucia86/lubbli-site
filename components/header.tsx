@@ -1,5 +1,4 @@
-import { activityUrl, home, type Locale, type Copy } from '../content'
-import { tourCopy } from './tour-copy'
+import { activityUrl, home, playUrl, storyUrl, type Locale, type Copy } from '../content'
 import { Icon } from './art'
 import { Logo } from './brand'
 import { tracks, type Sound } from './sound'
@@ -53,13 +52,13 @@ export function Header({
         className={menu.open ? 'show' : ''}
         onClick={() => menu.setOpen(false)}
       >
-        <a href="#how">{tourCopy[locale].inside}</a>
+        <a href={playUrl(locale)}>{t.mapTitle}</a>
         <a href={activityUrl(locale) + '#family-guide'}>{t.family}</a>
         <a href="#demo">{t.ar}</a>
         <a className="nav-launch" href="#launch">
           {t.availability}
         </a>
-        <a href="#about">{t.about}</a>
+        <a href={storyUrl(locale)}>{t.about}</a>
         {(Object.keys(tracks) as (keyof typeof tracks)[]).map((track) => (
           <button
             className="menu-track"
