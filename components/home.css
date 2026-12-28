@@ -92,8 +92,9 @@
   margin-block-start: 0;
 }
 @container page (max-width: 767px) and (min-height: 540px) {
+  /* WebKit reports container units before the page zoom. These two follow it in every browser. */
   .hero .headline h1 {
-    font-size: clamp(22px, min(7.9cqw, 3.9cqh), 38px);
+    font-size: clamp(22px, min(7.9 * var(--page-vw), 0.039 * var(--page-height)), 38px);
   }
   /* The title, the whole island and the bar share one screen. */
   #how.sea {
@@ -105,7 +106,7 @@
     line-height: 1.35;
   }
   #how .world-map {
-    height: min(100cqw / 0.55, max(65cqh, 420px));
+    height: min(100 * var(--page-vw) / 0.55, max(0.65 * var(--page-height), 420px));
   }
   #family #parent-teaser > svg {
     display: none;
