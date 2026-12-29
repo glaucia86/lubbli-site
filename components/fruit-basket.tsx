@@ -131,8 +131,9 @@ export function FruitBasket({ locale, sound, onHub, onDone }: Props) {
       id="fruit-basket"
       aria-labelledby={onDone ? 'mission-title' : 'family-heading'}
     >
-      <div className="fruit-heading" hidden={!!onDone}>
-        <span className="toy">
+      {/* Keep previously shared links to the retired movement activity useful. */}
+      <div className="fruit-heading" hidden={!!onDone} id={onDone ? undefined : 'play-at-home'}>
+        <span className="toy" id={onDone ? undefined : 'actions'}>
           <Icon name="star" />
           {t.preview}
         </span>

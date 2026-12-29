@@ -11,6 +11,7 @@
   --lilac: #eee5ff;
   --sand: #ffe9b8;
   --lagoon: #6ed8f0;
+  --sea-start: #bcf2ff;
   --corner-s: 16px;
   --corner-m: 24px;
   --corner-l: 36px;
@@ -255,8 +256,8 @@ html[data-hint='es'] .language-hint[lang='es'] {
   top: var(--hint, 0px);
   left: 50%;
   transform: translateX(-50%);
-  width: min(86%, 1340px);
-  padding: 18px 1%;
+  width: min(90%, 1340px);
+  padding: 18px min(1%, 16px);
   justify-content: space-between;
   z-index: 4;
   font: 610 clamp(15px, 1.12cqw, 18px) Fredoka;
@@ -629,24 +630,26 @@ html[data-hint='es'] .language-hint[lang='es'] {
   --section-arc: 50% 50% 0 0 / var(--section-rise) var(--section-rise) 0 0;
 }
 /* Full-width bands only. Controls, cards and content wrappers keep their own shape. */
-:where(.sea, #demo, #family, .creator-engineering, .creator-note, .family-contact, .horizon) {
+:where(#demo, #family, .creator-engineering, .creator-note, .family-contact, .horizon) {
   border-radius: var(--section-arc);
 }
-/* Stagger the crests leading into the map, the demo and the creator story. */
-:where(.sea, .creator-engineering) {
+/* Stagger the crests of successive sections. */
+:where(.creator-engineering) {
   border-radius: 32% 68% 0 0 / var(--section-rise) var(--section-rise) 0 0;
 }
 :where(#demo, .creator-note) {
   border-radius: 68% 32% 0 0 / var(--section-rise) var(--section-rise) 0 0;
 }
 /* At a color change, let the previous surface show through the two corners. */
-:where(.sea, .creator-engineering, .horizon) {
+:where(#demo, #family, .creator-engineering, .horizon) {
   position: relative;
   margin-block-start: calc(-1 * var(--section-rise));
+}
+:where(.creator-engineering, .horizon) {
   padding-block-start: calc(var(--section-rise) / 2);
 }
 /* Where the following section has a narrow wrapper, draw the cream edge here. */
-:where(.sea, #family, .creator-engineering)::after {
+:where(#family, .creator-engineering)::after {
   content: '';
   display: block;
   height: var(--section-rise);
@@ -657,7 +660,7 @@ html[data-hint='es'] .language-hint[lang='es'] {
 }
 /* A shallow S-curve, with the cream arc above as the fallback. */
 @supports (clip-path: shape(from 0 0, line to 100% 100%, close)) {
-  :where(.sea, .creator-engineering)::after {
+  :where(.creator-engineering)::after {
     border-radius: 0;
     clip-path: shape(
       from 0 55%,
@@ -717,8 +720,7 @@ body {
 }
 /* Island */
 .sea {
-  background: linear-gradient(#bcf2ff, #70dbf2);
-  padding-block: var(--air) 0;
+  background: linear-gradient(var(--sea-start), #70dbf2);
   overflow: clip;
 }
 .sea .wrap {

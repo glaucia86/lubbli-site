@@ -53,12 +53,13 @@ export function Header({
         onClick={() => menu.setOpen(false)}
       >
         <a href={playUrl(locale)}>{t.mapTitle}</a>
-        <a href={activityUrl(locale) + '#family-guide'}>{t.family}</a>
         <a href="#demo">{t.ar}</a>
+        <a href={activityUrl(locale) + '#family-guide'}>{t.family}</a>
+        <a href={activityUrl(locale) + '#plans'}>{t.plansLabel}</a>
+        <a href={storyUrl(locale)}>{t.about}</a>
         <a className="nav-launch" href="#launch">
           {t.availability}
         </a>
-        <a href={storyUrl(locale)}>{t.about}</a>
         {(Object.keys(tracks) as (keyof typeof tracks)[]).map((track) => (
           <button
             className="menu-track"

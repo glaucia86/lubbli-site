@@ -12,6 +12,7 @@ test('the creator’s story connects language learning and applied AI in each la
     await page.goto(storyUrl(lang))
     await expect(page.locator('.creator-start')).toContainText('Carmen Sandiego')
     await expect(page.locator('.creator-start')).toContainText(/gamifi/i)
+    await expect(page.locator('.creator-start')).toContainText(t.appDescription, { ignoreCase: true })
     await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', t.story.meta)
     await page.getByRole('link', { name: t.story.projects }).press('Enter')
     await expect(page).toHaveURL(/#engineering$/)

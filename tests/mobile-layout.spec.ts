@@ -71,30 +71,44 @@ test('curved section edges stay clear of content on phones, tablets and desktop'
   ]) {
     await page.setViewportSize({ width, height })
     const geometry = await page.evaluate(() => {
-      const bands = Array.from(document.querySelectorAll('.sea, #demo, #family, .horizon'))
-      const edges = Array.from(document.querySelectorAll('.sea, #family')).map((band) => {
-        const edge = getComputedStyle(band, '::after')
-        const content = band.lastElementChild!
+      const sea = document.querySelector('.sea')!
+      const demo = document.getElementById('demo')!
+      const parents = document.getElementById('family')!
+      const edge = getComputedStyle(parents, '::after')
+      const bands = [demo, parents, document.querySelector('.horizon')!]
+      const joins = [demo, parents].map((band) => {
+        const previous = band.previousElementSibling!
+        const rise = parseFloat(getComputedStyle(band).borderTopLeftRadius.split(' ').at(-1)!)
+        const top = band.getBoundingClientRect().top
+        const bottom = previous.getBoundingClientRect().bottom
+        const last = previous.querySelector('#open-map, .theater')!
         const contentEnd =
-          content.getBoundingClientRect().bottom - parseFloat(getComputedStyle(content).paddingBottom)
-        const clearance = band.getBoundingClientRect().bottom - contentEnd
-        return (
-          edge.pointerEvents === 'none' &&
-          parseFloat(edge.height) > 0 &&
-          clearance >= parseFloat(edge.height)
-        )
+          last.getBoundingClientRect().bottom - parseFloat(getComputedStyle(last).paddingBottom)
+        return bottom - top >= rise - 1 && top - contentEnd > 7
       })
+      const wave = document.querySelector('.hero .wave path')!
       return {
-        curved: bands.filter((band) => {
+        opening:
+          parseFloat(getComputedStyle(sea).borderTopLeftRadius) > 0 ||
+          getComputedStyle(sea).backgroundImage.includes(getComputedStyle(wave).fill),
+        curved: bands.every((band) => {
           const style = getComputedStyle(band)
           return parseFloat(style.borderTopLeftRadius) > 0 && parseFloat(style.borderTopRightRadius) > 0
-        }).length,
-        edges,
+        }),
+        joins,
+        footerEdge:
+          edge.pointerEvents === 'none' &&
+          parseFloat(edge.height) > 0 &&
+          parents.getBoundingClientRect().bottom -
+            parents.querySelector('.parents-links')!.getBoundingClientRect().bottom >=
+            parseFloat(edge.height),
         overflow: document.documentElement.scrollWidth - innerWidth,
       }
     })
-    expect(geometry.curved).toBe(4)
-    expect(geometry.edges).toEqual([true, true])
+    expect(geometry.opening).toBe(true)
+    expect(geometry.curved).toBe(true)
+    expect(geometry.joins).toEqual([true, true])
+    expect(geometry.footerEdge).toBe(true)
     expect(geometry.overflow).toBeLessThanOrEqual(1)
   }
 })

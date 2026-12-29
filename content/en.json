@@ -29,7 +29,7 @@
   "jump": "Jump!",
   "dance": "Dance!",
   "about": "Our story",
-  "authorText": "Playing Carmen Sandiego as a teenager got me curious about programming. Now it’s my turn: I’m building an app that uses augmented reality and gamification so children ages 3–10 can learn English by playing.",
+  "authorText": "Playing Carmen Sandiego as a teenager got me curious about programming. Today I’m using augmented reality and gamification to build {app}.",
   "ar": "Augmented reality",
   "arHeading": "Your table becomes a stage",
   "arStory": "A grown-up points the camera at the table and the nest shows up right there. Your child picks the leaf, the flower and the drink the little dinosaur asks for in English.",
@@ -52,8 +52,7 @@
   "a6": "The 3D and Premium plans will offer the same English course. In 3D, your child plays by touch and without a camera, with optional voice and an AR demo. Premium adds full AR on compatible devices and learning support in the Parent Hub, with progress by skill, a weekly summary and personalized ideas for play away from the screen.",
   "q7": "How can we play together safely?",
   "a7": "A grown-up should choose a clear, stable table in good light and keep the camera unobstructed. In the Android app we’re testing, the grown-up can check the area and confirm or undo the placement of the clearing.",
-  "meta": "Augmented reality turns English into playtime: a little dinosaur shows up on your table and jumps with “Jump!” Ages 3–10. App in development, with a preview on the site.",
-  "pageTitle": "Lubbli · English app for kids in augmented reality",
+  "meta": "Ages 3–10. Play with a little dinosaur in 3D and augmented reality. Try the preview on the site while the app is in development.",
   "availability": "App launch",
   "parentCta": "Family guide",
   "privacyLink": "Privacy on this site",
@@ -71,18 +70,16 @@
   "arLoading": "Opening AR…",
   "activity": {
     "head": "English for families",
-    "actions": "Act it out together",
     "contact": "Contact Glaucia on LinkedIn",
     "email": "Email hello@lubbli.com",
     "privacy": "For parents and caregivers. Please leave out any information about your child.",
     "back": "Back to Lubbli",
-    "print": "Print this game",
-    "description": "Play a picnic game, take turns asking for fruit in English and explore sample activities in the Parent Hub."
+    "description": "Play a picnic game together and learn how to follow your child’s progress in the Parent Hub."
   },
   "origin": "Why I created Lubbli",
   "quote": "I want children to learn their first English words and phrases by playing with their parents. And I want it to be so much fun that they ask to play again!",
   "story": {
-    "meta": "Meet Glaucia Lemos, the software engineer behind Lubbli, a language learning app for children ages 3–10. Explore her work in applied AI.",
+    "meta": "Meet Glaucia Lemos, the software engineer behind Lubbli, {app}. Explore her work in applied AI.",
     "hello": "Hi, I’m Glaucia!",
     "read": "Open the storybook",
     "projects": "My AI projects",
@@ -127,7 +124,6 @@
   },
   "discover": "Explore",
   "contact": "Contact",
-  "creditsLine": "An English app for ages 3–10",
   "words": "The fruit basket",
   "playFruit": "Try the fruit basket",
   "lessons": "The first island",
@@ -166,7 +162,7 @@
     "star": "star earned"
   },
   "front": {
-    "h1": ["Learn English", "with"],
+    "h1": ["An app for kids", "to learn English"],
     "subtitle": "Your child picks a word, and the little dinosaur acts it out. On screen, or on your table through augmented reality. Ages 3–10.",
     "play": "Play",
     "see": "See it on my table",

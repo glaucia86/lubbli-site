@@ -119,6 +119,6 @@ export function Icon({ name }: { name: keyof typeof icons }) {
 }
 export const wave = (
   <svg className="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
-    <path fill="var(--cream)" d="M0 35Q160 3 310 26T650 47T1040 26T1440 36V80H0Z" />
+    <path fill="var(--wave-fill, var(--cream))" d="M0 35Q160 3 310 26T650 47T1040 26T1440 36V80H0Z" />
   </svg>
 )

@@ -11,14 +11,16 @@ test('the family shortcut works before playing and keeps the app invitation sepa
   await page.locator('header a[href$="#family-guide"]:visible').first().press('Enter')
   await expect(page).toHaveURL('pt-br/familias/#family-guide')
   const guide = page.locator('#family-guide')
-  await expect(guide.getByRole('heading', { level: 1 })).toHaveText('Inglês em família')
+  await expect(guide.getByRole('heading', { level: 1 })).toHaveText(
+    'Um app para crianças aprenderem inglês',
+  )
   await expect(guide).toBeInViewport()
   await expect(guide.locator('a.btn')).toHaveAttribute(
     'href',
     /(?:pt-br\/jogar\/#water|#launch|^https:\/\/play\.google\.com\/store\/apps\/details\?id=.+)$/,
   )
   await expect(guide.locator('nav a')).toHaveCount(3)
-  for (const area of ['play-at-home', 'parent-hub', 'plans']) {
+  for (const area of ['parent-hub', 'lessons', 'plans']) {
     await guide.locator('a[href="#' + area + '"]').press('Enter')
     await expect(page).toHaveURL('pt-br/familias/#' + area)
     await expect(page.locator('#' + area)).toBeInViewport()

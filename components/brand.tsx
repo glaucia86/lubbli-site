@@ -8,10 +8,7 @@ export function Logo() {
 export function Title({ lines: [first, last] }: { lines: string[] }) {
   return (
     <h1>
-      <span>{first}</span>{' '}
-      <span className="last">
-        {last} <Logo />
-      </span>
+      <span>{first}</span> <span className="last">{last}</span>
     </h1>
   )
 }

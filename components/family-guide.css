@@ -68,7 +68,8 @@
   padding-block: clamp(32px, 4cqw, 55px);
 }
 .guide-copy h1 {
-  font-size: clamp(32px, 4.2cqw, 52px);
+  text-wrap: balance;
+  font-size: clamp(30px, 3.75cqw, 49px);
   margin-bottom: 15px;
   line-height: 1.04;
 }
@@ -119,9 +120,6 @@
   height: 22px;
   flex-shrink: 0;
 }
-#play-at-home {
-  scroll-margin-top: 15px;
-}
 @container page (max-width:720px) {
   #family-guide {
     border-radius: 24px;
@@ -136,7 +134,7 @@
     padding: 21px 0 26px;
   }
   .guide-copy h1 {
-    font-size: clamp(33px, 8.7cqw, 45px);
+    font-size: clamp(25px, 8.4cqw, 44px);
     margin-bottom: 9px;
   }
   .guide-copy p {

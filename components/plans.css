@@ -10,7 +10,7 @@
   grid-template-columns: 1fr auto;
   gap: clamp(18px, 2.5cqw, 32px);
   align-items: center;
-  padding: clamp(22px, 3.2cqw, 40px);
+  padding: clamp(20px, 2.1cqw, 30px);
   border-radius: 34px;
   background: linear-gradient(110deg, #e1f6ff, #ede6ff 88%);
   box-shadow: 0 6px #d6ccfa;
@@ -50,14 +50,20 @@
   transform: rotate(180deg);
 }
 #android-brasil {
-  scroll-margin-top: 85px;
+  margin-top: 8px;
+}
+html[data-direct-plans] #android-brasil:empty {
+  /* Reserve the first screen while a direct comparison link hydrates. */
+  min-height: 100svh;
 }
 .plans-market {
   text-align: center;
   text-wrap: balance;
   color: #472b91;
-  font-weight: 900;
-  padding: 32px 0 20px;
+  font:
+    600 clamp(22px, 2.2cqw, 32px)/1.15 Fredoka,
+    sans-serif;
+  padding: 28px 0 24px;
 }
 .plans-grid,
 .plans-notes {
@@ -70,12 +76,14 @@
   --accent: #106755;
   --edge: #72cfb6;
   --pad: clamp(17px, 1.75cqw, 24px);
+  --rim: 0px;
   overflow: hidden;
   background: #fff;
   border-radius: 30px;
   box-shadow:
+    inset 0 0 0 var(--rim) var(--edge),
     0 6px var(--edge),
-    0 14px 25px #1724510e;
+    0 14px 25px #17245112;
 }
 .plan-option[data-plan='course'] {
   --paint: #ffe39b;
@@ -86,10 +94,40 @@
   --paint: #e6ddff;
   --accent: #532aba;
   --edge: #592cce;
-  box-shadow:
-    inset 0 0 0 2px var(--edge),
-    0 6px var(--edge),
-    0 15px 28px #4622ab19;
+  --rim: 2px;
+}
+.plan-toggle {
+  display: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .plan-option:hover {
+    box-shadow:
+      inset 0 0 0 2px var(--edge),
+      0 6px var(--edge),
+      0 20px 36px #19245126;
+  }
+  .plan-option:hover .plan-rate strong {
+    background: var(--paint);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .plan-option {
+      transition:
+        transform var(--quick) ease,
+        box-shadow var(--quick) ease;
+    }
+    .plan-option:hover {
+      transform: translateY(-5px);
+    }
+    .plan-rate strong {
+      transition:
+        background-color var(--quick) ease,
+        transform var(--quick) ease;
+      transform-origin: left center;
+    }
+    .plan-option:hover .plan-rate strong {
+      transform: scale(1.05);
+    }
+  }
 }
 .plan-option header {
   position: relative;
@@ -106,6 +144,7 @@
 .plan-option h3 {
   position: relative;
   z-index: 1;
+  padding-right: 3px;
   font-size: clamp(26px, 2.45cqw, 34px);
   line-height: 1.07;
 }
@@ -153,6 +192,10 @@
 }
 .plan-rate strong {
   display: block;
+  width: fit-content;
+  margin-inline: -8px;
+  padding-inline: 8px;
+  border-radius: 12px;
   color: var(--accent);
   font:
     630 clamp(32px, 3cqw, 42px)/1.1 Fredoka,
@@ -249,22 +292,71 @@
   }
   .plans-grid {
     grid-template-columns: minmax(0, 1fr);
-    gap: 23px;
+    gap: 18px;
   }
+  /* Stacked plans show all three rates first. Each whole summary toggles its benefits. */
   .plan-option {
-    --pad: clamp(18px, 4cqw, 26px);
-    border-radius: 25px;
+    --pad: clamp(15px, 4cqw, 24px);
+    border-radius: var(--corner-m);
+  }
+  .plan-overview {
+    position: relative;
   }
   .plan-option header {
-    min-height: 108px;
-    padding-block: 13px 16px;
+    min-height: 60px;
+    padding: 10px var(--pad);
   }
   .plan-option h3 {
-    font-size: clamp(26px, 6cqw, 32px);
+    font-size: clamp(23px, 5cqw, 30px);
+  }
+  .plan-option .wordmark {
+    display: inline-block;
+    height: 1em;
+    margin: 0 4px 0 0;
+    vertical-align: -0.05em;
   }
   .plan-art {
-    width: min(42%, 155px);
-    right: 4%;
+    width: min(28%, 100px);
+    right: 3%;
+  }
+  .plan-rate {
+    padding: 12px 120px 14px var(--pad);
+  }
+  .plan-rate span {
+    font-size: 15px;
+    line-height: 1.25;
+  }
+  .plan-toggle {
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    width: 100%;
+    padding: 60px 12px 0 0;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 3px;
+    color: var(--accent);
+    font:
+      570 16px/1.2 Fredoka,
+      sans-serif;
+    border-radius: var(--corner-m);
+  }
+  .plan-toggle:focus-visible {
+    outline-offset: -5px;
+    box-shadow: inset 0 0 0 8px white;
+  }
+  .plan-toggle .icon {
+    width: 20px;
+  }
+  .plan-toggle[aria-expanded='true'] .icon {
+    transform: rotate(180deg);
+  }
+  .plan-option:has(.plan-toggle[aria-expanded='false']) ul {
+    display: none;
+  }
+  .plan-option ul {
+    margin-top: 0;
   }
   .plans-extra {
     align-items: flex-start;

@@ -55,7 +55,7 @@ test('localized activity and creator URLs work without losing the parent’s pla
       'href',
       'https://lubbli.com/' + file,
     )
-    await expect(page.locator('h1')).toHaveAccessibleName(copies[lang].front.h1.join(' ') + ' Lubbli')
+    await expect(page.locator('h1')).toHaveAccessibleName(copies[lang].appDescription)
     await expect(page.locator('.nav img[alt="Lubbli"]')).toHaveAttribute('src', '/assets/lubbli.svg')
     await expect(page.locator('body')).not.toContainText(/\bLubbli\b/, { useInnerText: true })
     await expectPageFits(page)
@@ -301,7 +301,7 @@ test('Hello Grove waits for the music button and remembers that choice across pa
     await expectPageFits(page)
     if (path === 'pt-br/familias/') {
       await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR')
-      await page.locator('#listen').click()
+      await page.locator('button.fruit-say').click()
     }
     if (path === 'pt-br/' || path === 'pt-br/familias/') {
       await expect(toggle).toHaveAttribute('aria-pressed', 'false')
@@ -476,7 +476,7 @@ test('a direct family link needs no 3D engine or sign-in', async ({ page }) => {
   await expect(page.locator('#cinema')).toBeHidden()
   await plans.click()
   await expect(page).toHaveURL('en/families/#plans')
-  await expect(page.locator('#print')).toBeVisible()
+  await expect(page.locator('#plans')).toBeInViewport()
   await page.locator('#back').click()
   await expect(page).toHaveURL(/#family$/)
 })

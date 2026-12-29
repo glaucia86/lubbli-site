@@ -5,19 +5,23 @@ import './mobile-dock.css'
 
 const tabs = [
   ['top', 'house'],
-  ['how', 'map'],
+  ['how', 'play'],
   ['demo', 'table'],
   ['family', 'heart'],
   ['launch', 'phone'],
 ] as const
 const names = {
   'pt-BR': {
-    tabs: ['Início', 'Mapa', 'RA', 'Pais', 'App'],
+    tabs: ['Início', 'Prévia', 'RA', 'Pais', 'App'],
     nav: 'Atalhos',
     ar: 'Realidade aumentada',
   },
-  en: { tabs: ['Home', 'Map', 'AR', 'Parents', 'App'], nav: 'Shortcuts', ar: 'Augmented reality' },
-  es: { tabs: ['Inicio', 'Mapa', 'RA', 'Padres', 'App'], nav: 'Atajos', ar: 'Realidad aumentada' },
+  en: { tabs: ['Home', 'Preview', 'AR', 'Parents', 'App'], nav: 'Shortcuts', ar: 'Augmented reality' },
+  es: {
+    tabs: ['Inicio', 'Demo', 'RA', 'Padres', 'App'],
+    nav: 'Atajos',
+    ar: 'Realidad aumentada',
+  },
 }
 
 export function MobileDock({ locale }: { locale: Locale }) {

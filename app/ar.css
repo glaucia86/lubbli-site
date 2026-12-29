@@ -12,7 +12,3 @@
   transform: rotate(-5deg);
   filter: drop-shadow(0 0.04em 0.04em #30135230);
 }
-.headline .last .wordmark {
-  height: 1.04em;
-  vertical-align: -0.165em;
-}
