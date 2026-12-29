@@ -213,7 +213,7 @@ test('the adventure, AR link and app status fit above a touch navigation bar', a
   await expect(page).toHaveURL('pt-br/jogar/')
 })
 
-test('a tall touch screen with a wide layout viewport keeps phone controls and the whole map in view', async ({
+test('a tall touch screen with a wide layout viewport keeps phone controls and the whole cover in view', async ({
   page,
   isMobile,
 }) => {
@@ -222,7 +222,7 @@ test('a tall touch screen with a wide layout viewport keeps phone controls and t
   await page.setViewportSize({ width: 980, height: 1768 })
   await page.goto('en/')
   const dock = page.locator('.mobile-dock')
-  const preview = page.locator('#how .world-map')
+  const preview = page.locator('#how .egg-cover')
   const title = page.locator('.map-intro')
   const play = page.locator('#play-map')
   const links = page.locator('#see-ar, .hero-status, .hero-stores')
@@ -254,7 +254,7 @@ test('a tall touch screen with a wide layout viewport keeps phone controls and t
   await expect(dock).toBeInViewport({ ratio: 1 })
   await play.tap()
   await expect(page).toHaveURL('en/play/')
-  await expect(page.locator('.world-stop').last()).toBeInViewport({ ratio: 0.99 })
+  await expect(page.locator('#story-egg')).toBeInViewport({ ratio: 0.99 })
 })
 
 test('the Portuguese opening plays the current Tess recording at a content-versioned URL', async ({
@@ -398,7 +398,10 @@ test('nothing plays or downloads music before the button, and an adventure pause
   await toggle.click()
   await expect(music).toHaveJSProperty('volume', 0.2)
   const scene = page.locator('#stage')
-  const play = page.locator('#webar .open')
+  const play = page.locator('[data-game=dance]')
+  await page.goto('en/play/')
+  await expect(toggle).toHaveAttribute('aria-pressed', 'true')
+  await expect(music).toHaveJSProperty('paused', false)
   await play.click()
   await expect(music).toHaveJSProperty('paused', true)
   await expect(scene.locator('[data-cmd=jump]')).toBeEnabled()
@@ -450,13 +453,9 @@ test('island exploration, family activity, menu and privacy work with a keyboard
     await page.keyboard.press('Escape')
     await expect(page.locator('.hamb')).toBeFocused()
   }
-  // Each place on the home map opens its own game, and Back returns here.
-  const stops = page.locator('#how .world-stop')
-  await expect(stops).toHaveCount(6)
-  await stops.nth(1).press('Enter')
-  await expect(page.locator('.picnic')).toBeVisible()
-  await page.goBack()
-  await expect(page.locator('dialog[open]')).toHaveCount(0)
+  // The egg opens the story, and Back returns here.
+  await page.locator('#open-map').press('Enter')
+  await expect(page.locator('#story-egg')).toBeVisible()
   await page.goBack()
   await expect(page).toHaveURL('en/')
   await page.locator('#site-privacy summary').press('Enter')
@@ -475,7 +474,6 @@ test('a direct family link needs no 3D engine or sign-in', async ({ page }) => {
   const plans = page.locator('.parents-links a').last()
   await expect(page.locator('#family h2')).toBeInViewport()
   await expect(page.locator('#cinema')).toBeHidden()
-  await expect(page.locator('.world-map')).not.toHaveAttribute('data-mode', 'live')
   await plans.click()
   await expect(page).toHaveURL('en/families/#plans')
   await expect(page.locator('#print')).toBeVisible()

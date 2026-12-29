@@ -226,7 +226,7 @@ for (const [locale, title, scope, visits, steps, planned, luck, party, next, pil
       await expect(path).not.toContainText(/Village|Vila|Aldea|\b(64|160)\b/)
       await expect(path.locator('form, input')).toHaveCount(0)
       await play.press('Enter')
-      await expect(page.locator('.picnic')).toHaveAttribute('data-turn', 'serve')
+      await expect(page.locator('.story')).toHaveAttribute('data-beat', 'order')
     },
   )
 }

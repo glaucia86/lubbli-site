@@ -32,9 +32,9 @@
   "authorText": "Playing Carmen Sandiego as a teenager got me curious about programming. Now it’s my turn: I’m building an app that uses augmented reality and gamification so children ages 3–10 can learn English by playing.",
   "ar": "Augmented reality",
   "arHeading": "Your table becomes a stage",
-  "arStory": "A grown-up points the camera at the table and the pair shows up right there. From then on, your child is in charge: “Jump!” or “Dance!”",
+  "arStory": "A grown-up points the camera at the table and the nest shows up right there. Your child picks the leaf, the flower and the drink the little dinosaur asks for in English.",
   "arAlt": "Illustration of a phone showing the yellow robot and the little green dinosaur on a table.",
-  "arCaption": "Illustration of adventure 07 · Who’s in charge now?",
+  "arCaption": "Simulation of the preview on a table",
   "arPlans": "See the plans",
   "pauseScene": "Pause the scene",
   "resumeScene": "Play the scene",
@@ -45,7 +45,7 @@
   "by": "Glaucia Lemos, creator of Lubbli",
   "track": "Choose a song",
   "details": "Read my story",
-  "mapTitle": "Adventure map",
+  "mapTitle": "The first nest",
   "stop1": "Puddle crossing",
   "stop3": "Dance clearing",
   "q6": "What changes with each plan?",
@@ -61,16 +61,13 @@
   "pSite": "The preview works without an account or microphone. No progress is saved. Optional AR uses your device camera. This site does not record or send images. The launch list is separate and only for adults. External services have their own privacy policies.",
   "q8": "How does playing turn into English?",
   "a8": "At snack time, say “Water, please!” and wait for your child to hand you the cup. Then they order and you serve. Pointing counts, too. The words come back in other adventures.",
-  "arStart": "Open AR camera",
   "arApple": "Open in Apple Quick Look",
-  "arFallback": "You can play in 3D without a camera in this browser.",
   "arPhone": "Want to see it on your table? Point your phone’s camera at the code. On compatible phones, a grown-up can open augmented reality.",
   "arError": "AR could not start. Check camera permissions or keep playing in 3D.",
   "arScan": "Have a grown-up point the camera at the table and move the device slowly until the ring appears.",
   "arPlace": "Place Lubbli here",
   "arAgain": "Move Lubbli",
   "arExit": "Exit AR",
-  "noCamera": "Play without camera",
   "arLoading": "Opening AR…",
   "activity": {
     "head": "English for families",
@@ -82,7 +79,6 @@
     "print": "Print this game",
     "description": "Play a picnic game, take turns asking for fruit in English and explore sample activities in the Parent Hub."
   },
-  "nextTime": "One way to ask",
   "origin": "Why I created Lubbli",
   "quote": "I want children to learn their first English words and phrases by playing with their parents. And I want it to be so much fun that they ask to play again!",
   "story": {
@@ -156,31 +152,26 @@
   "q16": "How can I get a launch alert?",
   "a16": "When signups open, a parent or caregiver can request one email and confirm their address. No child information is needed. You can unsubscribe at any time.",
   "world": {
-    "title": "Play the English map · Lubbli",
-    "meta": "Try English games on a 3D island. Hatch the egg, serve the water, pack the fruit and jump the puddle with a little dinosaur. A browser preview with no account.",
-    "open": "Play on the map",
-    "hint": "Tap a place to play. The preview won’t save your progress.",
-    "back": "Back to the map",
-    "star": "star earned",
-    "stars": "Stars",
+    "title": "The first nest · Lubbli preview",
+    "meta": "Hatch the egg, build the nest and serve the drink a little dinosaur asks for in English. A 3D preview in your browser, with no account.",
+    "open": "Play the preview",
+    "back": "Another game",
     "parents": "For parents",
     "preview": "Playable browser preview",
-    "soon": "The story continues · In planning",
-    "table": "A grown-up can bring the dinosaur to your table.",
     "put": "Tap the word that puts the leaf in the right place.",
     "found": "You did it!",
-    "named": "Nice to meet you!",
-    "egg": "Hatch the egg",
     "hide": "The hiding place",
-    "where": "Where should {name} go next?"
+    "baby": "the little dinosaur",
+    "unsaved": "The preview won’t save your progress.",
+    "star": "star earned"
   },
   "front": {
     "h1": ["Learn English", "with"],
     "subtitle": "Your child picks a word, and the little dinosaur acts it out. On screen, or on your table through augmented reality. Ages 3–10.",
     "play": "Play",
     "see": "See it on my table",
-    "map": "Every word moves the adventure along",
-    "mapText": "Try a few island activities in your browser, with no account. The preview won’t save your progress.",
+    "map": "A little dinosaur to look after in English",
+    "mapText": "Help the dinosaur hatch, build a nest and ask for water. Try it in your browser, with no account. The preview won’t save your progress.",
     "parents": "What your child practices",
     "practice": ["Listen and choose", "Ask in English", "Take the lead"],
     "practiceText": [
@@ -194,6 +185,10 @@
       "android": "Augmented reality can’t open inside this app. Open it in Chrome or play in 3D here.",
       "other": "Augmented reality can’t open inside this app. Use the menu to open your browser, or play in 3D here."
     },
-    "chrome": "Open in Chrome"
+    "chrome": "Open in Chrome",
+    "egg": "Open the egg",
+    "table": "See the nest on the table",
+    "notice": "This is a glimpse of the app, which is in development. Scenes may change. In the free plan, these adventures are planned in 3D, with a separate AR demo. Full AR is planned for Premium.",
+    "tableAlt": "The robot and the little dinosaur on an island on the table, with the finished nest and two cups."
   }
 }

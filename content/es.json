@@ -32,9 +32,9 @@
   "authorText": "Jugando a Carmen Sandiego, de adolescente, me entró la curiosidad por la programación. Ahora me toca a mí: creo una app que usa la realidad aumentada y la gamificación para que niños de 3 a 10 años aprendan inglés jugando.",
   "ar": "Realidad aumentada",
   "arHeading": "Tu mesa se convierte en escenario",
-  "arStory": "Un adulto apunta la cámara a la mesa y los dos amigos aparecen ahí. A partir de entonces manda tu peque: “Jump!” o “Dance!”.",
+  "arStory": "Un adulto apunta la cámara a la mesa y el nido aparece ahí. Tu peque elige la hoja, la flor y la bebida que el dinosaurio pide en inglés.",
   "arAlt": "Ilustración de un móvil que muestra al robot amarillo y al pequeño dinosaurio verde sobre una mesa.",
-  "arCaption": "Ilustración de la aventura 07 · ¿Quién manda ahora?",
+  "arCaption": "Simulación de la vista previa sobre una mesa",
   "arPlans": "Ver los planes",
   "pauseScene": "Pausar la escena",
   "resumeScene": "Reproducir la escena",
@@ -45,7 +45,7 @@
   "by": "Glaucia Lemos, creadora de Lubbli",
   "track": "Elegir música",
   "details": "Conoce mi historia",
-  "mapTitle": "Mapa de aventuras",
+  "mapTitle": "El primer nido",
   "stop1": "El charco",
   "stop3": "El claro del baile",
   "q6": "¿Qué diferencia hay entre los planes?",
@@ -61,16 +61,13 @@
   "pSite": "La vista previa funciona sin cuenta ni micrófono y no guarda el progreso. La realidad aumentada opcional usa la cámara del dispositivo. El sitio no graba ni envía imágenes. La lista de lanzamiento es independiente y solo para adultos. Los servicios externos tienen sus propias políticas de privacidad.",
   "q8": "¿Cómo se usa el inglés en la vida diaria?",
   "a8": "En la merienda, di “Water, please!” y espera a que tu peque te dé el vaso. Luego pide y tú sirves. También vale señalar. Las palabras vuelven en otras aventuras.",
-  "arStart": "Abrir cámara para RA",
   "arApple": "Abrir en Quick Look de Apple",
-  "arFallback": "En este navegador pueden jugar en 3D sin cámara.",
   "arPhone": "¿Quieren verlo en su mesa? Apunten la cámara del móvil al código. En móviles compatibles, un adulto abre la realidad aumentada.",
   "arError": "No se pudo iniciar la RA. Revisa el permiso de la cámara o sigue en 3D.",
   "arScan": "Un adulto apunta la cámara a la mesa y mueve el dispositivo despacio hasta que aparezca el círculo.",
   "arPlace": "Colocar a Lubbli aquí",
   "arAgain": "Cambiar de lugar",
   "arExit": "Salir de RA",
-  "noCamera": "Jugar sin cámara",
   "arLoading": "Abriendo la RA…",
   "activity": {
     "head": "Inglés en familia",
@@ -82,7 +79,6 @@
     "print": "Imprimir el juego",
     "description": "Jueguen al pícnic, pidan fruta en inglés y exploren las actividades de ejemplo del Parent Hub."
   },
-  "nextTime": "Una forma de pedir",
   "origin": "Por qué creé Lubbli",
   "quote": "Quiero que cada niño aprenda sus primeras palabras y frases en inglés jugando con sus padres. ¡Y que se divierta tanto que pida jugar otra vez!",
   "story": {
@@ -156,31 +152,26 @@
   "q16": "¿Cómo recibo el aviso de lanzamiento?",
   "a16": "Cuando se abra la lista, un adulto responsable podrá solicitar un único aviso y confirmar su correo. No se piden datos de menores. Puedes darte de baja en cualquier momento.",
   "world": {
-    "title": "Jugar en el mapa de inglés · Lubbli",
-    "meta": "Prueba juegos en inglés en una isla 3D. Abre el huevo, sirve el agua, prepara la cesta de frutas y salta el charco con un pequeño dinosaurio. Vista previa en el navegador, sin registro.",
-    "open": "Jugar en el mapa",
-    "hint": "Toca un lugar para jugar. La vista previa no guarda el progreso.",
-    "back": "Volver al mapa",
-    "star": "estrella conseguida",
-    "stars": "Estrellas",
+    "title": "El primer nido · Vista previa de Lubbli",
+    "meta": "Abre el huevo, haz el nido y sirve la bebida que un pequeño dinosaurio pide en inglés. Vista previa en 3D en el navegador, sin registro.",
+    "open": "Jugar la vista previa",
+    "back": "Otro juego",
     "parents": "Para padres",
     "preview": "Vista previa jugable en el navegador",
-    "soon": "La historia continúa · En planificación",
-    "table": "Un adulto puede llevar al dinosaurio a su mesa.",
     "put": "Toca la palabra que pone la hoja en su lugar.",
     "found": "¡Lo lograste!",
-    "named": "¡Mucho gusto!",
-    "egg": "Abre el huevo",
     "hide": "El escondite",
-    "where": "¿A dónde va {name} ahora?"
+    "baby": "el dinosaurio",
+    "unsaved": "La vista previa no guarda el progreso.",
+    "star": "estrella conseguida"
   },
   "front": {
     "h1": ["Aprende inglés", "con"],
     "subtitle": "Tu peque elige una palabra y el dinosaurio hace la acción. En la pantalla o en tu mesa, con realidad aumentada. De 3 a 10 años.",
     "play": "Jugar",
     "see": "Verlo en mi mesa",
-    "map": "Cada palabra hace avanzar la aventura",
-    "mapText": "Prueben algunos juegos de la isla en el navegador, sin cuenta. La vista previa no guarda el progreso.",
+    "map": "Un dinosaurio al que cuidar en inglés",
+    "mapText": "Ayuden al dinosaurio a nacer, hacer su nido y pedir agua. Pruébenlo en el navegador, sin cuenta. La vista previa no guarda el progreso.",
     "parents": "Lo que practica tu peque",
     "practice": ["Escuchar y elegir", "Pedir en inglés", "Dirigir el juego"],
     "practiceText": [
@@ -194,6 +185,10 @@
       "android": "La realidad aumentada no se abre dentro de esta aplicación. Ábrela en Chrome o juega en 3D aquí.",
       "other": "La realidad aumentada no se abre dentro de esta aplicación. En el menú, abre el navegador o juega en 3D aquí."
     },
-    "chrome": "Abrir en Chrome"
+    "chrome": "Abrir en Chrome",
+    "egg": "Abrir el huevo",
+    "table": "Ver el nido en la mesa",
+    "notice": "Esta es una representación de la app, que está en desarrollo. Las escenas pueden cambiar. En el plan gratuito, estas aventuras están previstas en 3D, con una demostración de RA aparte. La RA completa está prevista en Premium.",
+    "tableAlt": "El robot y el dinosaurio en una isla sobre la mesa, con el nido listo y dos vasos."
   }
 }

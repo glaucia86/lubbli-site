@@ -5,7 +5,7 @@ test('pause freezes the jump, rest and sound are independent, and replay starts 
 }) => {
   await page.clock.install()
   await page.goto('en/play/#jump')
-  const launch = page.locator('.world-stop').nth(3)
+  const launch = page.locator('[data-game=jump]')
   const scene = page.locator('#stage')
   const jump = scene.locator('[data-cmd=jump]')
   await expect(scene).toHaveAttribute('data-mode', 'puddle')
@@ -56,6 +56,6 @@ test('illustrated help repeats the example and hands play back in the selected l
   await expect(scene).toHaveAttribute('data-step', 'turn')
   await scene.locator('[data-cmd=jump]').click()
   await scene.locator('#to-map').click()
-  await expect(page.locator('.world-stars')).toHaveText('1/6')
+  await expect(page.locator('[data-game=jump]')).toHaveAccessibleName(/estrela conquistada/)
   await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR')
 })

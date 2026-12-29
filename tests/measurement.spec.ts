@@ -133,9 +133,9 @@ test('accepting on the home page starts Google only, and the games stay unmeasur
   expect(await events(page)).toEqual(['play_click'])
   hosts.length = 0
   await page.goto(playUrl('en') + sample)
-  await page.locator('.world-stop').nth(1).click()
-  await expect(page.locator('.picnic')).toBeVisible()
-  await page.locator('.picnic-choice').first().click()
+  await page.locator('#story-egg').click()
+  await page.locator('[data-game=apple]').click()
+  await page.locator('[data-fruit=apple]').click()
   await page.waitForTimeout(500)
   expect(hosts).toEqual([])
   expect(
@@ -270,14 +270,14 @@ test.describe('inside a social app', () => {
     userAgent:
       'Mozilla/5.0 (Linux; Android 16; SM-S926B; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/140.0.0.0 Mobile Safari/537.36 Instagram 400.0.0.0',
   })
-  test('the AR section offers Chrome and the 3D game', async ({ page }) => {
+  test('the table offers Chrome and keeps the story playable', async ({ page }) => {
     await page.addInitScript(() => Object.defineProperty(navigator, 'xr', { value: undefined }))
-    await page.goto(home('pt-BR') + '#webar')
-    await expect(page.locator('#webar')).toContainText(copies['pt-BR'].front.inside.android)
+    await page.goto(playUrl('pt-BR') + '#table')
+    await expect(page.locator('.story-camera')).toContainText(copies['pt-BR'].front.inside.android)
     await expect(page.locator('#open-chrome')).toHaveAttribute(
       'href',
-      'intent://lubbli.com/pt-br/#webar#Intent;scheme=https;package=com.android.chrome;end',
+      'intent://lubbli.com/pt-br/jogar/#table#Intent;scheme=https;package=com.android.chrome;end',
     )
-    await expect(page.locator('#webar .open')).toBeVisible()
+    await expect(page.locator('#story-egg')).toBeVisible()
   })
 })

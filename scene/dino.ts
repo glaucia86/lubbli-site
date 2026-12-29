@@ -158,7 +158,9 @@ export function makeDino(hatched = false) {
         const zigzag = (2 / PI) * Math.asin(0.972 * cos(a * 13 + 0.35 + 0.19 * sin(3 * a)))
         const [f, inset, lum] = profile[j]
         const theta =
-          0.0001 + f * (span - 0.0001) + pow(f, 6) * ((top ? 0.124 : 0.109) * zigzag + 0.023 * sin(a * 4))
+          0.0001 +
+          f * (span - 0.0001) +
+          pow(f, 6) * ((top ? 0.124 : 0.109) * zigzag + 0.023 * sin(a * 4))
         const rad = (r - inset) * sin(theta)
         const y = (top ? 1 : -1) * (h - inset) * cos(theta)
         const paw = top ? 0 : 0.29 * exp(-pow((abs(a) - 0.473) / 0.257, 2) - pow((y - 0.245) / 0.178, 2))
@@ -324,7 +326,11 @@ export function makeDino(hatched = false) {
       b = (v - 0.5) * (PI - 0.0001)
     const x = sin(a) * cos(b),
       y = sin(b)
-    return [0.283 * x * (1 + 0.139 * y), 0.168 * y + 0.071 * x * x, 0.066 * cos(a) * cos(b) - 0.048 * x * x]
+    return [
+      0.283 * x * (1 + 0.139 * y),
+      0.168 * y + 0.071 * x * x,
+      0.066 * cos(a) * cos(b) - 0.048 * x * x,
+    ]
   })
   mesh(smile, laugh, cocoa)
   oval(smile, berry, 0, -0.092, 0.044, 0.146, 0.067, 0.032)
@@ -346,7 +352,8 @@ export function makeDino(hatched = false) {
     const x = sin(a) * cos(b),
       y = sin(b),
       z = cos(a) * cos(b)
-    const shade = (0.65 + 0.35 * sat(y + 0.5)) * (1 - 0.35 * sat(z + 0.1) * exp(-pow((y + 0.27) / 0.42, 2)))
+    const shade =
+      (0.65 + 0.35 * sat(y + 0.5)) * (1 - 0.35 * sat(z + 0.1) * exp(-pow((y + 0.27) / 0.42, 2)))
     return [0.231 * x, 0.189 * y, 0.226 * z, shade, shade, shade]
   })
   const handSkin = mint.clone()

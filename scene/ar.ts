@@ -4,7 +4,12 @@ import type { View } from './view'
 export type Placement = 'scanning' | 'ready' | 'placed'
 
 // Use the viewer ray for the reticle, then freeze the character in local space.
-export async function placeOnTable(session: XRSession, view: View, update: (next: Placement) => void) {
+export async function placeOnTable(
+  session: XRSession,
+  view: Pick<View, 'renderer' | 'world' | 'scene' | 'xrFrame'>,
+  update: (next: Placement) => void,
+  { scale, width, depth } = { scale: 0.046, width: 2.02, depth: 1.1 },
+) {
   const { renderer, world, scene } = view
   const xr = renderer.xr
   world.visible = false
@@ -15,7 +20,7 @@ export async function placeOnTable(session: XRSession, view: View, update: (next
   if (!hits) throw new Error('Hit testing is unavailable')
   const ring = new Group()
   // Preview the full clearing footprint, aligned with the viewer before placement.
-  ring.scale.set(2.02, 1, 1.1)
+  ring.scale.set(width, 1, depth)
   for (const [inner, outer, color] of [
     [0.068, 0.083, 0x592cce],
     [0.071, 0.08, 0xffffff],
@@ -54,7 +59,7 @@ export async function placeOnTable(session: XRSession, view: View, update: (next
       if (!ring.visible) return false
       placed = true
       world.position.copy(ring.position)
-      world.scale.setScalar(0.046)
+      world.scale.setScalar(scale)
       world.rotation.y = ring.rotation.y
       ring.visible = false
       world.visible = true
@@ -69,7 +74,7 @@ export async function placeOnTable(session: XRSession, view: View, update: (next
     },
     dispose() {
       view.xrFrame()
-      ring.visible = false
+      ring.removeFromParent()
       // A session that has already ended also invalidates its hit test source.
       try {
         hits.cancel()

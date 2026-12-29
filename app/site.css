@@ -715,17 +715,6 @@ body {
   gap: 7%;
   padding-block: var(--air);
 }
-.projector span {
-  position: absolute;
-  background: white;
-  color: var(--purple);
-  padding: 0.37em 0.68em 0.44em;
-  border-radius: 44px;
-  box-shadow:
-    0 4px 0 #19245126,
-    0 10px 28px #19245126;
-  line-height: 1;
-}
 /* Island */
 .sea {
   background: linear-gradient(#bcf2ff, #70dbf2);
@@ -862,29 +851,17 @@ body {
 .projector {
   position: relative;
 }
-.projector-screen > div {
-  position: absolute;
-  left: 50%;
-  height: 100%;
-  aspect-ratio: 2;
-  transform: translateX(-50%);
-}
 .projector-screen img {
   display: block;
   width: 100%;
   height: 100%;
-}
-.projector-screen img + img {
-  position: absolute;
-  top: 0.64%;
-  left: 1.13%;
-  width: 97.42%;
-  height: auto;
+  object-fit: cover;
 }
 .projector-screen {
   position: relative;
   aspect-ratio: 1.42;
   overflow: hidden;
+  background: linear-gradient(#fff3df, #ffe3bd);
   border-radius: 42px;
   box-shadow:
     0 9px #291353,
@@ -892,62 +869,53 @@ body {
   border: 6px solid white;
   transform: rotate(-3deg);
 }
-.projector span {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: clamp(23px, 2.4cqw, 36px);
-  top: 0;
-  left: -4%;
-  transform: rotate(-10deg);
-  color: var(--ink);
-  background: #ffda66;
-}
-.projector span:last-child {
-  top: auto;
-  bottom: 0;
-  right: -1%;
-  left: auto;
-  transform: rotate(7deg);
-  background: #97ffe1;
-}
-.projector svg {
-  width: 1em;
-  height: 1em;
-}
 .ar-info > .tag {
   color: #ffdb67;
   background: #ffffff1c;
 }
 #demo #webar {
   scroll-margin-top: min(40cqh, 300px);
-  margin-top: 12px;
+  margin-top: 20px;
 }
 #demo #webar .table-tip {
+  max-width: 530px;
   font-size: 16px;
   color: #e4dcff;
-  margin: 0 0 17px;
+  line-height: 1.4;
+  text-wrap: pretty;
 }
-#demo #webar .table-actions {
-  justify-content: flex-start;
-}
-#demo #webar .play-link {
-  color: white;
-}
-#demo #webar .table-actions > .btn {
+#demo #webar .btn {
   background: #ffce47;
   color: #28124a;
+  margin-bottom: 18px;
   box-shadow:
     0 5px #e28b2d,
     0 10px 22px #28124a36;
 }
-#demo .table-actions :focus-visible {
+#demo #webar .btn:focus-visible {
   outline: 3px solid var(--ink);
   outline-offset: 1px;
   box-shadow: 0 0 0 7px white;
 }
-#demo #ar-overlay {
-  color: var(--ink);
+.ar-phone {
+  display: none;
+  align-items: center;
+  gap: 18px;
+  max-width: 530px;
+  margin: 16px 0;
+  text-align: left;
+  line-height: 1.4;
+}
+.ar-phone img {
+  flex: none;
+  border-radius: 14px;
+}
+@media (hover: hover) and (pointer: fine) {
+  @container page (min-width: 1000px) {
+    .ar-phone {
+      display: flex;
+    }
+  }
 }
 /* Take the lesson home */
 #family {
@@ -1184,9 +1152,6 @@ body {
     aspect-ratio: 1.56;
     border-radius: 28px;
   }
-  .projector span {
-    font-size: 20px;
-  }
   .theater {
     gap: 24px;
     padding-block: 42px;
@@ -1195,7 +1160,7 @@ body {
     margin-top: 27px;
     font-size: 14px;
   }
-  #demo #webar .table-actions > .btn {
+  #demo #webar .btn {
     font-size: 18px;
     padding-inline: 18px;
   }

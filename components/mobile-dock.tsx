@@ -20,7 +20,7 @@ const names = {
   es: { tabs: ['Inicio', 'Mapa', 'RA', 'Padres', 'App'], nav: 'Atajos', ar: 'Realidad aumentada' },
 }
 
-export function MobileDock({ locale, hidden }: { locale: Locale; hidden: boolean }) {
+export function MobileDock({ locale }: { locale: Locale }) {
   const [current, setCurrent] = useState(0)
   const dock = useRef<HTMLElement>(null)
   const labels = names[locale]
@@ -46,9 +46,9 @@ export function MobileDock({ locale, hidden }: { locale: Locale; hidden: boolean
       window.removeEventListener('scroll', update)
       window.removeEventListener('resize', update)
     }
-  }, [hidden])
+  }, [])
   return (
-    <nav ref={dock} className="mobile-dock" aria-label={labels.nav} hidden={hidden}>
+    <nav ref={dock} className="mobile-dock" aria-label={labels.nav}>
       {tabs.map(([id, icon], i) => (
         <a
           key={id}

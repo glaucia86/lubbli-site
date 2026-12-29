@@ -76,12 +76,29 @@ export function makeTeacher() {
     if (!boxes.has(id)) boxes.set(id, new RoundedBoxGeometry(w, h, d, r > 0.3 ? 6 : 3, r))
     return mesh(p, boxes.get(id)!, mat, x, y, z)
   }
-  function ball(p: T.Object3D, mat: T.Material, x: number, y: number, z: number, r: number, h = r, d = r) {
+  function ball(
+    p: T.Object3D,
+    mat: T.Material,
+    x: number,
+    y: number,
+    z: number,
+    r: number,
+    h = r,
+    d = r,
+  ) {
     const m = mesh(p, sphere, mat, x, y, z)
     m.scale.set(r, h, d)
     return m
   }
-  function cylinder(p: T.Object3D, mat: T.Material, x: number, y: number, z: number, r: number, h: number) {
+  function cylinder(
+    p: T.Object3D,
+    mat: T.Material,
+    x: number,
+    y: number,
+    z: number,
+    r: number,
+    h: number,
+  ) {
     const m = mesh(p, drum, mat, x, y, z)
     m.scale.set(r, h, r)
     return m
@@ -259,7 +276,12 @@ export function animate(m: Teacher, state: Motion, now: number) {
   m.head.rotation.set(
     -0.069 - 0.052 * listen + 0.022 * sin(t * 2.4) - 0.116 * leap * amp + 0.09 * reach,
     -0.258 * hello + 0.046 * sin(t * 1.46) + 0.12 * listen - 0.23 * reach - 0.108 * rock,
-    -0.097 * hello - 0.158 * listen - 0.057 * wait + 0.019 * sin(t * 2.24) - 0.092 * rock + 0.075 * reach,
+    -0.097 * hello -
+      0.158 * listen -
+      0.057 * wait +
+      0.019 * sin(t * 2.24) -
+      0.092 * rock +
+      0.075 * reach,
   )
   // Follow-through on the cable sits behind the hands, even as they change sides.
   m.cable.rotation.set(
@@ -278,7 +300,8 @@ export function animate(m: Teacher, state: Motion, now: number) {
   )
   m.face.voice.value = talking && !listen ? 0.2 + 0.8 * Math.abs(sin(t * 12.6)) : 0
   m.meter.forEach((bar, i) => {
-    bar.scale.y = (i === 1 ? 1.12 : 0.63) * (listen || talking ? 0.83 + 0.39 * sin(t * 8.1 + i * 2.1) : 1)
+    bar.scale.y =
+      (i === 1 ? 1.12 : 0.63) * (listen || talking ? 0.83 + 0.39 * sin(t * 8.1 + i * 2.1) : 1)
   })
   m.lights.forEach((lamp, i) => {
     lamp.scale.y = 1 + 0.25 * m.face.voice.value + 0.21 * joy + 0.12 * listen * sin(t * 3 + i * Math.PI)

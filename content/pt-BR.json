@@ -32,9 +32,9 @@
   "authorText": "Foi jogando Carmen Sandiego, na adolescência, que fiquei curiosa sobre programação. Agora é a minha vez: crio um app que usa realidade aumentada e gamificação para crianças de 3 a 10 anos aprenderem inglês brincando.",
   "ar": "Realidade aumentada",
   "arHeading": "Sua mesa vira um palco",
-  "arStory": "Um adulto aponta a câmera para a mesa, e a dupla aparece ali. A partir daí, quem manda é a criança: “Jump!” ou “Dance!”.",
+  "arStory": "Um adulto aponta a câmera para a mesa, e o ninho aparece ali. A criança escolhe a folha, a flor e a bebida que o filhote pede em inglês.",
   "arAlt": "Ilustração de um celular mostrando o robô amarelo e o dinossaurinho verde sobre uma mesa.",
-  "arCaption": "Ilustração da aventura 07 · Quem manda agora?",
+  "arCaption": "Simulação da prévia sobre uma mesa",
   "arPlans": "Ver os planos",
   "pauseScene": "Pausar a cena",
   "resumeScene": "Reproduzir a cena",
@@ -45,7 +45,7 @@
   "by": "Glaucia Lemos, criadora do Lubbli",
   "track": "Escolher música",
   "details": "Conheça minha trajetória",
-  "mapTitle": "Mapa de aventuras",
+  "mapTitle": "O primeiro ninho",
   "stop1": "Travessia da poça",
   "stop3": "Clareira da dança",
   "q6": "Qual é a diferença entre os planos?",
@@ -61,16 +61,13 @@
   "pSite": "A prévia funciona sem conta ou microfone e não salva o progresso. A realidade aumentada opcional usa a câmera do aparelho. O site não grava nem envia imagens. A lista de lançamento é separada e exclusiva para adultos. Serviços externos têm suas próprias políticas de privacidade.",
   "q8": "Como a brincadeira vira inglês no dia a dia?",
   "a8": "No lanche, diga “Water, please!” e espere a criança entregar o copo. Depois ela pede e você serve. Vale apontar também. As palavras voltam em outras aventuras.",
-  "arStart": "Abrir câmera para RA",
   "arApple": "Abrir no Quick Look da Apple",
-  "arFallback": "Neste navegador, vocês podem brincar em 3D sem câmera.",
   "arPhone": "Quer ver na sua mesa? Aponte a câmera do celular para o código. Em aparelhos compatíveis, um adulto abre a realidade aumentada.",
   "arError": "Não foi possível iniciar a RA. Confira a permissão da câmera ou continue em 3D.",
   "arScan": "Um adulto aponta a câmera para a mesa e move o aparelho devagar até aparecer o círculo.",
   "arPlace": "Colocar o Lubbli aqui",
   "arAgain": "Mudar de lugar",
   "arExit": "Sair da RA",
-  "noCamera": "Brincar sem câmera",
   "arLoading": "Abrindo a RA…",
   "activity": {
     "head": "Inglês em família",
@@ -82,7 +79,6 @@
     "print": "Imprimir brincadeira",
     "description": "Brinquem de piquenique, façam pedidos em inglês e descubram como praticar juntos com os exemplos do Parent Hub."
   },
-  "nextTime": "Um jeito de fazer o pedido",
   "origin": "Por que criei o Lubbli",
   "quote": "Quero que cada criança aprenda suas primeiras palavras e frases em inglês brincando com os pais. E que seja tão divertido que ela peça pra brincar de novo!",
   "story": {
@@ -156,31 +152,26 @@
   "q16": "Como saber quando o aplicativo for lançado?",
   "a16": "Quando a lista abrir, um responsável poderá pedir um único aviso por e-mail e confirmar o endereço. Não é preciso informar dados da criança. O cancelamento pode ser feito a qualquer momento.",
   "world": {
-    "title": "Jogar no mapa de inglês · Lubbli",
-    "meta": "Experimente brincadeiras em inglês numa ilha 3D. Abra o ovo, sirva a água, monte a cesta de frutas e pule a poça com um dinossaurinho. Prévia no navegador, sem cadastro.",
-    "open": "Jogar no mapa",
-    "hint": "Toque em um lugar para brincar. A prévia não salva o progresso.",
-    "back": "Voltar ao mapa",
-    "star": "estrela conquistada",
-    "stars": "Estrelas",
+    "title": "O primeiro ninho · Prévia do Lubbli",
+    "meta": "Abra o ovo, monte o ninho e sirva a bebida que um dinossaurinho pede em inglês. Prévia em 3D no navegador, sem cadastro.",
+    "open": "Jogar a prévia",
+    "back": "Outro jogo",
     "parents": "Para os pais",
     "preview": "Prévia jogável no navegador",
-    "soon": "A história continua · Em planejamento",
-    "table": "Um adulto pode levar o filhote para a sua mesa.",
     "put": "Toque na palavra que põe a folha no lugar certo.",
     "found": "Você conseguiu!",
-    "named": "Muito prazer!",
-    "egg": "Abra o ovo",
     "hide": "O esconderijo",
-    "where": "Para onde {name} vai agora?"
+    "baby": "o filhote",
+    "unsaved": "A prévia não salva o progresso.",
+    "star": "estrela conquistada"
   },
   "front": {
     "h1": ["Aprenda inglês", "com"],
     "subtitle": "A criança escolhe uma palavra e o dinossaurinho faz a ação. Na tela ou na sua mesa, em realidade aumentada. Dos 3 aos 10 anos.",
     "play": "Jogar",
     "see": "Ver na minha mesa",
-    "map": "Cada palavra faz a aventura andar",
-    "mapText": "Experimente algumas brincadeiras da ilha no navegador, sem conta. A prévia não salva o progresso.",
+    "map": "Um filhote para cuidar em inglês",
+    "mapText": "Ajude o filhote a nascer, montar o ninho e pedir água. Experimente no navegador, sem conta. A prévia não salva o progresso.",
     "parents": "O que seu filho pratica",
     "practice": ["Ouvir e escolher", "Pedir em inglês", "Comandar a brincadeira"],
     "practiceText": [
@@ -194,6 +185,10 @@
       "android": "A realidade aumentada não abre dentro deste aplicativo. Abra no Chrome ou brinque em 3D aqui.",
       "other": "A realidade aumentada não abre dentro deste aplicativo. No menu, escolha abrir no navegador ou brinque em 3D aqui."
     },
-    "chrome": "Abrir no Chrome"
+    "chrome": "Abrir no Chrome",
+    "egg": "Abrir o ovo",
+    "table": "Ver o ninho na mesa",
+    "notice": "Esta é uma representação do app, que está em desenvolvimento. As cenas podem mudar. No plano gratuito, estas aventuras estão previstas em 3D, com uma demonstração de RA à parte. A RA completa está prevista no Premium.",
+    "tableAlt": "O robô e o filhote em uma ilha sobre a mesa, com o ninho pronto e dois copos."
   }
 }
