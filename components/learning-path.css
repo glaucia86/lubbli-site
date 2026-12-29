@@ -18,6 +18,52 @@
   max-width: 25ch;
   margin-inline: auto;
 }
+.learning-path h2 .wordmark {
+  margin-right: -0.14em;
+}
+.lesson-example {
+  margin-bottom: 32px;
+}
+.lesson-example ol {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 18px 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+.lesson-example li {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: start;
+  justify-content: space-between;
+  gap: 4px 10px;
+  padding: 16px 20px;
+  border-radius: 19px;
+  background: #ddf6ff;
+}
+.lesson-example li:nth-child(2) {
+  background: #d4f9e9;
+}
+.lesson-example li:last-child {
+  background: #fff1bf;
+}
+.lesson-example li p {
+  width: 100%;
+}
+.lesson-planned {
+  font-size: 15px;
+  font-weight: 900;
+}
+.lesson-example ol + p {
+  max-width: 67ch;
+  margin-inline: auto;
+  text-wrap: balance;
+}
+.lesson-example .forward {
+  margin: 6px auto 0;
+}
 .learning-path :is(.lesson-sample, .lesson-toggle) {
   display: inline-flex;
   align-items: center;
@@ -273,8 +319,13 @@
   text-wrap: balance;
   margin-inline: auto;
 }
+.island-next {
+  max-width: 67ch;
+  margin: 28px auto 0;
+  text-wrap: balance;
+}
 .learning-path details {
-  margin: 25px auto 0;
+  margin: 16px auto 0;
   max-width: 660px;
   font-size: 17px;
 }
@@ -306,6 +357,13 @@
 @container page (max-width: 780px) {
   .learning-path h2 + p {
     margin-bottom: 18px;
+  }
+  .lesson-example ol {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 9px;
+  }
+  .lesson-example li {
+    padding: 12px 16px;
   }
   .chapter-picker,
   .lesson-picker {

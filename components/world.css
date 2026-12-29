@@ -233,13 +233,19 @@
     background: #ffffffaf;
   }
 }
+/* The first hint takes two lines. Shorter ones keep the space, so the map stays put. */
+@container page (max-width: 640px) {
+  .world-title p {
+    min-height: 2.7em;
+  }
+}
 @media (orientation: landscape) and (max-height: 540px) {
   .world-title {
     position: absolute;
     z-index: 1;
     left: 3%;
     top: 2px;
-    max-width: 24%;
+    max-width: max(24%, 192px);
     padding: 0;
     justify-content: flex-start;
     text-align: left;
@@ -248,7 +254,14 @@
     font-size: var(--type-5);
   }
   .world-title p {
+    width: auto;
+    margin-inline: -8px;
+    padding: 3px 8px;
     font-size: var(--type-2);
+    line-height: 1.2;
+    text-wrap: pretty;
+    background: #ffffffd9;
+    border-radius: var(--corner-s);
   }
   .mission-dialog h2 {
     position: absolute;

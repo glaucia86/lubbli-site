@@ -95,3 +95,58 @@ test('a Brazilian Android comparison link keeps the family game printable and fi
   await expect(plans).toBeHidden()
   await expect(page.locator('#family-sheet')).toBeVisible()
 })
+
+for (const [locale, intro, free, demo, same, support, extra, profiles] of [
+  [
+    'en',
+    /in development.*Android in Brazil.*first three 3D adventures.*four lessons each/,
+    /first three 3D adventures.*four lessons each/,
+    /standalone.*adventure 07.*full adventure.*paid plans/,
+    /same English course/,
+    [/by skill/, /weekly summary/, /personalized ideas.*away from the screen/i],
+    /course is the same.*full AR.*Parent Hub/,
+    /All plans, including the free plan.*three child profiles per family/,
+  ],
+  [
+    'pt-BR',
+    /em desenvolvimento.*Android, no Brasil.*três primeiras aventuras em 3D.*quatro lições cada/,
+    /três primeiras aventuras em 3D.*quatro lições cada/,
+    /avulsa.*aventura 07.*aventura completa.*planos pagos/,
+    /mesmo curso de inglês/,
+    [/por habilidade/, /resumo semanal/, /ideias personalizadas.*fora da tela/i],
+    /curso é o mesmo.*RA completa.*Parent Hub/,
+    /Todos os planos, inclusive o gratuito.*três perfis infantis por família/,
+  ],
+  [
+    'es',
+    /en desarrollo.*Android, en Brasil.*tres primeras aventuras en 3D.*cuatro lecciones cada una/,
+    /tres primeras aventuras en 3D.*cuatro lecciones cada una/,
+    /independiente.*aventura 07.*aventura completa.*planes de pago/,
+    /mismo curso de inglés/,
+    [/por habilidad/, /resumen semanal/, /ideas personalizadas.*fuera de la pantalla/i],
+    /curso es el mismo.*RA completa.*Parent Hub/,
+    /Todos los planes, incluido el gratuito.*tres perfiles infantiles por familia/,
+  ],
+] as const) {
+  test(
+    'parents can tell what is free and what Premium adds to the same course · ' + locale,
+    async ({ page }) => {
+      await page.goto(activityUrl(locale) + '#plans')
+      const plans = page.locator('#plans')
+      await expect(plans.locator('.plans-intro p')).toHaveText(intro)
+      await plans.getByRole('button').press('Enter')
+      const start = plans.locator('[data-plan=start] li')
+      const premium = plans.locator('[data-plan=premium] li')
+      await expect(start.filter({ hasText: free })).toHaveCount(1)
+      await expect(start.filter({ hasText: demo })).toHaveCount(1)
+      await expect(premium.first()).toHaveText(same)
+      for (const benefit of support) await expect(premium.filter({ hasText: benefit })).toHaveCount(1)
+      await expect(plans.locator('.plans-extra')).toHaveText(extra)
+      const family = plans.locator('.plans-notes p').first()
+      await expect(family).toHaveText(profiles)
+      await expect(family).toHaveText(/Together/)
+      // The island above has 12 adventures. Here, the free plan counts lessons per adventure.
+      await expect(plans).not.toContainText('12')
+    },
+  )
+}

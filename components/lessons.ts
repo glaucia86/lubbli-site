@@ -137,9 +137,9 @@ export const chapters = [
         title: ['The island party', 'A festa da ilha', 'La fiesta de la isla'],
         terms: 'blue · on · dance',
         scene: [
-          'The box on the table becomes a gift. Your child combines color, position and movement to decorate it and lead a dance.',
-          'A caixa na mesa vira presente. A criança combina cor, posição e movimento ao enfeitar a caixa e comandar a dança.',
-          'La caja de la mesa se convierte en regalo. Tu peque combina color, posición y movimiento al decorarla y dirigir el baile.',
+          'The party brings back what your child has already met on the island. They use color and position to decorate a gift, serve a guest and lead a dance.',
+          'A festa reúne o que a criança já encontrou na ilha. Ela usa cor e posição para enfeitar um presente, serve um convidado e comanda a dança.',
+          'La fiesta reúne lo que tu peque ya encontró en la isla. Usa color y posición para decorar un regalo, atiende a un invitado y dirige el baile.',
         ],
         examples: ['Dance!', 'On the box.', 'Put the blue flower on the box, then dance!'],
       },

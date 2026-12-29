@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { Locale } from '../content'
 import { Icon } from './art'
+import { spoken } from './brand'
 import './hiding-place.css'
 
 export const hidingCopy = {
@@ -331,15 +332,7 @@ export function HidingPlace({ locale }: { locale: Locale }) {
           ))}
         </div>
         <div id="hiding-tip" aria-live="polite">
-          {t.skills[skill][1].split(/(“[^”]+”)/).map((s, i) =>
-            i % 2 ? (
-              <b key={i} lang="en">
-                {s}
-              </b>
-            ) : (
-              s
-            ),
-          )}
+          {spoken(t.skills[skill][1])}
         </div>
       </div>
     </section>

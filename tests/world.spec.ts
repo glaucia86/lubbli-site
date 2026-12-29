@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import * as T from 'three'
-import { copies, playUrl } from '../content'
+import { copies, home, playUrl } from '../content'
 import { project, stops, views, type Layout } from '../scene/island-map'
 
 const words = ['Hello!', 'Water!', 'Apple!', 'Jump!', 'Dance!', 'In / On']
@@ -177,6 +177,7 @@ test('every stop stays in view with room for a finger in both orientations', asy
       [320, 568],
       [390, 844],
       [768, 1024],
+      [740, 360],
       [844, 390],
       [1180, 820],
       [1440, 900],
@@ -199,6 +200,7 @@ test('every stop stays in view with room for a finger in both orientations', asy
             `${locale} ${width}x${height}`,
           ).toBe(true)
       const title = (await page.locator('.world-title p').boundingBox())!
+      await expect(page.locator('.world-soon')).toBeInViewport({ ratio: 0.99 })
       const soon = (await page.locator('.world-soon').boundingBox())!
       expect(
         soon.y >= title.y + title.height || soon.x >= title.x + title.width,
@@ -208,6 +210,40 @@ test('every stop stays in view with room for a finger in both orientations', asy
     }
   }
 })
+
+for (const [locale, label, saves, story] of [
+  ['en', /Playable.*browser/, /won’t save your progress/, /story continues.*planning/],
+  ['pt-BR', /Prévia jogável.*navegador/, /não salva o progresso/, /história continua.*planejamento/],
+  ['es', /Vista previa jugable.*navegador/, /no guarda el progreso/, /historia continúa.*planificación/],
+] as const) {
+  test(
+    'the map says it is a browser preview and stays put after the first stars · ' + locale,
+    async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: 'reduce' })
+      await page.setViewportSize({ width: 390, height: 844 })
+      await page.goto(home(locale))
+      const intro = page.locator('.map-intro p')
+      await expect(intro).toHaveText(saves)
+      // The map itself shows how many games there are, so the text has no number to keep in step.
+      await expect(intro).not.toContainText(/\d|six|seis/i)
+      await expect(page.locator('#how .world-stop')).toHaveCount(words.length)
+
+      await page.goto(playUrl(locale))
+      await page.evaluate(() => document.fonts.ready)
+      await expect(page.locator('.world-title .tag')).toHaveText(label)
+      await expect(page.locator('.world-title p')).toHaveText(saves)
+      await expect(page.locator('.world-soon')).toHaveText(story)
+      const map = page.locator('.world-map')
+      const before = await map.boundingBox()
+      await page.locator('.world-stop').nth(0).click()
+      for (let tap = 0; tap < 3; tap++) await page.locator('.egg-tap').press('Enter')
+      await page.locator('.egg-names button').first().press('Enter')
+      await backToMap(page, 1)
+      await expect(page.locator('.world-title p')).not.toHaveText(saves)
+      expect(await map.boundingBox()).toEqual(before)
+    },
+  )
+}
 
 test('changing languages keeps the stars and the shareable address', async ({ page, request }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })

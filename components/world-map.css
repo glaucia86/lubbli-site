@@ -138,7 +138,8 @@
     top: var(--tall-y);
   }
   .world-soon {
-    translate: -38% 5.5cqw;
+    left: 50%;
+    translate: -50% 5.5cqw;
   }
   .world-stop {
     width: 28cqw;

@@ -1,6 +1,8 @@
 # Guia de revisão da prévia em família
 
-A primeira ilha apresenta 22 palavras e expressões em quatro capítulos. As aventuras 01 a 11 introduzem duas por vez. A festa da ilha combina palavras já encontradas. O piloto previsto inclui 01, 02, 03 e 07 e uma visita inspirada na 12. A cesta de frutas (04) é uma prévia no site de uma lição planejada. O catálogo gratuito ainda está em definição.
+A primeira ilha está planejada com 12 aventuras em quatro capítulos e 22 palavras e expressões em foco. As aventuras 01 a 11 introduzem duas por vez. A festa da ilha combina palavras já encontradas. A cesta de frutas (04) é uma prévia no site de uma lição planejada.
+
+Três experiências aparecem separadas no site. A **prévia** funciona hoje no navegador, sem conta e sem salvar o progresso. O **piloto** será gratuito e supervisionado, com 01, 02, 03 e 07 e uma visita inspirada na 12, sem inscrições abertas. O **início gratuito do app** está previsto com as aventuras 01 a 03 em 3D, quatro lições em cada uma.
 
 ## Abrir a exportação
 
@@ -46,11 +48,11 @@ O endereço `#plans` exibe o botão de comparação. A escolha explícita de And
 
 | Modalidade prevista | Valor | Inclui |
 | --- | --- | --- |
-| Gratuito | R$ 0,00, sem prazo | Filhote, Magic Nest, seleção inicial repetível, amostra de voz e demonstração de RA. Sem cartão, cadastro obrigatório ou assinatura automática. |
+| Gratuito | R$ 0,00, sem prazo | Filhote, Magic Nest, aventuras 01 a 03 em 3D com quatro lições cada, repetíveis, amostra de voz e demonstração avulsa de RA da 07. Sem cartão, cadastro obrigatório ou assinatura automática. |
 | 3D | R$ 39,90 por mês por família | Gratuito e curso 3D disponível, voz opcional, escuta, fala, leitura e gramática. |
-| Premium | R$ 59,90 por mês por família | Benefícios do 3D, RA completa em aparelhos compatíveis e Parent Hub. Diferença de R$ 20,00 por mês. |
+| Premium | R$ 59,90 por mês por família | O mesmo curso do 3D, RA completa em aparelhos compatíveis e Parent Hub. Diferença de R$ 20,00 por mês. |
 
-Os dois planos pagos incluem até três perfis por instalação e Together no mesmo aparelho. A família mantém o filhote, o ninho, o progresso e as aventuras gratuitas ao encerrar a assinatura. Os preços são informativos. O site não processa pagamentos.
+Todos os planos, inclusive o gratuito, preveem até três perfis infantis por família. Os dois planos pagos incluem Together no mesmo aparelho. A família mantém o filhote, o ninho, as conquistas, o progresso e o acesso gratuito ao encerrar a assinatura. Os preços são informativos. O site não processa pagamentos.
 
 | Configuração do build | Ação principal na área de responsáveis |
 | --- | --- |

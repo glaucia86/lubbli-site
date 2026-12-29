@@ -26,9 +26,9 @@
 
 **Lubbli is a gamified language learning app in development for children ages 3–10.** The first language is English. Children follow an adventure map, use new words to help a baby dinosaur and collect stickers along the way.
 
-**From a first word to a conversation.** The [first cycle](#what-families-can-explore) introduces 22 English words and expressions in four chapters. The first 11 adventures each introduce a pair. The twelfth brings familiar colors, positions and movements together at an island party. In [Water or juice?](https://lubbli.com/en/#family), a child can point to a drink, say *Water!*, ask for *Water, please.* or use a longer request. Tap a speech bubble to hear the English, then take turns ordering and serving drinks. The first family pilot is planned around adventures 01, 02, 03 and 07 with a short visit inspired by 12.
+**From a first word to a conversation.** The [first island](#what-families-can-explore) is planned as 12 adventures in four chapters, with 22 English words and expressions in focus. Each adventure has several lessons. The first 11 adventures each introduce a pair. The twelfth brings familiar colors, positions and movements together at an island party. In [Water or juice?](https://lubbli.com/en/#family), a child can point to a drink, say *Water!*, ask for *Water, please.* or use a longer request. Tap a speech bubble to hear the English, then take turns ordering and serving drinks. The first family pilot is a free, supervised test planned around adventures 01, 02, 03 and 07 with a short visit inspired by 12. It is separate from the website preview and the app’s free plan.
 
-In [The fruit basket](https://lubbli.com/en/families/#family-heading), your child helps the dinosaur pack an apple, then gets a turn to ask for fruit. This is a website preview of adventure 04, one of the [12 proposed adventures](https://lubbli.com/en/#lessons).
+In [The fruit basket](https://lubbli.com/en/families/#family-heading), your child helps the dinosaur pack an apple, then gets a turn to ask for fruit. This is a website preview of adventure 04, one of the [12 planned adventures](https://lubbli.com/en/#lessons).
 
 **In the playable preview of adventure 07, a baby dinosaur needs help crossing a puddle.** Watch Lubbli jump on the bridge. When it’s your turn, tap the arrow to send the dinosaur over the water. On a phone or tablet, take turns choosing a word and acting it out with a favorite toy.
 
@@ -88,7 +88,7 @@ On the home page, use the arrow keys to explore the language and music menus and
 
 ## What families can explore
 
-The [course map](components/learning-path.tsx) uses one [lesson sequence](components/lessons.ts) for all three languages. Try pointing, a single word or a short exchange. Children can skip reading and speaking. The first island covers Pre-A1 and early A1 interactions. Later cycles might extend to A2, longer stories at B1 and workshops at B2 or C1. The examples illustrate participation, without assigning levels by age or promising certification.
+The [course map](components/learning-path.tsx) uses one [lesson sequence](components/lessons.ts) for all three languages. Try pointing, a single word or a short exchange. Children can skip reading and speaking. The first island starts at Pre-A1, with A1 and A2 challenges planned in the same scenes. The next part of the story is still being planned. The examples illustrate participation, without assigning levels by age or promising certification.
 
 | Chapter | Adventures | One way to play |
 | --- | --- | --- |
@@ -111,7 +111,7 @@ To play both rounds on the Families page, open [English](https://lubbli.com/en/f
 
 **Parent Hub.** After the picnic, open the [sample week](components/parent-hub.tsx) for adventure 04. Families can try the picnic again with drawings of an apple and a banana. *Water or juice?* opens the example for adventure 03. Both weeks are fictional. The site creates no child profile, score or progress history.
 
-**Planned Android launch in Brazil.** The [comparison](components/plans.tsx) is in the adult area, separate from the children’s activities. Choose **View Android plans for Brazil** to see the free start and the planned monthly family prices in BRL. The [benefits](components/plan-copy.ts) describe what stays free, the available 3D course and what Premium adds through full AR on compatible devices and the Parent Hub. There is no checkout. See the [local review guide](docs/family-preview.md) for routes, prices and release scenarios.
+**Planned Android launch in Brazil.** The [comparison](components/plans.tsx) is in the adult area, separate from the children’s activities. Choose **View Android plans for Brazil** to see the free start and the planned monthly family prices in BRL. The [benefits](components/plan-copy.ts) describe the first three 3D adventures planned for the free plan, with four lessons each, the available 3D course and what Premium adds to the same course through full AR on compatible devices and the Parent Hub. Every plan supports up to three child profiles per family. There is no checkout. See the [local review guide](docs/family-preview.md) for routes, prices and release scenarios.
 
 ## On screen and on the table
 
