@@ -673,3 +673,28 @@ a.release-store:hover {
     text-align: center;
   }
 }
+/* The short signup reads on its own light panel, inside the night sky. */
+.release-next .release-fields {
+  width: 100%;
+  padding: 20px;
+  color: var(--ink);
+  background: var(--cream);
+  border-radius: var(--corner-m);
+  text-align: left;
+}
+.release-next .release-fields :is(p, label, legend, .draft-consent) {
+  color: var(--ink);
+}
+.release-next .release-fields fieldset label:has(:checked) {
+  background: var(--lilac);
+}
+.release-next .signup-result {
+  color: var(--ink);
+}
+.release-next .release-fields label:has(input[type='email']) {
+  display: block;
+}
+.release-next .release-fields input[type='email'] {
+  width: 100%;
+  max-width: none;
+}

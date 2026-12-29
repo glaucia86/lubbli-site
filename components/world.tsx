@@ -1,163 +1,112 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
-import { activityUrl, asset, copies, home, stopIds, type Locale } from '../content'
-import type { Step } from './adventure'
+import { useEffect, useState } from 'react'
+import { activityUrl, copies, home, stopIds, type Locale } from '../content'
 import { Icon } from './art'
 import { Logo } from './brand'
 import { Demo } from './demo'
 import { FruitBasket } from './fruit-basket'
 import { LanguageMenu } from './header-menu'
-import { EggMission, HideMission, MissionDialog } from './missions'
+import { HideMission, MissionDialog } from './missions'
 import { MusicToggle } from './music-toggle'
-import { playCopy } from './play-copy'
 import { useSound } from './sound'
-import { TwoCups } from './two-cups'
+import { storyCopy } from './story-copy'
+import { StoryPlay, type StoryStart } from './story-play'
 import { usePageLanguage } from './use-page-language'
-import { useARSupport, WebAR, type Camera } from './web-ar'
-import { stopTitles, words, WorldMap, type Walker } from './world-map'
 import './world.css'
 
-const count = words.length
+// The egg and the drinks are part of the story. These games stand on their own.
+const extras = { apple: 'Apple!', jump: 'Jump!', dance: 'Dance!', 'in-on': 'In / On' }
+type Extra = keyof typeof extras
 
 export function World({ initialLocale }: { initialLocale: Locale }) {
   const { locale, change } = usePageLanguage(initialLocale, 'play')
-  const [at, setAt] = useState(0)
-  const [mission, setMission] = useState<number | null>(null)
-  const [stars, setStars] = useState<number[]>([])
-  // Stars show on the map once they have flown there from the game.
-  const [lit, setLit] = useState<number[]>([])
-  const [name, setName] = useState<string>()
+  const [start, setStart] = useState<StoryStart>('egg')
+  const [table, setTable] = useState(false)
   const [ar, setAR] = useState(false)
-  const [refused, setRefused] = useState(false)
-  const support = useARSupport()
-  const camera = useRef<Camera>(null)
-  const walker = useRef<Walker>(null)
-  const journey = useRef<number>(undefined)
+  const [mission, setMission] = useState<Extra | null>(null)
+  const [done, setDone] = useState<Extra[]>([])
   const sound = useSound()
-  const { rest, ping } = sound
+  const { rest } = sound
   const t = copies[locale]
-  const w = t.world
-  const next = words.findIndex((_, i) => !lit.includes(i))
-  const flying = mission === null ? stars.find((stop) => !lit.includes(stop)) : undefined
+  const s = storyCopy[locale]
 
   useEffect(() => rest(mission !== null || ar), [rest, mission, ar])
-  useEffect(() => () => window.clearTimeout(journey.current), [])
-  // A link can lead straight to one place. The address then returns to the map itself.
+  // A link can lead straight to one moment or game. The address then returns to the page itself.
   useEffect(() => {
-    const stop = stopIds.findIndex((id) => location.hash === '#' + id)
-    if (stop < 0) return
+    const id = [...stopIds, 'table' as const].find((stop) => location.hash === '#' + stop)
+    if (!id) return
     history.replaceState(history.state, '', location.pathname + location.search)
-    document.querySelectorAll<HTMLElement>('.world-stop')[stop].focus({ preventScroll: true })
-    setAt(stop)
-    setMission(stop)
+    if (id === 'table') setTable(true)
+    else if (id === 'water') setStart('drinks')
+    else if (id !== 'hello') {
+      document.querySelector<HTMLElement>(`[data-game="${id}"]`)?.focus({ preventScroll: true })
+      setMission(id)
+    }
   }, [])
-  useEffect(() => {
-    if (flying === undefined) return
-    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
-    const timer = window.setTimeout(
-      () => {
-        setLit((current) => [...current, flying])
-        ping()
-      },
-      calm ? 0 : 900,
-    )
-    return () => window.clearTimeout(timer)
-  }, [flying, ping])
 
-  function choose(stop: number, from: HTMLButtonElement) {
-    from.focus({ preventScroll: true })
-    window.clearTimeout(journey.current)
-    const time = walker.current?.walk(stop) ?? 0
-    setAt(stop)
-    // A second tap on the same place skips the walk.
-    if (!time || stop === at) setMission(stop)
-    else journey.current = window.setTimeout(() => setMission(stop), time + 120)
-  }
-  const earn = (stop: number) =>
-    setStars((current) => (current.includes(stop) ? current : [...current, stop]))
+  const titles = { apple: t.words, jump: t.stop1, dance: t.stop3, 'in-on': t.world.hide }
+  const finish = (id: Extra) => setDone((current) => (current.includes(id) ? current : [...current, id]))
   const close = () => setMission(null)
-  const earned = mission !== null && stars.includes(mission)
-  const game = { locale, sound, onDone: () => mission !== null && earn(mission) }
-  const adventure = mission === 3 ? 'puddle' : mission === 4 ? 'stage' : null
-  const table = lit.length === count && (support === 'webxr' || support === 'quick-look')
-  const hint = table
-    ? w.table
-    : lit.length === count
-      ? w.found
-      : name
-        ? w.where.replace('{name}', name)
-        : w.hint
+  const earned = mission !== null && done.includes(mission)
+  const adventure = mission === 'jump' ? 'puddle' : mission === 'dance' ? 'stage' : null
 
   return (
     <div className="world">
-      <header className="world-bar">
-        <a className="brand" href={home(locale)}>
-          <Logo />
-        </a>
-        <div className="world-stars" role="img" aria-label={`${w.stars}: ${lit.length}/${count}`}>
-          <Icon name="star" />
-          {lit.length}/{count}
-        </div>
-        <a className="world-parents" href={activityUrl(locale)}>
-          <Icon name="heart" />
-          <span>{w.parents}</span>
-        </a>
-        <MusicToggle sound={sound} t={t} />
-        <LanguageMenu locale={locale} label={t.lang} change={change} />
-      </header>
-      <main>
-        <div className="world-title">
-          <h1>{t.mapTitle}</h1>
-          <span className="tag">{w.preview}</span>
-          <p role="status">{refused ? t.arError : hint}</p>
-          {table && support === 'webxr' && (
-            <button
-              type="button"
-              className="btn"
-              id="map-camera"
-              onClick={async (e) => {
-                setRefused(!((await camera.current?.start(e.currentTarget)) ?? false))
-              }}
-            >
-              <Icon name="table" />
-              {playCopy[locale].camera}
-            </button>
-          )}
-          {table && support === 'quick-look' && (
-            <a
-              className="btn quick-look"
-              rel="ar"
-              href={asset('lubbli.usdz')}
-              data-label={t.arApple}
-              aria-label={t.arApple}
-            >
-              <img src={asset('pair.webp')} alt="" width="30" height="30" />
-            </a>
-          )}
-        </div>
-        <WorldMap
-          ref={walker}
-          locale={locale}
-          stars={lit}
-          next={next < 0 ? undefined : next}
-          at={at}
-          flying={flying}
-          active={mission === null && !ar}
-          choose={choose}
-        />
-      </main>
-      <WebAR
-        ref={camera}
-        bare
-        support={support}
-        t={t}
-        locale={locale}
-        sound={sound}
-        openDemo={close}
-        onActive={setAR}
-      />
-      {adventure && (
+      <div className="world-screen">
+        <header className="world-bar">
+          <a className="brand" href={home(locale)}>
+            <Logo />
+          </a>
+          <a className="world-parents" href={activityUrl(locale)}>
+            <Icon name="heart" />
+            <span>{t.world.parents}</span>
+          </a>
+          <MusicToggle sound={sound} t={t} />
+          <LanguageMenu locale={locale} label={t.lang} change={change} />
+        </header>
+        <main>
+          <div className="world-title">
+            <h1>{s.title}</h1>
+            <span className="tag">{t.world.preview}</span>
+          </div>
+          <StoryPlay
+            key={start + table}
+            locale={locale}
+            sound={sound}
+            start={start}
+            active={mission === null}
+            table={table}
+            onCamera={setAR}
+          />
+        </main>
+      </div>
+      <section className="world-more" aria-labelledby="more-games">
+        <h2 id="more-games">{s.more}</h2>
+        <ul>
+          {(Object.keys(extras) as Extra[]).map((id) => (
+            <li key={id}>
+              <button
+                type="button"
+                data-game={id}
+                aria-label={`${extras[id]} ${titles[id]}${done.includes(id) ? ' · ' + t.world.star : ''}`}
+                onClick={(e) => {
+                  e.currentTarget.focus({ preventScroll: true })
+                  setMission(id)
+                }}
+              >
+                <strong className="toy" lang="en">
+                  {extras[id]}
+                </strong>
+                <span>{titles[id]}</span>
+                <Icon name={done.includes(id) ? 'star' : 'next'} />
+              </button>
+            </li>
+          ))}
+        </ul>
+        <p>{t.world.unsaved}</p>
+      </section>
+      {adventure && mission && (
         <Demo
           t={t}
           locale={locale}
@@ -165,25 +114,25 @@ export function World({ initialLocale }: { initialLocale: Locale }) {
           mode={adventure}
           open
           onClose={close}
-          onStep={(step: Step) => {
-            if (step === (adventure === 'puddle' ? 'finish' : 'dance')) game.onDone()
+          onStep={(step) => {
+            if (step === (adventure === 'puddle' ? 'finish' : 'dance')) finish(mission)
           }}
-          map={{ label: w.back, earned }}
+          map={{ label: t.world.back, earned }}
         />
       )}
-      {mission !== null && !adventure && (
+      {mission && !adventure && (
         <MissionDialog
           key={mission}
           locale={locale}
           sound={sound}
-          title={stopTitles(locale)[mission]}
+          title={titles[mission]}
           earned={earned}
           onClose={close}
         >
-          {mission === 0 && <EggMission {...game} onName={setName} />}
-          {mission === 1 && <TwoCups {...game} titleId="mission-title" />}
-          {mission === 2 && <FruitBasket {...game} />}
-          {mission === 5 && <HideMission {...game} />}
+          {mission === 'apple' && (
+            <FruitBasket locale={locale} sound={sound} onDone={() => finish(mission)} />
+          )}
+          {mission === 'in-on' && <HideMission locale={locale} onDone={() => finish(mission)} />}
         </MissionDialog>
       )}
     </div>

@@ -30,3 +30,16 @@ export function branded(text: string) {
     </span>
   )
 }
+
+// Quoted lines are the English a child hears or says, in every interface language.
+export function spoken(text: string) {
+  return text.split(/(“[^”]+”)/).map((part, i) =>
+    i % 2 ? (
+      <b key={i} lang="en">
+        {part}
+      </b>
+    ) : (
+      part
+    ),
+  )
+}

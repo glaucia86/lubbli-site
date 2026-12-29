@@ -7,7 +7,6 @@ const en = {
   turn: 'Your turn! Help the little dinosaur jump over the puddle.',
   cross: 'Over the puddle!',
   cheer: 'We made it!',
-  camera: 'Open the camera',
   toy: 'Grab a toy. When your child points or says “Jump!”, make it jump.',
   repeat: 'Play again',
   choose: 'Choose a move for the little dinosaur.',
@@ -21,9 +20,7 @@ const en = {
   paused: 'Paused',
   sound: 'Sound',
   silent: 'Sound off',
-  apple: 'Quick Look plays an animation. To choose the moves yourself, play without a camera.',
   picture: 'The robot and the little dinosaur in a clearing',
-  again: 'Move',
 }
 
 export const playCopy: Record<'en' | 'pt-BR' | 'es', typeof en> = {
@@ -37,7 +34,6 @@ export const playCopy: Record<'en' | 'pt-BR' | 'es', typeof en> = {
     turn: 'Sua vez! Ajude o filhote a pular a poça.',
     cross: 'Por cima da poça!',
     cheer: 'Chegamos!',
-    camera: 'Abrir a câmera',
     toy: 'Pegue um brinquedo. Quando a criança apontar ou disser “Jump!”, faça o brinquedo pular.',
     repeat: 'De novo',
     choose: 'Escolha o movimento do filhote.',
@@ -51,9 +47,7 @@ export const playCopy: Record<'en' | 'pt-BR' | 'es', typeof en> = {
     paused: 'Pausa',
     sound: 'Som',
     silent: 'Sem som',
-    apple: 'O Quick Look reproduz uma animação. Para escolher os movimentos, brinque sem câmera.',
     picture: 'O robô e o dinossaurinho na clareira',
-    again: 'Mover',
   },
   es: {
     back: 'Volver',
@@ -64,7 +58,6 @@ export const playCopy: Record<'en' | 'pt-BR' | 'es', typeof en> = {
     turn: '¡Tu turno! Ayuda al dinosaurio a saltar el charco.',
     cross: '¡Por encima del charco!',
     cheer: '¡Llegamos!',
-    camera: 'Abrir la cámara',
     toy: 'Toma un juguete. Cuando tu peque señale o diga «Jump!», haz que salte.',
     repeat: 'Otra vez',
     choose: 'Elige un movimiento para el dinosaurio.',
@@ -78,8 +71,6 @@ export const playCopy: Record<'en' | 'pt-BR' | 'es', typeof en> = {
     paused: 'Pausa',
     sound: 'Sonido',
     silent: 'Sin sonido',
-    apple: 'Quick Look reproduce una animación. Para elegir los movimientos, juega sin cámara.',
     picture: 'El robot y el pequeño dinosaurio en un claro',
-    again: 'Mover',
   },
 }

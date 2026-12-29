@@ -11,6 +11,7 @@ import {
   privacyUrl,
   cancelUrl,
   playUrl,
+  campaignUrl,
   type Locale,
   type Section,
 } from './routes'
@@ -46,6 +47,7 @@ export function pageInfo(locale: Locale, page: 'home' | Section) {
       description: cancel[locale].intro,
       path: cancelUrl,
     },
+    campaign: { title: t.pageTitle, description: t.meta, path: campaignUrl },
     play: { title: t.world.title, description: t.world.meta, path: playUrl },
     privacy: { title: t.privacyTitle + ' · Lubbli', description: t.pSite, path: privacyUrl },
   }[page]

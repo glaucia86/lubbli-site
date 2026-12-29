@@ -1,6 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
 import { copies, home, locales, playUrl, stopUrl, type Locale } from '../content'
-import { earnAll } from './earn-all'
 import { launchCopy } from '../components/launch-copy'
 import { playCopy } from '../components/play-copy'
 
@@ -75,7 +74,7 @@ for (const locale of locales) {
       await expect(dinosaur.locator('.bubble')).toHaveClass(/pop/)
       await page.locator('#see-ar').press('Enter')
       await expect(page).toHaveURL(/#webar$/)
-      await expect(page.locator('#start-ar')).toBeInViewport()
+      await expect(page.locator('#open-table')).toBeInViewport()
       await expect(page.locator('#family').getByRole('link', { name: t.arPlans })).toHaveAttribute(
         'href',
         /#plans$/,
@@ -101,7 +100,7 @@ test('after the crossing the dinosaur keeps jumping and the map waits one tap aw
   // A child finishes here. Links for parents and app offers stay out of the game.
   await expect(stage.locator('a')).toHaveCount(0)
   await stage.locator('#to-map').press('Enter')
-  await expect(page.locator('.world-stars')).toHaveText('1/6')
+  await expect(page.locator('[data-game=jump]')).toHaveAccessibleName(/estrela conquistada/)
 })
 
 test('landing reveals the family table', async ({ page }) => {
@@ -112,7 +111,7 @@ test('landing reveals the family table', async ({ page }) => {
   await expect.poll(() => page.evaluate(() => history.state?.lubbliGame)).toBe(true)
   await page.goBack()
   await expect(page.locator('#stage')).toBeHidden()
-  await page.locator('.world-stop').nth(3).press('Enter')
+  await page.locator('[data-game=jump]').press('Enter')
   const { stage, jump } = await cross(page)
   await expect(table).toHaveCSS('opacity', '1')
   await expect(stage.locator('.play-note')).toHaveText(copies.es.illustration)
@@ -129,7 +128,7 @@ test('the creator’s story opens the game directly and Back leads to the map', 
   await page.goBack()
   await expect(stage).toBeHidden()
   await expect(page).toHaveURL('pt-br/jogar/')
-  await expect(page.locator('.world-stop').nth(3)).toBeFocused()
+  await expect(page.locator('[data-game=jump]')).toBeFocused()
   await page.goBack()
   await expect(page).toHaveURL('pt-br/sobre/')
 })
@@ -149,57 +148,21 @@ test('a computer without AR offers a code for the phone, and a phone does not', 
   ).toBeGreaterThan(0)
 })
 
-test('a refused camera explains itself and returns to the same button', async ({ page }) => {
-  await device(page, 'refused')
-  await page.goto('pt-br/#webar')
+test('a table that cannot be tracked closes the camera, explains what to do and keeps the turn', async ({
+  page,
+}) => {
+  await device(page, 'broken')
+  await page.goto('pt-br/jogar/#water')
+  await page.locator('#on-table').press('Enter')
+  const story = page.locator('.story')
   const start = page.locator('#start-ar')
   await start.press('Enter')
   // WebXR needs the tap itself, with no dialog over its overlay.
   expect(await calls(page)).toEqual([{ gesture: true, dialogs: 0 }])
-  await expect(page.locator('#webar [role=status]')).toHaveText(copies['pt-BR'].arError)
+  await expect(page.locator('.story-camera [role=status]')).toHaveText(copies['pt-BR'].arError)
+  await expect(story).toHaveAttribute('data-place', 'table')
   await expect(start).toBeFocused()
-})
-
-test('a table that cannot be tracked closes the camera and explains what to do', async ({ page }) => {
-  await device(page, 'broken')
-  await page.goto('en/#webar')
-  await page.locator('#start-ar').press('Enter')
-  await expect(page.locator('#webar [role=status]')).toHaveText(copies.en.arError)
-  await expect(page.locator('#ar-overlay')).toBeHidden()
-  await expect(page.locator('#start-ar')).toBeFocused()
-})
-
-async function finishMap(page: Page, locale: Locale) {
-  await page.emulateMedia({ reducedMotion: 'reduce' })
-  await page.goto(playUrl(locale))
-  await expect(page.locator('.world-map')).toHaveAttribute('data-mode', 'still')
-  await earnAll(page)
-}
-
-test('the finished map explains a table that cannot be tracked and keeps the stars', async ({
-  page,
-}) => {
-  test.setTimeout(120_000)
-  await device(page, 'broken')
-  await finishMap(page, 'pt-BR')
-  const camera = page.locator('#map-camera')
-  await camera.press('Enter')
-  await expect(page.locator('.world-title p')).toHaveText(copies['pt-BR'].arError)
-  await expect(page.locator('#ar-overlay')).toBeHidden()
-  await expect(camera).toBeFocused()
-  await expect(page.locator('.world-stars')).toHaveText('6/6')
-  expect(await calls(page)).toEqual([{ gesture: true, dialogs: 0 }])
-})
-
-test('an iPhone opens the packaged animation from the finished map', async ({ page }) => {
-  test.setTimeout(120_000)
-  await device(page, 'quick-look')
-  await finishMap(page, 'es')
-  const link = page.locator('.world-title a')
-  await expect(link).toHaveAccessibleName(copies.es.arApple)
-  await expect(link).toHaveAttribute('rel', 'ar')
-  await expect(link).toHaveAttribute('href', /lubbli\.usdz$/)
-  await expect(link.locator(':scope > img')).toHaveCount(1)
+  await expect(story).toHaveAttribute('data-beat', 'order')
 })
 
 for (const locale of locales) {

@@ -24,11 +24,11 @@
 
 # English with Lubbli
 
-**Lubbli is a gamified language learning app in development for children ages 3–10.** The first language is English. Children follow an adventure map, use new words to help a baby dinosaur and collect stickers along the way.
+**Lubbli is a gamified language learning app in development for children ages 3–10.** The first language is English. Children use new words to help a baby dinosaur and watch the story change with each choice.
 
-**From a first word to a conversation.** The [first cycle](#what-families-can-explore) introduces 22 English words and expressions in four chapters. The first 11 adventures each introduce a pair. The twelfth brings familiar colors, positions and movements together at an island party. In [Water or juice?](https://lubbli.com/en/#family), a child can point to a drink, say *Water!*, ask for *Water, please.* or use a longer request. Tap a speech bubble to hear the English, then take turns ordering and serving drinks. The first family pilot is planned around adventures 01, 02, 03 and 07 with a short visit inspired by 12.
+**From a first word to a conversation.** The [first island](#what-families-can-explore) is planned as 12 adventures in four chapters, with 22 English words and expressions in focus. Each adventure has several lessons. The first 11 adventures each introduce a pair. The twelfth brings familiar colors, positions and movements together at an island party. In [Water or juice?](https://lubbli.com/en/#family), a child can point to a drink, say *Water!*, ask for *Water, please.* or use a longer request. Tap a speech bubble to hear the English, then take turns ordering and serving drinks. The first family pilot is a free, supervised test planned around adventures 01, 02, 03 and 07 with a short visit inspired by 12. It is separate from the website preview and the app’s free plan.
 
-In [The fruit basket](https://lubbli.com/en/families/#family-heading), your child helps the dinosaur pack an apple, then gets a turn to ask for fruit. This is a website preview of adventure 04, one of the [12 proposed adventures](https://lubbli.com/en/#lessons).
+In [The fruit basket](https://lubbli.com/en/families/#family-heading), your child helps the dinosaur pack an apple, then gets a turn to ask for fruit. This is a website preview of adventure 04, one of the [12 planned adventures](https://lubbli.com/en/#lessons).
 
 **In the playable preview of adventure 07, a baby dinosaur needs help crossing a puddle.** Watch Lubbli jump on the bridge. When it’s your turn, tap the arrow to send the dinosaur over the water. On a phone or tablet, take turns choosing a word and acting it out with a favorite toy.
 
@@ -51,19 +51,19 @@ The interactive website preview works with sound off and requires no camera, mic
 
 ## Try the adventure
 
-1. Open [the homepage](https://lubbli.com/en/) and select **Play**, then **Jump!** on the map. Wait for the robot to demonstrate **Jump!**. Use the arrow by touch or keyboard.
-2. Open the star to pause, even in midair. Choose **Show me** for another example or **Keep playing** to continue. With reduced motion enabled, poses show the action. If WebGL is unavailable, pictures guide the same turns.
-3. After landing, the view pulls back to show the island on a phone, on a family table. The picture is labeled as an illustration. Choose **Play again** or go back to the map with a star. Then try [**Play at home**](https://lubbli.com/en/families/#play-at-home): listen to the same command, act it out with a toy and switch roles.
+1. Open [the homepage](https://lubbli.com/en/), select **Play** and tap the egg three times. Choose a name for the baby dinosaur.
+2. Listen to each request. Give him the leaf, the flower and the drink he asks for, by touch or keyboard. Then switch roles and order your own drink. A different answer brings a clue and another try.
+3. Choose **Table** at any moment to see the same turn on an illustrated table. On a compatible Android phone, a grown-up can open the camera and place the island on a real one. Then try [**Play at home**](https://lubbli.com/en/families/#play-at-home) with a toy.
 
 <p align="center">
-  <a href="https://lubbli.com/en/play/"><img src="docs/map/after-1440.png" alt="3D island with six games along a trail of stepping stones" width="85%"></a>
+  <a href="https://lubbli.com/en/play/"><img src="docs/story/screen-1440.png" alt="The robot and the baby dinosaur beside a finished nest, with a glass of water and a glass of juice" width="85%"></a>
 </p>
 
-**Play on the map.** [/en/play/](https://lubbli.com/en/play/) opens a 3D island with six games: hatch the egg, *Water or juice?*, the fruit basket, the puddle, the dance clearing and the hiding place. The dinosaur hops along the stones to the place your child taps. Every place is open from the start and a finished game lights its stone. Stars last for the visit. The page has no prices, forms or tracking. With reduced motion or without WebGL, a picture of the same island takes over.
+**The first nest.** [/en/play/](https://lubbli.com/en/play/) is a short taste of adventures 01 to 03 in one 3D scene. The egg hatches, the leaf becomes a mattress, the flower brightens the door and the dinosaur drinks what he asked for. A closed basket at the end hints at what comes next. The right answer and its side change on each replay. Nothing is saved, and the page has no prices, forms or tracking. With reduced motion, each moment holds one pose. Without WebGL, pictures of the same scene tell the same story. A phone that can’t keep up gets fewer pixels first, then those pictures, on the same turn.
 
-**Hatch the egg.** Tap the egg three times and choose a nickname from three presets. The egg waits for your child. **Water or juice?** is an illustrated taste of adventure 03. Read a request together, serve the dinosaur and swap roles so your child can order a drink. After six stars, a compatible phone offers a grown-up the camera, to bring the dinosaur to the table.
+**More games.** The fruit basket, the puddle, the dance clearing and the hiding place wait below the story. Old links such as `/en/play/#jump` still open them, and `#water` opens the story at the drinks. `#table` opens it on the table.
 
-**The home page speaks to parents** in six sections: the opening, the live map, augmented reality, what a child practices, the launch and six questions. Each place on its map opens that game. The course, the plans, the Parent Hub and every question are on the [Families page](https://lubbli.com/en/families/). Old links such as `#journey` and `#lessons` still lead to the right page.
+**The home page speaks to parents** in six sections: the opening, the egg that starts the story, augmented reality, what a child practices, the launch and six questions. The AR section explains what the free plan and Premium are set to include. The course, the plans, the Parent Hub and every question are on the [Families page](https://lubbli.com/en/families/). Old links such as `#journey` and `#lessons` still lead to the right page.
 
 The [movement activities](https://lubbli.com/en/families/#play-at-home) pair each command with examples of a child copying, recognizing a cue or leading the activity. A single tap doesn’t tell you whether a child recognizes a word or can use it independently.
 
@@ -88,7 +88,7 @@ On the home page, use the arrow keys to explore the language and music menus and
 
 ## What families can explore
 
-The [course map](components/learning-path.tsx) uses one [lesson sequence](components/lessons.ts) for all three languages. Try pointing, a single word or a short exchange. Children can skip reading and speaking. The first island covers Pre-A1 and early A1 interactions. Later cycles might extend to A2, longer stories at B1 and workshops at B2 or C1. The examples illustrate participation, without assigning levels by age or promising certification.
+The [course map](components/learning-path.tsx) uses one [lesson sequence](components/lessons.ts) for all three languages. Try pointing, a single word or a short exchange. Children can skip reading and speaking. The first island starts at Pre-A1, with A1 and A2 challenges planned in the same scenes. The next part of the story is still being planned. The examples illustrate participation, without assigning levels by age or promising certification.
 
 | Chapter | Adventures | One way to play |
 | --- | --- | --- |
@@ -111,7 +111,7 @@ To play both rounds on the Families page, open [English](https://lubbli.com/en/f
 
 **Parent Hub.** After the picnic, open the [sample week](components/parent-hub.tsx) for adventure 04. Families can try the picnic again with drawings of an apple and a banana. *Water or juice?* opens the example for adventure 03. Both weeks are fictional. The site creates no child profile, score or progress history.
 
-**Planned Android launch in Brazil.** The [comparison](components/plans.tsx) is in the adult area, separate from the children’s activities. Choose **View Android plans for Brazil** to see the free start and the planned monthly family prices in BRL. The [benefits](components/plan-copy.ts) describe what stays free, the available 3D course and what Premium adds through full AR on compatible devices and the Parent Hub. There is no checkout. See the [local review guide](docs/family-preview.md) for routes, prices and release scenarios.
+**Planned Android launch in Brazil.** The [comparison](components/plans.tsx) is in the adult area, separate from the children’s activities. Choose **View Android plans for Brazil** to see the free start and the planned monthly family prices in BRL. The [benefits](components/plan-copy.ts) describe the first three 3D adventures planned for the free plan, with four lessons each, the available 3D course and what Premium adds to the same course through full AR on compatible devices and the Parent Hub. Every plan supports up to three child profiles per family. There is no checkout. See the [local review guide](docs/family-preview.md) for routes, prices and release scenarios.
 
 ## On screen and on the table
 
@@ -119,13 +119,13 @@ The public preview is available [on the website](https://lubbli.com/en/#demo). F
 
 | Mode | What to try | Limit |
 | --- | --- | --- |
-| **Play without camera** | Choose **Jump!** or **Dance!** for the dinosaur. | Works on screen even if AR permission is denied. |
-| **WebXR** | A grown-up selects **Open AR camera**, grants permission and places the pair when the ring appears. Try both commands, choose **Move** to place the scene again, then exit AR. | Requires a compatible browser and device with immersive AR, hit testing and a DOM overlay in a secure context. |
-| **Apple Quick Look** | Select **Open in Apple Quick Look** on a supported Apple device. In the [animated model](https://lubbli.com/assets/lubbli.usdz), the robot jumps, the dinosaur follows and the pair dance together. | The system viewer plays a sequence. Return to the browser to choose each move. |
+| **Play without camera** | Choose **Screen** or **Table** in the preview. | Works on screen even if AR permission is denied. |
+| **WebXR** | On the table, a grown-up opens the camera, grants permission and places the island when the ring appears. Tap the buttons or the cup itself. Leaving the camera keeps the turn, the name and the nest. | Requires a compatible browser and device with immersive AR, hit testing and a DOM overlay in a secure context. |
+| **Apple Quick Look** | Open the [animated story](https://lubbli.com/assets/lubbli-story.usdz) on a supported Apple device. The egg hatches, the nest is built and the dinosaur drinks. | The system viewer plays a 23-second sequence with nothing to choose. Return to the browser to play. |
 
 **In the Android app we’re testing** · In adventure 07, *Who’s in charge now?*, a grown-up placed the robot and baby dinosaur together on a real table. Pinching resized the clearing. Dragging with one finger moved both characters and the clearing together at the chosen size. The adult can check the area, confirm placement or undo it. Touch works throughout. With separate adult permission, the Android prototype recognizes *Jump!* and *Dance!* on the device in 3D and AR. *Hello!* is a recorded greeting that can be replayed. The web controls use touch or a keyboard and never request microphone access.
 
-To update the Apple model after changing the characters, install the project dependencies and run `uv run scripts/export-usdz.py` with Node.js 24 and [uv](https://docs.astral.sh/uv/). The [exporter](scripts/export-usdz.mjs) samples the shared animation. The [packaging script](scripts/export-usdz.py) uses Python 3.11+ and OpenUSD 26.11 to validate both characters, the jump, landing and dance before replacing the checked-in USDZ. This runs separately from the website build.
+To update the story after changing its [scene](scene/story.ts), run `node scripts/story-assets.mjs` for the pictures and `uv run scripts/export-usdz.py story` for the Apple file, with Node.js 24 and [uv](https://docs.astral.sh/uv/). Both read the same scene in Chromium. The [packaging script](scripts/export-usdz.py) uses Python 3.11+ and OpenUSD 26.11 to check that the egg hatches, the nest stays built, the water goes down and the file stays under 3 MB. Without `story`, it regenerates the earlier [pair](public/assets/lubbli.usdz) that jumps and dances. Neither runs with the website build.
 
 ## Architecture
 
@@ -152,7 +152,7 @@ flowchart TD
     Form --> Confirm["Email confirmation"]
 ```
 
-The [adventure controller](components/adventure.ts) tracks whose turn it is and how much time has elapsed. The [3D scene](scene/view.ts) reads that clock so the dinosaur can pause while the AR camera continues to track the table. The [island](scene/island.ts) shares its [layout](scene/island-map.ts) with the page, so the buttons are in place before the 3D loads. After changing the island, render its pictures again (`map-wide.webp`, `map-tall.webp` and `map-baby.webp` in `public/assets/`). The [first screen](components/hero.tsx) uses the same scene over a [picture of the table](public/assets/table.webp). A [still of the pair](public/assets/table-pair.webp) appears first and stays when WebGL is unavailable. Capture it again after changing the characters or the clearing.
+The [adventure controller](components/adventure.ts) tracks whose turn it is and how much time has elapsed. The [3D scene](scene/view.ts) reads that clock so the dinosaur can pause halfway through a jump. The preview keeps its [turns](scene/story-steps.ts) apart from its [3D scene](scene/story.ts), so the screen, the illustrated table and the [camera](components/story-camera.ts) share one story. The [first screen](components/hero.tsx) uses the same scene over a [picture of the table](public/assets/table.webp). A [still of the pair](public/assets/table-pair.webp) appears first and stays when WebGL is unavailable. Capture it again after changing the characters or the clearing.
 
 ### Technology stack
 
@@ -168,7 +168,7 @@ See [package.json](package.json) for scripts and [package-lock.json](package-loc
 
 The [editorial archive](docs/vocabulario-futuro.md) preserves 36 words across six themes, with example sentences and family activities in all three languages. The material is available for future lesson planning and stays outside the site build.
 
-**The dinosaur’s voice.** The dinosaur uses Iris from Grok for the six drink requests and thank-you lines in *Water or juice?* and the four prompts in *The fruit basket*. The longer drink requests have their own recordings. Each tap plays just the phrase in the bubble. Rebuild after replacing a recording in `public/assets/`. The basket checks the audio manifest for each phrase. A missing or unplayable clip leaves the illustrated prompt available.
+**The dinosaur’s voice.** The dinosaur uses Iris from Grok for the leaf and flower requests, the six drink requests and thank-you lines in the story and the four prompts in *The fruit basket*. The longer drink requests have their own recordings. Each tap plays just the phrase in the bubble. Rebuild after replacing a recording in `public/assets/`. The basket checks the audio manifest for each phrase. A missing or unplayable clip leaves the illustrated prompt available.
 
 | English phrase | Recording |
 | --- | --- |
@@ -217,10 +217,12 @@ Playwright starts the [preview server](scripts/preview.mjs) on port 4173. Rebuil
 | --- | --- |
 | [Automated tests](tests/) | Chromium at 1440 × 900 and 390 × 844. Tests cover keyboard play, pausing, replay, language changes, printing, reduced motion and the picture fallback. |
 | [Design and family experience](AGENTS.md) | Review the path from a playable lesson to the Parent Hub, plans and launch information. Compare the same screen at 390 px and 1440 px before and after changes. |
-| [Phone and tablet layouts](tests/mobile-layout.spec.ts) | Chromium, Firefox and WebKit check the first-screen actions, shortcuts, curved section edges and the map. The suite includes tall 980 px viewports, tablet rotation and a desktop profile without touch. |
+| [Phone and tablet layouts](tests/mobile-layout.spec.ts) | Chromium, Firefox and WebKit check the first-screen actions, shortcuts, curved section edges and the story cover. The suite includes tall 980 px viewports, tablet rotation and a desktop profile without touch. |
 | [Curriculum](tests/learning-path.spec.ts) and [family guide](tests/family-guide.spec.ts) | Chromium, Firefox and WebKit cover the island, the 22 targets, optional clues, the FAQ, the [Parent Hub](tests/parent-hub.spec.ts) and [Android plans](tests/plans.spec.ts). |
-| [Simulated integrations](tests/placement.spec.ts) | Tests feed poses to the placement code, simulate camera denial and check the USDZ response. [Table tests](tests/table.spec.ts) cover the first screen, the camera from the finished map and sharing. [Form tests](tests/family.spec.ts) intercept Brevo requests. |
-| [Page weight](tests/weight.spec.ts) | Chromium fails the build if the home page passes 400 KB or the map passes 370 KB before it finishes loading on a phone, or if the layout moves. |
+| [Simulated integrations](tests/placement.spec.ts) | Tests feed poses to the placement code, simulate camera denial and check the USDZ response. [Table tests](tests/table.spec.ts) cover the first screen, a table that can’t be tracked and sharing. [Camera tests](tests/story-camera.spec.ts) use a simulated room in Chromium and never open a camera. [Form tests](tests/family.spec.ts) intercept Brevo requests. |
+| [The first nest](tests/story.spec.ts) | Chromium, Firefox and WebKit play from the egg to the basket by keyboard in three languages. Chromium also checks the switch to pictures on a slow phone. |
+| [Page weight](tests/weight.spec.ts) | Chromium fails the build if the home page passes 400 KB or the story passes 370 KB before it finishes loading on a phone, or if the layout moves. |
+| [Measurement](tests/measurement.spec.ts) | Tests stop every outside request. They check that nothing loads before consent, that pixels stay on the ad page, that no event carries an email and that the games don’t include this code. |
 | Physical devices | Check Chrome and Edge on a Samsung Galaxy S24+, Chrome on an Android tablet and Safari on an iPad. Verify rotation, browser controls, focus and returning from another app. Check actual surface tracking, camera shutdown and Quick Look playback on supported hardware. |
 
 The [Pages workflow](.github/workflows/pages.yml) checks pull requests and pushes to `main`. It also supports manual runs. On `ubuntu-latest`, `actions/checkout@v7` and `actions/setup-node@v7` prepare Node.js 24. The workflow runs `npm ci`, type checking, the static build, `npx playwright install --with-deps chromium firefox webkit --no-shell` and `npm test`. Only a successful run on `main` can publish `out/` through `actions/upload-pages-artifact@v5` and `actions/deploy-pages@v5`. A failed check leaves the previous site online.
@@ -242,6 +244,23 @@ To review the layout locally, open the [signup preview](http://127.0.0.1:4173/pt
 - The [family page](https://lubbli.com/en/families/#launch) loads the form only when an adult opens it. The country list follows the selected email language. Only submission connects to Brevo, which handles confirmation. Verify delivery, duplicate handling, immediate unsubscribe and deletion with test addresses before enabling production forms.
 - [Self-service cancellation](cancellation/README.md) uses a separate Vercel function with Brevo and Upstash. The Pages build needs `NEXT_PUBLIC_CANCEL_ENABLED=1` to show the verification form. Only the server handles credentials. A successful cancellation removes membership in the launch list and preserves unrelated subscriptions.
 - Delete signup data after the alert or six months after first confirmation, whichever comes first. The static site cannot enforce this policy. Configure and verify it in Brevo.
+
+### Visits and campaigns
+
+**Nothing is measured until you configure it and an adult agrees.** Set these public IDs as repository variables. The [validator](components/measurement.ts) ignores malformed values. Before setting the first one, read the [privacy notice](components/privacy-copy.ts), which switches to the measured version in the same build.
+
+| Variable | Service | Where it can load |
+| --- | --- | --- |
+| `NEXT_PUBLIC_GA_ID` | Google Analytics 4 | Home, Families and the ad page |
+| `NEXT_PUBLIC_META_PIXEL_ID` | Meta | The ad page only |
+| `NEXT_PUBLIC_TIKTOK_PIXEL_ID` | TikTok | The ad page only |
+
+- **The games never load these services.** The story at `/en/play/` doesn’t even include their code.
+- **The ad page** is `/pt-br/app/`, `/en/app/` or `/es/app/`. Search engines skip it. Add `utm_source`, `utm_medium` and `utm_campaign` to each ad link, for example `https://lubbli.com/pt-br/app/?utm_source=instagram&utm_medium=paid&utm_campaign=launch`. Once the store link is active, Google Play receives these labels with the install.
+- **Events:** `play_click`, `ar_click`, `signup_start`, `generate_lead`, `plans_view` and `store_click`. No event includes an email. Meta and TikTok receive only the visit, the signup and the store click.
+- **Consent** lasts six months. Accepting on the home page covers Google Analytics. The ad page asks again before loading a pixel. Global Privacy Control counts as a no.
+- In Google Analytics, turn off form interactions under enhanced measurement and keep data retention at two months. In Meta, keep automatic events and advanced matching off. In TikTok, do the same.
+- To review it locally without an account, open [the ad page](http://127.0.0.1:4173/pt-br/app/?preview=measure) with `?preview=measure` and scroll. The sample IDs work only on this computer.
 
 Set `NEXT_PUBLIC_GOOGLE_PLAY_URL` or `NEXT_PUBLIC_APP_STORE_URL` only after verifying the corresponding public listing. Each platform can become available independently.
 

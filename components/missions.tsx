@@ -1,16 +1,11 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { copies, type Locale } from '../content'
-import type { HatchStage } from '../scene/hatch-pose'
 import { Icon } from './art'
 import { useGameDialog } from './game-dialog'
-import { babyNames, eggSounds, Hatching } from './hatching'
 import { Box, hidingCopy, Setting, Where, type Position } from './hiding-place'
 import { backArrow, Volume } from './play-controls'
 import { playCopy } from './play-copy'
 import type { Sound } from './sound'
-import { tourCopy } from './tour-copy'
-
-type Game = { locale: Locale; sound: Sound; onDone: () => void }
 
 export function MissionDialog({
   locale,
@@ -68,75 +63,9 @@ export function MissionDialog({
   )
 }
 
-// The egg from the app preview, in full view. The name stays in memory for this visit.
-export function EggMission({
-  locale,
-  sound,
-  onDone,
-  onName,
-}: Game & { onName: (name: string) => void }) {
-  const t = tourCopy[locale]
-  const [stage, setStage] = useState<HatchStage>(0)
-  const [born, setBorn] = useState(false)
-  const [name, setName] = useState<string>()
-  const picks = useRef<HTMLDivElement>(null)
-  useEffect(() => {
-    if (born) picks.current?.querySelector('button')?.focus({ preventScroll: true })
-  }, [born])
-  return (
-    <div className="egg-mission" data-hatch={stage}>
-      <Hatching stage={stage} running settled={born} onBorn={() => setBorn(true)} />
-      <div className="egg-controls">
-        {!born ? (
-          <button
-            type="button"
-            className="egg-tap"
-            aria-disabled={stage === 3}
-            onClick={() => {
-              if (stage === 3) return
-              sound.say(eggSounds[stage])
-              sound.load(eggSounds)
-              setStage((stage + 1) as HatchStage)
-            }}
-          >
-            <span className="play-primary">{t.hatch[Math.min(stage, 2)]}</span>
-          </button>
-        ) : name ? (
-          <p className="egg-name">
-            <strong className="toy">{name}!</strong> {copies[locale].world.named}
-          </p>
-        ) : (
-          <>
-            <p className="egg-name">{t.name}</p>
-            <div className="egg-names" ref={picks}>
-              {babyNames.map((option) => (
-                <button
-                  type="button"
-                  className="toy"
-                  key={option}
-                  onClick={() => {
-                    setName(option)
-                    onName(option)
-                    onDone()
-                  }}
-                >
-                  {option}
-                </button>
-              ))}
-            </div>
-          </>
-        )}
-      </div>
-      <span className="hatch-status" role="status">
-        {t.hatched[stage]}
-      </span>
-    </div>
-  )
-}
-
 // Each request moves the leaf, so tapping the same word twice never solves both turns.
 const requests: Position[] = ['in', 'on']
-export function HideMission({ locale, onDone }: Omit<Game, 'sound'>) {
+export function HideMission({ locale, onDone }: { locale: Locale; onDone: () => void }) {
   const t = hidingCopy[locale]
   const [turn, setTurn] = useState(0)
   const [leaf, setLeaf] = useState<Position>('on')

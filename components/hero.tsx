@@ -12,17 +12,7 @@ import './hero.css'
 const jumpTime = 1300
 const restTime = 4200
 
-export function Hero({
-  t,
-  locale,
-  sound,
-  blocked,
-}: {
-  t: Copy
-  locale: Locale
-  sound: Sound
-  blocked: boolean
-}) {
+export function Hero({ t, locale, sound }: { t: Copy; locale: Locale; sound: Sound }) {
   const root = useRef<HTMLElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
   const tapped = useRef(false)
@@ -107,7 +97,7 @@ export function Hero({
     return () => window.clearTimeout(timer)
   }, [pop, taps])
 
-  const playing = visible && !blocked
+  const playing = visible
   useEffect(() => {
     if (!view) return
     const byTap = tapped.current
@@ -238,11 +228,11 @@ export function Hero({
         </button>
       </div>
       <div className="entry">
-        <a id="play-map" className="btn" href={playUrl(locale)}>
+        <a id="play-map" data-measure="play_click" className="btn" href={playUrl(locale)}>
           <Icon name="play" />
           {t.front.play}
         </a>
-        <a id="see-ar" className="hero-ar" href="#webar">
+        <a id="see-ar" data-measure="ar_click" className="hero-ar" href="#webar">
           <Icon name="table" />
           {t.front.see}
         </a>

@@ -1,8 +1,10 @@
 import cancel from '../content/cancel.json'
 import { asset, cancelUrl, contactEmail, copies, type Locale } from '../content'
 import { Icon, wave } from './art'
+import { ConsentSettings } from './consent-settings'
 import { InnerHeader } from './inner-header'
 import { launchForms } from './launch-config'
+import { services } from './measurement'
 import { notices } from './privacy-copy'
 import { Footer } from './story'
 import './privacy.css'
@@ -10,12 +12,15 @@ import './privacy.css'
 const icons = {
   play: 'play',
   camera: 'table',
+  visits: 'check',
   email: 'heart',
   hosting: 'globe',
   app: 'star',
   rights: 'shield',
 } as const
 const topics = Object.keys(icons) as (keyof typeof icons)[]
+
+const measured = Object.values(services).some(Boolean)
 
 export function Privacy({ locale }: { locale: Locale }) {
   const n = notices[locale]
@@ -31,7 +36,7 @@ export function Privacy({ locale }: { locale: Locale }) {
                 {n.badge}
               </span>
               <h1>{copies[locale].privacyTitle}</h1>
-              <time dateTime="2026-12-25">{n.date}</time>
+              <time dateTime="2026-12-28">{n.date}</time>
               <a className="forward" href="#rights">
                 {n.send} <Icon name="arrow" />
               </a>
@@ -69,8 +74,22 @@ export function Privacy({ locale }: { locale: Locale }) {
                     {heading}
                   </h2>
                   {id === 'email' && <strong>{launchForms ? n.open : n.closed}</strong>}
-                  <p>{first}</p>
-                  <p>{second}</p>
+                  {id === 'visits' && !measured ? (
+                    <p>{n.unmeasured}</p>
+                  ) : (
+                    <>
+                      <p>{first}</p>
+                      <p>{second}</p>
+                    </>
+                  )}
+                  {id === 'visits' && <ConsentSettings locale={locale} />}
+                  {id === 'visits' && measured && (
+                    <div className="privacy-help">
+                      <a href="https://policies.google.com/privacy">Google ↗</a>
+                      <a href="https://www.facebook.com/privacy/policy/">Meta ↗</a>
+                      <a href="https://www.tiktok.com/legal/privacy-policy">TikTok ↗</a>
+                    </div>
+                  )}
                   {id === 'email' && (
                     <div className="privacy-help">
                       <a href={cancelUrl(locale)}>{cancel[locale].link}</a>

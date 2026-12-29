@@ -66,5 +66,5 @@ test('families can explore a fictional week, switch languages and return to the 
   await page.emulateMedia({ media: 'screen' })
   await hub.getByRole('link').click()
   await expect(page).toHaveURL('pt-br/jogar/')
-  await expect(page.locator('.picnic')).toBeVisible()
+  await expect(page.locator('.story')).toHaveAttribute('data-beat', 'order')
 })

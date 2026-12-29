@@ -4,7 +4,8 @@ export function Credits({ t }: { t: Copy }) {
     <details>
       <summary>{t.credits}</summary>
       <div className="credits">
-        <span lang="en">Hello! · Jump! · Dance! · Spin! · What would you like?</span> · Tess (OpenAI Sound)
+        <span lang="en">Hello! · Jump! · Dance! · Spin! · What would you like?</span> · Tess (OpenAI
+        Sound)
         <br />
         {t.prompt} · {t.words} · Lubbli (Iris, Grok)
         <br />

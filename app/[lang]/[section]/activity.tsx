@@ -17,6 +17,7 @@ import { Icon } from '../../../components/art'
 import { ParentHub } from '../../../components/parent-hub'
 import { Plans } from '../../../components/plans'
 import { FamilyGuide } from '../../../components/family-guide'
+import { Measurement } from '../../../components/consent'
 import { Launch } from '../../../components/launch'
 import { LearningPath } from '../../../components/learning-path'
 import { Questions } from '../../../components/questions'
@@ -288,6 +289,7 @@ export function Activity({ initialLocale }: { initialLocale: Locale }) {
         </section>
       </main>
       <Footer locale={locale} inner family />
+      <Measurement locale={locale} />
     </div>
   )
 }
