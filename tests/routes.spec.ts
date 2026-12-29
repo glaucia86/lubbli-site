@@ -1,7 +1,26 @@
 import { expect, test } from '@playwright/test'
-import { activityUrl, copies, home, locales, playUrl } from '../content'
+import { activityUrl, campaignUrl, copies, home, locales, playUrl, storyUrl } from '../content'
+import { launchCopy } from '../components/launch-copy'
 
 test.use({ reducedMotion: 'reduce' })
+
+test('the app introduction matches the family guide, campaign, footer and shared links', async ({
+  request,
+}) => {
+  for (const locale of locales) {
+    const phrase = copies[locale].appDescription
+    for (const path of [home, campaignUrl, activityUrl, storyUrl]) {
+      const html = await (await request.get(path(locale))).text()
+      const description = html.match(/<meta property="og:description" content="([^"]+)"/)?.[1]
+      expect(description?.toLowerCase()).toContain(phrase.toLowerCase())
+      if (path !== storyUrl)
+        expect(html.match(/<h1[^>]*>(.*?)<\/h1>/)?.[1].replace(/<[^>]+>/g, '')).toBe(phrase)
+      if (path !== campaignUrl) expect(html.match(/<footer.*?<\/footer>/)?.[0]).toContain(phrase)
+    }
+    expect(launchCopy[locale].shareText).toContain(phrase)
+    expect(launchCopy[locale].shareLive).toContain(phrase)
+  }
+})
 
 for (const [locale, start, family, story, privacy] of [
   ['en', 'en/', 'families/', 'about/', 'privacy/'],
@@ -41,7 +60,7 @@ test('the root and old links without a language open in Portuguese', async ({ pa
   // Messaging apps read this HTML without running scripts.
   const html = await (await request.get('./')).text()
   expect(html).toContain('<html lang="pt-BR"')
-  expect(html).toContain('<title>Lubbli · App de inglês')
+  expect(html).toContain('<title>Lubbli · Um app para crianças aprenderem inglês</title>')
   expect(html).toContain('https://lubbli.com/assets/share-pt-br.jpg')
   expect(html).toMatch(/<link rel="canonical" href="https:\/\/lubbli\.com\/pt-br\/"/)
   for (const [old, now] of [
@@ -88,13 +107,19 @@ test('course and plan links open the same place in every language', async ({ pag
   }
   const plans = page.locator('#plans')
   await page.goto('pt-br/familias/#plans')
-  await expect(plans.getByRole('button')).toHaveAttribute('aria-expanded', 'false')
+  await expect(plans.locator('button[aria-controls="android-brasil"]')).toHaveAttribute(
+    'aria-expanded',
+    'false',
+  )
   await page.goto('pt-br/familias/?from=link#android-brasil')
   for (const locale of locales) {
     await page.locator('#family-lang').press('Enter')
     await page.locator(`#languages button[lang="${locale}"]`).press('Enter')
     await expect(page).toHaveURL(activityUrl(locale) + '?from=link#android-brasil')
-    await expect(plans.getByRole('button')).toHaveAttribute('aria-expanded', 'true')
+    await expect(plans.locator('button[aria-controls="android-brasil"]')).toHaveAttribute(
+      'aria-expanded',
+      'true',
+    )
     await expect(plans.getByRole('article')).toHaveCount(3)
   }
 })

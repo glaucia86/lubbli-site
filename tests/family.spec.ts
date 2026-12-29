@@ -35,7 +35,7 @@ test('a missing or untrusted URL never enables a signup or a fake store badge', 
   })
 })
 
-test('direct links keep the game printable and language changes preserve the return destination', async ({
+test('family examples follow the site language and keep the return destination', async ({
   baseURL,
   page,
 }) => {
@@ -49,9 +49,9 @@ test('direct links keep the game printable and language changes preserve the ret
   })
   await page.goto('pt-br/familias/')
   await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR')
-  await page.locator('#listen').click()
-  await expect(page.locator('#listen')).toContainText(familyCopy['pt-BR'].replay)
-  await expect(page.locator('audio')).toHaveAttribute('src', /\/jump\.wav\?v=[a-f0-9]{12}$/)
+  await expect(page.getByText('Hora de se mexer')).toHaveCount(0)
+  await expect(page.locator('.family-games, #family-sheet, a[href="#actions"]')).toHaveCount(0)
+  await expect(page.locator('#fruit-basket + .family-learning')).toBeVisible()
 
   for (const lang of locales) {
     const copy = familyCopy[lang]
@@ -64,13 +64,14 @@ test('direct links keep the game printable and language changes preserve the ret
       'href',
       'https://lubbli.com' + activityUrl(lang),
     )
-    await expect(page.locator('.family-instructions li')).toHaveCount(3)
-    await expect(page.locator('.family-instructions')).toContainText('Jump!')
-    for (const [label, heading] of copy.moments) {
+    for (const [label, heading, , next, adult, child] of copy.moments) {
       const button = page.getByRole('button', { name: label, exact: true })
       await button.click()
       await expect(button).toHaveAttribute('aria-pressed', 'true')
-      await expect(page.locator('#family-moment h3')).toHaveText(heading)
+      const example = page.locator('#family-moment')
+      await expect(example.locator('h3')).toHaveText(heading)
+      for (const line of [adult, child, next]) await expect(example).toContainText(line)
+      await expect(example.locator('.family-dialogue [lang="en"]')).toHaveText('“Apple, please!”')
     }
     await expect(page.locator('#plans button[aria-controls="android-brasil"]')).toHaveAttribute(
       'aria-expanded',
@@ -83,11 +84,12 @@ test('direct links keep the game printable and language changes preserve the ret
     await expect(page.locator('#release-letter-title')).toHaveText(launchCopy[lang].letter)
     await expect(page.locator('.release-alerts summary')).toHaveText(launchCopy[lang].privacy)
     await page.emulateMedia({ media: 'print' })
-    await expect(page.locator('.family-instructions')).toBeVisible()
+    await expect(page.locator('#family-moment')).toBeVisible()
+    await expect(page.locator('#family-moment h3')).toHaveText(copy.moments[2][1])
     for (const selector of [
       '#launch',
-      '#listen',
-      '#print',
+      '#fruit-basket',
+      '.family-picks',
       '#plans',
       '#family-guide',
       '#lessons',
@@ -95,7 +97,6 @@ test('direct links keep the game printable and language changes preserve the ret
       '#parent-hub',
       '#contact',
       'footer',
-      '.family-games',
     ]) {
       await expect(page.locator(selector)).toBeHidden()
     }
@@ -104,47 +105,32 @@ test('direct links keep the game printable and language changes preserve the ret
   expect(external).toEqual([])
 })
 
-test('selected word carries through listening, family examples and the printable activity', async ({
+test('shared movement links lead to the fruit basket and preserve the language and footer', async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  await page.goto('en/families/')
   const footer = page.getByRole('contentinfo')
-  await expect(footer).toBeVisible()
-  await expect(footer.locator('a[href$="/cancelar/"], a[href$="/cancel/"]')).toBeVisible()
-  await expect(footer.locator('a[href="mailto:hello@lubbli.com"]')).toBeVisible()
-  await expect(footer.locator('a[href="#launch"]')).toBeVisible()
-  for (const [id, word, lang, story] of [
-    ['dance', 'Dance!', 'pt-BR', 'pt-br/sobre/'],
-    ['spin', 'Spin!', 'es', 'es/sobre/'],
-    ['jump', 'Jump!', 'en', 'en/about/'],
-  ] as const) {
-    const button = page.getByRole('button', { name: word, exact: true })
-    await button.press('Enter')
-    await expect(button).toHaveAttribute('aria-pressed', 'true')
-    await expect(page.locator('audio')).toHaveAttribute(
-      'src',
-      new RegExp('/assets/' + id + '\\.wav\\?v=[a-f0-9]{12}$'),
-    )
-    await page.locator('#family-lang').click()
-    await page.locator(`#languages button[lang="${lang}"]`).click()
-    await page.locator('#listen').click()
-    await expect(page.locator('#listen')).toContainText(familyCopy[lang].replay)
-    await expect(footer.getByRole('link', { name: 'Glaucia Lemos', exact: true })).toHaveAttribute(
-      'href',
-      '/' + story,
-    )
-    await expect(page.locator('.family-instructions')).toContainText(familyCopy[lang][id].steps[0][1])
-    for (const [label] of familyCopy[lang].moments) {
-      await page.getByRole('button', { name: label, exact: true }).click()
-      await expect(page.locator('.family-dialogue')).toContainText(word)
-      await expect(page.locator('#family-moment')).not.toContainText(/\{(word|move)\}/)
+  for (const hash of ['#play-at-home', '#actions']) {
+    await page.goto(activityUrl('en') + hash)
+    await expect(page.locator('#family-heading')).toBeInViewport()
+    await expect(page.locator('button.fruit-say')).toContainText('Apple, please!')
+    await expect(footer.locator('a[href$="/cancel/"]')).toBeVisible()
+    await expect(footer.locator('a[href="mailto:hello@lubbli.com"]')).toBeVisible()
+    await expect(footer.locator('a[href="#launch"]')).toBeVisible()
+    for (const [lang, story] of [
+      ['pt-BR', 'pt-br/sobre/'],
+      ['es', 'es/sobre/'],
+      ['en', 'en/about/'],
+    ] as const) {
+      await page.locator('#family-lang').click()
+      await page.locator(`#languages button[lang="${lang}"]`).click()
+      await expect(page).toHaveURL(activityUrl(lang) + hash)
+      await expect(page.locator('#family-heading')).toHaveText(copies[lang].words)
+      await expect(footer.getByRole('link', { name: 'Glaucia Lemos', exact: true })).toHaveAttribute(
+        'href',
+        '/' + story,
+      )
     }
-    await page.emulateMedia({ media: 'print' })
-    await expect(page.locator('.family-instructions')).toContainText(word)
-    await expect(page.locator('figcaption strong')).toHaveText(word)
-    await expect(footer).toBeHidden()
-    await page.emulateMedia({ media: 'screen' })
     await footer.locator('.back-up').click()
     await expect(page.locator('#top')).toBeInViewport()
   }
@@ -245,7 +231,7 @@ test('launch links preserve context and opening the signup makes no Brevo reques
     await expect(page.locator('.release-pending')).toHaveText(launchCopy['pt-BR'].pending)
     await expect(letter.locator('a.btn')).toHaveAttribute(
       'href',
-      /(?:^#play-at-home$|^https:\/\/play\.google\.com\/store\/apps\/details)/,
+      /(?:^#family-heading$|^https:\/\/play\.google\.com\/store\/apps\/details)/,
     )
     await expect(page.locator('input,form,iframe')).toHaveCount(0)
     await page.locator('.release-alerts summary').click()

@@ -4,6 +4,10 @@
   margin-inline: auto;
   scroll-margin-top: 24px;
 }
+.fruit-heading,
+.fruit-heading > span {
+  scroll-margin-top: 24px;
+}
 .fruit-heading > span {
   display: inline-flex;
   align-items: center;
@@ -233,19 +237,6 @@ button.fruit-say span {
 .fruit-repeat:hover {
   text-decoration: underline;
 }
-.family-activities {
-  width: min(90%, 1080px);
-  margin: 22px auto 0;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 0 28px;
-}
-.family-play #actions {
-  padding-top: 44px;
-  font-size: clamp(34px, 3.6cqw, 50px);
-}
 @media (prefers-reduced-motion: no-preference) {
   .fruit-hamper span {
     animation: fruit-delivery 620ms cubic-bezier(0.28, 0.25, 0.36, 1);
@@ -336,18 +327,5 @@ button.fruit-say span {
   .fruit-prompt p {
     margin-top: 6px;
     font-size: 16px;
-  }
-  .family-play #actions {
-    padding-top: 26px;
-  }
-}
-@media print {
-  .family .fruit-section,
-  .family-activities {
-    display: none;
-  }
-  .family-play #actions {
-    padding-top: 0;
-    font-size: 27pt;
   }
 }

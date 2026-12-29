@@ -43,34 +43,11 @@
 .family-bar #back > span:first-child {
   font-size: 23px;
 }
-.family-play,
-.family-learning,
-.family-contact {
-  width: min(90%, 1090px);
-  margin: auto;
-}
-.family-lead,
-.family-learning,
-.family-contact {
+.family-learning {
+  width: min(90%, 1050px);
+  margin: clamp(58px, 6cqw, 88px) auto 0;
   text-align: center;
 }
-.family-lead {
-  padding: 10px 0 26px;
-}
-.family-lessons {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  gap: 8px;
-  color: var(--purple);
-  font:
-    595 19px/1.2 Fredoka,
-    sans-serif;
-}
-.family-lessons:hover {
-  text-decoration: underline;
-}
-.family-lead p,
 .family-learning > p {
   font-size: clamp(17px, 1.45cqw, 21px);
   line-height: 1.45;
@@ -78,197 +55,13 @@
   max-width: 61ch;
   text-wrap: balance;
 }
-.family-games {
-  display: flex;
-  width: fit-content;
-  max-width: 100%;
-  margin: 0 auto 24px;
-  padding: 6px;
-  border-radius: 99px;
-  gap: 5px;
-  background: #fff;
-  box-shadow: 0 5px 0 #84cce055;
-}
-.family-games button {
-  min-height: 50px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  border-radius: 99px;
-  font:
-    600 clamp(18px, 1.65cqw, 23px)/1.1 Fredoka,
-    sans-serif;
-  padding: 10px clamp(18px, 2.4cqw, 36px);
-}
-.family-games button:hover,
 .family-picks button:hover {
   background: #f2edff;
 }
-.family-games button[aria-pressed='true'],
 .family-picks button[aria-pressed='true'] {
   color: white;
   background: var(--purple);
   box-shadow: inset 0 -4px 0 #3418805c;
-}
-.family-games button[aria-pressed='true'] .icon {
-  color: var(--yellow);
-}
-.family-sheet {
-  border-radius: 46px;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  background: #fffefa;
-  border: 3px solid white;
-  position: relative;
-  align-items: center;
-  padding: clamp(26px, 3cqw, 46px);
-  gap: clamp(24px, 4cqw, 60px);
-  box-shadow:
-    0 8px 0 #ffe3a5,
-    0 18px 46px #1b346621;
-}
-.family-scene {
-  position: relative;
-  text-align: center;
-  isolation: isolate;
-}
-.family-landscape {
-  position: relative;
-  overflow: hidden;
-  background: #bcecff;
-  aspect-ratio: 1.37;
-  border-radius: 34px;
-  box-shadow: 0 6px 0 #85d4ad;
-}
-.family-landscape img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.family-landscape img + img {
-  position: absolute;
-  bottom: 1%;
-  left: 11%;
-  width: 78%;
-  height: 87%;
-  object-fit: contain;
-}
-.family-landscape .icon {
-  position: absolute;
-  left: 12%;
-  top: 28%;
-  color: #5029b5;
-  background: #fff;
-  border-radius: 50%;
-  width: 14%;
-  height: auto;
-  padding: 2.5%;
-  transform: rotate(-12deg);
-  box-shadow: 0 4px 0 #19245118;
-}
-.family-scene[data-game='dance'] .family-landscape img + img {
-  height: 82%;
-  bottom: 0;
-}
-.family-scene figcaption {
-  position: absolute;
-  top: 3%;
-  right: 5%;
-  border-radius: 24px;
-  background: white;
-  box-shadow: 0 5px 0 #22315e19;
-  color: var(--purple);
-  transform: rotate(7deg);
-  line-height: 1.15;
-  padding: 8px 18px;
-}
-.family-scene figcaption strong {
-  font:
-    620 clamp(27px, 2.65cqw, 36px)/1.15 Fredoka,
-    sans-serif;
-  display: block;
-}
-.family-scene figcaption span {
-  font-weight: 900;
-  font-size: 15px;
-}
-.family-scene .btn {
-  margin-top: -24px;
-  position: relative;
-  padding: 12px 22px;
-}
-.family-scene .btn[data-playing='true'] {
-  background: #244291;
-  box-shadow: 0 5px 0 #172b65;
-}
-.family-scene .btn[data-playing='true'] .icon {
-  color: var(--yellow);
-}
-.family-scene p {
-  font-size: 16px;
-  margin-top: 20px;
-}
-.family-instructions ol {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-.family-instructions li {
-  display: flex;
-  gap: clamp(12px, 1.2cqw, 18px);
-  align-items: flex-start;
-}
-.family-instructions li + li {
-  margin-top: 22px;
-}
-.family-instructions li > span {
-  flex: none;
-  display: grid;
-  place-items: center;
-  background: var(--yellow);
-  border-radius: 50%;
-  width: 42px;
-  height: 42px;
-  font:
-    630 25px Fredoka,
-    sans-serif;
-  box-shadow: inset 0 -4px 0 #19245117;
-}
-.family-instructions li:nth-child(2) > span {
-  background: var(--mint);
-}
-.family-instructions li:nth-child(3) > span {
-  background: #ff9d88;
-}
-.family-instructions h2 {
-  font-size: clamp(23px, 2cqw, 28px);
-  margin: 0 0 6px;
-  line-height: 1.12;
-}
-.family-instructions p {
-  font-size: clamp(16px, 1.25cqw, 18px);
-  line-height: 1.52;
-}
-.family-instructions #print,
-.family-contact a {
-  font-weight: 900;
-  display: inline-flex;
-  color: #5029b5;
-  align-items: center;
-  min-height: 46px;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-.family-instructions #print {
-  gap: 9px;
-  margin: 10px 0 -10px;
-  font-size: 16px;
-}
-.family-learning {
-  margin-top: clamp(58px, 6cqw, 88px);
-  max-width: 1050px;
 }
 .family-learning h2 {
   font-size: clamp(35px, 4.2cqw, 56px);
@@ -381,6 +174,13 @@
 }
 .family-contact a {
   margin: 6px 0;
+  font-weight: 900;
+  display: inline-flex;
+  color: #5029b5;
+  align-items: center;
+  min-height: 46px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 @container page (max-width: 760px) {
@@ -392,67 +192,8 @@
     font-size: 15px;
     gap: 14px;
   }
-  .family-games {
-    justify-content: stretch;
-    width: min(100%, 395px);
-    gap: 2px;
-    padding: 4px;
-    margin-bottom: 18px;
-  }
-  .family-games button {
-    padding: 8px 4px;
-    gap: 4px;
-    font-size: clamp(16px, 4.4cqw, 19px);
-    min-height: 46px;
-    flex: 1;
-  }
-  .family-games .icon {
-    width: 19px;
-    height: 19px;
-  }
-  .family-sheet {
-    grid-template-columns: 1fr;
-    gap: 34px;
-    padding: clamp(17px, 5cqw, 34px);
-    border-radius: 30px;
-  }
-  .family-play,
   .family-learning {
     max-width: 535px;
-  }
-  .family-lead {
-    padding: 10px 0 18px;
-  }
-  .family-lead p {
-    margin-top: 8px;
-  }
-  .family-landscape {
-    border-radius: 20px;
-    aspect-ratio: 1.53;
-  }
-  .family-scene figcaption {
-    padding: 6px 11px;
-    border-radius: 16px;
-  }
-  .family-scene figcaption strong {
-    font-size: 22px;
-  }
-  .family-scene figcaption span {
-    font-size: 14px;
-  }
-  .family-scene .btn {
-    font-size: 17px;
-    min-height: 47px;
-    padding: 10px 15px;
-  }
-  .family-instructions li > span {
-    width: 33px;
-    height: 33px;
-    font-size: 20px;
-  }
-  .family-instructions #print {
-    margin: 14px auto 0;
-    display: flex;
   }
   #family-moment {
     grid-template-columns: minmax(0, 1fr);
@@ -534,46 +275,59 @@
 @media print {
   .family {
     background: white;
-    padding: 0;
   }
+  /* Print the open comparison, or the selected example if the prices are closed. */
   .family-bar > div,
-  .family #family-guide,
-  .family #plans,
-  .family #parent-hub,
   .family footer,
-  .family-landscape,
-  .family-games,
-  .family main > section:not(.family-play),
-  .family .family-lessons,
-  .family #print,
-  .family .share,
-  .family #listen,
-  .family-scene p {
+  .family main > section:not(.family-learning, #plans),
+  .family main:has(.plan-option) .family-learning,
+  .family #plans:not(:has(.plan-option)),
+  .family-picks,
+  .family #plans button,
+  .family .plan-art {
     display: none;
   }
   .family-bar,
-  .family-play {
+  .family-learning,
+  .family #plans {
     width: 100%;
-    max-width: none;
+    margin-top: 0;
     padding: 0;
   }
-  .family-sheet {
-    display: block;
-    box-shadow: none;
-    padding: 0;
-    border: none;
-  }
-  .family-scene figcaption {
-    position: static;
-    transform: none;
-    box-shadow: none;
-    padding: 8px;
-    margin-bottom: 20px;
-  }
-  .family-lead {
-    padding: 16px 0;
-  }
-  .family-instructions li {
+  #family-moment {
+    margin-top: 18px;
     break-inside: avoid;
+  }
+  .family #plans {
+    font-size: 10pt;
+    line-height: 1.35;
+  }
+  .family .plans-intro,
+  #plans .plan-option header {
+    padding: 10px;
+    min-height: 0;
+    color: var(--ink);
+    background: white;
+    box-shadow: none;
+  }
+  #plans .plan-option {
+    --pad: 10px;
+    border: 1px solid var(--edge);
+    border-radius: 14px;
+    box-shadow: none;
+    break-inside: avoid;
+  }
+  #plans .plan-option .wordmark {
+    display: none;
+  }
+  #plans .plan-option h3,
+  #plans .plan-rate strong {
+    font-size: 16pt;
+  }
+  #plans .plan-rate {
+    padding-top: 0;
+  }
+  #plans .plan-rate span {
+    font-size: inherit;
   }
 }

@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useState } from 'react'
 import { asset, type Locale } from '../content'
 import { Icon } from './art'
 import { branded } from './brand'
@@ -54,9 +54,49 @@ function PlanArt({ tier }: { tier: Tier }) {
   )
 }
 
+function PlanCard({ locale, tier, price }: { locale: Locale; tier: Tier; price: string }) {
+  const [expanded, setExpanded] = useState(false)
+  const t = planCopy[locale]
+  const title = { start: t.free, course: '3D', premium: 'Premium' }[tier]
+  const benefits = 'benefits-' + tier
+  return (
+    <article className="plan-option" data-plan={tier} aria-labelledby={'plan-' + tier}>
+      <div className="plan-overview">
+        <header>
+          <h3 id={'plan-' + tier}>{branded('Lubbli ' + title)}</h3>
+          <PlanArt tier={tier} />
+        </header>
+        <p className="plan-rate" id={'rate-' + tier}>
+          <strong>{price}</strong>
+          <span>{tier === 'start' ? t.unlimited : t.monthly}</span>
+        </p>
+        <button
+          className="plan-toggle"
+          type="button"
+          aria-label={t.benefits + ' · Lubbli ' + title}
+          aria-describedby={'rate-' + tier}
+          aria-controls={benefits}
+          aria-expanded={expanded}
+          onClick={() => setExpanded(!expanded)}
+        >
+          {t.benefits}
+          <Icon name="down" />
+        </button>
+      </div>
+      <ul id={benefits}>
+        {t[tier].map((benefit) => (
+          <li key={benefit}>
+            <Icon name="check" />
+            {benefit}
+          </li>
+        ))}
+      </ul>
+    </article>
+  )
+}
+
 function Comparison({ locale }: { locale: Locale }) {
   const t = planCopy[locale]
-  const titles = { start: t.free, course: '3D', premium: 'Premium' }
   // All amounts refer to the same launch market, including on the Spanish page.
   const brl = new Intl.NumberFormat(locale === 'en' ? 'en-US' : 'pt-BR', {
     style: 'currency',
@@ -66,27 +106,12 @@ function Comparison({ locale }: { locale: Locale }) {
 
   return (
     <>
-      <p className="plans-market">{t.market}</p>
+      <h3 className="plans-market" id="plans-market" tabIndex={-1}>
+        {t.market}
+      </h3>
       <div className="plans-grid">
         {tiers.map((tier) => (
-          <article key={tier} className="plan-option" data-plan={tier} aria-labelledby={'plan-' + tier}>
-            <header>
-              <h3 id={'plan-' + tier}>{branded('Lubbli ' + titles[tier])}</h3>
-              <PlanArt tier={tier} />
-            </header>
-            <p className="plan-rate">
-              <strong>{price(monthlyCents[tier])}</strong>
-              <span>{tier === 'start' ? t.unlimited : t.monthly}</span>
-            </p>
-            <ul>
-              {t[tier].map((benefit) => (
-                <li key={benefit}>
-                  <Icon name="check" />
-                  {benefit}
-                </li>
-              ))}
-            </ul>
-          </article>
+          <PlanCard key={tier} tier={tier} locale={locale} price={price(monthlyCents[tier])} />
         ))}
       </div>
       <p className="plans-extra">
@@ -115,7 +140,7 @@ function Comparison({ locale }: { locale: Locale }) {
 
 export function Plans({ locale }: { locale: Locale }) {
   const t = planCopy[locale]
-  const [open, setOpen] = useState(false)
+  const [open, setOpen] = useState<boolean | null>(null)
 
   useEffect(() => {
     // The language picker retains the fragment. Device type and language never pick a market.
@@ -129,10 +154,20 @@ export function Plans({ locale }: { locale: Locale }) {
     }
   }, [])
 
+  // Scroll after the cards exist. An empty fragment can anchor the viewport to the launch panel below.
+  useLayoutEffect(() => {
+    if (open === null) return
+    delete document.documentElement.dataset.directPlans
+    if (!open) return
+    if (document.activeElement?.getAttribute('aria-controls') === 'android-brasil')
+      document.getElementById('plans-market')?.focus({ preventScroll: true })
+    document.getElementById('android-brasil')?.scrollIntoView()
+  }, [open])
+
   function togglePlans() {
     history.replaceState(history.state, '', open ? '#plans' : '#android-brasil')
     setOpen(!open)
-    if (!open) document.getElementById('plans')?.scrollIntoView()
+    if (open) document.getElementById('plans')?.scrollIntoView()
   }
 
   return (
@@ -142,7 +177,13 @@ export function Plans({ locale }: { locale: Locale }) {
           <h2 id="plans-heading">{t.heading}</h2>
           <p>{t.intro}</p>
         </div>
-        <button type="button" aria-controls="android-brasil" aria-expanded={open} onClick={togglePlans}>
+        <button
+          type="button"
+          aria-controls="android-brasil"
+          disabled={open === null}
+          aria-expanded={open ?? false}
+          onClick={togglePlans}
+        >
           {open ? t.hide : t.show}
           <Icon name="down" />
         </button>

@@ -18,11 +18,25 @@ import {
 
 export * from './routes'
 
-export const copies = { 'pt-BR': pt, en, es }
-export type Copy = typeof en
+// Keep the product description in sync across pages, launch messages and link previews.
+function localize(t: typeof en) {
+  const appDescription = t.front.h1.join(' ')
+  const inSentence = appDescription[0].toLowerCase() + appDescription.slice(1)
+  return {
+    ...t,
+    appDescription,
+    pageTitle: 'Lubbli · ' + appDescription,
+    meta: appDescription + '. ' + t.meta,
+    authorText: t.authorText.replace('{app}', inSentence),
+    story: { ...t.story, meta: t.story.meta.replace('{app}', inSentence) },
+  }
+}
+
+export const copies = { 'pt-BR': localize(pt), en: localize(en), es: localize(es) }
+export type Copy = (typeof copies)['en']
 export const locales = Object.keys(copies) as Locale[]
 export const asset = (file: string) => basePath + '/assets/' + file
-export const shareImage = (locale: Locale) => asset('share-' + locale.toLowerCase() + '.jpg')
+export const shareImage = (locale: Locale) => asset('share-' + locale.toLowerCase() + '.jpg?v=2')
 const audioVersions: Record<string, string> = JSON.parse(process.env.NEXT_PUBLIC_AUDIO_VERSIONS ?? '{}')
 export function hasAudioAsset(file: string) {
   return Boolean(audioVersions[file])
@@ -38,7 +52,7 @@ export function pageInfo(locale: Locale, page: 'home' | Section) {
     home: { title: t.pageTitle, description: t.meta, path: home },
     family: {
       title: 'Lubbli · ' + t.activity.head,
-      description: t.activity.description,
+      description: t.appDescription + '. ' + t.activity.description,
       path: activityUrl,
     },
     story: { title: t.origin + ' · Glaucia Lemos', description: t.story.meta, path: storyUrl },

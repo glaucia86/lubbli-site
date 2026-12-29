@@ -29,7 +29,7 @@
   "jump": "Saltar",
   "dance": "Bailar",
   "about": "Nuestra historia",
-  "authorText": "Jugando a Carmen Sandiego, de adolescente, me entró la curiosidad por la programación. Ahora me toca a mí: creo una app que usa la realidad aumentada y la gamificación para que niños de 3 a 10 años aprendan inglés jugando.",
+  "authorText": "De adolescente, jugar a Carmen Sandiego despertó mi curiosidad por la programación. Hoy uso la realidad aumentada y la gamificación para crear {app}.",
   "ar": "Realidad aumentada",
   "arHeading": "Tu mesa se convierte en escenario",
   "arStory": "Un adulto apunta la cámara a la mesa y el nido aparece ahí. Tu peque elige la hoja, la flor y la bebida que el dinosaurio pide en inglés.",
@@ -52,8 +52,7 @@
   "a6": "Los planes 3D y Premium ofrecerán el mismo curso de inglés. En el 3D, tu peque juega con toques y sin cámara, con voz opcional y una demostración de RA. Premium añade la RA completa en dispositivos compatibles y el seguimiento en el Parent Hub, con el progreso por habilidad, un resumen semanal e ideas personalizadas para jugar fuera de la pantalla.",
   "q7": "¿Cómo podemos jugar en familia con seguridad?",
   "a7": "Un adulto elige una mesa despejada, estable y bien iluminada y comprueba que nada tape la cámara. En la versión de prueba para Android, el adulto puede revisar el espacio y confirmar o deshacer la colocación del claro.",
-  "meta": "La realidad aumentada convierte el inglés en un juego: un pequeño dinosaurio aparece en tu mesa y salta con «Jump!». De 3 a 10 años. App en desarrollo, con una prueba en la web.",
-  "pageTitle": "Lubbli · App de inglés con realidad aumentada para niños",
+  "meta": "De 3 a 10 años. Juega con un pequeño dinosaurio en 3D y en realidad aumentada. Prueba el avance en la web mientras desarrollamos la app.",
   "availability": "Lanzamiento",
   "parentCta": "Guía para familias",
   "privacyLink": "Privacidad en este sitio",
@@ -71,18 +70,16 @@
   "arLoading": "Abriendo la RA…",
   "activity": {
     "head": "Inglés en familia",
-    "actions": "Hora de moverse",
     "contact": "Hablar con Glaucia en LinkedIn",
     "email": "Escribir a hello@lubbli.com",
     "privacy": "Para familias. No envíes datos de menores.",
     "back": "Volver a Lubbli",
-    "print": "Imprimir el juego",
-    "description": "Jueguen al pícnic, pidan fruta en inglés y exploren las actividades de ejemplo del Parent Hub."
+    "description": "Jueguen al pícnic y descubran cómo seguir el aprendizaje en el Parent Hub."
   },
   "origin": "Por qué creé Lubbli",
   "quote": "Quiero que cada niño aprenda sus primeras palabras y frases en inglés jugando con sus padres. ¡Y que se divierta tanto que pida jugar otra vez!",
   "story": {
-    "meta": "Conoce a Glaucia Lemos, ingeniera de software y creadora de Lubbli, una app de idiomas para niños de 3 a 10 años. Descubre sus proyectos de IA aplicada.",
+    "meta": "Conoce a Glaucia Lemos, ingeniera de software y creadora de Lubbli, {app}. Descubre sus proyectos de IA aplicada.",
     "hello": "¡Hola, soy Glaucia!",
     "read": "Abrir el cuento",
     "projects": "Mis proyectos de IA",
@@ -127,7 +124,6 @@
   },
   "discover": "Explorar",
   "contact": "Contacto",
-  "creditsLine": "Una app de inglés de 3 a 10 años",
   "words": "La cesta de frutas",
   "playFruit": "Probar la cesta de frutas",
   "lessons": "La primera isla",
@@ -166,7 +162,7 @@
     "star": "estrella conseguida"
   },
   "front": {
-    "h1": ["Aprende inglés", "con"],
+    "h1": ["Una app de inglés", "para niños"],
     "subtitle": "Tu peque elige una palabra y el dinosaurio hace la acción. En la pantalla o en tu mesa, con realidad aumentada. De 3 a 10 años.",
     "play": "Jugar",
     "see": "Verlo en mi mesa",

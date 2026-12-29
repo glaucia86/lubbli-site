@@ -340,9 +340,9 @@ function Alerts({ locale, preview }: { locale: Locale; preview: boolean }) {
           </button>
         )}
         {!preview && (stores.android || !src) && (
-          <a className="btn" href={stores.android ?? '#play-at-home'}>
-            <Icon name={stores.android ? 'phone' : 'heart'} />
-            {stores.android ? t.tryFree : t.keep}
+          <a className="btn" href={stores.android ?? '#family-heading'}>
+            <Icon name={stores.android ? 'phone' : 'play'} />
+            {stores.android ? t.tryFree : copies[locale].playFruit}
           </a>
         )}
         {!preview && (
@@ -438,7 +438,6 @@ export function Launch({ locale, forFamily = false }: { locale: Locale; forFamil
             <div className="release-email">
               <h3>{t.mailHeading}</h3>
               <p>{branded(launchForms ? t.introMail : t.mailStatus)}</p>
-              {!stores.android && !launchForms && <p>{t.keepIntro}</p>}
             </div>
             {signup && launchForms && (
               <LaunchSignup
@@ -451,10 +450,10 @@ export function Launch({ locale, forFamily = false }: { locale: Locale; forFamil
             {(stores.android || !launchForms) && (
               <a
                 className="btn release-action"
-                href={stores.android ?? activityUrl(locale) + '#play-at-home'}
+                href={stores.android ?? activityUrl(locale) + '#family-heading'}
               >
-                <Icon name={stores.android ? 'phone' : 'heart'} />
-                {stores.android ? t.tryFree : t.keep}
+                <Icon name={stores.android ? 'phone' : 'play'} />
+                {stores.android ? t.tryFree : copies[locale].playFruit}
               </a>
             )}
             <Share
@@ -474,8 +473,8 @@ export function Launch({ locale, forFamily = false }: { locale: Locale; forFamil
               </>
             )}
             {stores.android && (
-              <a className="release-info" href={activityUrl(locale) + '#play-at-home'}>
-                {t.keep}
+              <a className="release-info" href={activityUrl(locale) + '#family-heading'}>
+                {copies[locale].playFruit}
               </a>
             )}
           </div>

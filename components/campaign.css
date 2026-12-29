@@ -32,7 +32,11 @@
   align-self: end;
 }
 .campaign h1 {
-  font-size: var(--type-7);
+  font-size: clamp(28px, 3.85cqw, 48px);
+  text-wrap: balance;
+}
+.campaign h1 .last {
+  color: var(--purple);
 }
 .campaign-text p {
   margin-top: 14px;

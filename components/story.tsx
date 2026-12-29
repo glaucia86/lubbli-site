@@ -35,7 +35,7 @@ export function Footer({
             <a className="brand" href={root + '#top'}>
               <Logo />
             </a>
-            <p>{t.creditsLine}</p>
+            <p>{t.appDescription}</p>
           </div>
           <div>
             <h3>{t.discover}</h3>

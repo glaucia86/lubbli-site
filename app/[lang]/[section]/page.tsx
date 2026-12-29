@@ -42,6 +42,15 @@ export default async function LocalizedPage(route: Route) {
   const { locale, page } = await resolvePage(route)
   return (
     <>
+      {/* A browser can paint the next panel before applying :target to the empty price list. */}
+      {page === 'family' && (
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "if(location.hash==='#android-brasil')document.documentElement.dataset.directPlans=''",
+          }}
+        />
+      )}
       {page !== 'campaign' && <StructuredData locale={locale} page={page} />}
       <Content locale={locale} page={page} />
     </>

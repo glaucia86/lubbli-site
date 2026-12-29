@@ -2,7 +2,7 @@
 
 A lista é para **adultos que querem saber quando o aplicativo estará disponível**. A atividade em família funciona mesmo com a lista fechada. A publicação do site e o envio de uma campanha são ações separadas.
 
-**Antes da abertura da lista**, enquanto a conta e os três formulários estiverem em preparação, deixe as variáveis de formulário ausentes. O convite principal leva à brincadeira com um brinquedo em `#play-at-home`. O adulto também pode enviar o link do site. Quando os três formulários estiverem configurados, a primeira tela passa a mostrar **Quero saber quando lançar**, que leva à área do aviso. O contato por e-mail fica em uma área separada. Não há campo de e-mail nem requisição à Brevo na página pública.
+**Antes da abertura da lista**, enquanto a conta e os três formulários estiverem em preparação, deixe as variáveis de formulário ausentes. O botão **Brincar com a cesta** leva à cesta de frutas em `#family-heading`. O adulto também pode enviar o link do site. Quando os três formulários estiverem configurados, a primeira tela passa a mostrar **Quero saber quando lançar**, que leva à área do aviso. O contato por e-mail fica em uma área separada. Não há campo de e-mail nem requisição à Brevo na página pública.
 
 ### Conferir o desenho do formulário sem abrir inscrições
 

@@ -6,19 +6,16 @@ import './family-guide.css'
 
 const guide = {
   en: {
-    title: 'English for families',
-    text: 'Tomorrow at snack time, say “Water, please!” and wait for your child to hand you the cup. Then it’s their turn to order.',
-    activity: 'Try a move',
+    text: 'In the preview, your child picks the drink the dinosaur asks for. At snack time, say “Water, please!” and let your child serve the water.',
+    course: 'Adventures',
   },
   'pt-BR': {
-    title: 'Inglês em família',
-    text: 'Amanhã, no lanche, diga “Water, please!” e espere a criança entregar o copo. Depois é a vez dela de pedir.',
-    activity: 'Brincar em casa',
+    text: 'Na prévia, a criança escolhe a bebida que o filhote pede em inglês. No próximo lanche, diga “Water, please!” e deixe que ela sirva a água.',
+    course: 'Aventuras',
   },
   es: {
-    title: 'Inglés en familia',
-    text: 'Mañana, en la merienda, di “Water, please!” y espera a que tu peque te dé el vaso. Después le toca pedir.',
-    activity: 'Jugar en casa',
+    text: 'En la prueba, tu peque elige la bebida que pide el dinosaurio. En la merienda, di “Water, please!” y deja que te sirva el agua.',
+    course: 'Aventuras',
   },
 }
 
@@ -37,7 +34,7 @@ export function FamilyGuide({ locale }: { locale: Locale }) {
           </span>
         </div>
         <div className="guide-copy">
-          <h1 id="guide-heading">{copy.title}</h1>
+          <h1 id="guide-heading">{t.appDescription}</h1>
           <p>{copy.text}</p>
           <a className="btn" href={href}>
             <Icon name={stores.android ? 'phone' : launchForms ? 'star' : 'play'} />
@@ -47,13 +44,13 @@ export function FamilyGuide({ locale }: { locale: Locale }) {
         </div>
       </div>
       <nav aria-label={t.family}>
-        <a href="#play-at-home">
-          <Icon name="jump" />
-          {copy.activity}
-        </a>
         <a href="#parent-hub">
-          <Icon name="book" />
+          <Icon name="heart" />
           Parent Hub
+        </a>
+        <a href="#lessons">
+          <Icon name="book" />
+          {copy.course}
         </a>
         <a href="#plans">
           <Icon name="star" />

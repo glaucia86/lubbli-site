@@ -28,12 +28,14 @@ Toque no balão para ouvir o filhote em inglês. Toque de novo para repetir a fr
 
 Alterne os três idiomas durante a pista, depois de escolher a fruta e após a entrega. Confira a etapa, a cesta, a escolha e a vez de cada participante. Os controles devem mudar de idioma e os pedidos devem continuar em inglês. Recarregar a página reinicia a brincadeira.
 
+Abaixo da cesta, escolha cada exemplo de *Meu filho está entendendo inglês?* e confira como a criança participa do lanche. Os links antigos de Famílias com `#play-at-home` ou `#actions` abrem a cesta.
+
 O [acervo editorial](vocabulario-futuro.md) reúne as 36 palavras do antigo jogo de classificação, com frases, traduções e sugestões para as famílias. Os seis temas ficam disponíveis para avaliação em futuras lições.
 
 ## Da palavra à brincadeira
 
 1. **O esconderijo.** Use o atalho da ilha ou abra o quarto capítulo e escolha a aventura 11. Com uma caixa e uma folha, peça *Put it in the box.* A criança pode apontar. Escolha *on* e mude para a mesa ilustrada. A folha continua sobre a tampa. Abra a pista e volte para *in*. Troquem de papel. A pista fica disponível sem áudio, câmera ou microfone. A câmera opcional faz parte da história do ninho, em `/pt-br/jogar/#table`.
-2. **No lanche.** Na aventura 03, abram *Água ou suco?*, sirvam a bebida do filhote e invertam os papéis. A sugestão abaixo da atividade liga o pedido à próxima refeição. Na aventura 07, o atalho leva à demonstração de movimentos. Em `/pt-br/jogar/`, escolham **Mesa** para ver a mesma vez da história sobre uma mesa ilustrada. Em aparelho Android compatível, um adulto pode abrir a câmera. No iPhone, a câmera mostra a animação sem escolhas. *Brincar em casa* leva à proposta com um brinquedo em `#play-at-home`.
+2. **No lanche.** Na aventura 03, abram *Água ou suco?*, sirvam a bebida do filhote e invertam os papéis. A sugestão abaixo da atividade liga o pedido à próxima refeição. Na aventura 07, o atalho leva à demonstração de movimentos. Em `/pt-br/jogar/`, escolham **Mesa** para ver a mesma vez da história sobre uma mesa ilustrada. Em aparelho Android compatível, um adulto pode abrir a câmera. No iPhone, a câmera mostra a animação sem escolhas.
 3. **Para os responsáveis.** Em *Água ou suco?*, abra a semana de exemplo e confira se ela começa na aventura 03. Alterne entre as aventuras 03 e 04 e mude de idioma. Os exemplos do Parent Hub ilustram um benefício planejado do Premium. São fictícios, sem pontuação, cadastro, gravação de voz ou vínculo com uma criança.
 4. **Perguntas frequentes.** Em `#faq`, confira aprendizagem, segurança e planos. O site funciona por toque e teclado. Somente o protótipo Android reconhece *Jump!* e *Dance!* localmente, na aventura 07, em 3D e RA. *Hello!* é uma gravação que pode ser repetida.
 
@@ -44,7 +46,7 @@ O [acervo editorial](vocabulario-futuro.md) reúne as 36 palavras do antigo jogo
 
 ## Planos e lançamento
 
-O endereço `#plans` exibe o botão de comparação. A escolha explícita de Android no Brasil abre `#android-brasil`. Trocar o idioma preserva a seleção e os valores em reais. O dispositivo e o idioma não escolhem o país.
+O endereço `#plans` exibe o botão de comparação. A escolha explícita de Android no Brasil abre `#android-brasil`. Trocar o idioma preserva a seleção e os valores em reais. O dispositivo e o idioma não escolhem o país. Na tela larga, passe o mouse sobre cada cartão para destacar o valor. Na tela estreita, toque no cartão ou use o teclado para abrir e fechar seus benefícios. Os três preços ficam visíveis com os cartões recolhidos.
 
 | Modalidade prevista | Valor | Inclui |
 | --- | --- | --- |
@@ -56,7 +58,7 @@ Todos os planos, inclusive o gratuito, preveem até três perfis infantis por fa
 
 | Configuração do build | Ação principal na área de responsáveis |
 | --- | --- |
-| Sem loja e sem três formulários válidos | Guardar a brincadeira ou enviar o link. Nenhum campo recebe e-mail. |
+| Sem loja e sem três formulários válidos | Brincar com a cesta ou enviar o link. Nenhum campo recebe e-mail. |
 | Três formulários válidos e distintos | Ir ao aviso de lançamento. O formulário só carrega quando um adulto escolhe abri-lo. |
 | Google Play verificada | Experimentar grátis no aplicativo. O convite leva à página da loja para Android no Brasil. |
 

@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { copies, home, locales, playUrl, stopUrl, type Locale } from '../content'
+import { activityUrl, copies, home, locales, playUrl, stopUrl, type Locale } from '../content'
 import { launchCopy } from '../components/launch-copy'
 import { playCopy } from '../components/play-copy'
 
@@ -67,11 +67,13 @@ for (const locale of locales) {
       await expect(page.locator('.headline p')).toHaveText(t.front.subtitle)
       await expect(page.locator('.hero-note')).toHaveText(t.illustration)
       await expect(page.locator('#table')).toBeVisible()
-      const voice = page.waitForRequest('**/assets/jump.wav*')
       const dinosaur = page.getByRole('button', { name: 'Jump! ' + t.say })
-      await dinosaur.press('Enter')
-      await voice
-      await expect(dinosaur.locator('.bubble')).toHaveClass(/pop/)
+      // Observe the short animation before the audio request can finish.
+      await Promise.all([
+        page.waitForRequest('**/assets/jump.wav*'),
+        dinosaur.locator('.bubble.pop').waitFor(),
+        dinosaur.press('Enter'),
+      ])
       await page.locator('#see-ar').press('Enter')
       await expect(page).toHaveURL(/#webar$/)
       await expect(page.locator('#open-table')).toBeInViewport()
@@ -92,8 +94,11 @@ test('after the crossing the dinosaur keeps jumping and the map waits one tap aw
   const { stage, jump } = await cross(page)
   await expect(stage.locator('.play-tray [role=status]')).toHaveText(playCopy['pt-BR'].toy)
   for (let i = 0; i < 2; i++) {
-    await jump.press('Enter')
-    await expect(stage).toHaveAttribute('data-step', 'again')
+    // The renderer can finish the jump before the keyboard command returns to Playwright.
+    await Promise.all([
+      page.locator('#stage[data-step="again"]').waitFor({ state: 'attached' }),
+      jump.press('Enter'),
+    ])
     await expect(jump).toBeEnabled()
     await expect(stage).toHaveAttribute('data-step', 'finish')
   }
@@ -167,7 +172,7 @@ test('a table that cannot be tracked closes the camera, explains what to do and 
 
 for (const locale of locales) {
   test(
-    'adults can keep the game or send the link while signups are closed · ' + locale,
+    'adults can play the fruit game or share the site while signups are closed · ' + locale,
     async ({ page }) => {
       await page.addInitScript(() => {
         const sent: unknown[] = []
@@ -184,11 +189,10 @@ for (const locale of locales) {
       const sent = await page.evaluate(() => Reflect.get(window, 'sent'))
       expect(sent).toEqual([{ title: 'Lubbli', text: t.shareText, url: expect.stringMatching(/^http/) }])
       expect(new URL(sent[0].url).pathname).toBe(home(locale))
-      await launch.getByRole('link', { name: t.keep }).press('Enter')
-      await expect(page).toHaveURL(/#play-at-home$/)
-      await expect(
-        page.locator('.family-instructions').getByRole('button', { name: t.share }),
-      ).toBeVisible()
+      await launch.getByRole('link', { name: copies[locale].playFruit }).press('Enter')
+      await expect(page).toHaveURL(activityUrl(locale) + '#family-heading')
+      await expect(page.locator('#family-heading')).toBeInViewport()
+      await expect(page.locator('#family-heading')).toHaveText(copies[locale].words)
     },
   )
 }

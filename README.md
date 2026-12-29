@@ -53,7 +53,7 @@ The interactive website preview works with sound off and requires no camera, mic
 
 1. Open [the homepage](https://lubbli.com/en/), select **Play** and tap the egg three times. Choose a name for the baby dinosaur.
 2. Listen to each request. Give him the leaf, the flower and the drink he asks for, by touch or keyboard. Then switch roles and order your own drink. A different answer brings a clue and another try.
-3. Choose **Table** at any moment to see the same turn on an illustrated table. On a compatible Android phone, a grown-up can open the camera and place the island on a real one. Then try [**Play at home**](https://lubbli.com/en/families/#play-at-home) with a toy.
+3. Choose **Table** at any moment to see the same turn on an illustrated table. On a compatible Android phone, a grown-up can open the camera and place the island on a real one. Then try [**The fruit basket**](https://lubbli.com/en/families/#family-heading) and take turns asking for fruit.
 
 <p align="center">
   <a href="https://lubbli.com/en/play/"><img src="docs/story/screen-1440.png" alt="The robot and the baby dinosaur beside a finished nest, with a glass of water and a glass of juice" width="85%"></a>
@@ -65,9 +65,9 @@ The interactive website preview works with sound off and requires no camera, mic
 
 **The home page speaks to parents** in six sections: the opening, the egg that starts the story, augmented reality, what a child practices, the launch and six questions. The AR section explains what the free plan and Premium are set to include. The course, the plans, the Parent Hub and every question are on the [Families page](https://lubbli.com/en/families/). Old links such as `#journey` and `#lessons` still lead to the right page.
 
-The [movement activities](https://lubbli.com/en/families/#play-at-home) pair each command with examples of a child copying, recognizing a cue or leading the activity. A single tap doesn’t tell you whether a child recognizes a word or can use it independently.
+Below [the fruit basket](https://lubbli.com/en/families/#family-heading), examples show how a child might copy a gesture, recognize a word or ask for a fruit at snack time. A single tap doesn’t tell you whether a child recognizes a word or can use it independently.
 
-**The first screen** shows the pair on a table through a phone, labeled as an illustration. Tap the characters to hear *Jump!* and see the dinosaur jump. **See it on my table** leads to the camera options without opening the camera. On a computer without AR, that section offers a QR code for opening the page on a phone. The 3D scene loads once the page is quiet or at the first touch. The app status links to the launch section. With all three signup forms configured, that section asks for an email, suggests the device in use and leaves the optional country to the Families page. Store badges replace the status once a verified listing URL is configured. On phones and tablets, the bottom bar offers shortcuts to Home, Map, AR, Parents and App. It hides during the activity and AR session.
+**The first screen** shows the pair on a table through a phone, labeled as an illustration. Tap the characters to hear *Jump!* and see the dinosaur jump. **See it on my table** leads to the camera options without opening the camera. On a computer without AR, that section offers a QR code for opening the page on a phone. The 3D scene loads once the page is quiet or at the first touch. The app status links to the launch section. With all three signup forms configured, that section asks for an email, suggests the device in use and leaves the optional country to the Families page. Store badges replace the status once a verified listing URL is configured. On phones and tablets, the bottom bar offers shortcuts to Home, Preview, AR, Parents and App. It hides during the activity and AR session.
 
 On tablets, turn the screen sideways to see the story and controls next to the characters. In portrait, the controls sit below the scene. These screenshots show the website in simulated Android tablet and iPad layouts.
 
@@ -192,11 +192,11 @@ npm run dev
 
 Open [localhost:3000/en/](http://localhost:3000/en/). The site runs at the domain root on [lubbli.com](https://lubbli.com/), which opens in Brazilian Portuguese. Use the same language paths locally and on GitHub Pages.
 
-| Language | Local homepage | Published family activity |
+| Language | Local homepage | Published family guide |
 | --- | --- | --- |
-| English | [Home](http://localhost:3000/en/) | [Play at home](https://lubbli.com/en/families/) |
-| Português do Brasil | [pt-br](http://localhost:3000/pt-br/) | [Brincar em casa](https://lubbli.com/pt-br/familias/) |
-| Español | [es](http://localhost:3000/es/) | [Jugar en casa](https://lubbli.com/es/familias/) |
+| English | [Home](http://localhost:3000/en/) | [English for families](https://lubbli.com/en/families/) |
+| Português do Brasil | [pt-br](http://localhost:3000/pt-br/) | [Inglês em família](https://lubbli.com/pt-br/familias/) |
+| Español | [es](http://localhost:3000/es/) | [Inglés en familia](https://lubbli.com/es/familias/) |
 
 ## Build, test and deploy
 
@@ -210,6 +210,8 @@ npm test
 Playwright starts the [preview server](scripts/preview.mjs) on port 4173. Rebuild after editing the site. For a manual check, run `npm run preview`, open [the exported site](http://127.0.0.1:4173/en/). Local tests reuse an existing preview on this port.
 
 **Languages.** The site root opens in Brazilian Portuguese, including the preview that messaging apps show. Families whose browser uses another language see an invitation to switch. Links to `/en/`, `/es/` and `/pt-br/` always open that language, and search engines use English for languages the site doesn’t have.
+
+**Introducing the app.** Edit the two lines of `front.h1` in the language files under `content/`. The family guide, campaign, creator bio, footer and sharing text use the same description. To refresh the link images, run `node scripts/share-cards.mjs` after building at the domain root with Playwright Chromium installed. Check the three JPEGs under `public/assets`, update the version in `shareImage` in `content/index.ts` and rebuild.
 
 **Shared links.** An old `familias.html` link without a language opens in Portuguese. The static export includes compatibility pages for old `.html` links. The browser uses the original language and keeps the section and any extra query parameters. For example, `familias.html?lang=pt-BR#family-heading` opens `pt-br/familias/#family-heading` under the same base path. To test these links, run `npm run build` and `npm run preview`.
 

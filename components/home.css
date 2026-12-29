@@ -1,34 +1,74 @@
-/* The egg waits between the title and its button. */
+/* Keep the action beside the preview without stretching the illustration across the page. */
 #how {
+  --preview-space: clamp(44px, 5cqw, 80px);
   display: grid;
-  justify-items: center;
-  gap: 18px;
-  scroll-margin-top: 0;
+  grid-template-columns: 44% 54%;
+  gap: 24px 2%;
+  padding: var(--preview-space) max(6%, (100% - 1160px) / 2)
+    calc(var(--preview-space) + var(--section-rise));
 }
 .map-intro {
-  padding-inline: 20px;
-  text-align: center;
+  align-self: end;
 }
 .map-intro h2 {
   font-size: var(--type-7);
 }
 .map-intro p {
-  margin-top: 10px;
+  margin-top: 16px;
   font-size: var(--type-4);
-  text-wrap: balance;
+  text-wrap: pretty;
 }
 .egg-cover {
-  width: min(100%, 1040px);
+  grid-area: 1 / 2 / 3;
+  align-self: center;
+  width: 100%;
+  aspect-ratio: 1320 / 720;
   overflow: hidden;
-  aspect-ratio: 1320 / 840;
+  border-radius: 50%;
 }
 .egg-cover img {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
+  object-position: bottom;
 }
 #how .btn {
-  margin-bottom: calc(var(--air) * 0.6);
+  place-self: start;
+  font-size: var(--type-4);
+}
+/* In portrait the hero's wave ends at its buttons. Join the sea below those controls. */
+@container page (max-aspect-ratio: 4/5) or ((max-width: 767px) and (min-height: 540px)) {
+  #how {
+    position: relative;
+    margin-block-start: calc(-0.5 * var(--dock-space, 0px));
+    border-radius: var(--section-arc);
+  }
+}
+@container page (max-width: 780px) or (max-aspect-ratio: 4/5) {
+  #how {
+    --preview-space: 36px;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    text-align: center;
+    padding-inline: 5%;
+    row-gap: 12px;
+  }
+  .map-intro {
+    max-width: 32em;
+  }
+  .map-intro p {
+    margin-top: 10px;
+    line-height: 1.4;
+    text-wrap: balance;
+  }
+  .egg-cover {
+    grid-area: auto;
+    width: min(108%, 590px);
+  }
+  #how .btn {
+    justify-self: center;
+  }
 }
 .parents {
   padding-block: calc(var(--air) + 8px) var(--air);
@@ -88,28 +128,7 @@
     grid-column: 2;
   }
 }
-/* The opening keeps its wave and arrow. The sea starts below them. */
-#how.sea {
-  margin-block-start: 0;
-}
 @container page (max-width: 767px) and (min-height: 540px) {
-  /* The title, the whole island and the bar share one screen. WebKit reports container units
-     before the page zoom, so the height follows the page variables. */
-  #how.sea {
-    gap: 12px;
-    padding-block-start: 28px;
-  }
-  .map-intro p {
-    margin-top: 6px;
-    line-height: 1.35;
-  }
-  .egg-cover {
-    aspect-ratio: 1000 / 840;
-  }
-  .egg-cover img {
-    width: 132%;
-    margin-inline: -16%;
-  }
   #family #parent-teaser > svg {
     display: none;
   }

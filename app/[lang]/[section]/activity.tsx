@@ -1,18 +1,9 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
-import {
-  activityUrl,
-  asset,
-  audioAsset,
-  contactEmail,
-  home,
-  copies,
-  stopUrl,
-  type Locale,
-} from '../../../content'
+import { useEffect, useState } from 'react'
+import { asset, contactEmail, copies, home, type Locale } from '../../../content'
 import { usePageLanguage } from '../../../components/use-page-language'
-import { Logo, branded } from '../../../components/brand'
+import { Logo, branded, spoken } from '../../../components/brand'
 import { Icon } from '../../../components/art'
 import { ParentHub } from '../../../components/parent-hub'
 import { Plans } from '../../../components/plans'
@@ -21,12 +12,10 @@ import { Measurement } from '../../../components/consent'
 import { Launch } from '../../../components/launch'
 import { LearningPath } from '../../../components/learning-path'
 import { Questions } from '../../../components/questions'
-import { launchCopy } from '../../../components/launch-copy'
-import { Share } from '../../../components/share'
 import { Footer } from '../../../components/story'
 import { LanguageMenu } from '../../../components/header-menu'
 import { MusicToggle } from '../../../components/music-toggle'
-import { useSound, type Sound } from '../../../components/sound'
+import { useSound } from '../../../components/sound'
 import { familyCopy } from './family-copy'
 import { FruitBasket } from '../../../components/fruit-basket'
 
@@ -60,65 +49,10 @@ const signs = [
   <Icon key="star" name="star" />,
 ]
 
-const games = [
-  { id: 'jump', word: 'Jump!', icon: 'jump', picture: 'leap.webp' },
-  { id: 'dance', word: 'Dance!', icon: 'music', picture: 'buddies.webp' },
-  { id: 'spin', word: 'Spin!', icon: 'spin', picture: 'wave.webp' },
-] as const
-type Game = (typeof games)[number]
-
-function WordCard({ locale, game, sound }: { locale: Locale; game: Game; sound: Sound }) {
-  const t = familyCopy[locale]
-  const player = useRef<HTMLAudioElement>(null)
-  const [played, setPlayed] = useState(false)
-  const [playing, setPlaying] = useState(false)
-  const [failed, setFailed] = useState(false)
-  useEffect(() => sound.stopWord, [sound.stopWord])
-
-  const listen = async () => {
-    setFailed(false)
-    if (await sound.say(game.id, player.current!)) setPlayed(true)
-    else setFailed(true)
-  }
-  return (
-    <figure className="family-scene" data-game={game.id}>
-      <div className="family-landscape" aria-hidden="true">
-        <img src={asset('set.webp')} width="1586" height="992" fetchPriority="high" alt="" />
-        <img src={asset(game.picture)} width="900" height="900" fetchPriority="high" alt="" />
-        <Icon name={game.icon} />
-      </div>
-      <figcaption>
-        <strong lang="en">{game.word}</strong>
-        {locale !== 'en' && <span>{t[game.id].word}</span>}
-      </figcaption>
-      <button type="button" className="btn" id="listen" onClick={listen} data-playing={playing}>
-        <Icon name="volume" />
-        {played ? (
-          t.replay
-        ) : (
-          <span>
-            {t.listen} “<span lang="en">{game.word}</span>”
-          </span>
-        )}
-      </button>
-      <audio
-        ref={player}
-        src={audioAsset(game.id + '.wav')}
-        preload="none"
-        onPlaying={() => setPlaying(true)}
-        onPause={() => setPlaying(false)}
-        onEnded={() => setPlaying(false)}
-      />
-      {failed && <p role="status">{t.soundError}</p>}
-    </figure>
-  )
-}
-
-function Moments({ locale, game }: { locale: Locale; game: Game }) {
+function Moments({ locale }: { locale: Locale }) {
   const [moment, setMoment] = useState(0)
   const t = familyCopy[locale]
   const [, title, body, next, adult, child] = t.moments[moment]
-  const scene = (line: string) => line.replace('{word}', game.word).replace('{move}', t[game.id].move)
   return (
     <section className="family-learning" aria-labelledby="moments-title">
       <h2 id="moments-title">{t.noticeTitle}</h2>
@@ -141,11 +75,11 @@ function Moments({ locale, game }: { locale: Locale; game: Game }) {
         <div className="family-dialogue">
           <p>
             <strong>{t.adult}</strong>
-            {scene(adult)}
+            {spoken(adult)}
           </p>
           <p>
             <strong>{t.child}</strong>
-            {scene(child)}
+            {spoken(child)}
           </p>
         </div>
         <div className="family-coach">
@@ -156,7 +90,7 @@ function Moments({ locale, game }: { locale: Locale; game: Game }) {
               <Icon name="help" />
               {t.try}
             </strong>
-            {scene(next)}
+            {spoken(next)}
           </p>
         </div>
       </article>
@@ -170,7 +104,6 @@ export function Activity({ initialLocale }: { initialLocale: Locale }) {
   const [origin, setOrigin] = useState('#family')
   const [sample, setSample] = useState<'fruit' | 'cups'>('cups')
   const [fromBasket, setFromBasket] = useState(false)
-  const [game, setGame] = useState<Game>(games[0])
   const t = copies[locale].activity
   const family = familyCopy[locale]
   useEffect(() => {
@@ -208,70 +141,7 @@ export function Activity({ initialLocale }: { initialLocale: Locale }) {
             setFromBasket(true)
           }}
         />
-        <div className="family-activities">
-          <a className="family-lessons" href="#actions">
-            <Icon name="volume" /> {t.actions}
-            <Icon name="down" />
-          </a>
-          <a className="family-lessons" href="#lessons">
-            <Icon name="book" />
-            {copies[locale].lessons} <Icon name="next" />
-          </a>
-        </div>
-        <section className="family-play" id="play-at-home" aria-labelledby="actions">
-          <div className="family-lead">
-            <h2 id="actions">{t.actions}</h2>
-            <p>{family.lead}</p>
-            <a className="family-lessons" href={stopUrl(locale, 'water')}>
-              <Icon name="water" />
-              {copies[locale].playCups}
-              <Icon name="next" />
-            </a>
-          </div>
-          <div className="family-games" role="group" aria-label={family.pick}>
-            {games.map((option) => (
-              <button
-                key={option.id}
-                type="button"
-                lang="en"
-                aria-pressed={game.id === option.id}
-                aria-controls="family-sheet family-moment"
-                onClick={() => setGame(option)}
-              >
-                <Icon name={option.icon} /> {option.word}
-              </button>
-            ))}
-          </div>
-          <div id="family-sheet" className="family-sheet">
-            <WordCard key={game.id} locale={locale} game={game} sound={sound} />
-            <div className="family-instructions">
-              <ol>
-                {family[game.id].steps.map(([headline, text], i) => (
-                  <li key={i}>
-                    <span aria-hidden="true">{i + 1}</span>
-                    <div>
-                      <h2>{headline}</h2>
-                      <p>{text}</p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-              <button type="button" id="print" onClick={() => window.print()}>
-                <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11.5h1" />
-                </svg>
-                {t.print}
-              </button>
-              <Share
-                key={locale}
-                locale={locale}
-                path={activityUrl(locale) + '#play-at-home'}
-                text={launchCopy[locale].shareGame}
-              />
-            </div>
-          </div>
-        </section>
-        <Moments locale={locale} game={game} />
+        <Moments locale={locale} />
         <ParentHub locale={locale} selected={sample} onSelect={setSample} fromBasket={fromBasket} />
         <LearningPath locale={locale} />
         <Plans locale={locale} />
