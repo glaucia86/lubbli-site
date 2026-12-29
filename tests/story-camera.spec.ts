@@ -85,3 +85,24 @@ test('a finger on the cup in the room serves it', async ({ page }) => {
   await touch(-1.72, 0.85, 1.95)
   await expect(story).toHaveAttribute('data-beat', 'choose')
 })
+
+test('a tap while looking for the table leaves the egg alone', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await fakeRoom(page)
+  await page.goto('en/play/#table')
+  await page.locator('#start-ar').click()
+  await expect(page.locator('#place-story')).toBeVisible()
+  const tap = () =>
+    page.evaluate(() => {
+      const { session, frame } = Reflect.get(window, 'room')
+      session.dispatchEvent(
+        Object.assign(new Event('select'), { frame, inputSource: { targetRaySpace: {} } }),
+      )
+    })
+  await tap()
+  await page.locator('#place-story').click()
+  await expect(page.locator('.story')).toHaveAttribute('data-room', 'placed')
+  await expect(page.locator('#story-egg')).toHaveText('Tap the egg')
+  await tap()
+  await expect(page.locator('#story-egg')).toHaveText('Tap again')
+})

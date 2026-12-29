@@ -19,7 +19,10 @@ export function useTableCamera(
   const surface = useRef<Surface | null>(null)
   const mounted = useRef(false)
   const missing = useRef(0)
-  const tap = useEffectEvent(onTap)
+  // While the family looks for a place, the island is hidden and a tap means nothing to it.
+  const tap = useEffectEvent((thing: Thing | undefined) => {
+    if (state === 'placed') onTap(thing)
+  })
   const exit = () => {
     session.current?.end().catch(() => {})
   }
