@@ -132,3 +132,31 @@ test('the link to the drinks finds the nest ready, and changing languages keeps 
   await expect(story.getByRole('status')).toHaveText(storyCopy.es.hint.water)
   await expect(story).toHaveAttribute('data-beat', 'order')
 })
+
+test('a phone that can’t keep up gets the pictures and keeps the turn', async ({
+  page,
+  browserName,
+}) => {
+  test.skip(browserName !== 'chromium', 'Headless WebGL is only guaranteed in Chromium.')
+  // Report five frames per second without slowing the test down.
+  await page.addInitScript(() => {
+    let time = 0
+    window.requestAnimationFrame = (draw) => window.setTimeout(() => draw((time += 200)), 4)
+    window.cancelAnimationFrame = (id) => window.clearTimeout(id)
+  })
+  await page.goto('pt-br/jogar/')
+  const story = page.locator('.story')
+  await page.locator('#story-egg').click()
+  await expect(story).toHaveAttribute('data-mode', 'live', { timeout: 30_000 })
+  await expect(story).toHaveAttribute('data-mode', 'still', { timeout: 30_000 })
+  await expect(story.locator('canvas')).toBeHidden()
+  const picture = story.locator('.story-stage > img')
+  await expect(picture).toHaveAttribute('src', '/assets/story-egg-1.webp')
+  // The egg in the picture answers too, and the story goes on.
+  await picture.click()
+  await expect(picture).toHaveAttribute('src', '/assets/story-egg-2.webp')
+  await page.locator('#story-egg').click()
+  await story.getByRole('button', { name: 'Mimi' }).click()
+  await story.locator('[data-thing=leaf]').click()
+  await expect(story.locator('.story-speech')).toHaveText('A flower, please!')
+})

@@ -452,11 +452,11 @@ export function createStoryView(canvas: HTMLCanvasElement) {
     halt() {
       renderer.setAnimationLoop(null)
     },
-    resize() {
+    resize(sharpness = 2) {
       if (renderer.xr.isPresenting) return
       const { clientWidth: width, clientHeight: height } = canvas
       if (!width || !height) return
-      renderer.setPixelRatio(min(devicePixelRatio || 1, 2, 1680 / width))
+      renderer.setPixelRatio(min(devicePixelRatio || 1, sharpness, 1680 / width))
       renderer.setSize(width, height, false)
       camera.aspect = width / height
       camera.updateProjectionMatrix()

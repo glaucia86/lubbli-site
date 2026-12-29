@@ -93,6 +93,8 @@ export function StoryPlay({
   const elapsed = useRef(0)
   const clock = useRef(0)
   const touched = useRef(false)
+  const slow = useRef(0)
+  const sharp = useRef(2)
   const { beat, taps, laid, missed, tries, name = '', choice } = story
   const speech = spokenLine(story)
   const { say, load, stopWord } = sound
@@ -209,6 +211,20 @@ export function StoryPlay({
       return step
     }
     function tick(now: number) {
+      // A phone that can't keep up gets fewer pixels first, then the pictures, on the same turn.
+      const gap = now - (last ?? now)
+      if (gap < 1000) slow.current = Math.max(0, slow.current + (gap > 48 ? 1 : -1))
+      if (slow.current > 24) {
+        slow.current = 0
+        if (sharp.current > 1) {
+          sharp.current = 1
+          scene?.resize(1)
+        } else if (gap > 160) {
+          scene?.dispose()
+          view.current = undefined
+          return setMode('still')
+        }
+      }
       frame = requestAnimationFrame(tick)
       advanceTo(now)
     }
@@ -216,7 +232,7 @@ export function StoryPlay({
     else if (scene && moving) frame = requestAnimationFrame(tick)
     else draw()
     const sizes = new ResizeObserver(() => {
-      scene?.resize()
+      scene?.resize(sharp.current)
       if (!moving && !inRoom) draw()
     })
     sizes.observe(canvas.current!)
@@ -313,6 +329,7 @@ export function StoryPlay({
             height="840"
             alt={t.scene}
             fetchPriority="high"
+            onPointerUp={tapEgg}
           />
         )}
         <canvas
