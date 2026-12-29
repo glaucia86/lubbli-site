@@ -2,7 +2,8 @@ import { expect, test } from '@playwright/test'
 import { approvedForms, publishedStores } from '../components/launch-config'
 import { familyCopy } from '../app/[lang]/[section]/family-copy'
 import { launchCopy } from '../components/launch-copy'
-import { activityUrl, home, locales } from '../content'
+import { planCopy } from '../components/plan-copy'
+import { activityUrl, copies, home, locales, playUrl } from '../content'
 
 test('a missing or untrusted URL never enables a signup or a fake store badge', () => {
   const base = 'https://example.sibforms.com/serve/' + 'a'.repeat(44)
@@ -309,3 +310,45 @@ test('local launch preview accepts sample input but cannot submit it or load Bre
   await expect(page.locator('form,iframe')).toHaveCount(0)
   expect(unexpected).toEqual([])
 })
+
+test('no translation keeps the old profile limit, the undefined free start or a longer course', () => {
+  const text = JSON.stringify([copies, planCopy, launchCopy, familyCopy])
+  for (const outdated of [
+    /per installation|por instala(ção|ción)/i,
+    /selection of 3D|seleção inicial|selección inicial/i,
+    /both paid plans (include|cover)|dois planos pagos incluem|dos planes de pago incluyen/i,
+    /\b(B1|B2|C1)\b/,
+    /\b(64|160) (lessons|lições|lecciones)|24 (months|meses)/i,
+    /more islands|mais ilhas|más islas/i,
+  ])
+    expect(text).not.toMatch(outdated)
+})
+
+for (const [locale, preview, pilot, free] of [
+  ['en', /browser.*no account.*won’t save/, /supervised.*separate from/, /plan to offer.*free/],
+  [
+    'pt-BR',
+    /navegador.*sem conta.*não salva/,
+    /supervisionado.*separado/,
+    /planejamos oferecer.*de graça/,
+  ],
+  ['es', /navegador.*sin cuenta.*no guarda/, /supervisada.*separada/, /previsto ofrecer.*gratis/],
+] as const) {
+  test(
+    'the preview, the pilot and the free start stay three different things · ' + locale,
+    async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: 'reduce' })
+      await page.goto(home(locale))
+      await expect(page.locator('.map-intro p')).toHaveText(preview)
+      await expect(page.locator('#open-map')).toHaveAttribute('href', playUrl(locale))
+      await page.goto(activityUrl(locale) + '#lessons')
+      await page.locator('#lessons summary').press('Enter')
+      const details = page.locator('#lessons details')
+      await expect(details).toContainText(pilot)
+      await expect(details.locator('a, button, input')).toHaveCount(0)
+      const intro = page.locator('.plans-intro')
+      await expect(intro.locator('p')).toHaveText(free)
+      await expect(intro).not.toContainText(/07|pilot/i)
+    },
+  )
+}

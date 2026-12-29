@@ -16,7 +16,6 @@ import {
 import { Icon } from './art'
 import { branded } from './brand'
 import { Measurement } from './consent'
-import { Demo } from './demo'
 import { Header } from './header'
 import { Hero } from './hero'
 import { Launch } from './launch'
@@ -26,8 +25,6 @@ import { Questions } from './questions'
 import { useSound } from './sound'
 import { Footer } from './story'
 import { usePageLanguage } from './use-page-language'
-import { useARSupport, WebAR } from './web-ar'
-import { WorldMap } from './world-map'
 import './home.css'
 
 const skills = ['volume', 'heart', 'jump'] as const
@@ -62,14 +59,16 @@ function Parents({ t, locale }: { t: Copy; locale: Locale }) {
 
 export function Home({ initialLocale }: { initialLocale: Locale }) {
   const { locale, change } = usePageLanguage(initialLocale, 'home')
-  const [demo, setDemo] = useState(false)
-  const [ar, setAR] = useState(false)
-  const support = useARSupport()
   const sound = useSound()
-  const { rest } = sound
   const t = copies[locale]
-  const busy = demo || ar
-  useEffect(() => rest(busy), [rest, busy])
+  // Below the opening, the pictures let the first screen finish loading.
+  const [pictured, setPictured] = useState(false)
+  useEffect(() => {
+    const show = () => setPictured(true)
+    if (document.readyState === 'complete') show()
+    else window.addEventListener('load', show, { once: true })
+    return () => window.removeEventListener('load', show)
+  }, [])
   useEffect(() => {
     // Games and the course moved to their own pages. Saved links still find them.
     function follow() {
@@ -90,16 +89,20 @@ export function Home({ initialLocale }: { initialLocale: Locale }) {
     <>
       <Header t={t} locale={locale} change={change} sound={sound} />
       <main>
-        <Hero locale={locale} t={t} sound={sound} blocked={busy} />
+        <Hero locale={locale} t={t} sound={sound} />
         <section id="how" className="sea" aria-labelledby="map-heading" data-measure="play_click">
           <div className="map-intro">
             <h2 id="map-heading">{t.front.map}</h2>
             <p>{t.front.mapText}</p>
           </div>
-          <WorldMap locale={locale} stars={[]} next={0} at={0} active={!busy} />
+          <a className="egg-cover" href={playUrl(locale)} tabIndex={-1} aria-hidden="true">
+            {pictured && (
+              <img src={asset('story-egg-0.webp')} width="1320" height="840" loading="lazy" alt="" />
+            )}
+          </a>
           <a className="btn" id="open-map" href={playUrl(locale)}>
-            <Icon name="map" />
-            {t.world.open}
+            <Icon name="play" />
+            {t.front.egg}
           </a>
         </section>
         <section id="demo">
@@ -107,16 +110,15 @@ export function Home({ initialLocale }: { initialLocale: Locale }) {
             <figure className="ar-illustration">
               <div className="projector">
                 <div className="projector-screen">
-                  <div>
-                    <img width="1600" height="800" loading="lazy" src={asset('table.webp')} alt="" />
+                  {pictured && (
                     <img
-                      width="1728"
-                      height="808"
+                      width="1320"
+                      height="840"
                       loading="lazy"
-                      src={asset('table-pair.webp')}
-                      alt={t.arAlt}
+                      src={asset('story-table.webp')}
+                      alt={t.front.tableAlt}
                     />
-                  </div>
+                  )}
                 </div>
               </div>
               <figcaption>{t.arCaption}</figcaption>
@@ -128,14 +130,28 @@ export function Home({ initialLocale }: { initialLocale: Locale }) {
               </span>
               <h2>{t.arHeading}</h2>
               <p>{t.arStory}</p>
-              <WebAR
-                support={support}
-                t={t}
-                locale={locale}
-                sound={sound}
-                openDemo={() => setDemo(true)}
-                onActive={setAR}
-              />
+              <div id="webar">
+                <a
+                  className="btn"
+                  id="open-table"
+                  data-measure="ar_click"
+                  href={playUrl(locale) + '#table'}
+                >
+                  <Icon name="table" />
+                  {t.front.table}
+                </a>
+                <div className="ar-phone">
+                  <img
+                    src={asset('qr-' + locale.toLowerCase() + '.svg')}
+                    width="132"
+                    height="132"
+                    alt="QR Code"
+                    loading="lazy"
+                  />
+                  <p>{t.arPhone}</p>
+                </div>
+                <p className="table-tip">{t.front.notice}</p>
+              </div>
             </div>
           </div>
         </section>
@@ -151,16 +167,8 @@ export function Home({ initialLocale }: { initialLocale: Locale }) {
         </p>
       </main>
       <Footer locale={locale} />
-      <MobileDock locale={locale} hidden={busy} />
+      <MobileDock locale={locale} />
       <Measurement locale={locale} />
-      <Demo
-        t={t}
-        sound={sound}
-        open={demo}
-        mode="stage"
-        onClose={() => setDemo(false)}
-        locale={locale}
-      />
     </>
   )
 }

@@ -164,7 +164,7 @@ test('phone controls stay readable when browser bars or the reported pointer cha
   await page.locator('.mobile-dock [href="#how"]').click()
   await expect(page.locator('.mobile-dock [href="#how"]')).toHaveAttribute('aria-current', 'location')
   const title = (await page.locator('.map-intro').boundingBox())!
-  const map = (await page.locator('#how .world-map').boundingBox())!
+  const map = (await page.locator('#how .egg-cover').boundingBox())!
   expect(map.y).toBeGreaterThanOrEqual(title.y + title.height - 1)
 })
 
@@ -201,7 +201,7 @@ test('tablets keep the AR link, navigation and the playable preview when rotated
   }
   await page.locator('.mobile-dock [href="#how"]').tap()
   await expect(page.locator('.mobile-dock [href="#how"]')).toHaveAttribute('aria-current', 'location')
-  await expect(page.locator('#how .world-stop')).toHaveCount(6)
+  await expect(page.locator('#open-map')).toBeVisible()
   await page.locator('.mobile-dock [href="#top"]').tap()
   await page.locator('#play-map').tap()
   await expect(page).toHaveURL('pt-br/jogar/')

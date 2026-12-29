@@ -15,6 +15,7 @@ const crossBrowser = [
   'plans',
   'family-guide',
   'world',
+  'story',
 ].map((file) => `**/${file}.spec.ts`)
 
 export default defineConfig({

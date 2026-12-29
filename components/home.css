@@ -1,4 +1,4 @@
-/* The live map keeps the frame of the game, between its title and its button. */
+/* The egg waits between the title and its button. */
 #how {
   display: grid;
   justify-items: center;
@@ -15,11 +15,17 @@
 .map-intro p {
   margin-top: 10px;
   font-size: var(--type-4);
+  text-wrap: balance;
 }
-#how .world-map {
-  flex: none;
-  width: min(100%, 1180px);
-  height: min(1180px / 1.72, 100cqw / 1.72);
+.egg-cover {
+  width: min(100%, 1040px);
+  overflow: hidden;
+  aspect-ratio: 1320 / 840;
+}
+.egg-cover img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 #how .btn {
   margin-bottom: calc(var(--air) * 0.6);
@@ -64,11 +70,6 @@
 .creator-line .forward {
   margin: 0;
 }
-@container page (max-aspect-ratio: 1/1) {
-  #how .world-map {
-    height: min(100cqw / 0.55, 96cqh);
-  }
-}
 @container page (max-width: 780px) {
   .parents ul {
     grid-template-columns: 1fr;
@@ -102,8 +103,12 @@
     margin-top: 6px;
     line-height: 1.35;
   }
-  #how .world-map {
-    height: min(100 * var(--page-vw) / 0.55, max(0.65 * var(--page-height), 420px));
+  .egg-cover {
+    aspect-ratio: 1000 / 840;
+  }
+  .egg-cover img {
+    width: 132%;
+    margin-inline: -16%;
   }
   #family #parent-teaser > svg {
     display: none;

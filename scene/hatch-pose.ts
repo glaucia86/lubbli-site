@@ -7,7 +7,7 @@ export const hatchTime = [4200, 900, 1100, 2900] as const
 const clamp = (n: number) => min(1, max(0, n))
 const smooth = (n: number) => n * n * (3 - 2 * n)
 export const ramp = (x: number, a: number, b: number) => smooth(clamp((x - a) / (b - a)))
-export const hump = (x: number, a: number, b: number) => sin(PI * clamp((x - a) / (b - a)))
+export const hump = (x: number, a: number, b: number) => (b > a ? sin(PI * clamp((x - a) / (b - a))) : 0)
 
 // The whole choreography comes from the stage and the time since its tap, so a pause
 // holds one pose and a still picture can show the end of any stage.
