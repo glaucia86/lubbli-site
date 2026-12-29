@@ -121,6 +121,7 @@ export function createView(canvas: HTMLCanvasElement, mode: Setting = 'stage') {
     renderer,
     scene,
     resize,
+    ready: () => renderer.compileAsync(scene, camera),
     setClock(read: () => number) {
       clock = read
     },

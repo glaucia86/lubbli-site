@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { chapters } from '../components/lessons'
-import { copies } from '../content'
+import { activityUrl, copies, stopUrl } from '../content'
 
 test('the proposed cycle spans twelve adventures and separates the pilot from the full party', async ({
   page,
@@ -8,8 +8,7 @@ test('the proposed cycle spans twelve adventures and separates the pilot from th
 }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   if (isMobile) await page.setViewportSize({ width: 320, height: 670 })
-  await page.goto('pt-br/#lessons')
-  await expect(page.locator('#motion')).toHaveAttribute('aria-label', copies['pt-BR'].resumeScene)
+  await page.goto('pt-br/familias/#lessons')
   const path = page.locator('#lessons')
   const catalog = path.locator('.lesson-toggle')
   await expect(catalog).toHaveAttribute('aria-expanded', 'true')
@@ -52,8 +51,7 @@ test('the proposed cycle spans twelve adventures and separates the pilot from th
   await parts.nth(1).click()
   await picker.first().click()
   await path.locator('#island-lesson a').press('Enter')
-  await expect(page).toHaveURL('pt-br/familias/#family-heading')
-  await expect(page.locator('#family-heading')).toBeInViewport()
+  await expect(page).toHaveURL('pt-br/jogar/')
   await expect(page.locator('.fruit-game')).toHaveAttribute('data-stage', 'listen')
 })
 
@@ -88,9 +86,9 @@ test('the eleven introductions cover 22 distinct targets before the party review
 })
 
 for (const [url, locale, inside, above] of [
-  ['en/#lessons', 'en', 'inside the box', 'on the lid'],
-  ['pt-br/#lessons', 'pt-BR', 'dentro da caixa', 'em cima da tampa'],
-  ['es/#lessons', 'es', 'dentro de la caja', 'sobre la tapa'],
+  ['en/families/#lessons', 'en', 'inside the box', 'on the lid'],
+  ['pt-br/familias/#lessons', 'pt-BR', 'dentro da caixa', 'em cima da tampa'],
+  ['es/familias/#lessons', 'es', 'dentro de la caja', 'sobre la tapa'],
 ] as const) {
   test(
     'the hiding place keeps the leaf in place without sensors · ' + locale,
@@ -116,9 +114,14 @@ for (const [url, locale, inside, above] of [
         }
       })
       await page.goto(url)
-      await expect(page.locator('#motion')).toHaveAttribute('aria-label', copies[locale].resumeScene)
       const activity = page.locator('#hiding-place')
       await expect(activity).toHaveCount(0)
+      // The course opens once the page has read its address. A hidden button can't take the key.
+      await expect(page.locator('.lesson-sample')).toBeVisible()
+      // Let the page draw once. No one presses Enter before the first frame.
+      await page.evaluate(
+        () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))),
+      )
       await page.locator('.lesson-sample').press('Enter')
       await expect(page.locator('.lesson-picker button').nth(1)).toHaveAttribute('aria-pressed', 'true')
       await expect(page.locator('.lesson-picker button').nth(1)).toBeFocused()
@@ -150,6 +153,80 @@ for (const [url, locale, inside, above] of [
       await page.locator('.lesson-picker button').last().press('Enter')
       await expect(activity).toHaveCount(0)
       await expect(page.locator('.lesson-review')).toBeVisible()
+    },
+  )
+}
+
+for (const [locale, title, scope, visits, steps, planned, luck, party, next, pilot] of [
+  [
+    'en',
+    'Lubbli’s first island',
+    /creating 12 adventures in four chapters.*22 words and expressions/,
+    /several lessons.*several visits/,
+    [/Water, please!.*water or juice/, /switch roles.*Juice!/, /party.*serve/],
+    'Planned',
+    /first two steps.*preview.*Juice, please!.*luck/,
+    /already met on the island.*guest/,
+    /in 3D.*camera.*optional.*story.*being planned/,
+    /free, supervised test.*separate from.*preview.*free plan.*01, 02, 03 and 07.*12.*Signups aren’t open/,
+  ],
+  [
+    'pt-BR',
+    'A primeira ilha do Lubbli',
+    /preparando 12 aventuras em quatro capítulos.*22 palavras e expressões/,
+    /várias lições.*várias visitas/,
+    [/Water, please!.*água e suco/, /trocam de papel.*Juice!/, /festa.*servir/],
+    'Planejado',
+    /dois primeiros passos.*prévia.*Juice, please!.*sorte/,
+    /já encontrou na ilha.*convidado/,
+    /em 3D.*câmera opcional.*história.*em planejamento/,
+    /teste gratuito e supervisionado.*separado.*prévia.*plano gratuito.*01, 02, 03 e 07.*12.*Não há inscrições abertas/,
+  ],
+  [
+    'es',
+    'La primera isla de Lubbli',
+    /preparando 12 aventuras en cuatro capítulos.*22 palabras y expresiones/,
+    /varias lecciones.*varias visitas/,
+    [/Water, please!.*agua y zumo/, /cambian de papel.*Juice!/, /fiesta.*servir/],
+    'Previsto',
+    /dos primeros pasos.*vista previa.*Juice, please!.*suerte/,
+    /ya encontró en la isla.*invitado/,
+    /en 3D.*cámara opcional.*historia.*en planificación/,
+    /prueba gratuita y supervisada.*separada.*vista previa.*plan gratuito.*01, 02, 03 y 07.*12.*No hay inscripciones abiertas/,
+  ],
+] as const) {
+  test(
+    'a parent can follow the water request from pointing to serving a guest · ' + locale,
+    async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: 'reduce' })
+      await page.goto(activityUrl(locale))
+      const path = page.locator('#lessons')
+      await expect(path.getByRole('heading', { level: 2 })).toHaveAccessibleName(title)
+      await expect(path.locator('h2 + p')).toHaveText(scope)
+      await expect(path.locator('h2 + p')).toHaveText(visits)
+      // The example is there before anyone opens the 12 adventures.
+      await expect(path.locator('.lesson-toggle')).toHaveAttribute('aria-expanded', 'false')
+      const example = path.locator('.lesson-example')
+      const items = example.locator('li')
+      await expect(items).toHaveText([...steps])
+      await expect(items.locator('.lesson-planned')).toHaveText([planned])
+      await expect(items.last().locator('.lesson-planned')).toBeVisible()
+      await expect(example.locator('ol + p')).toHaveText(luck)
+      await expect(example.locator('[lang=en]').first()).toHaveText('“Water, please!”')
+      const play = example.getByRole('link')
+      await expect(play).toHaveAttribute('href', stopUrl(locale, 'water'))
+
+      await path.locator('.lesson-toggle').press('Enter')
+      await path.locator('.chapter-picker button').last().press('Enter')
+      await path.locator('.lesson-picker button').last().press('Enter')
+      await expect(path.locator('article p')).toHaveText(party)
+      await expect(path.locator('.island-next')).toHaveText(next)
+      await path.locator('summary').press('Enter')
+      await expect(path.locator('details p')).toHaveText(pilot)
+      await expect(path).not.toContainText(/Village|Vila|Aldea|\b(64|160)\b/)
+      await expect(path.locator('form, input')).toHaveCount(0)
+      await play.press('Enter')
+      await expect(page.locator('.story')).toHaveAttribute('data-beat', 'order')
     },
   )
 }

@@ -22,6 +22,8 @@ export function pageMetadata(locale: Locale, page: 'home' | Section = 'home'): M
     title,
     description,
     referrer: 'no-referrer',
+    // Ads lead to this page. Search results lead to the home page.
+    ...(page === 'campaign' && { robots: { index: false, follow: true } }),
     alternates,
     openGraph: {
       type: 'website',
@@ -80,6 +82,7 @@ export function Document({
         {/* Paint the opening in one piece. Its buttons sit below the scene and would push it up. */}
         <link rel="expect" href="#top" blocking="render" />
         <link rel="icon" href={asset('lubbli.svg')} type="image/svg+xml" />
+        <link rel="apple-touch-icon" href={asset('icon-180.png')} />
         <link rel="stylesheet" href={asset('fonts.css')} />
       </head>
       <body>{children}</body>

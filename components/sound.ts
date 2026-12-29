@@ -22,8 +22,16 @@ type Drink = 'water' | 'juice'
 export type PicnicLine = 'apple-please' | 'banana-please' | 'which-fruit' | 'fruit-thanks'
 // The hatching clip carries both the shell and “Hello!”, so one tap starts them together.
 export type EggSound = 'egg-crack' | 'egg-peek' | 'egg-hatch'
-type Line =
-  Word | PicnicLine | EggSound | `${Drink}-please` | `${Drink}-thanks` | `ask-${Drink}` | 'which-drink'
+type NestLine = `${'leaf' | 'flower'}-${'please' | 'thanks'}`
+export type Line =
+  | Word
+  | PicnicLine
+  | EggSound
+  | NestLine
+  | `${Drink}-please`
+  | `${Drink}-thanks`
+  | `ask-${Drink}`
+  | 'which-drink'
 type Clip = Track | Line | 'sprout'
 function clip(key: Clip) {
   const source =

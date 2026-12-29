@@ -13,6 +13,7 @@ import {
 } from '../content'
 import cancel from '../content/cancel.json'
 import { Icon } from './art'
+import { branded } from './brand'
 import { launchForms, stores } from './launch-config'
 import { launchCopy } from './launch-copy'
 import { Share } from './share'
@@ -165,9 +166,26 @@ function Country({ language }: { language: Locale }) {
 }
 
 // Both preview modes omit the form itself so Enter cannot submit an address.
-function LaunchSignup({ language, action }: { language: Locale; action?: string }) {
+export function LaunchSignup({
+  language,
+  action,
+  short = false,
+}: {
+  language: Locale
+  action?: string
+  short?: boolean
+}) {
   const t = launchCopy[language]
   const [status, setStatus] = useState<'ready' | 'sending' | 'sent' | 'failed'>('ready')
+
+  const fieldset = useRef<HTMLFieldSetElement>(null)
+  // Suggest the device in the parent's hands. Either choice stays one tap away.
+  useEffect(() => {
+    if (!short) return
+    const apple = /iPhone|iPad|Macintosh/.test(navigator.userAgent)
+    const choice = fieldset.current?.querySelector<HTMLInputElement>(`input[value="${apple ? 2 : 1}"]`)
+    if (choice) choice.checked = true
+  }, [short])
 
   async function submit(event: React.SubmitEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -185,6 +203,7 @@ function LaunchSignup({ language, action }: { language: Locale; action?: string 
       })
       const accepted = response.ok && (await response.json())?.success === true
       setStatus(accepted ? 'sent' : 'failed')
+      if (accepted) window.dispatchEvent(new Event('lubbli:signup'))
     } catch {
       setStatus('failed')
     }
@@ -210,9 +229,9 @@ function LaunchSignup({ language, action }: { language: Locale; action?: string 
           aria-describedby="launch-help"
         />
       </label>
-      <Country language={language} />
+      {!short && <Country language={language} />}
       <p id="launch-help">{t.help}</p>
-      <fieldset>
+      <fieldset ref={fieldset}>
         <legend>{t.platform}</legend>
         {(['android', 'iphone'] as const).map((device) => (
           <label key={device}>
@@ -227,7 +246,9 @@ function LaunchSignup({ language, action }: { language: Locale; action?: string 
           </label>
         ))}
       </fieldset>
-      <p id="launch-retention">{t.retention}</p>
+      <p id="launch-retention">
+        {short ? <a href={privacyUrl(language) + '#email'}>{t.privacy}</a> : t.retention}
+      </p>
       <label className="draft-consent">
         <input type="checkbox" name="OPT_IN" value="1" required aria-describedby="launch-retention" />
         {t.consent}
@@ -392,6 +413,7 @@ function Alerts({ locale, preview }: { locale: Locale; preview: boolean }) {
 export function Launch({ locale, forFamily = false }: { locale: Locale; forFamily?: boolean }) {
   const t = launchCopy[locale]
   const [preview, setPreview] = useState(false)
+  const signup = !stores.android && !!launchForms
   useEffect(() => {
     if (['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)) {
       setPreview(new URLSearchParams(location.search).get('preview') === 'brevo')
@@ -415,9 +437,17 @@ export function Launch({ locale, forFamily = false }: { locale: Locale; forFamil
           <div className="release-next">
             <div className="release-email">
               <h3>{t.mailHeading}</h3>
-              <p>{launchForms ? t.invitation : t.mailStatus}</p>
+              <p>{branded(launchForms ? t.introMail : t.mailStatus)}</p>
               {!stores.android && !launchForms && <p>{t.keepIntro}</p>}
             </div>
+            {signup && launchForms && (
+              <LaunchSignup
+                key={'signup-' + locale}
+                short
+                language={locale}
+                action={process.env.NEXT_PUBLIC_BREVO_REVIEW === '1' ? undefined : launchForms[locale]}
+              />
+            )}
             {(stores.android || !launchForms) && (
               <a
                 className="btn release-action"
@@ -433,21 +463,21 @@ export function Launch({ locale, forFamily = false }: { locale: Locale; forFamil
               path={home(locale)}
               text={stores.android || stores.iphone ? t.shareLive : t.shareText}
             />
-            <a
-              className={!stores.android && launchForms ? 'btn release-action' : 'release-info'}
-              id="join"
-              href={activityUrl(locale) + '#launch'}
-            >
-              {launchForms ? t.notify : t.details} <span aria-hidden="true">→</span>
-            </a>
-            {(stores.android || launchForms) && (
+            {!signup && (
+              <>
+                <a className="release-info" id="join" href={activityUrl(locale) + '#launch'}>
+                  {launchForms ? t.notify : t.details} <span aria-hidden="true">→</span>
+                </a>
+                <a href="#site-privacy" className="privacy-btn">
+                  {copies[locale].privacyLink}
+                </a>
+              </>
+            )}
+            {stores.android && (
               <a className="release-info" href={activityUrl(locale) + '#play-at-home'}>
                 {t.keep}
               </a>
             )}
-            <a href="#site-privacy" className="privacy-btn">
-              {copies[locale].privacyLink}
-            </a>
           </div>
         )}
         {(forFamily || preview) && <Alerts key={locale} locale={locale} preview={preview} />}

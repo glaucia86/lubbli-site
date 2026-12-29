@@ -40,5 +40,5 @@ export function useGameDialog(onClose: () => void) {
       }
     }
   }, [])
-  return { dialog, opener, exit }
+  return { dialog, exit }
 }

@@ -32,7 +32,8 @@ export function makeCast(
 
   function pose(state: Motion, ms: number, still = false, yaw = 0) {
     const { actor, pose, reduced } = state
-    if (pose === 'hello' || pose === 'listen' || (pose === 'jump' && actor === 'teacher')) arrived = false
+    if (pose === 'hello' || pose === 'listen' || (pose === 'jump' && actor === 'teacher'))
+      arrived = false
     const babyMoves = actor !== 'teacher'
     const jumping = babyMoves && pose === 'jump'
     if ((jumping || pose === 'cheer') && crossing) arrived = true

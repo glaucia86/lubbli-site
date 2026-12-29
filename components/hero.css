@@ -96,29 +96,6 @@
 }
 
 /* Signups are open: the status becomes the invitation, in the same place. */
-.hero .hero-notify {
-  flex-direction: column;
-  justify-content: center;
-  width: min(100%, 340px);
-  min-height: 48px;
-  margin: 0;
-  padding: 4px 14px;
-  border-radius: 99px;
-  background: var(--yellow);
-  font-size: 17px;
-  font-weight: 850;
-  line-height: 1.15;
-  text-align: center;
-  text-decoration: none;
-}
-.hero-notify small {
-  font-size: 14px;
-  font-weight: 750;
-}
-.hero .hero-notify:hover {
-  color: var(--ink);
-  background: #ffdd77;
-}
 
 /* The room, the 3D pair and the tap area share one 2:1 frame, so they scale as one picture. */
 .hero-scene {
@@ -343,9 +320,6 @@
     width: calc(100% + 2 * var(--side) - 14px);
     margin: -9px calc(7px - var(--side)) 0;
     font-size: clamp(14px, 3.55 * var(--page-vw), 17px);
-  }
-  .hero .hero-notify {
-    width: min(100%, 440px);
   }
   .hero .wave,
   .more {

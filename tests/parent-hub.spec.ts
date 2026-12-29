@@ -45,9 +45,9 @@ test('families can explore a fictional week, switch languages and return to the 
   ])
 
   for (const [lang, sample, game, idea, back] of [
-    ['en', 'Fictional examples', 'fruit basket', 'Draw both fruits', '/en/#family'],
-    ['es', 'datos ficticios', 'cesta de frutas', 'Dibujen las dos frutas', '/es/#family'],
-    ['pt-BR', 'dados fictícios', 'cesta de frutas', 'Desenhem as duas frutas', '/pt-br/#family'],
+    ['en', 'Fictional examples', 'fruit basket', 'Draw both fruits', '/en/play/#water'],
+    ['es', 'datos ficticios', 'cesta de frutas', 'Dibujen las dos frutas', '/es/jugar/#water'],
+    ['pt-BR', 'dados fictícios', 'cesta de frutas', 'Desenhem as duas frutas', '/pt-br/jogar/#water'],
   ] as const) {
     await page.locator('#family-lang').click()
     await page.locator(`#languages button[lang="${lang}"]`).click()
@@ -65,6 +65,6 @@ test('families can explore a fictional week, switch languages and return to the 
   await expect(hub).toBeHidden()
   await page.emulateMedia({ media: 'screen' })
   await hub.getByRole('link').click()
-  await expect(page).toHaveURL('pt-br/#family')
-  await expect(page.locator('#family')).toBeInViewport()
+  await expect(page).toHaveURL('pt-br/jogar/')
+  await expect(page.locator('.story')).toHaveAttribute('data-beat', 'order')
 })

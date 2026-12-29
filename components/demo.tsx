@@ -6,7 +6,6 @@ import { useGameDialog } from './game-dialog'
 import { backArrow, PlayButtons, Star } from './play-controls'
 import { playCopy } from './play-copy'
 import type { Sound } from './sound'
-import type { Support } from './web-ar'
 
 type DemoProps = {
   t: Copy
@@ -14,8 +13,6 @@ type DemoProps = {
   mode: Mode
   sound: Sound
   open: boolean
-  support: Support
-  openCamera: (from: HTMLElement | null) => Promise<boolean>
   onClose: () => void
   onStep?: (step: Step) => void
   map?: { label: string; earned: boolean }
@@ -25,20 +22,9 @@ export function Demo(props: DemoProps) {
   return props.open ? <AdventureDialog key={props.mode} {...props} /> : null
 }
 
-function AdventureDialog({
-  t,
-  locale,
-  mode,
-  sound,
-  support,
-  openCamera,
-  onClose,
-  onStep,
-  map,
-}: DemoProps) {
-  const { dialog, opener, exit } = useGameDialog(onClose)
+function AdventureDialog({ t, locale, mode, sound, onClose, onStep, map }: DemoProps) {
+  const { dialog, exit } = useGameDialog(onClose)
   const canvas = useRef<HTMLCanvasElement>(null)
-  const [denied, setDenied] = useState(false)
   const [fallback, setFallback] = useState(true)
   const game = useAdventure(sound)
   const { step, word, panel, setPanel, player } = game
@@ -95,17 +81,6 @@ function AdventureDialog({
     }
   }, [mode, player, setPanel])
 
-  // The camera has to open from this tap, with the page behind the dialog available to WebXR.
-  // A refusal brings the same game back. A session replaces it.
-  async function camera() {
-    dialog.current!.close()
-    const from = opener.current instanceof HTMLElement ? opener.current : null
-    if ((await openCamera(from)) || !dialog.current) return
-    setDenied(true)
-    dialog.current.showModal()
-    dialog.current.querySelector<HTMLElement>('#open-camera')?.focus({ preventScroll: true })
-  }
-
   const finish = step === 'finish' || step === 'again'
   const prompt =
     panel === 'rest'
@@ -123,11 +98,7 @@ function AdventureDialog({
               : step === 'cross'
                 ? copy.cross
                 : finish
-                  ? denied
-                    ? t.arError
-                    : support === 'webxr' || support === 'quick-look'
-                      ? copy.toTable
-                      : copy.toy
+                  ? copy.toy
                   : step === 'cheer'
                     ? copy.cheer
                     : copy.watch
@@ -202,8 +173,6 @@ function AdventureDialog({
             t={t}
             mode={mode}
             locale={locale}
-            support={support}
-            openCamera={camera}
             map={map && { ...map, leave: exit }}
           />
         </div>

@@ -1,0 +1,77 @@
+/* A bar, not a dialog. The page stays usable and both answers weigh the same. */
+.consent {
+  position: fixed;
+  z-index: 4;
+  inset: auto 0 calc(var(--dock-space, 0px) + 12px);
+  display: flex;
+  align-items: center;
+  gap: 12px 24px;
+  width: min(100% - 24px, 760px);
+  margin-inline: auto;
+  padding: 14px 18px;
+  color: var(--ink);
+  background: var(--paper);
+  border-radius: var(--corner-m);
+  box-shadow: var(--depth-3);
+  font-size: var(--type-2);
+  line-height: 1.4;
+}
+.consent p {
+  flex: 1;
+  text-wrap: pretty;
+}
+.consent a {
+  display: inline-block;
+  padding-block: 4px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.consent div,
+.consent-settings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.consent button,
+.consent-settings button {
+  min-width: 108px;
+  min-height: 46px;
+  padding: 8px 18px;
+  color: var(--purple);
+  background: var(--paper);
+  border: 2px solid var(--purple);
+  border-radius: var(--corner-full);
+  font: 600 var(--type-3) / 1.1 Fredoka;
+}
+.consent button:hover,
+.consent-settings button:hover {
+  background: var(--lilac);
+}
+.consent-settings {
+  align-items: center;
+  margin-top: 16px;
+}
+.consent-settings p {
+  width: 100%;
+  margin: 0;
+}
+.consent-settings button[aria-pressed='true'] {
+  color: white;
+  background: var(--purple);
+}
+@container page (max-width: 640px) {
+  .consent {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 14px;
+    font-size: 15px;
+  }
+  .consent button {
+    flex: 1;
+  }
+}
+@media print {
+  .consent {
+    display: none;
+  }
+}

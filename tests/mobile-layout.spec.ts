@@ -15,7 +15,7 @@ async function checkOpening(page: Page, width: number, height: number) {
     expect(box.height).toBeGreaterThanOrEqual(44)
     await expect(link).toBeInViewport({ ratio: 0.99 })
   }
-  for (const button of ['#play-puddle', '#see-ar', '.hero-status, .hero-stores'].map((s) =>
+  for (const button of ['#play-map', '#see-ar', '.hero-status, .hero-stores'].map((s) =>
     page.locator(s),
   )) {
     await expect(button).toBeInViewport({ ratio: 0.99 })
@@ -50,7 +50,7 @@ test('the opening wave keeps a centered, usable link to the app preview', async 
     const box = (await arrow.boundingBox())!
     expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(44)
     expect(Math.abs(box.x + box.width / 2 - width / 2)).toBeLessThanOrEqual(1)
-    const target = (await page.locator('#play-puddle').boundingBox())!
+    const target = (await page.locator('#play-map').boundingBox())!
     if (width < height) expect(box.y + box.height).toBeLessThan(target.y)
     await arrow.click({ trial: true })
   }
@@ -71,9 +71,7 @@ test('curved section edges stay clear of content on phones, tablets and desktop'
   ]) {
     await page.setViewportSize({ width, height })
     const geometry = await page.evaluate(() => {
-      const tips = document.querySelector('.picnic-tips')!
-      tips.scrollIntoView({ block: 'start', behavior: 'instant' })
-      const bands = Array.from(document.querySelectorAll('.sea, #demo, #family, #about, .horizon'))
+      const bands = Array.from(document.querySelectorAll('.sea, #demo, #family, .horizon'))
       const edges = Array.from(document.querySelectorAll('.sea, #family')).map((band) => {
         const edge = getComputedStyle(band, '::after')
         const content = band.lastElementChild!
@@ -92,14 +90,11 @@ test('curved section edges stay clear of content on phones, tablets and desktop'
           return parseFloat(style.borderTopLeftRadius) > 0 && parseFloat(style.borderTopRightRadius) > 0
         }).length,
         edges,
-        gameBottom: document.querySelector('.picnic')!.getBoundingClientRect().bottom,
-        tipsTop: tips.getBoundingClientRect().top,
         overflow: document.documentElement.scrollWidth - innerWidth,
       }
     })
-    expect(geometry.curved).toBe(5)
+    expect(geometry.curved).toBe(4)
     expect(geometry.edges).toEqual([true, true])
-    expect(geometry.gameBottom).toBeLessThanOrEqual(geometry.tipsTop)
     expect(geometry.overflow).toBeLessThanOrEqual(1)
   }
 })
@@ -137,7 +132,7 @@ test('the opening keeps its place before the bottom bar arrives', async ({ page,
   // The bar is the last element in the HTML, so a slow connection paints the opening without it.
   const positions = await page.evaluate(() => {
     const top = () =>
-      ['.hero-table', '#play-puddle', '.more'].map((selector) =>
+      ['.hero-table', '#play-map', '.more'].map((selector) =>
         Math.round(document.querySelector(selector)!.getBoundingClientRect().top),
       )
     const after = top()
@@ -164,13 +159,13 @@ test('phone controls stay readable when browser bars or the reported pointer cha
     [980, 1600],
   ]) {
     await checkOpening(page, w, h)
-    expect((await page.locator('#play-puddle').boundingBox())!.width).toBeGreaterThan(0.8 * w)
+    expect((await page.locator('#play-map').boundingBox())!.width).toBeGreaterThan(0.8 * w)
   }
   await page.locator('.mobile-dock [href="#how"]').click()
   await expect(page.locator('.mobile-dock [href="#how"]')).toHaveAttribute('aria-current', 'location')
-  const title = (await page.locator('.tour-title').boundingBox())!
-  const phone = (await page.locator('.handset').boundingBox())!
-  expect(phone.y).toBeGreaterThanOrEqual(title.y + title.height - 1)
+  const title = (await page.locator('.map-intro').boundingBox())!
+  const map = (await page.locator('#how .egg-cover').boundingBox())!
+  expect(map.y).toBeGreaterThanOrEqual(title.y + title.height - 1)
 })
 
 test('tablets keep the AR link, navigation and the playable preview when rotated', async ({
@@ -205,15 +200,9 @@ test('tablets keep the AR link, navigation and the playable preview when rotated
     else expect(stage.y).toBeGreaterThanOrEqual(title.y + title.height - 1)
   }
   await page.locator('.mobile-dock [href="#how"]').tap()
-  const phone = page.locator('#sample-screen')
   await expect(page.locator('.mobile-dock [href="#how"]')).toHaveAttribute('aria-current', 'location')
-  const egg = (await phone.locator('.nest strong').boundingBox())!
-  expect(egg.y + egg.height).toBeLessThanOrEqual((await page.locator('.mobile-dock').boundingBox())!.y)
-  for (let i = 0; i < 3; i++) await phone.locator('.nest').tap()
-  await phone.getByRole('button', { name: 'Mimi' }).tap()
-  await expect(phone.locator('.tutor')).toContainText('Jump!')
+  await expect(page.locator('#open-map')).toBeVisible()
   await page.locator('.mobile-dock [href="#top"]').tap()
-  await page.locator('#play-puddle').tap()
-  await expect(page.locator('.play-dialog')).toBeVisible()
-  await expect(page.locator('.mobile-dock')).toBeHidden()
+  await page.locator('#play-map').tap()
+  await expect(page).toHaveURL('pt-br/jogar/')
 })

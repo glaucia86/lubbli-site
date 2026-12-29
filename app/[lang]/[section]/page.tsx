@@ -1,12 +1,11 @@
-import { Cancel } from '../../../components/cancel'
 import { notFound } from 'next/navigation'
 import { Story } from '../../../components/creator'
 import { Privacy } from '../../../components/privacy'
-import { World } from '../../../components/world'
-import { sections, type Section } from '../../../content'
+import { sections, type Locale, type Section } from '../../../content'
 import { pageMetadata } from '../../document'
+import { StructuredData } from '../../structured-data'
 import { localized } from '../locales'
-import { Activity } from './activity'
+import { Activity, Campaign, Cancel, World } from './views'
 import './activity.css'
 
 type Route = { params: Promise<{ lang: string; section: string }> }
@@ -30,11 +29,21 @@ export async function generateMetadata(route: Route) {
   return pageMetadata(locale, page)
 }
 
-export default async function LocalizedPage(route: Route) {
-  const { locale, page } = await resolvePage(route)
+function Content({ locale, page }: { locale: Locale; page: Section }) {
   if (page === 'family') return <Activity initialLocale={locale} />
   if (page === 'story') return <Story locale={locale} />
+  if (page === 'campaign') return <Campaign initialLocale={locale} />
   if (page === 'play') return <World initialLocale={locale} />
   if (page === 'cancel') return <Cancel locale={locale} />
   return <Privacy locale={locale} />
+}
+
+export default async function LocalizedPage(route: Route) {
+  const { locale, page } = await resolvePage(route)
+  return (
+    <>
+      {page !== 'campaign' && <StructuredData locale={locale} page={page} />}
+      <Content locale={locale} page={page} />
+    </>
+  )
 }

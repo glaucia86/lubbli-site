@@ -1,0 +1,140 @@
+/* The egg waits between the title and its button. */
+#how {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  scroll-margin-top: 0;
+}
+.map-intro {
+  padding-inline: 20px;
+  text-align: center;
+}
+.map-intro h2 {
+  font-size: var(--type-7);
+}
+.map-intro p {
+  margin-top: 10px;
+  font-size: var(--type-4);
+  text-wrap: balance;
+}
+.egg-cover {
+  width: min(100%, 1040px);
+  overflow: hidden;
+  aspect-ratio: 1320 / 840;
+}
+.egg-cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+#how .btn {
+  margin-bottom: calc(var(--air) * 0.6);
+}
+.parents {
+  padding-block: calc(var(--air) + 8px) var(--air);
+}
+.parents ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 3.4cqw, 48px);
+  margin: 34px 0;
+  padding: 0;
+  list-style: none;
+}
+.parents li .icon {
+  width: 34px;
+  height: 34px;
+  color: var(--purple);
+}
+.parents li h3 {
+  margin-block: 10px 6px;
+}
+.parents-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 34px;
+}
+.parents-links .forward {
+  margin-top: 6px;
+}
+.creator-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+  padding-block: 8px calc(var(--section-rise) + 40px);
+}
+.creator-line img {
+  border-radius: 50%;
+}
+.creator-line .forward {
+  margin: 0;
+}
+@container page (max-width: 780px) {
+  .parents ul {
+    grid-template-columns: 1fr;
+    margin-block: 24px;
+  }
+  .parents li {
+    display: grid;
+    grid-template-columns: 34px 1fr;
+    column-gap: 16px;
+  }
+  .parents li h3 {
+    margin: 0;
+    align-self: center;
+  }
+  .parents li p {
+    grid-column: 2;
+  }
+}
+/* The opening keeps its wave and arrow. The sea starts below them. */
+#how.sea {
+  margin-block-start: 0;
+}
+@container page (max-width: 767px) and (min-height: 540px) {
+  /* The title, the whole island and the bar share one screen. WebKit reports container units
+     before the page zoom, so the height follows the page variables. */
+  #how.sea {
+    gap: 12px;
+    padding-block-start: 28px;
+  }
+  .map-intro p {
+    margin-top: 6px;
+    line-height: 1.35;
+  }
+  .egg-cover {
+    aspect-ratio: 1000 / 840;
+  }
+  .egg-cover img {
+    width: 132%;
+    margin-inline: -16%;
+  }
+  #family #parent-teaser > svg {
+    display: none;
+  }
+  .parents {
+    padding-block: 52px 36px;
+  }
+  .horizon .footer-nav {
+    grid-template-columns: 1fr 1fr;
+    gap: 22px 18px;
+  }
+  .horizon .footer-nav > div:first-child {
+    grid-column: 1 / -1;
+  }
+  .horizon .footer-nav > div:nth-child(3) {
+    grid-row: span 2;
+  }
+}
+@container page (max-width: 767px) {
+  #launch .release-intro > svg {
+    display: none;
+  }
+}
+@container page (max-width: 767px) and (min-height: 540px) and (max-height: 735px) {
+  .hero .headline p {
+    font-size: 14px;
+    line-height: 1.2;
+  }
+}

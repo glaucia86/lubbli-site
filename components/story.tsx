@@ -8,6 +8,8 @@ import {
   storyUrl,
   activityUrl,
   cancelUrl,
+  playUrl,
+  stopUrl,
   privacyUrl,
   type Locale,
 } from '../content'
@@ -17,32 +19,6 @@ import { Icon } from './art'
 import { Credits } from './credits'
 
 type Props = { locale: Locale }
-
-export function Author({ locale }: Props) {
-  const t = copies[locale]
-  return (
-    <section id="about">
-      <div className="wrap">
-        <img
-          className="portrait"
-          src={asset('glaucia.webp')}
-          width="460"
-          height="460"
-          loading="lazy"
-          alt="Glaucia Lemos"
-        />
-        <div>
-          <h2>“{t.quote}”</h2>
-          <p>{branded(t.by)}</p>
-          <a className="forward" href={storyUrl(locale)}>
-            {t.details}
-            <Icon name="next" />
-          </a>
-        </div>
-      </div>
-    </section>
-  )
-}
 
 export function Footer({
   locale,
@@ -63,15 +39,14 @@ export function Footer({
           </div>
           <div>
             <h3>{t.discover}</h3>
-            <a href={root + '#how'}>{t.how}</a>
             <a href={root + '#demo'}>{t.ar}</a>
-            <a href={root + '#journey'}>{t.mapTitle}</a>
-            <a href={root + '#lessons'}>{t.lessons}</a>
+            <a href={playUrl(locale)}>{t.mapTitle}</a>
+            <a href={(family ? '' : activityUrl(locale)) + '#lessons'}>{t.lessons}</a>
             <a href={(family ? '' : activityUrl(locale)) + '#family-heading'}>{t.words}</a>
           </div>
           <div>
             <h3>{t.family}</h3>
-            <a href={root + '#family'}>{t.home}</a>
+            <a href={stopUrl(locale, 'water')}>{t.prompt}</a>
             <a href={family ? '#top' : activityUrl(locale)}>{t.parentCta}</a>
             <a href={(family ? '' : activityUrl(locale)) + '#parent-hub'}>Parent Hub</a>
             <a href={(family ? '' : activityUrl(locale)) + '#plans'}>{t.plansLabel}</a>
@@ -81,7 +56,7 @@ export function Footer({
           <div>
             <h3>{t.about}</h3>
             <a href={storyUrl(locale)}>Glaucia Lemos</a>
-            <a href={root + '#faq'}>{t.faq}</a>
+            <a href={(family ? '' : activityUrl(locale)) + '#faq'}>{t.faq}</a>
             <a href={'mailto:' + contactEmail}>{t.contact}</a>
           </div>
         </div>

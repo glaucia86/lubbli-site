@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import type { View } from '../scene/view'
-import { activityUrl, asset, type Copy, type Locale } from '../content'
+import { asset, playUrl, type Copy, type Locale } from '../content'
 import { Icon, wave } from './art'
-import { Logo } from './brand'
+import { Title } from './brand'
 import { launchForms, stores } from './launch-config'
 import { launchCopy } from './launch-copy'
 import { StoreLinks } from './launch'
@@ -12,19 +12,7 @@ import './hero.css'
 const jumpTime = 1300
 const restTime = 4200
 
-export function Hero({
-  t,
-  locale,
-  sound,
-  openDemo,
-  blocked,
-}: {
-  t: Copy
-  locale: Locale
-  sound: Sound
-  openDemo: () => void
-  blocked: boolean
-}) {
+export function Hero({ t, locale, sound }: { t: Copy; locale: Locale; sound: Sound }) {
   const root = useRef<HTMLElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
   const tapped = useRef(false)
@@ -45,10 +33,7 @@ export function Hero({
     const sync = () => setVisible(inFrame && !document.hidden)
     const observer = new IntersectionObserver((entries) => {
       inFrame = entries.at(-1)!.isIntersecting
-      if (inFrame && !loading) {
-        loading = true
-        load()
-      }
+      if (inFrame) wait()
       sync()
     })
     observer.observe(root.current!)
@@ -59,17 +44,35 @@ export function Hero({
       scene = undefined
       setView(null)
     }
+    // The picture tells the whole story. The 3D engine waits for a quiet page or the first touch.
+    let timer: number | undefined
+    const begin = () => {
+      window.clearTimeout(timer)
+      if (loading || !mounted) return
+      loading = true
+      load()
+    }
+    function wait() {
+      if (loading || timer !== undefined) return
+      const queue = () => (timer = window.setTimeout(begin, 2500))
+      if (document.readyState === 'complete') queue()
+      else window.addEventListener('load', queue, { once: true })
+    }
+    root.current!.addEventListener('pointerdown', begin, { once: true })
     const load = () =>
       import('../scene/view')
-        .then(({ createView }) => {
+        .then(async ({ createView }) => {
           if (
             !mounted ||
             !el.getContext('webgl2', { alpha: true, antialias: true, powerPreference: 'low-power' })
           )
             return
-          scene = createView(el, 'stage')
-          scene.pause()
-          setView(scene)
+          const made = createView(el, 'stage')
+          scene = made
+          made.pause()
+          // Shaders compile in the background, so the first frame doesn't hold the page.
+          await made.ready()
+          if (mounted && scene === made) setView(made)
         })
         .catch(() => {
           if (mounted) offline()
@@ -79,6 +82,7 @@ export function Hero({
     document.addEventListener('visibilitychange', sync)
     return () => {
       mounted = false
+      window.clearTimeout(timer)
       observer.disconnect()
       el.removeEventListener('webglcontextlost', offline)
       reduce.removeEventListener('change', motion)
@@ -93,7 +97,7 @@ export function Hero({
     return () => window.clearTimeout(timer)
   }, [pop, taps])
 
-  const playing = visible && !blocked
+  const playing = visible
   useEffect(() => {
     if (!view) return
     const byTap = tapped.current
@@ -166,13 +170,8 @@ export function Hero({
       }}
     >
       <div className="headline">
-        <h1>
-          <span>{t.h1}</span>{' '}
-          <span className="last">
-            <Logo />
-          </span>
-        </h1>
-        <p>{t.subtitle}</p>
+        <Title lines={t.front.h1} />
+        <p>{t.front.subtitle}</p>
       </div>
       <div className="hero-scene">
         <div className="hero-table">
@@ -229,22 +228,21 @@ export function Hero({
         </button>
       </div>
       <div className="entry">
-        <button id="play-puddle" className="btn open" onClick={openDemo}>
+        <a id="play-map" data-measure="play_click" className="btn" href={playUrl(locale)}>
           <Icon name="play" />
-          <span>{t.cta}</span>
-        </button>
-        <a id="see-ar" className="hero-ar" href="#webar">
+          {t.front.play}
+        </a>
+        <a id="see-ar" data-measure="ar_click" className="hero-ar" href="#webar">
           <Icon name="table" />
-          {t.arSee}
+          {t.front.see}
         </a>
         {stores.android || stores.iphone ? (
           <div className="hero-stores">
             <StoreLinks locale={locale} showStores />
           </div>
         ) : launchForms ? (
-          <a className="hero-status hero-notify" href={activityUrl(locale) + '#launch'}>
-            <small>{t.appStage}</small>
-            {launchCopy[locale].notify}
+          <a className="hero-status" href="#launch">
+            {t.appStage}. {launchCopy[locale].notify}
           </a>
         ) : (
           <a className="hero-status" href="#launch">

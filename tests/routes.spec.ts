@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { activityUrl, copies, home, locales, playUrl } from '../content'
 
 test.use({ reducedMotion: 'reduce' })
 
@@ -58,7 +59,12 @@ test('links retain other parameters and fragments when changing languages', asyn
   await expect(page).toHaveURL('pt-br/familias/#family-heading')
   await expect(page.locator('#family-heading')).toBeInViewport()
   await page.goto('./?lang=pt-BR#journey')
-  await expect(page).toHaveURL('pt-br/#journey')
+  await expect(page).toHaveURL('pt-br/jogar/')
+  await page.goto('es/#lessons')
+  await expect(page).toHaveURL('es/familias/#lessons')
+  await expect(page.locator('.chapter-picker')).toBeVisible()
+  await page.goto('en/#play')
+  await expect(page.locator('#stage')).toHaveAttribute('data-mode', 'puddle')
   await page.goto('familias.html?lang=pt-BR&preview=brevo#launch', { waitUntil: 'commit' })
   await expect(page).toHaveURL('pt-br/familias/?preview=brevo#launch')
   await expect(page.locator('.release-draft')).toBeVisible()
@@ -69,4 +75,26 @@ test('links retain other parameters and fragments when changing languages', asyn
   await page.reload()
   await expect(page.locator('html')).toHaveAttribute('lang', 'es')
   await expect(page.locator('.release-draft')).toBeVisible()
+})
+
+test('course and plan links open the same place in every language', async ({ page }) => {
+  for (const locale of locales) {
+    await page.goto(home(locale) + '#journey')
+    await expect(page).toHaveURL(playUrl(locale))
+    await expect(page.locator('.world-title .tag')).toHaveText(copies[locale].world.preview)
+    await page.goto(home(locale) + '#lessons')
+    await expect(page).toHaveURL(activityUrl(locale) + '#lessons')
+    await expect(page.locator('.chapter-picker')).toBeVisible()
+  }
+  const plans = page.locator('#plans')
+  await page.goto('pt-br/familias/#plans')
+  await expect(plans.getByRole('button')).toHaveAttribute('aria-expanded', 'false')
+  await page.goto('pt-br/familias/?from=link#android-brasil')
+  for (const locale of locales) {
+    await page.locator('#family-lang').press('Enter')
+    await page.locator(`#languages button[lang="${locale}"]`).press('Enter')
+    await expect(page).toHaveURL(activityUrl(locale) + '?from=link#android-brasil')
+    await expect(plans.getByRole('button')).toHaveAttribute('aria-expanded', 'true')
+    await expect(plans.getByRole('article')).toHaveCount(3)
+  }
 })

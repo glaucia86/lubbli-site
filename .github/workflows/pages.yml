@@ -36,6 +36,9 @@ jobs:
           NEXT_PUBLIC_BREVO_FORM_ES: ${{ vars.NEXT_PUBLIC_BREVO_FORM_ES }}
           NEXT_PUBLIC_GOOGLE_PLAY_URL: ${{ vars.NEXT_PUBLIC_GOOGLE_PLAY_URL }}
           NEXT_PUBLIC_APP_STORE_URL: ${{ vars.NEXT_PUBLIC_APP_STORE_URL }}
+          NEXT_PUBLIC_GA_ID: ${{ vars.NEXT_PUBLIC_GA_ID }}
+          NEXT_PUBLIC_META_PIXEL_ID: ${{ vars.NEXT_PUBLIC_META_PIXEL_ID }}
+          NEXT_PUBLIC_TIKTOK_PIXEL_ID: ${{ vars.NEXT_PUBLIC_TIKTOK_PIXEL_ID }}
       - run: npx playwright install --with-deps chromium firefox webkit --no-shell
       - run: npm test
       - uses: actions/upload-pages-artifact@v5

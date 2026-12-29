@@ -1,6 +1,6 @@
 'use client'
 
-import { activityUrl, home, type Locale } from '../content'
+import { activityUrl, stopUrl, type Locale } from '../content'
 import { Icon } from './art'
 import { chapters } from './lessons'
 import { TopicArt } from './topic-art'
@@ -279,7 +279,7 @@ export function ParentHub({
           </div>
         </div>
       </div>
-      <a className="hub-link" href={fromBasket ? '#family-heading' : home(locale) + '#family'}>
+      <a className="hub-link" href={fromBasket ? '#family-heading' : stopUrl(locale, 'water')}>
         <Icon name="replay" /> {fromBasket ? samples[1].lesson.title[lang] : t.back}
       </a>
     </section>

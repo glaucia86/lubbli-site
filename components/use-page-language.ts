@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import {
   activityUrl,
+  campaignUrl,
   copies,
   home,
   locales,
@@ -10,7 +11,7 @@ import {
   type Locale,
 } from '../content'
 
-const paths = { home, family: activityUrl, play: playUrl }
+const paths = { home, family: activityUrl, play: playUrl, campaign: campaignUrl }
 type Page = keyof typeof paths
 
 // Switch the text and the shareable URL without restarting the current turn.

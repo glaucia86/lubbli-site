@@ -1,15 +1,31 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { HidingPlace } from './hiding-place'
-import { activityUrl, asset, copies, type Locale } from '../content'
+import { asset, copies, stopUrl, type Locale } from '../content'
 import { Icon } from './art'
+import { branded, spoken } from './brand'
 import { chapters } from './lessons'
 import { TopicArt } from './topic-art'
 import './learning-path.css'
 
 const copy = {
   en: {
-    title: '12 English adventures',
-    intro: 'Four chapters, 22 words and expressions, and a little dinosaur to look after.',
+    title: 'Lubbli’s first island',
+    intro:
+      'We’re creating 12 adventures in four chapters, with 22 words and expressions in focus. Each adventure has several lessons and can take several visits, at your child’s own pace.',
+    steps: [
+      [
+        'Listen and point',
+        'The little dinosaur says “Water, please!” Your child chooses water or juice.',
+      ],
+      [
+        'Make the request',
+        'You switch roles. Your child can point, say “Juice!” or use the whole sentence.',
+      ],
+      ['Look after a guest', 'At the party that ends the island, it’s their turn to serve a friend.'],
+    ],
+    planned: 'Planned',
+    practice:
+      'The first two steps already work in the preview. At home, swap the cups around and say “Juice, please!” One right answer can be luck. See if the choice changes when the request does.',
     open: 'See all 12 adventures',
     close: 'Hide the adventures',
     sample: 'Explore “in” and “on”',
@@ -21,13 +37,23 @@ const copy = {
     note: 'One word, two words or a whole sentence. Each child joins in their own way.',
     pilot: 'Planned for the first family pilot',
     pilotText:
-      'Adventures 01, 02, 03 and 07, plus a short visit inspired by 12. The full island party comes later.',
+      'This will be a free, supervised test, separate from the website preview and the app’s free plan. It covers adventures 01, 02, 03 and 07, plus a short visit inspired by 12. The full island party comes later. Signups aren’t open.',
+    next: 'The adventures will work in 3D on your screen. The camera will be optional. The next part of the story is being planned.',
     demo: 'Try the movement preview',
     tag: 'In development',
   },
   'pt-BR': {
-    title: '12 aventuras em inglês',
-    intro: 'Quatro capítulos, 22 palavras e expressões e um dinossaurinho para cuidar.',
+    title: 'A primeira ilha do Lubbli',
+    intro:
+      'Estamos preparando 12 aventuras em quatro capítulos, com 22 palavras e expressões em foco. Cada aventura reúne várias lições e pode ocupar várias visitas, no ritmo da criança.',
+    steps: [
+      ['Ouvir e apontar', 'O filhote pede “Water, please!” A criança escolhe entre água e suco.'],
+      ['Fazer o pedido', 'Vocês trocam de papel. Vale apontar, dizer “Juice!” ou usar a frase inteira.'],
+      ['Atender um convidado', 'Na festa do fim da ilha, é a vez de servir quem chegou.'],
+    ],
+    planned: 'Planejado',
+    practice:
+      'Os dois primeiros passos já funcionam na prévia. Em casa, troquem os copos de lugar e peçam “Juice, please!” Um acerto pode ser sorte. Repare se a escolha muda quando o pedido muda.',
     open: 'Ver as 12 aventuras',
     close: 'Recolher as aventuras',
     sample: 'Explorar “in” e “on”',
@@ -39,13 +65,26 @@ const copy = {
     note: 'Uma palavra, duas ou uma frase inteira. Cada criança entra na conversa do seu jeito.',
     pilot: 'Previsão para o primeiro piloto com famílias',
     pilotText:
-      'Aventuras 01, 02, 03 e 07, mais uma visita curta inspirada na 12. A festa completa vem depois.',
+      'Será um teste gratuito e supervisionado, separado da prévia do site e do plano gratuito do app. Inclui as aventuras 01, 02, 03 e 07, mais uma visita curta inspirada na 12. A festa completa vem depois. Não há inscrições abertas.',
+    next: 'As aventuras funcionarão em 3D, na tela, com câmera opcional. A continuação da história está em planejamento.',
     demo: 'Experimentar os movimentos',
     tag: 'Em desenvolvimento',
   },
   es: {
-    title: '12 aventuras en inglés',
-    intro: 'Cuatro capítulos, 22 palabras y expresiones y un pequeño dinosaurio al que cuidar.',
+    title: 'La primera isla de Lubbli',
+    intro:
+      'Estamos preparando 12 aventuras en cuatro capítulos, centradas en 22 palabras y expresiones. Cada aventura reúne varias lecciones y puede ocupar varias visitas, al ritmo de tu peque.',
+    steps: [
+      ['Escuchar y señalar', 'El dinosaurio pide “Water, please!” Tu peque elige entre agua y zumo.'],
+      [
+        'Hacer el pedido',
+        'Ustedes cambian de papel. Vale señalar, decir “Juice!” o usar la frase entera.',
+      ],
+      ['Atender a un invitado', 'En la fiesta del final de la isla, le toca servir a quien llegó.'],
+    ],
+    planned: 'Previsto',
+    practice:
+      'Los dos primeros pasos ya funcionan en la vista previa. En casa, cambien los vasos de lugar y pidan “Juice, please!” Un acierto puede ser suerte. Fíjate si la elección cambia cuando cambia el pedido.',
     open: 'Ver las 12 aventuras',
     close: 'Ocultar las aventuras',
     sample: 'Explorar “in” y “on”',
@@ -57,7 +96,8 @@ const copy = {
     note: 'Una palabra, dos o una frase entera. Cada peque participa a su manera.',
     pilot: 'Primer piloto previsto con familias',
     pilotText:
-      'Aventuras 01, 02, 03 y 07, más una visita breve inspirada en la 12. La fiesta completa llegará después.',
+      'Será una prueba gratuita y supervisada, separada de la vista previa del sitio y del plan gratuito de la app. Incluye las aventuras 01, 02, 03 y 07, más una visita breve inspirada en la 12. La fiesta completa llegará después. No hay inscripciones abiertas.',
+    next: 'Las aventuras funcionarán en 3D, en la pantalla, con cámara opcional. La continuación de la historia está en planificación.',
     demo: 'Probar los movimientos',
     tag: 'En desarrollo',
   },
@@ -120,8 +160,25 @@ export function LearningPath({ locale }: { locale: Locale }) {
   return (
     <section id="lessons" className="wrap learning-path" aria-labelledby="island-title">
       <p className="lesson-status">{t.tag}</p>
-      <h2 id="island-title">{t.title}</h2>
+      <h2 id="island-title">{branded(t.title)}</h2>
       <p>{t.intro}</p>
+      <div className="lesson-example">
+        <h3>{copies[locale].prompt}</h3>
+        <ol>
+          {t.steps.map(([title, text], i) => (
+            <li key={title}>
+              <strong>{title}</strong>
+              {i === t.steps.length - 1 && <span className="lesson-planned">{t.planned}</span>}
+              <p>{spoken(text)}</p>
+            </li>
+          ))}
+        </ol>
+        <p>{spoken(t.practice)}</p>
+        <a className="forward" href={stopUrl(locale, 'water')}>
+          {copies[locale].playCups}
+          <Icon name="next" />
+        </a>
+      </div>
       <button
         type="button"
         className="lesson-toggle toy"
@@ -191,19 +248,19 @@ export function LearningPath({ locale }: { locale: Locale }) {
               <h3 lang="en">{lesson.terms}</h3>
               <p>{lesson.scene[lang]}</p>
               {id === '03' && (
-                <a href="#family" className="forward">
+                <a href={stopUrl(locale, 'water')} className="forward">
                   {copies[locale].playCups}
                   <Icon name="next" />
                 </a>
               )}
               {id === '04' && (
-                <a href={activityUrl(locale) + '#family-heading'} className="forward">
+                <a href={stopUrl(locale, 'apple')} className="forward">
                   {copies[locale].playFruit}
                   <Icon name="next" />
                 </a>
               )}
               {id === '07' && (
-                <a href="#demo" className="forward">
+                <a href={stopUrl(locale, 'dance')} className="forward">
                   {t.demo}
                   <Icon name="next" />
                 </a>
@@ -222,6 +279,7 @@ export function LearningPath({ locale }: { locale: Locale }) {
           </article>
           <p className="island-note">{t.note}</p>
         </div>
+        <p className="island-next">{t.next}</p>
         <details>
           <summary>
             {t.pilot}
